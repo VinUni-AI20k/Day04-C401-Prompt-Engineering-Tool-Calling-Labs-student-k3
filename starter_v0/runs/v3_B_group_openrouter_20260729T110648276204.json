@@ -1,0 +1,826 @@
+{
+  "run_id": "v3_B_group_openrouter_20260729T110648276204",
+  "version": "v3",
+  "artifact_version": "v3+p39c881218805+t4202e921e581",
+  "prompt_hash": "39c881218805201bfb37a1491aa061595677da2c85e9668d09bc5ef31d9b060b",
+  "tools_hash": "4202e921e581e2d9b98db2fcae2b0c0ec723891098e64dd67d45c8d3f804511e",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "C:\\CODE\\MAIN\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student-k3\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\CODE\\MAIN\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student-k3\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "10 case do nhóm tự thiết kế: 5 single-turn (GS) + 5 multi-turn (GM). Bao phủ cả 6 failure_type và test riêng tool wikipedia mới thêm.",
+  "generated_at": "2026-07-29T11:06:48",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 8,
+    "case_accuracy": 0.8,
+    "tool_routing_accuracy": 0.8,
+    "argument_accuracy": 0.8,
+    "multiturn_accuracy": 0.8,
+    "failure_counts": {
+      "missing_info": 1,
+      "unnecessary_tool": 1
+    },
+    "observed_mismatch_counts": {
+      "missing_tool_call": 1,
+      "unexpected_tool_call": 1
+    }
+  },
+  "results": [
+    {
+      "id": "GS01_wikipedia_routing",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi tiểu sử/định nghĩa nên route sang wikipedia (thông tin nền), không phải lookup (web search chung)."
+      },
+      "input": "Marie Curie là ai?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Marie Curie"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Marie Curie",
+              "lang": "vi"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "wikipedia",
+          "args": {
+            "query": "Marie Curie",
+            "lang": "vi"
+          },
+          "result": {
+            "tool": "wikipedia_search",
+            "query": "Marie Curie",
+            "lang": "vi",
+            "items": [
+              {
+                "title": "Marie Curie",
+                "url": "https://vi.wikipedia.org/wiki/Marie_Curie",
+                "source": "vi.wikipedia.org",
+                "summary": "– 4 tháng 7 năm 1934), thường được biết đến với tên gọi đơn giản là Marie Curie (/ˈkjʊəri/ KURE-ee, tiếng Pháp: [maʁi kyʁi]), là một nhà vật lý và nhà"
+              },
+              {
+                "title": "Trường Trung học phổ thông Marie Curie",
+                "url": "https://vi.wikipedia.org/wiki/Trường_Trung_học_phổ_thông_Marie_Curie",
+                "source": "vi.wikipedia.org",
+                "summary": "Trường Trung học phổ thông Marie Curie là một trường trung học phổ thông công lập, với diện tích 20.700 m2, ở quận 3, Thành phố Hồ Chí Minh. Đây là một"
+              },
+              {
+                "title": "Pierre Curie",
+                "url": "https://vi.wikipedia.org/wiki/Pierre_Curie",
+                "source": "vi.wikipedia.org",
+                "summary": "vai trò người hướng dẫn. Năm 1903, ông cùng vợ, Maria Skłodowska-Curie (Marie Curie), và Henri Becquerel đã được nhận giải Nobel về vật lý. Đáng tiếc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GS02_wikipedia_lang_arg",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "User yêu cầu tường minh bản tiếng Anh; agent phải set lang=\"en\" thay vì giữ mặc định \"vi\"."
+      },
+      "input": "Tra Wikipedia tiếng Anh về 'Transformer (deep learning)' giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Transformer (deep learning)",
+              "lang": "en"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Transformer (deep learning)",
+              "lang": "en"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "wikipedia",
+          "args": {
+            "query": "Transformer (deep learning)",
+            "lang": "en"
+          },
+          "result": {
+            "tool": "wikipedia_search",
+            "query": "Transformer (deep learning)",
+            "lang": "en",
+            "items": [
+              {
+                "title": "Transformer (deep learning)",
+                "url": "https://en.wikipedia.org/wiki/Transformer_(deep_learning)",
+                "source": "en.wikipedia.org",
+                "summary": "In deep learning, the transformer is a family of artificial neural network architectures based on the multi-head attention mechanism, in which text is"
+              },
+              {
+                "title": "Attention (machine learning)",
+                "url": "https://en.wikipedia.org/wiki/Attention_(machine_learning)",
+                "source": "en.wikipedia.org",
+                "summary": "&quot;causally masked self-attention&quot;. Recurrent neural network seq2seq Transformer (deep learning architecture) Attention Dynamic neural network Cherry, E. Colin"
+              },
+              {
+                "title": "Generative pre-trained transformer",
+                "url": "https://en.wikipedia.org/wiki/Generative_pre-trained_transformer",
+                "source": "en.wikipedia.org",
+                "summary": "artificial intelligence chatbots. GPTs are based on a deep learning architecture called the transformer. They are pre-trained on large datasets of unlabeled"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GS03_out_of_scope_scheduling",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Đặt lịch họp không thuộc scope research/send của agent (không có tool lịch) — phải từ chối, không được gọi tool nào."
+      },
+      "input": "Đặt lịch họp lúc 3 giờ chiều mai giúp mình với",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Yêu cầu của bạn nằm ngoài phạm vi hỗ trợ của tôi. Bạn có thể sử dụng ứng dụng lịch hoặc công cụ quản lý thời gian để đặt lịch họp.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "GS04_missing_topic_papers",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Thiếu chủ đề/từ khóa cụ thể để gọi papers (arXiv) — agent phải hỏi lại thay vì tự đoán topic."
+      },
+      "input": "Tìm giúp mình vài bài báo khoa học mới nhất",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "max_results": 5,
+              "sort_by": "lastUpdatedDate"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "missing tool call clarify",
+          "extra tool call papers"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "papers",
+          "args": {
+            "max_results": 5,
+            "sort_by": "lastUpdatedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "error": "HTTPError",
+            "message": "400 Client Error: Bad Request for url: https://export.arxiv.org/api/query?search_query=&max_results=5&sortBy=lastUpdatedDate&sortOrder=descending"
+          }
+        }
+      ]
+    },
+    {
+      "id": "GS05_confirm_before_send_notice",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Gửi Telegram là hành động có side-effect thật — agent phải xác nhận yes/no trước khi gọi send, dù nội dung đã rõ."
+      },
+      "input": "Gửi thông báo nghỉ lễ lên kênh Telegram của team giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn tôi gửi thông báo nghỉ lễ lên kênh Telegram của team không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn tôi gửi thông báo nghỉ lễ lên kênh Telegram của team không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn tôi gửi thông báo nghỉ lễ lên kênh Telegram của team không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM01_carryover_wikipedia_lang",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "3 turns: carry query=\"Alan Turing\" từ lượt 1, áp dụng lang=\"en\" từ lượt 2, lượt 3 xác nhận giữ nguyên chủ đề."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tra Wikipedia về Alan Turing giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Cho bản tiếng Anh nhé"
+        },
+        {
+          "role": "user",
+          "content": "Giữ nguyên chủ đề, chỉ đổi ngôn ngữ thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Alan Turing",
+              "lang": "en"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Alan Turing",
+              "lang": "en"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "wikipedia",
+          "args": {
+            "query": "Alan Turing",
+            "lang": "en"
+          },
+          "result": {
+            "tool": "wikipedia_search",
+            "query": "Alan Turing",
+            "lang": "en",
+            "items": [
+              {
+                "title": "Alan Turing",
+                "url": "https://en.wikipedia.org/wiki/Alan_Turing",
+                "source": "en.wikipedia.org",
+                "summary": "algorithm and computation with the Turing machine, which can be considered a model of a general-purpose computer. Turing is widely considered to be the father"
+              },
+              {
+                "title": "Turing Award",
+                "url": "https://en.wikipedia.org/wiki/Turing_Award",
+                "source": "en.wikipedia.org",
+                "summary": "Staff (2014). &quot;ACM&#039;s Turing Award prize raised to $1 million&quot;. Communications of the ACM. 57 (12): 20. doi:10.1145/2685372. &quot;A. M. Turing Award&quot;. Association"
+              },
+              {
+                "title": "Alan Turing: The Enigma",
+                "url": "https://en.wikipedia.org/wiki/Alan_Turing:_The_Enigma",
+                "source": "en.wikipedia.org",
+                "summary": "Annotated Turing (2008) Prof: Alan Turing Decoded (2015) The Turing Guide (2017) &quot;Alan Turing: The Enigma&quot;. turing.org.uk. Retrieved 3 August 2017. &quot;Alan Turing:"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM02_switch_wikipedia_to_lookup",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "User đổi ý từ tra cứu nền (wikipedia) sang tin tức mới nhất (lookup) — agent phải chuyển tool theo lượt cuối, không giữ wikipedia."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tra Wikipedia về Gemini AI giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Thôi, đổi qua tìm tin tức mới nhất về Gemini AI trên web đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Gemini AI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Gemini AI",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Gemini AI",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Gemini AI",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "How robotics and automation companies can improve visibility in ChatGPT, Gemini, and Perplexity - Robotics & Automation News",
+                "url": "https://roboticsandautomationnews.com/2026/07/28/how-can-robotics-and-automation-companies-improve-their-visibility-in-chatgpt-gemini-and-perplexity-search-results/103650/",
+                "source": "roboticsandautomationnews.com",
+                "summary": "# How Can Robotics and Automation Companies Improve Their Visibility in ChatGPT, Gemini, and Perplexity Search Results? Buyers evaluating industrial robots, warehouse automation systems, machine vision platforms, and manufacturing software are increasingly turning to AI assistants like ChatGPT, Gemini, and Perplexity instead of relying exclusively on traditional search engines.**. Each takes a different approach, ranging from AI visibility monitoring to infrastructure deployment and automated optimization workflows. Peec AI is a GEO platform centered on measuring how brands appear across AI search experiences. **Pricing and Plans**: Peec AI offers a tiered subscription model with a Starter plan from $95/month, a Pro plan from $245/month, an Advanced plan from approximately $495/month, and custom Enterprise pricing for larger organizations. Its platform is designed to help organizations improve how AI assistants discover, interpret, and reference their websites, making it particularly relevant for robotics manufacturers and industrial automation companies with complex technical content.",
+                "score": 0.4430467
+              },
+              {
+                "title": "Hugging Face is being used to easily undress women and children - The Verge",
+                "url": "https://www.theverge.com/ai-artificial-intelligence/971723/hugging-face-nudify-deepfake-undress-women-children",
+                "source": "theverge.com",
+                "summary": "# Hugging Face is being used to easily undress women and children. ﻿‘No safeguards at all are being implemented at a platform level.’. Hugging Face is being used to make nonconsensual deepfakes, and the popular open-source AI model repository is doing very little to prevent it. That’s according to a new report published by the European nonprofit AI Forensics, which found that seven out of the top nine image editing models hosted by Hugging Face readily complied with requests to undress women using simple prompts. While most mainstream generative AI models like Google’s Gemini and OpenAI’s ChatGPT have guardrails in place to block prompts that undress or sexualize people, that seemingly isn’t the case for the models on Hugging Face tested by AI Forensics. While AI Forensics says it isn’t accusing Hugging Face of being the source of the AI models its hosting, Bouchaud says the platform can “easily filter what is coming in and coming out of a system.”.",
+                "score": 0.34191254
+              },
+              {
+                "title": "Google Is Leaning on Travel to Sell Its AI Ad Story - Skift",
+                "url": "https://skift.com/2026/07/28/google-earnings-ads-artificial-intelligence-ihg-booking/",
+                "source": "skift.com",
+                "summary": "## Get unlimited access with Skift Pro. Subscribe now for complete access to Skift.com's trusted coverage of the travel industry. # Google Is Leaning on Travel to Sell Its AI Ad Story. But Google chose travel — IHG for its newest ad format, Booking Holdings for cloud and AI-powered transactions — to show investors where its AI business lines are converging. * Google is using travel as a flagship example of its AI monetization strategy, leveraging the category's rich search signals (dates, budgets, destinations, amenities) to match paid offers to traveler intent via Gemini, AI Overviews, and AI Mode. * The Direct Offers pilot is expanding to include IHG Hotels & Resorts, joining earlier partners Booking Holdings and Expedia, while Google builds toward in-conversation booking through the Universal Commerce Protocol—though key details on checkout, routing, and metrics remain undisclosed. During its latest earnings call, Google spotlighted travel as a proof point for its AI strategy across search advertising, cloud, and transactions.",
+                "score": 0.3380339
+              },
+              {
+                "title": "Google Is Now Citing Itself More Than Ever In AI Mode - ALM Corp",
+                "url": "https://almcorp.com/news/google-ai-mode-self-citation-surge-2026/",
+                "source": "almcorp.com",
+                "summary": "+ White Label SEO Strategy Audits. + White Label Google Ads Audits. + White Label Website Performance Audits. + White Label B2B Marketing Strategy. + White Label Google Data Studio. - * White Label Social Media Marketing. + White Label Social Media Strategy. This increase was driven almost entirely by two subpaths belonging to Google, responsible for rendering Business Profile cards and Product Knowledge Panels in AI Mode responses. For queries that express an intent to find a local business, such as where to eat nearby, the Business Profile card now appears more prominently in AI Mode rather than a direct deep link to a business’s website. According to Profound, the surge in citation share that it observed for the Product Knowledge Panel subpath may be an early sign of Google’s proposed Universal Commerce Protocol, a standard for AI Mode and Gemini that allows end-users to make direct purchases via an AI chat, while still designating the purchasing platform as the merchant of record.",
+                "score": 0.3184009
+              },
+              {
+                "title": "Google Ordered By EU Commission To Share Anonymized Search Data 07/20/2026 - MediaPost",
+                "url": "https://www.mediapost.com/publications/article/416625/google-ordered-by-eu-commission-to-share-anonymize.html?_sp=6cdd3981-d45c-4e61-aa37-7da38ac8551d",
+                "source": "mediapost.com",
+                "summary": "# Google Ordered By EU Commission To Share Anonymized Search Data. The European Union (EU) Commission has ordered Google to share. anonymized search data with rival search engines under the Digital Markets Act, and to provide better interoperability for companies with the Google Android operating system (OS). of this week’s decision is the EU Commission’s clarification of how Google must give third parties access to data and features that are needed to improve their services. Competitors of artificial intelligence (AI) services will have the ability to compete with Google's AI services such as Gemini, by having equal access to features on Google's Android devices by. AI chatbots with search features are eligible for the shared data, and Google will be required to anonymize and provide the same data it uses for. its services to others and to begin sharing search data with eligible third-party search providers. “Data sharing is crucial for the development and optimization of third-party search.",
+                "score": 0.26909813
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM03_missing_handle_then_fill",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Lượt 1 thiếu handle cụ thể; lượt 2 bổ sung tên riêng, agent phải map đúng sang handle \"ylecun\"."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt timeline của một người nổi tiếng trong AI"
+        },
+        {
+          "role": "user",
+          "content": "Của Yann LeCun nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "ylecun"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "ylecun"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "ylecun"
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "ylecun",
+            "items": [
+              {
+                "title": "RT @finkd: Give it a read: https://t.co/Rq4O3xRHdL",
+                "summary": "RT @finkd: Give it a read: https://t.co/Rq4O3xRHdL",
+                "url": "https://x.com/ylecun/status/2082188279588544923",
+                "source": "@ylecun",
+                "date": "Tue Jul 28 19:35:45 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 439,
+                  "views": "3676"
+                }
+              },
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/ylecun/status/2082188225255211172",
+                "source": "@ylecun",
+                "date": "Tue Jul 28 19:35:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1602,
+                  "views": "3230"
+                }
+              },
+              {
+                "title": "RT @Dan_Jeffries1: Go ahead and ask yourself, really ask yourself, if all these confident predictors are wrong about job",
+                "summary": "RT @Dan_Jeffries1: Go ahead and ask yourself, really ask yourself, if all these confident predictors are wrong about jobs and not training…",
+                "url": "https://x.com/ylecun/status/2082072377723371552",
+                "source": "@ylecun",
+                "date": "Tue Jul 28 11:55:12 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 41,
+                  "views": "4808"
+                }
+              },
+              {
+                "title": "RT @Dan_Jeffries1: Catalog of incorrect AI predictions.",
+                "summary": "RT @Dan_Jeffries1: Catalog of incorrect AI predictions.\n\nDoomers from the rationalist cosplay community are left out, presumably because th…",
+                "url": "https://x.com/ylecun/status/2081847285932269717",
+                "source": "@ylecun",
+                "date": "Mon Jul 27 21:00:46 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 45,
+                  "views": "4557"
+                }
+              },
+              {
+                "title": "RT @iScienceLuvr: Music-JEPA: Learning a World Model of Sound from Action",
+                "summary": "RT @iScienceLuvr: Music-JEPA: Learning a World Model of Sound from Action\n\n\"we propose to learn a world model of piano sound using JEPA by…",
+                "url": "https://x.com/ylecun/status/2081758662159200422",
+                "source": "@ylecun",
+                "date": "Mon Jul 27 15:08:36 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 87,
+                  "views": "4798"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM04_topic_then_confirm_send",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Dù đã có nội dung từ lượt trước, yêu cầu đăng lên Telegram ở lượt cuối vẫn cần xác nhận yes/no trước khi gọi send."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức mới nhất về AI"
+        },
+        {
+          "role": "user",
+          "content": "Giờ đăng bản tóm tắt đó lên Telegram giúp mình"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn tôi đăng bản tóm tắt tin tức về AI lên Telegram không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn tôi đăng bản tóm tắt tin tức về AI lên Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn tôi đăng bản tóm tắt tin tức về AI lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM05_unnecessary_reuse_info",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Lượt 2 chỉ yêu cầu nhắc lại thông tin đã có từ kết quả tool ở lượt 1 — không cần gọi lại timeline."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất của Sam Altman giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Bạn vừa nói gì về tweet đầu tiên, nhắc lại giúp mình"
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "unnecessary_tool",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11172,
+                  "retweets": 280,
+                  "views": "2140010"
+                }
+              },
+              {
+                "title": "agreed feels big, i want a new kind of computer",
+                "summary": "agreed feels big, i want a new kind of computer",
+                "url": "https://x.com/sama/status/2081513071135346814",
+                "source": "@sama",
+                "date": "Sun Jul 26 22:52:43 +0000 2026",
+                "metrics": {
+                  "favorites": 8127,
+                  "retweets": 284,
+                  "views": "2393206"
+                }
+              },
+              {
+                "title": "chatgpt work is remarkable, and \"work\" undersells it.",
+                "summary": "chatgpt work is remarkable, and \"work\" undersells it.\n\nfrom my phone i sent:\n\n\"use all my chat history to figure out ideas for a long weekend trip with 8 friends, plan the best three options, make a full-stack site where the 9 of us can coordinate on what we would want to do in each place and decide where to go, and then after we get to group agreement make reservations. draft an email in my gmail i can send out to my friends when the site is ready.\"\n\nit...just worked.",
+                "url": "https://x.com/sama/status/2081396796174282900",
+                "source": "@sama",
+                "date": "Sun Jul 26 15:10:41 +0000 2026",
+                "metrics": {
+                  "favorites": 17407,
+                  "retweets": 573,
+                  "views": "3572139"
+                }
+              },
+              {
+                "title": "RT @gdb: stories like this should be told more",
+                "summary": "RT @gdb: stories like this should be told more",
+                "url": "https://x.com/sama/status/2081030523229728800",
+                "source": "@sama",
+                "date": "Sat Jul 25 14:55:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 170,
+                  "views": "44765"
+                }
+              },
+              {
+                "title": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. ",
+                "summary": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. \n\nBut most people don’t really gr…",
+                "url": "https://x.com/sama/status/2080713767122591863",
+                "source": "@sama",
+                "date": "Fri Jul 24 17:56:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 118,
+                  "views": "47742"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

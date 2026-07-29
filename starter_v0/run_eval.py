@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -12,6 +13,25 @@ from env_loader import load_lab_env
 from providers import make_provider
 from tools import TOOL_FUNCTIONS, load_tool_declarations, to_openai_tools
 from versioning import artifact_version_dict, build_artifact_version
+
+TRANSIENT_ERROR_MARKERS = ("RESOURCE_EXHAUSTED", "429", "UNAVAILABLE", "503")
+RETRY_DELAY_RE = re.compile(r"retry(?:Delay)?['\"]?\s*(?:in|:)\s*['\"]?(\d+(?:\.\d+)?)s", re.IGNORECASE)
+
+
+def run_with_retry(fn, *, max_attempts: int = 5, default_delay: float = 15.0):
+    """Retry transient provider errors (rate limit / temporary unavailable) with backoff."""
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return fn()
+        except Exception as exc:
+            message = str(exc)
+            is_transient = any(marker in message for marker in TRANSIENT_ERROR_MARKERS)
+            if not is_transient or attempt == max_attempts:
+                raise
+            match = RETRY_DELAY_RE.search(message)
+            delay = float(match.group(1)) + 1.0 if match else default_delay
+            print(f"  transient provider error (attempt {attempt}/{max_attempts}), retrying in {delay:.0f}s...", flush=True)
+            time.sleep(delay)
 
 
 ROOT = Path(__file__).parent
@@ -291,7 +311,7 @@ def main() -> None:
         agent = ResearchAgent(provider, system_prompt=system_prompt, tools=openai_tools, model=args.model)
         try:
             tool_choice = None if case["expect"].get("no_tool") else "required"
-            run = agent.run(case_messages(case), tool_choice=tool_choice)
+            run = run_with_retry(lambda: agent.run(case_messages(case), tool_choice=tool_choice))
             calls = [{"name": call.name, "args": call.args} for call in run.tool_calls]
             result = evaluate_phase_b(case, calls, run.text)
             tool_results = run.tool_results

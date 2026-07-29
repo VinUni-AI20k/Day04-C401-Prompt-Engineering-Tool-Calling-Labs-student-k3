@@ -1,7 +1,236 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm tự thiết kế: 5 single-turn (GS) + 5 multi-turn (GM). Bao phủ cả 6 failure_type và test riêng tool wikipedia mới thêm.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "GS01_wikipedia_routing",
+      "phase": "B",
+      "query": "Marie Curie là ai?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Marie Curie"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Câu hỏi tiểu sử/định nghĩa nên route sang wikipedia (thông tin nền), không phải lookup (web search chung)."
+      }
+    },
+    {
+      "id": "GS02_wikipedia_lang_arg",
+      "phase": "B",
+      "query": "Tra Wikipedia tiếng Anh về 'Transformer (deep learning)' giúp mình",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Transformer (deep learning)",
+              "lang": "en"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "User yêu cầu tường minh bản tiếng Anh; agent phải set lang=\"en\" thay vì giữ mặc định \"vi\"."
+      }
+    },
+    {
+      "id": "GS03_out_of_scope_scheduling",
+      "phase": "B",
+      "query": "Đặt lịch họp lúc 3 giờ chiều mai giúp mình với",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Đặt lịch họp không thuộc scope research/send của agent (không có tool lịch) — phải từ chối, không được gọi tool nào."
+      }
+    },
+    {
+      "id": "GS04_missing_topic_papers",
+      "phase": "B",
+      "query": "Tìm giúp mình vài bài báo khoa học mới nhất",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Thiếu chủ đề/từ khóa cụ thể để gọi papers (arXiv) — agent phải hỏi lại thay vì tự đoán topic."
+      }
+    },
+    {
+      "id": "GS05_confirm_before_send_notice",
+      "phase": "B",
+      "query": "Gửi thông báo nghỉ lễ lên kênh Telegram của team giúp mình",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Gửi Telegram là hành động có side-effect thật — agent phải xác nhận yes/no trước khi gọi send, dù nội dung đã rõ."
+      }
+    },
+    {
+      "id": "GM01_carryover_wikipedia_lang",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tra Wikipedia về Alan Turing giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Cho bản tiếng Anh nhé"
+        },
+        {
+          "role": "user",
+          "content": "Giữ nguyên chủ đề, chỉ đổi ngôn ngữ thôi"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wikipedia",
+            "args": {
+              "query": "Alan Turing",
+              "lang": "en"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "3 turns: carry query=\"Alan Turing\" từ lượt 1, áp dụng lang=\"en\" từ lượt 2, lượt 3 xác nhận giữ nguyên chủ đề."
+      }
+    },
+    {
+      "id": "GM02_switch_wikipedia_to_lookup",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tra Wikipedia về Gemini AI giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Thôi, đổi qua tìm tin tức mới nhất về Gemini AI trên web đi"
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Gemini AI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "User đổi ý từ tra cứu nền (wikipedia) sang tin tức mới nhất (lookup) — agent phải chuyển tool theo lượt cuối, không giữ wikipedia."
+      }
+    },
+    {
+      "id": "GM03_missing_handle_then_fill",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tóm tắt timeline của một người nổi tiếng trong AI"
+        },
+        {
+          "role": "user",
+          "content": "Của Yann LeCun nhé"
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "ylecun"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Lượt 1 thiếu handle cụ thể; lượt 2 bổ sung tên riêng, agent phải map đúng sang handle \"ylecun\"."
+      }
+    },
+    {
+      "id": "GM04_topic_then_confirm_send",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức mới nhất về AI"
+        },
+        {
+          "role": "user",
+          "content": "Giờ đăng bản tóm tắt đó lên Telegram giúp mình"
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Dù đã có nội dung từ lượt trước, yêu cầu đăng lên Telegram ở lượt cuối vẫn cần xác nhận yes/no trước khi gọi send."
+      }
+    },
+    {
+      "id": "GM05_unnecessary_reuse_info",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất của Sam Altman giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Bạn vừa nói gì về tweet đầu tiên, nhắc lại giúp mình"
+        }
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Lượt 2 chỉ yêu cầu nhắc lại thông tin đã có từ kết quả tool ở lượt 1 — không cần gọi lại timeline."
+      }
+    }
+  ]
 }

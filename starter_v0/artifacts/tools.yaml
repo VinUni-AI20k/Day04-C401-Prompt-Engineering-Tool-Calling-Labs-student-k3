@@ -77,6 +77,17 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  # ---------------- Team tools ----------------
+  - name: wikipedia
+    description: "Tra tóm tắt Wikipedia cho một chủ đề/tên riêng cần thông tin nền, định nghĩa. Không dùng cho tin tức mới nhất (dùng lookup) hay khi đã có URL cụ thể (dùng fetch)."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Chủ đề hoặc tên riêng cần tra"}
+        lang: {type: string, default: "vi", description: "Mã ngôn ngữ Wikipedia, vd vi hoặc en"}
+        max_results: {type: integer, default: 3, description: "Số bài viết trả về"}
+      required: [query]
+
   # ---------------- Bonus tools ----------------
   - name: send
     description: "Gửi một đoạn văn bản đi."
