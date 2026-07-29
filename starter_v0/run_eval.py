@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -11,7 +12,7 @@ from agent import ResearchAgent
 from env_loader import load_lab_env
 from providers import make_provider
 from tools import TOOL_FUNCTIONS, load_tool_declarations, to_openai_tools
-from versioning import artifact_version_dict, build_artifact_version
+from versioning import append_version_log, artifact_version_dict, build_artifact_version
 
 
 ROOT = Path(__file__).parent
@@ -270,6 +271,12 @@ def main() -> None:
     parser.add_argument("--tools", type=Path, default=ARTIFACTS_DIR / "tools.yaml")
     parser.add_argument("--eval-cases", type=Path, default=DATA_DIR / "eval_base.json")
     parser.add_argument("--runs-dir", type=Path, default=ROOT / "runs")
+    parser.add_argument("--version-log", type=Path, default=ARTIFACTS_DIR / "version_log.csv")
+    parser.add_argument("--author", default=os.getenv("USERNAME") or os.getenv("USER") or "team")
+    parser.add_argument("--changed-artifact", default="auto", help="Artifact changed in this version; default auto compares with the previous log row.")
+    parser.add_argument("--reason", default="", help="Why this version changed.")
+    parser.add_argument("--hypothesis", default="", help="Expected effect of this change.")
+    parser.add_argument("--no-version-log", action="store_true", help="Do not append this run to artifacts/version_log.csv.")
     args = parser.parse_args()
 
     system_prompt = args.system_prompt.read_text(encoding="utf-8")
@@ -353,9 +360,27 @@ def main() -> None:
 
     out_path = args.runs_dir / f"{run_id}.json"
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
+    if not args.no_version_log:
+        try:
+            run_file = out_path.resolve().relative_to(ROOT.resolve()).as_posix()
+        except ValueError:
+            run_file = str(out_path)
+        version_row = append_version_log(
+            args.version_log,
+            version=artifact_version,
+            summary=summary,
+            run_file=run_file,
+            author=args.author,
+            changed_artifact=args.changed_artifact,
+            reason=args.reason,
+            hypothesis=args.hypothesis,
+        )
     print_table(results, summary)
     print(f"\nArtifact version: {artifact_version.artifact_version}")
     print(f"\nSaved: {out_path}")
+    if not args.no_version_log:
+        metric = version_row["metric_after"] or "not recorded (provider errors)"
+        print(f"\nVersion log: {args.version_log} (case_accuracy={metric})")
 
 
 if __name__ == "__main__":

@@ -1,29 +1,25 @@
-# starter_v0 — tool declarations (intentionally vague).
-# Names and descriptions here are a rough first draft. Routing rules, name->handle
-# mapping, arg conventions (news/timeframe/Top), and the send-confirmation boundary
-# are NOT spelled out anywhere yet. Your job is to make these declarations + the
-# system prompt good enough that the agent routes correctly on the eval.
+# Research-agent tool declarations.
 #
 # If you rename a tool, keep the name in sync across:
 #   this file  ->  tools/__init__.py (TOOL_FUNCTIONS)  ->  data/eval_base.json + data/eval_research_extension.json
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hỏi người dùng khi thiếu dữ liệu bắt buộc như người/tài khoản hoặc URL. Dùng response_type=yes_no để xin xác nhận trước mọi hành động gửi, đăng hoặc xuất bản; xác nhận này được ưu tiên trước việc hỏi nội dung còn thiếu."
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
+        question: {type: string, default: "", description: "Câu hỏi ngắn nêu chính xác thông tin hoặc xác nhận còn thiếu"}
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Dùng text khi hoàn toàn thiếu người/tài khoản hoặc URL. Luôn dùng yes_no cho yêu cầu gửi/đăng/xuất bản ban đầu kể cả khi nội dung cũng chưa rõ"}
         options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lấy bài đăng gần đây của tài khoản đã xác định bằng handle hoặc tên có mapping. Mapping bắt buộc: Sam Altman=sama, Elon Musk=elonmusk, Andrej Karpathy=karpathy. Chỉ dùng clarify nếu không có cả handle lẫn tên người."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
+        screenname: {type: string, default: "", description: "Handle không có @. Map Sam Altman thành sama, Elon Musk thành elonmusk và Andrej Karpathy thành karpathy"}
         limit: {type: integer, default: 5, description: "Số lượng"}
       required: [screenname]
 
@@ -38,22 +34,22 @@ tools:
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Tìm thông tin hoặc tin tức trên web khi người dùng chưa cung cấp URL cụ thể. query chỉ chứa chủ đề cốt lõi; dùng topic và timeframe cho ý định tin tức và thời gian, không nối các từ như news, tin tức, today hoặc hôm nay vào query."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
+        query: {type: string, default: "", description: "Chỉ chủ đề cốt lõi từ yêu cầu, ví dụ AI hoặc OpenAI; không thêm news, tin tức, today, hôm nay hay web"}
+        topic: {type: string, enum: [general, news], default: "general", description: "Dùng news khi người dùng hỏi tin hoặc sự kiện thời sự; nếu không dùng general"}
+        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Ánh xạ thời gian: hôm nay/today=day, tuần này=week, tháng này=month, năm nay=year"}
         max_results: {type: integer, default: 5, description: "Số kết quả"}
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Đọc nội dung từ URL cụ thể do người dùng cung cấp. Nếu người dùng nói bài này hoặc link này nhưng chưa có URL thì dùng clarify; tuyệt đối không tự tạo URL."
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: {type: string, default: "", description: "URL cụ thể xuất hiện trong yêu cầu hoặc lịch sử hội thoại"}
       required: [url]
 
   - name: format
@@ -77,15 +73,37 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  - name: source_audit
+    description: "Kiểm tra chất lượng danh sách nguồn nghiên cứu đã có: đếm domain độc lập, phát hiện URL trùng, item thiếu URL và đánh giá có đạt ngưỡng đa dạng nguồn hay không. Không dùng để tìm kiếm nội dung mới."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          default: []
+          description: "Danh sách kết quả cần kiểm tra nguồn"
+          items:
+            type: object
+            properties:
+              title: {type: string, description: "Tiêu đề kết quả"}
+              url: {type: string, description: "URL nguồn"}
+              source: {type: string, description: "Tên hoặc domain nguồn nếu có"}
+        min_unique_sources:
+          type: integer
+          minimum: 1
+          default: 3
+          description: "Số nguồn độc lập tối thiểu để diversity_ok=true"
+      required: [items]
+
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Thực hiện gửi/đăng/xuất bản chỉ sau xác nhận rõ ràng. Yêu cầu ban đầu chưa phải xác nhận; luôn dùng clarify response_type=yes_no trước, kể cả khi nội dung được nhắc tới còn thiếu hoặc mơ hồ."
     parameters:
       type: object
       properties:
         text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
-      required: [text]
+        confirmed: {type: boolean, default: false, description: "Phải là true và chỉ đặt true sau khi người dùng xác nhận ở một lượt riêng"}
+      required: [text, confirmed]
 
   - name: policy
     description: "Tìm trong tài liệu nội bộ."

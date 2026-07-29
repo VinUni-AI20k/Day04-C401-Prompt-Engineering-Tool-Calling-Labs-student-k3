@@ -3,5 +3,294 @@
   "dataset_role": "group",
   "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G_S01_arxiv_paper_search",
+      "phase": "B",
+      "suite": "group",
+      "query": "Trên arXiv, tìm 3 bài báo khoa học về AI agents.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "AI agents",
+              "max_results": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "route_scientific_paper_search",
+        "what_it_tests": "Yêu cầu tìm nhiều paper trên arXiv phải dùng papers và giữ đúng chủ đề cùng số lượng."
+      }
+    },
+    {
+      "id": "G_S02_monthly_ai_chip_news",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tìm 6 tin tức về chip AI trong tháng này.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "month",
+              "max_results": 6
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "news_timeframe_and_limit",
+        "what_it_tests": "Tin trong tháng này phải dùng lookup với topic news, timeframe month và max_results 6."
+      }
+    },
+    {
+      "id": "G_S03_data_privacy_policy",
+      "phase": "B",
+      "suite": "group",
+      "query": "Theo chính sách nội bộ về bảo mật dữ liệu, có được đưa API key vào log không?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "policy",
+            "args": {
+              "policy_area": "data_privacy"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "route_internal_data_privacy_policy",
+        "what_it_tests": "Câu hỏi về API key và log phải tra chính sách nội bộ ở vùng data_privacy thay vì tìm web."
+      }
+    },
+    {
+      "id": "G_S04_top_social_results",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tìm 4 tweet Top về AI safety.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI safety",
+              "search_type": "Top",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "social_sort_and_limit",
+        "what_it_tests": "Tìm tweet theo chủ đề phải dùng social_search, đồng thời giữ search_type Top và limit 4."
+      }
+    },
+    {
+      "id": "G_S05_audit_source_diversity",
+      "phase": "B",
+      "suite": "group",
+      "query": "Kiểm tra độ đa dạng của danh sách nguồn sau và yêu cầu ít nhất 3 nguồn độc lập: OpenAI https://openai.com/research/a, Anthropic https://anthropic.com/research/b, OpenAI bản trùng https://openai.com/research/a.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "source_audit",
+            "args": {
+              "min_unique_sources": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "route_source_quality_audit",
+        "what_it_tests": "Danh sách nguồn đã có cần kiểm tra diversity và URL trùng phải dùng source_audit với ngưỡng 3, không tìm kiếm web mới."
+      }
+    },
+    {
+      "id": "G_M01_change_person_and_limit",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất của Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "Đổi sang Andrej Karpathy."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy 2 tweet thôi."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 2
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_person_and_limit_correction",
+        "what_it_tests": "Phải thay Sam Altman bằng Andrej Karpathy, map thành karpathy và dùng limit mới nhất là 2."
+      }
+    },
+    {
+      "id": "G_M02_change_news_subject",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin AI trong tháng này."
+        },
+        {
+          "role": "user",
+          "content": "Đổi chủ đề sang quantum computing."
+        },
+        {
+          "role": "user",
+          "content": "Giữ tháng này và lấy 8 kết quả."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "quantum computing",
+              "topic": "news",
+              "timeframe": "month",
+              "max_results": 8
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_news_subject_carryover",
+        "what_it_tests": "Phải dùng chủ đề mới quantum computing nhưng giữ news, timeframe month và limit mới là 8."
+      }
+    },
+    {
+      "id": "G_M03_change_social_sort",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tweet mới nhất về climate AI."
+        },
+        {
+          "role": "user",
+          "content": "Đổi sang các tweet Top."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy 3 kết quả và giữ nguyên chủ đề."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "climate AI",
+              "search_type": "Top",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_social_sort_correction",
+        "what_it_tests": "Phải giữ chủ đề climate AI, đổi Latest thành Top và dùng limit 3 từ lượt cuối."
+      }
+    },
+    {
+      "id": "G_M04_paper_sort_and_limit",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm 5 paper arXiv về RAG."
+        },
+        {
+          "role": "user",
+          "content": "Giảm xuống còn 2 paper."
+        },
+        {
+          "role": "user",
+          "content": "Sắp xếp theo ngày gửi mới nhất bằng submittedDate."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "max_results": 2,
+              "sort_by": "submittedDate"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_paper_limit_and_sort",
+        "what_it_tests": "Phải carry chủ đề paper, sửa max_results thành 2 và dùng sort_by submittedDate."
+      }
+    },
+    {
+      "id": "G_M05_switch_policy_area",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tra chính sách nội bộ về nghiên cứu AI."
+        },
+        {
+          "role": "user",
+          "content": "Đổi sang phần bảo mật dữ liệu."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy 1 mục liên quan đến việc lưu API key."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "policy",
+            "args": {
+              "policy_area": "data_privacy",
+              "top_k": 1
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_policy_area_switch",
+        "what_it_tests": "Phải bỏ vùng ai_research cũ, chuyển sang data_privacy và dùng top_k 1."
+      }
+    }
+  ]
 }
