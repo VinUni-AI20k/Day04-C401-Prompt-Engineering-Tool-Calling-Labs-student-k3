@@ -157,3 +157,12 @@ tools:
         symbol: {type: string, description: "Mã giao dịch ticker symbol (ví dụ: 'AAPL' cho Apple, 'TSLA' cho Tesla, 'BTC' cho Bitcoin)."}
       required: [symbol]
 
+  - name: trend_analysis
+    description: "Phân tích xu hướng, từ khóa liên quan và chỉ số tăng trưởng của một chủ đề."
+    parameters:
+      type: object
+      properties:
+        keyword: {type: string, description: "Từ khóa hoặc chủ đề cần phân tích"}
+        timeframe: {type: string, enum: [day, week, month], default: "week", description: "Khoảng thời gian"}
+      required: [keyword]
+

@@ -22,6 +22,7 @@ from .github_search.tool import search_github_repos
 from .calculator.tool import calculate
 from .translate.tool import translate
 from .stock.tool import fetch_stock_price
+from .trend_analysis.tool import analyze_topic_trend
 
 
 # NOTE (starter_v0): tool names here are intentionally vague. These keys are the
@@ -45,6 +46,7 @@ TOOL_FUNCTIONS = {
     "calculator": calculate,
     "translate": translate,
     "stock": fetch_stock_price,
+    "trend_analysis": analyze_topic_trend,
 }
 
 
