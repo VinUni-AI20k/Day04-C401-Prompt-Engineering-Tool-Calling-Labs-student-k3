@@ -1,37 +1,37 @@
 [
   {
-    "arxiv_id": "2506.06962",
-    "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
-    "summary": "Giới thiệu AR-RAG, một phương pháp mới kết hợp việc truy xuất thông tin ở cấp độ patch trong quá trình sinh ảnh.",
+    "arxiv_id": "2504.01346",
+    "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+    "summary": "Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.",
     "citation_count": 0,
-    "saved_at": "2026-07-29T09:36:57"
+    "saved_at": "2026-07-29T17:01:55"
   },
   {
-    "arxiv_id": "2411.18583",
-    "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
-    "summary": "Nghiên cứu tự động hóa việc tạo ra các bài đánh giá tài liệu bằng cách sử dụng các kỹ thuật NLP và RAG với mô hình ngôn ngữ lớn.",
+    "arxiv_id": "2402.07483",
+    "title": "T-RAG: Lessons from the LLM Trenches",
+    "summary": "Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.",
     "citation_count": 0,
-    "saved_at": "2026-07-29T09:36:57"
+    "saved_at": "2026-07-29T17:01:55"
   },
   {
-    "arxiv_id": "2402.12317",
-    "title": "EVOR: Evolving Retrieval for Code Generation",
-    "summary": "Phát triển một pipeline mới cho việc sinh mã bằng cách sử dụng sự tiến hóa đồng bộ của truy vấn và cơ sở dữ liệu kiến thức.",
+    "arxiv_id": "2412.12881",
+    "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+    "summary": "Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.",
     "citation_count": 0,
-    "saved_at": "2026-07-29T09:36:57"
+    "saved_at": "2026-07-29T17:01:55"
   },
   {
-    "arxiv_id": "2502.00306",
-    "title": "Riddle Me This! Stealthy Membership Inference for Retrieval-Augmented Generation",
-    "summary": "Trình bày một kỹ thuật tấn công để suy diễn thành viên trong cơ sở dữ liệu RAG bằng cách sử dụng các truy vấn văn bản tự nhiên.",
+    "arxiv_id": "2401.15391",
+    "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+    "summary": "Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.",
     "citation_count": 0,
-    "saved_at": "2026-07-29T09:36:57"
+    "saved_at": "2026-07-29T17:01:55"
   },
   {
-    "arxiv_id": "2309.15217",
-    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
-    "summary": "Giới thiệu Ragas, một framework để đánh giá tự động các pipeline RAG mà không cần dựa vào chú thích của con người.",
+    "arxiv_id": "2511.22858",
+    "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+    "summary": "Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.",
     "citation_count": 0,
-    "saved_at": "2026-07-29T09:36:57"
+    "saved_at": "2026-07-29T17:01:55"
   }
 ]
