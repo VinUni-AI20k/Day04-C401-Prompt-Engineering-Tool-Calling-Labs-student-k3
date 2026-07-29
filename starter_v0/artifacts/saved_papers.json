@@ -1,0 +1,23 @@
+[
+  {
+    "arxiv_id": "2402.12317",
+    "title": "EVOR Paper",
+    "summary": "Evolving Retrieval",
+    "citation_count": 1,
+    "saved_at": "2026-07-29T15:27:02"
+  },
+  {
+    "arxiv_id": "2312.10997",
+    "title": "RAG Survey Paper",
+    "summary": "",
+    "citation_count": 687,
+    "saved_at": "2026-07-29T15:41:27"
+  },
+  {
+    "arxiv_id": "2401.15391",
+    "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+    "summary": "This paper develops a novel dataset, MultiHop-RAG, to benchmark retrieval-augmented generation (RAG) systems for multi-hop queries, demonstrating the inadequacy of existing RAG methods in this area.",
+    "citation_count": 15,
+    "saved_at": "2026-07-29T15:42:17"
+  }
+]
