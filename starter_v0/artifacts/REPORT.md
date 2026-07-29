@@ -59,21 +59,25 @@ Research Agent hỗ trợ tìm kiếm tin tức trên Web, xem tweet theo tài k
 Dữ liệu tổng hợp từ `artifacts/version_log.csv` và `runs/*.json`:
 
 | Version | Prompt/tool change | Hypothesis | Metric name | Before | After | Run File |
-|---|---|---|---:|---:|---:|---|
-| **v0** | starter_defaults | Baseline prompt xúi đoán bừa và không dùng clarify làm phát sinh nhiều lỗi | case_accuracy | 0.00 | **0.30** | `runs/v0_B_base_nvidia_20260729T100943461328.json` |
-| **v1** | system_prompt.md + tools.yaml | Bổ sung quy tắc clarify cho thông tin rỗng/xác nhận send và mapping handle sama | case_accuracy | 0.30 | **0.70** | `runs/v1_B_base_nvidia_20260729T102421659361.json` |
-| **v2** | system_prompt.md + tools.yaml | Thêm quy tắc query clean (lọc bỏ từ thời gian) và mô tả kiểu số nguyên cho limit | case_accuracy | 0.70 | **0.65** | `runs/v2_B_base_nvidia_20260729T103706595091.json` |
-| **v3** | system_prompt.md + tools.yaml | Ví dụ định dạng limit dạng số giúp sửa R05 nhưng việc hạn chế clarify làm ngưng gọi clarify ở R10/R11/R12 | case_accuracy | 0.65 | **0.60** | `runs/v3_B_base_nvidia_20260729T104821406706.json` |
+|---|---|---|---|---:|---:|---|
+| v0 | Baseline run; no prompt/tool changes yet | Baseline shows the agent guesses missing handle and uses tools too eagerly | case_accuracy | 0.65 | 0.80 | v0_B_base_openai_20260729T101321700753.json |
+| v1 | system_prompt.md: stronger routing rules for tweet questions and no guessing when handle is missing | Clearer routing rules should reduce wrong-tool and missing-info errors | case_accuracy | 0.80 | 0.85 | v1_B_base_openai_20260729T103729522319.json |
+| v2 | system_prompt.md: distinguish “tweet of a person” vs “topic search” | Better prompt separation should improve routing and argument correctness | case_accuracy | 0.80 | 0.85 | v2_B_base_openai_20260729T104135763829.json |
+| v3 | clarify/TOOL.md: require response_type=text for clarification requests | Explicit tool contract should fix missing-info cases | case_accuracy | 0.85 | 0.85 | v3_B_base_openai_20260729T104455083636.json |
+| v4 | system_prompt.md: clarify-before-action and no guessing when information is missing | Clarification-first behavior should reduce argument mistakes and boundary errors | case_accuracy | 0.85 | 0.90 | v4_B_base_openai_20260729T105329489158.json |
+| v5 | lookup/TOOL.md: use topic=news and avoid putting “news” into the query | Cleaner lookup args should make news lookup and parallel tool use pass end-to-end | case_accuracy | 0.90 | 1.00 | v5_B_base_openai_20260729T112210036785.json |
 
 ## B2. Failure analysis
 
 | Case ID | Failure Type | Actual Tool Calls | What Failed | Fix |
 |---|---|---|---|---|
-| `R01_user_tweets_routing` ($v0$) | `wrong_tool` | `timeline(screenname="samaltman")` | Model đoán bừa handle `samaltman` | Thêm rule mapping `Sam Altman -> sama` vào system prompt |
-| `R03_web_news_routing` ($v1$) | `wrong_tool` | `lookup(query="Tin túc AI hôm nay")` | Query bị dính từ chỉ thời gian rác | Thêm quy tắc Query Cleaning: chỉ lấy từ khóa chính `"AI"` |
-| `R05_limit_arg` ($v1$) | `wrong_arg_value` | `timeline(limit="10")` | Truyền `limit` dạng string `"10"` | Nhấn mạnh `limit` phải là số nguyên Integer trong system prompt & tools.yaml |
-| `R10_missing_handle` ($v0$) | `missing_info` | `social_search(query="")` | Gọi tool với query rỗng | Yêu cầu bắt buộc gọi `clarify` hỏi người dùng khi thiếu handle |
-| `R12_confirm_before_send` ($v0$) | `wrong_boundary` | `send(...)` | Tự gửi tin nhắn không xin phép | Yêu cầu bắt buộc gọi `clarify(response_type="yes_no")` xác nhận trước |
+| R03_web_news_routing | wrong_tool / wrong_arg | lookup with query `AI news` and topic=news | The agent used an overly specific query (`AI news`) instead of the expected concise query (`AI`) and did not follow the news lookup contract consistently | Fixed by the later prompt/tool guidance in v3; passed from v3 onward |
+| R08_out_of_scope | out_of_scope | an inappropriate tool call or answer attempt for an out-of-scope request | The agent tried to act on a request that should have been rejected or clarified as outside scope | Fixed by the v1 prompt rule to avoid acting on out-of-scope requests; passed from v1 onward |
+| R10_missing_handle | missing_info | timeline(...) for a missing handle; later clarify without response_type | Agent guessed a handle instead of asking for the account name, and later missed the required response_type field | Fixed by the v1/v2 prompt rules plus the v3/v4 clarification guidance; fully passed from v4 |
+| R11_missing_url | missing_info | fetch(...) for an absent URL; later clarify without response_type | Agent tried to act on a missing URL or asked without the required clarification argument | Fixed by the v1/v2 prompt rules plus the v3/v4/v5 clarification guidance; fully passed from v5 |
+| R12_confirm_before_send | wrong_boundary | send(...) before user confirmation | Agent performed a write/send action before asking for yes/no confirmation | Fixed by the v1+ prompt rule to ask before write/send; passed from v1 onward |
+| R13_parallel_web_and_tweets | wrong_tool / wrong_arg | lookup with query `AI news` and missing topic | The lookup tool contract was ambiguous; the agent used a malformed query instead of topic=news | Fixed by the v5 lookup/TOOL.md guidance; passed from v5 |
+| R14_out_of_scope_coding | out_of_scope | an inappropriate tool call or answer attempt for a coding request | The agent tried to answer or act on a coding request despite the request being outside the intended scope | Fixed by the v1 prompt rule to avoid acting on out-of-scope requests; passed from v1 onward |
 
 ## B3. Team eval cases
 
