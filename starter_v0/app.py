@@ -12,6 +12,27 @@ from versioning import artifact_version_dict, build_artifact_version
 
 ROOT = Path(__file__).parent
 ARTIFACTS_DIR = ROOT / "artifacts"
+HISTORY_DIR = ARTIFACTS_DIR / "prompt_history"
+
+
+def available_artifact_versions() -> list[str]:
+    """Version có ĐỦ cả snapshot prompt và tools thì mới chạy lại được."""
+    prompts = {p.name.split(".")[1] for p in HISTORY_DIR.glob("system_prompt.*.md")}
+    tools = {p.name.split(".")[1] for p in HISTORY_DIR.glob("tools.*.yaml")}
+    return sorted(prompts & tools)
+
+
+def missing_artifact_versions() -> list[str]:
+    """Version có tools nhưng thiếu prompt (hoặc ngược lại) — không chạy lại được."""
+    prompts = {p.name.split(".")[1] for p in HISTORY_DIR.glob("system_prompt.*.md")}
+    tools = {p.name.split(".")[1] for p in HISTORY_DIR.glob("tools.*.yaml")}
+    return sorted(prompts ^ tools)
+
+
+def artifact_paths(choice: str) -> tuple[Path, Path]:
+    if choice == "live":
+        return ARTIFACTS_DIR / "system_prompt.md", ARTIFACTS_DIR / "tools.yaml"
+    return HISTORY_DIR / f"system_prompt.{choice}.md", HISTORY_DIR / f"tools.{choice}.yaml"
 TRANSCRIPTS_DIR = ROOT / "transcripts"
 load_lab_env(ROOT)
 
@@ -64,17 +85,33 @@ with st.sidebar:
             ["openrouter", "openai", "anthropic", "gemini"],
             format_func=lambda p: f"{PROVIDER_ICONS.get(p, '🔌')} {p}",
         )
-        version = st.text_input("Version label", value="v0", help="Nhãn artifact version, vd v0/v1/v2/v3")
+        artifact_choice = st.selectbox(
+            "Artifact",
+            ["live"] + available_artifact_versions(),
+            format_func=lambda v: "📄 live (artifacts/)" if v == "live" else f"🕓 {v} (snapshot)",
+            help=(
+                "Chọn snapshot cũ trong artifacts/prompt_history/ để chạy lại cùng một "
+                "scenario trên prompt/tool cũ. Chỉ hiện version có ĐỦ cả system_prompt và tools."
+            ),
+        )
+        version = st.text_input(
+            "Version label",
+            value="v0" if artifact_choice == "live" else artifact_choice,
+            help="Nhãn artifact version ghi vào transcript, vd v0/v1/v2/v3",
+        )
         history_window = st.slider("History window (turns)", min_value=0, max_value=20, value=5)
         max_tool_rounds = st.slider("Max tool rounds", min_value=1, max_value=10, value=4)
         start_new = st.button("🔄 Apply / restart session", type="primary", use_container_width=True)
+
+    missing = missing_artifact_versions()
+    if missing:
+        st.caption(f"⚠️ Không có snapshot: {', '.join(missing)} — xem `artifacts/prompt_history/README.md`")
 
     st.divider()
     st.caption("Chạy `streamlit run app.py`, mở http://localhost:8501")
 
 if "session_key" not in st.session_state or start_new:
-    system_prompt_path = ARTIFACTS_DIR / "system_prompt.md"
-    tools_path = ARTIFACTS_DIR / "tools.yaml"
+    system_prompt_path, tools_path = artifact_paths(artifact_choice)
 
     system_prompt = system_prompt_path.read_text(encoding="utf-8")
     tool_declarations = load_tool_declarations(tools_path)
