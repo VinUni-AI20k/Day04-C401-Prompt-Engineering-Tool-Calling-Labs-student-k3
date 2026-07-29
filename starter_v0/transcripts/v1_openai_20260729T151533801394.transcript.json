@@ -1,0 +1,775 @@
+{
+  "transcript_id": "v1_openai_20260729T151533801394",
+  "version": "v1",
+  "artifact_version": "v1+peb1c8179815b+t79a80b5c0a56",
+  "prompt_hash": "eb1c8179815bd79d34de7d326420bb99b3072e6e8ae96464c02d4411f905fc68",
+  "tools_hash": "79a80b5c0a56412b8544fde841cf7a327766224cae10428cb8b445473fb64927",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T15:15:33",
+  "updated_at": "2026-07-29T15:21:15",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T15:15:42",
+      "user": "Tra cứu số lượt trích dẫn và đánh giá uy tín cho bài báo arXiv 2312.10997",
+      "status": "answered",
+      "assistant_text": "The paper titled **\"Retrieval-Augmented Generation for Large Language Models: A Survey\"** (arXiv ID: 2312.10997) was published in 2023. It has been cited **687 times** and is recommended as worth reading. \n\nThe authors of the paper are:\n- Yunfan Gao\n- Yun Xiong\n- Xinyu Gao\n- Kangxiang Jia\n- Jinliu Pan\n\nThis information is sourced from OpenAlex.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_citations",
+              "args": {
+                "arxiv_id": "2312.10997"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_citations",
+              "args": {
+                "arxiv_id": "2312.10997"
+              },
+              "result": {
+                "tool": "paper_citations",
+                "arxiv_id": "2312.10997",
+                "found": true,
+                "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+                "year": 2023,
+                "citation_count": 687,
+                "is_worth_reading_recommendation": true,
+                "authors": [
+                  "Yunfan Gao",
+                  "Yun Xiong",
+                  "Xinyu Gao",
+                  "Kangxiang Jia",
+                  "Jinliu Pan"
+                ],
+                "source_api": "OpenAlex"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "The paper titled **\"Retrieval-Augmented Generation for Large Language Models: A Survey\"** (arXiv ID: 2312.10997) was published in 2023. It has been cited **687 times** and is recommended as worth reading. \n\nThe authors of the paper are:\n- Yunfan Gao\n- Yun Xiong\n- Xinyu Gao\n- Kangxiang Jia\n- Jinliu Pan\n\nThis information is sourced from OpenAlex.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "paper_citations",
+          "args": {
+            "arxiv_id": "2312.10997"
+          },
+          "result": {
+            "tool": "paper_citations",
+            "arxiv_id": "2312.10997",
+            "found": true,
+            "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+            "year": 2023,
+            "citation_count": 687,
+            "is_worth_reading_recommendation": true,
+            "authors": [
+              "Yunfan Gao",
+              "Yun Xiong",
+              "Xinyu Gao",
+              "Kangxiang Jia",
+              "Jinliu Pan"
+            ],
+            "source_api": "OpenAlex"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T15:15:53"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T15:18:44",
+      "user": "Hãy tìm bài báo về 'Retrieval Augmented Generation 2024', đọc nội dung bài phù hợp nhất, tra cứu trích dẫn và tóm tắt phương pháp, kết quả.",
+      "status": "answered",
+      "assistant_text": "I encountered an issue while trying to read the content of the paper titled **\"EVOR: Evolving Retrieval for Code Generation\"** (arXiv ID: 2402.12317v2). Unfortunately, I couldn't retrieve the PDF content, and there is no citation information available for this paper.\n\nHowever, here is a brief summary based on the abstract:\n\n### Summary of \"EVOR: Evolving Retrieval for Code Generation\"\n- **Authors**: Hongjin Su, Shuyang Jiang, Yuhang Lai, Haoyuan Wu, Boao Shi, Che Liu, Qian Liu, Tao Yu\n- **Published**: February 19, 2024\n- **Summary**: The paper discusses a novel pipeline called EVOR, which enhances retrieval-augmented code generation (RACG) by employing the synchronous evolution of both queries and diverse knowledge bases. The authors compiled four new datasets (EVOR-BENCH) for realistic code generation tasks. The results show that EVOR achieves significantly higher execution accuracy compared to existing methods.\n\nIf you need further details or another paper, please let me know!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "Retrieval Augmented Generation 2024",
+                "max_results": 5,
+                "sort_by": "relevance"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "Retrieval Augmented Generation 2024",
+                "max_results": 5,
+                "sort_by": "relevance"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "Retrieval Augmented Generation 2024",
+                "api_query": "all:Retrieval AND all:Augmented AND all:Generation AND all:2024",
+                "total_results": 1791,
+                "items": [
+                  {
+                    "arxiv_id": "2402.12317v2",
+                    "title": "EVOR: Evolving Retrieval for Code Generation",
+                    "summary": "Recently the retrieval-augmented generation (RAG) has been successfully applied in code generation. However, existing pipelines for retrieval-augmented code generation (RACG) employ static knowledge bases with a single source, limiting the adaptation capabilities of Large Language Models (LLMs) to domains they have insufficient knowledge of. In this work, we develop a novel pipeline, EVOR, that employs the synchronous evolution of both queries and diverse knowledge bases. On two realistic settings where the external knowledge is required to solve code generation tasks, we compile four new datasets associated with frequently updated libraries and long-tail programming languages, named EVOR-BENCH. Extensive experiments demonstrate that EVOR achieves two to four times of execution accuracy compared to other methods such as Reflexion (Shinn et al., 2024), DocPrompting (Zhou et al., 2023), etc. We demonstrate that EVOR is flexible and can be easily combined with them to achieve further improvement. Further analysis reveals that EVOR benefits from the synchronous evolution of queries and documents and the diverse information sources in the knowledge base. We hope that our studies will inspire more insights into the design of advanced RACG pipelines in future research. Our model, code, and data are available at https://arks-codegen.github.io.",
+                    "authors": [
+                      "Hongjin Su",
+                      "Shuyang Jiang",
+                      "Yuhang Lai",
+                      "Haoyuan Wu",
+                      "Boao Shi",
+                      "Che Liu",
+                      "Qian Liu",
+                      "Tao Yu"
+                    ],
+                    "published": "2024-02-19T17:37:28Z",
+                    "updated": "2024-12-03T15:56:26Z",
+                    "url": "http://arxiv.org/abs/2402.12317v2",
+                    "pdf_url": "https://arxiv.org/pdf/2402.12317v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2411.18583v1",
+                    "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                    "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                    "authors": [
+                      "Nurshat Fateh Ali",
+                      "Md. Mahdi Mohtasim",
+                      "Shakil Mosharrof",
+                      "T. Gopi Krishna"
+                    ],
+                    "published": "2024-11-27T18:27:07Z",
+                    "updated": "2024-11-27T18:27:07Z",
+                    "url": "http://arxiv.org/abs/2411.18583v1",
+                    "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI",
+                      "cs.IR",
+                      "cs.LG"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2404.07220v2",
+                    "title": "Blended RAG: Improving RAG (Retriever-Augmented Generation) Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+                    "summary": "Retrieval-Augmented Generation (RAG) is a prevalent approach to infuse a private knowledge base of documents with Large Language Models (LLM) to build Generative Q\\&A (Question-Answering) systems. However, RAG accuracy becomes increasingly challenging as the corpus of documents scales up, with Retrievers playing an outsized role in the overall RAG accuracy by extracting the most relevant document from the corpus to provide context to the LLM. In this paper, we propose the 'Blended RAG' method of leveraging semantic search techniques, such as Dense Vector indexes and Sparse Encoder indexes, blended with hybrid query strategies. Our study achieves better retrieval results and sets new benchmarks for IR (Information Retrieval) datasets like NQ and TREC-COVID datasets. We further extend such a 'Blended Retriever' to the RAG system to demonstrate far superior results on Generative Q\\&A datasets like SQUAD, even surpassing fine-tuning performance.",
+                    "authors": [
+                      "Kunal Sawarkar",
+                      "Abhilasha Mangal",
+                      "Shivam Raj Solanki"
+                    ],
+                    "published": "2024-03-22T17:13:46Z",
+                    "updated": "2024-08-04T15:32:37Z",
+                    "url": "http://arxiv.org/abs/2404.07220v2",
+                    "pdf_url": "https://arxiv.org/pdf/2404.07220v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.IR",
+                    "categories": [
+                      "cs.IR",
+                      "cs.AI",
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2405.17706v1",
+                    "title": "Video Enriched Retrieval Augmented Generation Using Aligned Video Captions",
+                    "summary": "In this work, we propose the use of \"aligned visual captions\" as a mechanism for integrating information contained within videos into retrieval augmented generation (RAG) based chat assistant systems. These captions are able to describe the visual and audio content of videos in a large corpus while having the advantage of being in a textual format that is both easy to reason about & incorporate into large language model (LLM) prompts, but also typically require less multimedia content to be inserted into the multimodal LLM context window, where typical configurations can aggressively fill up the context window by sampling video frames from the source video. Furthermore, visual captions can be adapted to specific use cases by prompting the original foundational model / captioner for particular visual details or fine tuning. In hopes of helping advancing progress in this area, we curate a dataset and describe automatic evaluation procedures on common RAG tasks.",
+                    "authors": [
+                      "Kevin Dela Rosa"
+                    ],
+                    "published": "2024-05-27T23:39:17Z",
+                    "updated": "2024-05-27T23:39:17Z",
+                    "url": "http://arxiv.org/abs/2405.17706v1",
+                    "pdf_url": "https://arxiv.org/pdf/2405.17706v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI",
+                      "cs.CV",
+                      "cs.IR"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2410.20598v2",
+                    "title": "R^3AG: First Workshop on Refined and Reliable Retrieval Augmented Generation",
+                    "summary": "Retrieval-augmented generation (RAG) has gained wide attention as the key component to improve generative models with external knowledge augmentation from information retrieval. It has shown great prominence in enhancing the functionality and performance of large language model (LLM)-based applications. However, with the comprehensive application of RAG, more and more problems and limitations have been identified, thus urgently requiring further fundamental exploration to improve current RAG frameworks. This workshop aims to explore in depth how to conduct refined and reliable RAG for downstream AI tasks. To this end, we propose to organize the first R3AG workshop at SIGIR-AP 2024 to call for participants to re-examine and formulate the basic principles and practical implementation of refined and reliable RAG. The workshop serves as a platform for both academia and industry researchers to conduct discussions, share insights, and foster research to build the next generation of RAG systems. Participants will engage in discussions and presentations focusing on fundamental challenges, cutting-edge research, and potential pathways to improve RAG. At the end of the workshop, we aim to have a clearer understanding of how to improve the reliability and applicability of RAG with more robust information retrieval and language generation.",
+                    "authors": [
+                      "Zihan Wang",
+                      "Xuri Ge",
+                      "Joemon M. Jose",
+                      "Haitao Yu",
+                      "Weizhi Ma",
+                      "Zhaochun Ren",
+                      "Xin Xin"
+                    ],
+                    "published": "2024-10-27T21:12:12Z",
+                    "updated": "2024-11-05T14:15:03Z",
+                    "url": "http://arxiv.org/abs/2410.20598v2",
+                    "pdf_url": "https://arxiv.org/pdf/2410.20598v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.IR",
+                    "categories": [
+                      "cs.IR"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "url": "https://arxiv.org/pdf/2402.12317v2"
+              }
+            },
+            {
+              "name": "paper_citations",
+              "args": {
+                "arxiv_id": "2402.12317v2"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "fetch",
+              "args": {
+                "url": "https://arxiv.org/pdf/2402.12317v2"
+              },
+              "result": {
+                "tool": "read_url",
+                "error": "RuntimeError",
+                "message": "Missing FIRECRAWL_API_KEY env var"
+              }
+            },
+            {
+              "tool": "paper_citations",
+              "args": {
+                "arxiv_id": "2402.12317v2"
+              },
+              "result": {
+                "tool": "paper_citations",
+                "arxiv_id": "2402.12317v2",
+                "found": false,
+                "message": "Không tìm thấy thông tin trích dẫn cho arXiv ID này."
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "I encountered an issue while trying to read the content of the paper titled **\"EVOR: Evolving Retrieval for Code Generation\"** (arXiv ID: 2402.12317v2). Unfortunately, I couldn't retrieve the PDF content, and there is no citation information available for this paper.\n\nHowever, here is a brief summary based on the abstract:\n\n### Summary of \"EVOR: Evolving Retrieval for Code Generation\"\n- **Authors**: Hongjin Su, Shuyang Jiang, Yuhang Lai, Haoyuan Wu, Boao Shi, Che Liu, Qian Liu, Tao Yu\n- **Published**: February 19, 2024\n- **Summary**: The paper discusses a novel pipeline called EVOR, which enhances retrieval-augmented code generation (RACG) by employing the synchronous evolution of both queries and diverse knowledge bases. The authors compiled four new datasets (EVOR-BENCH) for realistic code generation tasks. The results show that EVOR achieves significantly higher execution accuracy compared to existing methods.\n\nIf you need further details or another paper, please let me know!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Retrieval Augmented Generation 2024",
+            "max_results": 5,
+            "sort_by": "relevance"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "Retrieval Augmented Generation 2024",
+            "api_query": "all:Retrieval AND all:Augmented AND all:Generation AND all:2024",
+            "total_results": 1791,
+            "items": [
+              {
+                "arxiv_id": "2402.12317v2",
+                "title": "EVOR: Evolving Retrieval for Code Generation",
+                "summary": "Recently the retrieval-augmented generation (RAG) has been successfully applied in code generation. However, existing pipelines for retrieval-augmented code generation (RACG) employ static knowledge bases with a single source, limiting the adaptation capabilities of Large Language Models (LLMs) to domains they have insufficient knowledge of. In this work, we develop a novel pipeline, EVOR, that employs the synchronous evolution of both queries and diverse knowledge bases. On two realistic settings where the external knowledge is required to solve code generation tasks, we compile four new datasets associated with frequently updated libraries and long-tail programming languages, named EVOR-BENCH. Extensive experiments demonstrate that EVOR achieves two to four times of execution accuracy compared to other methods such as Reflexion (Shinn et al., 2024), DocPrompting (Zhou et al., 2023), etc. We demonstrate that EVOR is flexible and can be easily combined with them to achieve further improvement. Further analysis reveals that EVOR benefits from the synchronous evolution of queries and documents and the diverse information sources in the knowledge base. We hope that our studies will inspire more insights into the design of advanced RACG pipelines in future research. Our model, code, and data are available at https://arks-codegen.github.io.",
+                "authors": [
+                  "Hongjin Su",
+                  "Shuyang Jiang",
+                  "Yuhang Lai",
+                  "Haoyuan Wu",
+                  "Boao Shi",
+                  "Che Liu",
+                  "Qian Liu",
+                  "Tao Yu"
+                ],
+                "published": "2024-02-19T17:37:28Z",
+                "updated": "2024-12-03T15:56:26Z",
+                "url": "http://arxiv.org/abs/2402.12317v2",
+                "pdf_url": "https://arxiv.org/pdf/2402.12317v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2411.18583v1",
+                "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                "authors": [
+                  "Nurshat Fateh Ali",
+                  "Md. Mahdi Mohtasim",
+                  "Shakil Mosharrof",
+                  "T. Gopi Krishna"
+                ],
+                "published": "2024-11-27T18:27:07Z",
+                "updated": "2024-11-27T18:27:07Z",
+                "url": "http://arxiv.org/abs/2411.18583v1",
+                "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI",
+                  "cs.IR",
+                  "cs.LG"
+                ]
+              },
+              {
+                "arxiv_id": "2404.07220v2",
+                "title": "Blended RAG: Improving RAG (Retriever-Augmented Generation) Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+                "summary": "Retrieval-Augmented Generation (RAG) is a prevalent approach to infuse a private knowledge base of documents with Large Language Models (LLM) to build Generative Q\\&A (Question-Answering) systems. However, RAG accuracy becomes increasingly challenging as the corpus of documents scales up, with Retrievers playing an outsized role in the overall RAG accuracy by extracting the most relevant document from the corpus to provide context to the LLM. In this paper, we propose the 'Blended RAG' method of leveraging semantic search techniques, such as Dense Vector indexes and Sparse Encoder indexes, blended with hybrid query strategies. Our study achieves better retrieval results and sets new benchmarks for IR (Information Retrieval) datasets like NQ and TREC-COVID datasets. We further extend such a 'Blended Retriever' to the RAG system to demonstrate far superior results on Generative Q\\&A datasets like SQUAD, even surpassing fine-tuning performance.",
+                "authors": [
+                  "Kunal Sawarkar",
+                  "Abhilasha Mangal",
+                  "Shivam Raj Solanki"
+                ],
+                "published": "2024-03-22T17:13:46Z",
+                "updated": "2024-08-04T15:32:37Z",
+                "url": "http://arxiv.org/abs/2404.07220v2",
+                "pdf_url": "https://arxiv.org/pdf/2404.07220v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.IR",
+                "categories": [
+                  "cs.IR",
+                  "cs.AI",
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2405.17706v1",
+                "title": "Video Enriched Retrieval Augmented Generation Using Aligned Video Captions",
+                "summary": "In this work, we propose the use of \"aligned visual captions\" as a mechanism for integrating information contained within videos into retrieval augmented generation (RAG) based chat assistant systems. These captions are able to describe the visual and audio content of videos in a large corpus while having the advantage of being in a textual format that is both easy to reason about & incorporate into large language model (LLM) prompts, but also typically require less multimedia content to be inserted into the multimodal LLM context window, where typical configurations can aggressively fill up the context window by sampling video frames from the source video. Furthermore, visual captions can be adapted to specific use cases by prompting the original foundational model / captioner for particular visual details or fine tuning. In hopes of helping advancing progress in this area, we curate a dataset and describe automatic evaluation procedures on common RAG tasks.",
+                "authors": [
+                  "Kevin Dela Rosa"
+                ],
+                "published": "2024-05-27T23:39:17Z",
+                "updated": "2024-05-27T23:39:17Z",
+                "url": "http://arxiv.org/abs/2405.17706v1",
+                "pdf_url": "https://arxiv.org/pdf/2405.17706v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI",
+                  "cs.CV",
+                  "cs.IR"
+                ]
+              },
+              {
+                "arxiv_id": "2410.20598v2",
+                "title": "R^3AG: First Workshop on Refined and Reliable Retrieval Augmented Generation",
+                "summary": "Retrieval-augmented generation (RAG) has gained wide attention as the key component to improve generative models with external knowledge augmentation from information retrieval. It has shown great prominence in enhancing the functionality and performance of large language model (LLM)-based applications. However, with the comprehensive application of RAG, more and more problems and limitations have been identified, thus urgently requiring further fundamental exploration to improve current RAG frameworks. This workshop aims to explore in depth how to conduct refined and reliable RAG for downstream AI tasks. To this end, we propose to organize the first R3AG workshop at SIGIR-AP 2024 to call for participants to re-examine and formulate the basic principles and practical implementation of refined and reliable RAG. The workshop serves as a platform for both academia and industry researchers to conduct discussions, share insights, and foster research to build the next generation of RAG systems. Participants will engage in discussions and presentations focusing on fundamental challenges, cutting-edge research, and potential pathways to improve RAG. At the end of the workshop, we aim to have a clearer understanding of how to improve the reliability and applicability of RAG with more robust information retrieval and language generation.",
+                "authors": [
+                  "Zihan Wang",
+                  "Xuri Ge",
+                  "Joemon M. Jose",
+                  "Haitao Yu",
+                  "Weizhi Ma",
+                  "Zhaochun Ren",
+                  "Xin Xin"
+                ],
+                "published": "2024-10-27T21:12:12Z",
+                "updated": "2024-11-05T14:15:03Z",
+                "url": "http://arxiv.org/abs/2410.20598v2",
+                "pdf_url": "https://arxiv.org/pdf/2410.20598v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.IR",
+                "categories": [
+                  "cs.IR"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://arxiv.org/pdf/2402.12317v2"
+          },
+          "result": {
+            "tool": "read_url",
+            "error": "RuntimeError",
+            "message": "Missing FIRECRAWL_API_KEY env var"
+          }
+        },
+        {
+          "tool": "paper_citations",
+          "args": {
+            "arxiv_id": "2402.12317v2"
+          },
+          "result": {
+            "tool": "paper_citations",
+            "arxiv_id": "2402.12317v2",
+            "found": false,
+            "message": "Không tìm thấy thông tin trích dẫn cho arXiv ID này."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T15:18:59"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T15:20:32",
+      "user": "Hãy tìm bài báo về 'Retrieval Augmented Generation 2024', đọc nội dung bài phù hợp nhất, tra cứu trích dẫn và tóm tắt phương pháp, kết quả.",
+      "status": "answered",
+      "assistant_text": "I found a relevant paper titled **\"SVD-RAG: Efficient Tree-Organized Retrieval-Augmented Generation via Singular Value Decomposition\"** (arXiv ID: 2607.10316v1). However, I encountered an issue while trying to read its content, and there is no citation information available for this paper.\n\n### Summary of the Paper:\n- **Authors**: Zhihui Sun\n- **Published**: July 11, 2026\n- **Summary**: This paper introduces SVD-RAG, a method that applies Singular Value Decomposition (SVD) on dense sentence embedding matrices for extractive summarization in hierarchical Retrieval-Augmented Generation (RAG) systems. The approach is deterministic, cost-efficient, and content-adaptive, achieving retrieval quality comparable to existing methods while significantly reducing processing time.\n\nFor more details, you can access the paper [here](http://arxiv.org/abs/2607.10316v1).\n\nIf you need further assistance or another paper, please let me know!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "Retrieval Augmented Generation 2024",
+                "max_results": 5,
+                "sort_by": "submittedDate"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "Retrieval Augmented Generation 2024",
+                "max_results": 5,
+                "sort_by": "submittedDate"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "Retrieval Augmented Generation 2024",
+                "api_query": "all:Retrieval AND all:Augmented AND all:Generation AND all:2024",
+                "total_results": 1791,
+                "items": [
+                  {
+                    "arxiv_id": "2607.10316v1",
+                    "title": "SVD-RAG: Efficient Tree-Organized Retrieval-Augmented Generation via Singular Value Decomposition",
+                    "summary": "Retrieval-Augmented Generation (RAG) systems enhance large language models by retrieving relevant documents from external knowledge bases. Recent work by Sarthi et al. (2024) introduced RAPTOR, which organizes documents into hierarchical tree structures for efficient retrieval, but requires expensive LLM-based abstractive summarization at each internal node -- making large-scale deployment prohibitively costly. We present SVD-RAG, the first method to apply Singular Value Decomposition (SVD) on dense sentence embedding matrices for extractive summarization in hierarchical RAG. Unlike classical LSA which operates on sparse TF-IDF matrices, SVD-RAG exploits the rich semantic representations of modern embedding models, identifying the most informative sentences through their energy contribution in the principal components. Our approach is (1) deterministic -- unlike LLM-based summarization, SVD produces identical results for the same input; (2) cost-efficient -- tree construction requires no additional API calls beyond the initial embedding, reducing token consumption by ~85%; and (3) content-adaptive -- the energy-ratio threshold tau automatically adjusts compression based on content complexity. In a controlled head-to-head comparison using identical corpora, clustering, and beam search, SVD-RAG achieves retrieval quality within 1-5% of RAPTOR with LLM summarization (MRR 0.867 vs. 0.875, Recall@1 0.483 vs. 0.458) while building the tree 317x faster (0.1s vs. 31.7s). On a scaled multi-topic benchmark with 205 chunks and 100 queries across 20 topic variations, SVD-RAG achieves a 4.2x improvement in Recall@1 and 3.1x improvement in MRR over flat embedding retrieval. We provide a detailed cost analysis and parameter sensitivity study. Our implementation is released as an open-source Python package.",
+                    "authors": [
+                      "Zhihui Sun"
+                    ],
+                    "published": "2026-07-11T13:43:23Z",
+                    "updated": "2026-07-11T13:43:23Z",
+                    "url": "http://arxiv.org/abs/2607.10316v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.10316v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.IR",
+                    "categories": [
+                      "cs.IR"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.11933v1",
+                    "title": "Transforming LLMs into Efficient Cross-Encoders via Knowledge Distillation for RAG Reranking",
+                    "summary": "Cross-encoders achieve high reranking accuracy in Retrieval-Augmented Generation (RAG) pipelines but impose quadratic inference costs that limit real-time deployment. We address this by fine-tuning LLaMA 3 (8B) as a drop-in reranker using a two-stage pipeline: supervised fine-tuning on a custom query-document relevance dataset via the Unsloth framework with LoRA adapters, followed by 4-bit quantization for efficient inference. The resulting model replaces the cross-encoder in a dual-retriever RAG pipeline combining BM25 and dense vector search. Evaluated on a domain-specific question-answering benchmark using the RAGAS framework, our fine-tuned LLaMA 3 reranker achieves gains of 14% in answer relevancy, 16% in context precision, 19% in answer similarity, and 21% in answer correctness over the cross-encoder baseline, while reducing inference overhead through 4-bit quantization. These results demonstrate that instruction-tuned LLMs can be adapted into accurate, efficient rerankers without the quadratic complexity of traditional cross-encoders.",
+                    "authors": [
+                      "Shreeya Dasa Lakshminath",
+                      "Shubhan S"
+                    ],
+                    "published": "2026-07-11T04:31:20Z",
+                    "updated": "2026-07-11T04:31:20Z",
+                    "url": "http://arxiv.org/abs/2607.11933v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.11933v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.IR",
+                      "cs.LG"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.04391v1",
+                    "title": "Memory-Orchestrated Semantic System (MOSS): An Auditable Agentic Memory Architecture",
+                    "summary": "Long-term memory remains a structural weakness of AI agents. The dominant approach, retrieval-augmented generation (RAG), relies on embedding-based similarity search, which is opaque by construction, difficult to audit, and bounded by the theoretical limits of vector representations. We present the Memory-Orchestrated Semantic System (MOSS), an agentic memory architecture in which the agent drives retrieval over a structured relational database. MOSS is model-agnostic, storage-agnostic, and API-agnostic: it runs on any relational engine, connects to any LLM provider (or to deterministic non-LLM processes), and deploys on any infrastructure, local or cloud. Its retrieval execution is symbolic and reproducible (once a query is formulated, no LLM participates in the retrieval loop) and every step of the system, from indexing to answer formulation, is logged and inspectable, making MOSS auditable by construction. Rather than imposing an external ontology, MOSS derives its conceptual vocabulary from the corpus itself. We report on a longitudinal deployment unique in the agentic-memory literature: a year of continuous production over an individual scholar's working corpus--a conversational corpus reaching back to October 2024 (some 44 million tokens, retroactively indexed) comprising 110,183 segments, alongside 163,494 catalogued documents, 569 inductively derived concepts, 322,662 concept annotations, and eleven metadata graphs totaling approximately five million relations--across four successive infrastructure generations. While the present case is that of a single researcher, the architecture is in no way specific to one person: it serves a team, an institution, or any entity that accumulates knowledge over time. We argue that auditable, sovereign, structurally unbounded memory is a precondition for AI agents intended to accompany a person or an organization over years rather than sessions.",
+                    "authors": [
+                      "Serge Lacasse",
+                      "Jérémie Hatier",
+                      "Alex Baker"
+                    ],
+                    "published": "2026-07-05T16:35:19Z",
+                    "updated": "2026-07-05T16:35:19Z",
+                    "url": "http://arxiv.org/abs/2607.04391v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.04391v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.02383v2",
+                    "title": "Know Your Source: A Public Knowledge Store for Media Background Checks",
+                    "summary": "LLM-based retrieval-augmented generation (RAG) is increasingly used for automated fact-checking (AFC) and related tasks. By grounding LLM outputs in retrieved evidence, RAG-based systems provide transparent justifications while allowing external information to be updated independently of the underlying model. However, existing approaches often assume retrieved evidence is reliable, although real-world information may be conflicting, outdated, and can originate from unreliable or biased sources. Recent work on *source-critical reasoning* addresses this challenge through media background checks (MBCs) (Schlichtkrull, 2024), which assess the credibility of evidence sources to support downstream fact verification. However, generating MBCs relies on costly proprietary search APIs, limiting reproducibility. To mitigate this issue, we introduce MEDIAREF, a publicly available knowledge store of web-sourced documents that enables reproducible, low-cost evaluation of MBC generation across 200 media sources. We describe a reproducible methodology for constructing and updating the collection, assess widely used LLMs on the MBC generation task, and demonstrate that MEDIAREF supports higher-quality MBC generation through both automatic and qualitative evaluation.",
+                    "authors": [
+                      "Benjamin Nichols",
+                      "Michael Schlichtkrull",
+                      "Nedjma Ousidhoum"
+                    ],
+                    "published": "2026-07-02T16:20:28Z",
+                    "updated": "2026-07-07T15:00:04Z",
+                    "url": "http://arxiv.org/abs/2607.02383v2",
+                    "pdf_url": "https://arxiv.org/pdf/2607.02383v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2606.26481v1",
+                    "title": "Extracting Problem and Method Sentence from Scientific Papers: A Context-enhanced Transformer Using Formulaic Expression Desensitization",
+                    "summary": "Billions of scientific papers lead to the need to identify essential parts from the massive text. Scientific research is an activity from putting forward problems to using methods. To learn the main idea from scientific papers, we focus on extracting problem and method sentences. Annotating sentences within scientific papers is labor-intensive, resulting in small-scale datasets that limit the amount of information models can learn. This limited information leads models to rely heavily on specific forms, which in turn reduces their generalization capabilities. This paper addresses the problems caused by small-scale datasets from three perspectives: increasing dataset scale, reducing dependence on specific forms, and enriching the information within sentences. To implement the first two ideas, we introduce the concept of formulaic expression (FE) desensitization and propose FE desensitization-based data augmenters to generate synthetic data and reduce models' reliance on FEs. For the third idea, we propose a context-enhanced transformer that utilizes context to measure the importance of words in target sentences and to reduce noise in the context. Furthermore, this paper conducts experiments using large language model (LLM) based in-context learning (ICL) methods. Quantitative and qualitative experiments demonstrate that our proposed models achieve a higher macro F1 score compared to the baseline models on two scientific paper datasets, with improvements of 3.71% and 2.67%, respectively. The LLM based ICL methods are found to be not suitable for the task of problem and method extraction.",
+                    "authors": [
+                      "Yingyi Zhang",
+                      "Chengzhi Zhang"
+                    ],
+                    "published": "2026-06-25T00:42:16Z",
+                    "updated": "2026-06-25T00:42:16Z",
+                    "url": "http://arxiv.org/abs/2606.26481v1",
+                    "pdf_url": "https://arxiv.org/pdf/2606.26481v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.DL",
+                      "cs.IR"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "fetch",
+              "args": {
+                "url": "https://arxiv.org/pdf/2607.10316v1"
+              }
+            },
+            {
+              "name": "paper_citations",
+              "args": {
+                "arxiv_id": "2607.10316v1"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "fetch",
+              "args": {
+                "url": "https://arxiv.org/pdf/2607.10316v1"
+              },
+              "result": {
+                "tool": "read_url",
+                "error": "RuntimeError",
+                "message": "Missing FIRECRAWL_API_KEY env var"
+              }
+            },
+            {
+              "tool": "paper_citations",
+              "args": {
+                "arxiv_id": "2607.10316v1"
+              },
+              "result": {
+                "tool": "paper_citations",
+                "arxiv_id": "2607.10316v1",
+                "found": false,
+                "message": "Không tìm thấy thông tin trích dẫn cho arXiv ID này."
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "I found a relevant paper titled **\"SVD-RAG: Efficient Tree-Organized Retrieval-Augmented Generation via Singular Value Decomposition\"** (arXiv ID: 2607.10316v1). However, I encountered an issue while trying to read its content, and there is no citation information available for this paper.\n\n### Summary of the Paper:\n- **Authors**: Zhihui Sun\n- **Published**: July 11, 2026\n- **Summary**: This paper introduces SVD-RAG, a method that applies Singular Value Decomposition (SVD) on dense sentence embedding matrices for extractive summarization in hierarchical Retrieval-Augmented Generation (RAG) systems. The approach is deterministic, cost-efficient, and content-adaptive, achieving retrieval quality comparable to existing methods while significantly reducing processing time.\n\nFor more details, you can access the paper [here](http://arxiv.org/abs/2607.10316v1).\n\nIf you need further assistance or another paper, please let me know!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Retrieval Augmented Generation 2024",
+            "max_results": 5,
+            "sort_by": "submittedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "Retrieval Augmented Generation 2024",
+            "api_query": "all:Retrieval AND all:Augmented AND all:Generation AND all:2024",
+            "total_results": 1791,
+            "items": [
+              {
+                "arxiv_id": "2607.10316v1",
+                "title": "SVD-RAG: Efficient Tree-Organized Retrieval-Augmented Generation via Singular Value Decomposition",
+                "summary": "Retrieval-Augmented Generation (RAG) systems enhance large language models by retrieving relevant documents from external knowledge bases. Recent work by Sarthi et al. (2024) introduced RAPTOR, which organizes documents into hierarchical tree structures for efficient retrieval, but requires expensive LLM-based abstractive summarization at each internal node -- making large-scale deployment prohibitively costly. We present SVD-RAG, the first method to apply Singular Value Decomposition (SVD) on dense sentence embedding matrices for extractive summarization in hierarchical RAG. Unlike classical LSA which operates on sparse TF-IDF matrices, SVD-RAG exploits the rich semantic representations of modern embedding models, identifying the most informative sentences through their energy contribution in the principal components. Our approach is (1) deterministic -- unlike LLM-based summarization, SVD produces identical results for the same input; (2) cost-efficient -- tree construction requires no additional API calls beyond the initial embedding, reducing token consumption by ~85%; and (3) content-adaptive -- the energy-ratio threshold tau automatically adjusts compression based on content complexity. In a controlled head-to-head comparison using identical corpora, clustering, and beam search, SVD-RAG achieves retrieval quality within 1-5% of RAPTOR with LLM summarization (MRR 0.867 vs. 0.875, Recall@1 0.483 vs. 0.458) while building the tree 317x faster (0.1s vs. 31.7s). On a scaled multi-topic benchmark with 205 chunks and 100 queries across 20 topic variations, SVD-RAG achieves a 4.2x improvement in Recall@1 and 3.1x improvement in MRR over flat embedding retrieval. We provide a detailed cost analysis and parameter sensitivity study. Our implementation is released as an open-source Python package.",
+                "authors": [
+                  "Zhihui Sun"
+                ],
+                "published": "2026-07-11T13:43:23Z",
+                "updated": "2026-07-11T13:43:23Z",
+                "url": "http://arxiv.org/abs/2607.10316v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.10316v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.IR",
+                "categories": [
+                  "cs.IR"
+                ]
+              },
+              {
+                "arxiv_id": "2607.11933v1",
+                "title": "Transforming LLMs into Efficient Cross-Encoders via Knowledge Distillation for RAG Reranking",
+                "summary": "Cross-encoders achieve high reranking accuracy in Retrieval-Augmented Generation (RAG) pipelines but impose quadratic inference costs that limit real-time deployment. We address this by fine-tuning LLaMA 3 (8B) as a drop-in reranker using a two-stage pipeline: supervised fine-tuning on a custom query-document relevance dataset via the Unsloth framework with LoRA adapters, followed by 4-bit quantization for efficient inference. The resulting model replaces the cross-encoder in a dual-retriever RAG pipeline combining BM25 and dense vector search. Evaluated on a domain-specific question-answering benchmark using the RAGAS framework, our fine-tuned LLaMA 3 reranker achieves gains of 14% in answer relevancy, 16% in context precision, 19% in answer similarity, and 21% in answer correctness over the cross-encoder baseline, while reducing inference overhead through 4-bit quantization. These results demonstrate that instruction-tuned LLMs can be adapted into accurate, efficient rerankers without the quadratic complexity of traditional cross-encoders.",
+                "authors": [
+                  "Shreeya Dasa Lakshminath",
+                  "Shubhan S"
+                ],
+                "published": "2026-07-11T04:31:20Z",
+                "updated": "2026-07-11T04:31:20Z",
+                "url": "http://arxiv.org/abs/2607.11933v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.11933v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.IR",
+                  "cs.LG"
+                ]
+              },
+              {
+                "arxiv_id": "2607.04391v1",
+                "title": "Memory-Orchestrated Semantic System (MOSS): An Auditable Agentic Memory Architecture",
+                "summary": "Long-term memory remains a structural weakness of AI agents. The dominant approach, retrieval-augmented generation (RAG), relies on embedding-based similarity search, which is opaque by construction, difficult to audit, and bounded by the theoretical limits of vector representations. We present the Memory-Orchestrated Semantic System (MOSS), an agentic memory architecture in which the agent drives retrieval over a structured relational database. MOSS is model-agnostic, storage-agnostic, and API-agnostic: it runs on any relational engine, connects to any LLM provider (or to deterministic non-LLM processes), and deploys on any infrastructure, local or cloud. Its retrieval execution is symbolic and reproducible (once a query is formulated, no LLM participates in the retrieval loop) and every step of the system, from indexing to answer formulation, is logged and inspectable, making MOSS auditable by construction. Rather than imposing an external ontology, MOSS derives its conceptual vocabulary from the corpus itself. We report on a longitudinal deployment unique in the agentic-memory literature: a year of continuous production over an individual scholar's working corpus--a conversational corpus reaching back to October 2024 (some 44 million tokens, retroactively indexed) comprising 110,183 segments, alongside 163,494 catalogued documents, 569 inductively derived concepts, 322,662 concept annotations, and eleven metadata graphs totaling approximately five million relations--across four successive infrastructure generations. While the present case is that of a single researcher, the architecture is in no way specific to one person: it serves a team, an institution, or any entity that accumulates knowledge over time. We argue that auditable, sovereign, structurally unbounded memory is a precondition for AI agents intended to accompany a person or an organization over years rather than sessions.",
+                "authors": [
+                  "Serge Lacasse",
+                  "Jérémie Hatier",
+                  "Alex Baker"
+                ],
+                "published": "2026-07-05T16:35:19Z",
+                "updated": "2026-07-05T16:35:19Z",
+                "url": "http://arxiv.org/abs/2607.04391v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.04391v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2607.02383v2",
+                "title": "Know Your Source: A Public Knowledge Store for Media Background Checks",
+                "summary": "LLM-based retrieval-augmented generation (RAG) is increasingly used for automated fact-checking (AFC) and related tasks. By grounding LLM outputs in retrieved evidence, RAG-based systems provide transparent justifications while allowing external information to be updated independently of the underlying model. However, existing approaches often assume retrieved evidence is reliable, although real-world information may be conflicting, outdated, and can originate from unreliable or biased sources. Recent work on *source-critical reasoning* addresses this challenge through media background checks (MBCs) (Schlichtkrull, 2024), which assess the credibility of evidence sources to support downstream fact verification. However, generating MBCs relies on costly proprietary search APIs, limiting reproducibility. To mitigate this issue, we introduce MEDIAREF, a publicly available knowledge store of web-sourced documents that enables reproducible, low-cost evaluation of MBC generation across 200 media sources. We describe a reproducible methodology for constructing and updating the collection, assess widely used LLMs on the MBC generation task, and demonstrate that MEDIAREF supports higher-quality MBC generation through both automatic and qualitative evaluation.",
+                "authors": [
+                  "Benjamin Nichols",
+                  "Michael Schlichtkrull",
+                  "Nedjma Ousidhoum"
+                ],
+                "published": "2026-07-02T16:20:28Z",
+                "updated": "2026-07-07T15:00:04Z",
+                "url": "http://arxiv.org/abs/2607.02383v2",
+                "pdf_url": "https://arxiv.org/pdf/2607.02383v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2606.26481v1",
+                "title": "Extracting Problem and Method Sentence from Scientific Papers: A Context-enhanced Transformer Using Formulaic Expression Desensitization",
+                "summary": "Billions of scientific papers lead to the need to identify essential parts from the massive text. Scientific research is an activity from putting forward problems to using methods. To learn the main idea from scientific papers, we focus on extracting problem and method sentences. Annotating sentences within scientific papers is labor-intensive, resulting in small-scale datasets that limit the amount of information models can learn. This limited information leads models to rely heavily on specific forms, which in turn reduces their generalization capabilities. This paper addresses the problems caused by small-scale datasets from three perspectives: increasing dataset scale, reducing dependence on specific forms, and enriching the information within sentences. To implement the first two ideas, we introduce the concept of formulaic expression (FE) desensitization and propose FE desensitization-based data augmenters to generate synthetic data and reduce models' reliance on FEs. For the third idea, we propose a context-enhanced transformer that utilizes context to measure the importance of words in target sentences and to reduce noise in the context. Furthermore, this paper conducts experiments using large language model (LLM) based in-context learning (ICL) methods. Quantitative and qualitative experiments demonstrate that our proposed models achieve a higher macro F1 score compared to the baseline models on two scientific paper datasets, with improvements of 3.71% and 2.67%, respectively. The LLM based ICL methods are found to be not suitable for the task of problem and method extraction.",
+                "authors": [
+                  "Yingyi Zhang",
+                  "Chengzhi Zhang"
+                ],
+                "published": "2026-06-25T00:42:16Z",
+                "updated": "2026-06-25T00:42:16Z",
+                "url": "http://arxiv.org/abs/2606.26481v1",
+                "pdf_url": "https://arxiv.org/pdf/2606.26481v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.DL",
+                  "cs.IR"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        },
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://arxiv.org/pdf/2607.10316v1"
+          },
+          "result": {
+            "tool": "read_url",
+            "error": "RuntimeError",
+            "message": "Missing FIRECRAWL_API_KEY env var"
+          }
+        },
+        {
+          "tool": "paper_citations",
+          "args": {
+            "arxiv_id": "2607.10316v1"
+          },
+          "result": {
+            "tool": "paper_citations",
+            "arxiv_id": "2607.10316v1",
+            "found": false,
+            "message": "Không tìm thấy thông tin trích dẫn cho arXiv ID này."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T15:20:45"
+    }
+  ]
+}

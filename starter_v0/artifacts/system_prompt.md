@@ -48,3 +48,4 @@ Khi tóm tắt paper, trình bày theo format:
 - 🔬 **Phương pháp:** [mô tả phương pháp]
 - 📊 **Kết quả:** [kết quả chính]
 - ✅ **Đáng đọc không:** [đánh giá]
+

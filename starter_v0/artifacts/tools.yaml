@@ -160,3 +160,28 @@ tools:
         max_pages: {type: integer, default: 5, description: "Số trang tối đa cần trích xuất text"}
         max_chars: {type: integer, default: 8000, description: "Số ký tự tối đa trả về"}
       required: [arxiv_url]
+
+  - name: paper_citations
+    description: >
+      Tra cứu số lượng trích dẫn (citation count) và mức độ uy tín của một bài báo khoa học trên arXiv.
+      Dùng khi muốn biết bài báo đó có được trích dẫn nhiều hay không để đánh giá xem bài báo có đáng đọc không.
+      Ví dụ: paper_citations(arxiv_id="2312.10997").
+    parameters:
+      type: object
+      properties:
+        arxiv_id: {type: string, default: "", description: "arXiv ID của bài báo (ví dụ: 2312.10997 hoặc 1706.03762)"}
+      required: [arxiv_id]
+
+  - name: save_paper
+    description: >
+      Lưu một bài báo khoa học được khuyến nghị vào danh sách bài báo yêu thích local (artifacts/saved_papers.json).
+      Dùng khi người dùng yêu cầu lưu, bookmark, hoặc muốn ghi nhớ một bài báo khoa học.
+      Ví dụ: save_paper(arxiv_id="2312.10997", title="RAG Survey", summary="Bản tóm tắt RAG...", citation_count=687).
+    parameters:
+      type: object
+      properties:
+        arxiv_id: {type: string, default: "", description: "arXiv ID của bài báo cần lưu"}
+        title: {type: string, default: "", description: "Tên/Tiêu đề bài báo khoa học"}
+        summary: {type: string, default: "", description: "Tóm tắt ngắn gọn phương pháp và kết quả"}
+        citation_count: {type: integer, default: 0, description: "Số lượt trích dẫn của bài báo"}
+      required: [arxiv_id]

@@ -1,0 +1,401 @@
+{
+  "transcript_id": "v1_openai_20260729T152121969239",
+  "version": "v1",
+  "artifact_version": "v1+p7901bf16e7d0+t79a80b5c0a56",
+  "prompt_hash": "7901bf16e7d0074ebadf316854f3481fe01e195859ef2d01c19bd81d76c5c252",
+  "tools_hash": "79a80b5c0a56412b8544fde841cf7a327766224cae10428cb8b445473fb64927",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T15:21:21",
+  "updated_at": "2026-07-29T15:26:36",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T15:21:27",
+      "user": "Hãy tìm bài báo về 'Retrieval Augmented Generation 2024', đọc nội dung bài phù hợp nhất, tra cứu trích dẫn và tóm tắt phương pháp, kết quả.",
+      "status": "answered",
+      "assistant_text": "Here is the summary of the paper I found on \"Retrieval Augmented Generation\":\n\n📌 **Tên paper:** [EVOR: Evolving Retrieval for Code Generation](https://arxiv.org/abs/2402.12317v2)  \n🔬 **Phương pháp:** The paper introduces a novel pipeline called EVOR, which employs synchronous evolution of both queries and diverse knowledge bases to enhance retrieval-augmented code generation (RACG). This method allows for dynamic updates of queries and knowledge sources based on execution feedback and outputs from large language models (LLMs).  \n📊 **Kết quả:** EVOR demonstrates a significant improvement in execution accuracy, achieving two to four times better performance compared to existing methods like Reflexion and DocPrompting. The authors compiled a new benchmark, EVOR-BENCH, which includes datasets for frequently updated libraries and long-tail programming languages.  \n📈 **Trích dẫn:** Currently, there are no citation metrics available for this paper.  \n✅ **Đáng đọc không:** The paper presents innovative methodologies and significant results, making it a valuable read for those interested in advancements in retrieval-augmented generation and code generation techniques.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "Retrieval Augmented Generation 2024",
+                "max_results": 5,
+                "sort_by": "relevance"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "Retrieval Augmented Generation 2024",
+                "max_results": 5,
+                "sort_by": "relevance"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "Retrieval Augmented Generation 2024",
+                "api_query": "all:Retrieval AND all:Augmented AND all:Generation AND all:2024",
+                "total_results": 1791,
+                "items": [
+                  {
+                    "arxiv_id": "2402.12317v2",
+                    "title": "EVOR: Evolving Retrieval for Code Generation",
+                    "summary": "Recently the retrieval-augmented generation (RAG) has been successfully applied in code generation. However, existing pipelines for retrieval-augmented code generation (RACG) employ static knowledge bases with a single source, limiting the adaptation capabilities of Large Language Models (LLMs) to domains they have insufficient knowledge of. In this work, we develop a novel pipeline, EVOR, that employs the synchronous evolution of both queries and diverse knowledge bases. On two realistic settings where the external knowledge is required to solve code generation tasks, we compile four new datasets associated with frequently updated libraries and long-tail programming languages, named EVOR-BENCH. Extensive experiments demonstrate that EVOR achieves two to four times of execution accuracy compared to other methods such as Reflexion (Shinn et al., 2024), DocPrompting (Zhou et al., 2023), etc. We demonstrate that EVOR is flexible and can be easily combined with them to achieve further improvement. Further analysis reveals that EVOR benefits from the synchronous evolution of queries and documents and the diverse information sources in the knowledge base. We hope that our studies will inspire more insights into the design of advanced RACG pipelines in future research. Our model, code, and data are available at https://arks-codegen.github.io.",
+                    "authors": [
+                      "Hongjin Su",
+                      "Shuyang Jiang",
+                      "Yuhang Lai",
+                      "Haoyuan Wu",
+                      "Boao Shi",
+                      "Che Liu",
+                      "Qian Liu",
+                      "Tao Yu"
+                    ],
+                    "published": "2024-02-19T17:37:28Z",
+                    "updated": "2024-12-03T15:56:26Z",
+                    "url": "http://arxiv.org/abs/2402.12317v2",
+                    "pdf_url": "https://arxiv.org/pdf/2402.12317v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2411.18583v1",
+                    "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                    "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                    "authors": [
+                      "Nurshat Fateh Ali",
+                      "Md. Mahdi Mohtasim",
+                      "Shakil Mosharrof",
+                      "T. Gopi Krishna"
+                    ],
+                    "published": "2024-11-27T18:27:07Z",
+                    "updated": "2024-11-27T18:27:07Z",
+                    "url": "http://arxiv.org/abs/2411.18583v1",
+                    "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI",
+                      "cs.IR",
+                      "cs.LG"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2404.07220v2",
+                    "title": "Blended RAG: Improving RAG (Retriever-Augmented Generation) Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+                    "summary": "Retrieval-Augmented Generation (RAG) is a prevalent approach to infuse a private knowledge base of documents with Large Language Models (LLM) to build Generative Q\\&A (Question-Answering) systems. However, RAG accuracy becomes increasingly challenging as the corpus of documents scales up, with Retrievers playing an outsized role in the overall RAG accuracy by extracting the most relevant document from the corpus to provide context to the LLM. In this paper, we propose the 'Blended RAG' method of leveraging semantic search techniques, such as Dense Vector indexes and Sparse Encoder indexes, blended with hybrid query strategies. Our study achieves better retrieval results and sets new benchmarks for IR (Information Retrieval) datasets like NQ and TREC-COVID datasets. We further extend such a 'Blended Retriever' to the RAG system to demonstrate far superior results on Generative Q\\&A datasets like SQUAD, even surpassing fine-tuning performance.",
+                    "authors": [
+                      "Kunal Sawarkar",
+                      "Abhilasha Mangal",
+                      "Shivam Raj Solanki"
+                    ],
+                    "published": "2024-03-22T17:13:46Z",
+                    "updated": "2024-08-04T15:32:37Z",
+                    "url": "http://arxiv.org/abs/2404.07220v2",
+                    "pdf_url": "https://arxiv.org/pdf/2404.07220v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.IR",
+                    "categories": [
+                      "cs.IR",
+                      "cs.AI",
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2405.17706v1",
+                    "title": "Video Enriched Retrieval Augmented Generation Using Aligned Video Captions",
+                    "summary": "In this work, we propose the use of \"aligned visual captions\" as a mechanism for integrating information contained within videos into retrieval augmented generation (RAG) based chat assistant systems. These captions are able to describe the visual and audio content of videos in a large corpus while having the advantage of being in a textual format that is both easy to reason about & incorporate into large language model (LLM) prompts, but also typically require less multimedia content to be inserted into the multimodal LLM context window, where typical configurations can aggressively fill up the context window by sampling video frames from the source video. Furthermore, visual captions can be adapted to specific use cases by prompting the original foundational model / captioner for particular visual details or fine tuning. In hopes of helping advancing progress in this area, we curate a dataset and describe automatic evaluation procedures on common RAG tasks.",
+                    "authors": [
+                      "Kevin Dela Rosa"
+                    ],
+                    "published": "2024-05-27T23:39:17Z",
+                    "updated": "2024-05-27T23:39:17Z",
+                    "url": "http://arxiv.org/abs/2405.17706v1",
+                    "pdf_url": "https://arxiv.org/pdf/2405.17706v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI",
+                      "cs.CV",
+                      "cs.IR"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2410.20598v2",
+                    "title": "R^3AG: First Workshop on Refined and Reliable Retrieval Augmented Generation",
+                    "summary": "Retrieval-augmented generation (RAG) has gained wide attention as the key component to improve generative models with external knowledge augmentation from information retrieval. It has shown great prominence in enhancing the functionality and performance of large language model (LLM)-based applications. However, with the comprehensive application of RAG, more and more problems and limitations have been identified, thus urgently requiring further fundamental exploration to improve current RAG frameworks. This workshop aims to explore in depth how to conduct refined and reliable RAG for downstream AI tasks. To this end, we propose to organize the first R3AG workshop at SIGIR-AP 2024 to call for participants to re-examine and formulate the basic principles and practical implementation of refined and reliable RAG. The workshop serves as a platform for both academia and industry researchers to conduct discussions, share insights, and foster research to build the next generation of RAG systems. Participants will engage in discussions and presentations focusing on fundamental challenges, cutting-edge research, and potential pathways to improve RAG. At the end of the workshop, we aim to have a clearer understanding of how to improve the reliability and applicability of RAG with more robust information retrieval and language generation.",
+                    "authors": [
+                      "Zihan Wang",
+                      "Xuri Ge",
+                      "Joemon M. Jose",
+                      "Haitao Yu",
+                      "Weizhi Ma",
+                      "Zhaochun Ren",
+                      "Xin Xin"
+                    ],
+                    "published": "2024-10-27T21:12:12Z",
+                    "updated": "2024-11-05T14:15:03Z",
+                    "url": "http://arxiv.org/abs/2410.20598v2",
+                    "pdf_url": "https://arxiv.org/pdf/2410.20598v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.IR",
+                    "categories": [
+                      "cs.IR"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_text",
+              "args": {
+                "arxiv_url": "2402.12317v2"
+              }
+            },
+            {
+              "name": "paper_citations",
+              "args": {
+                "arxiv_id": "2402.12317v2"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_text",
+              "args": {
+                "arxiv_url": "2402.12317v2"
+              },
+              "result": {
+                "tool": "get_arxiv_paper_text",
+                "arxiv_id": "2402.12317v2",
+                "url": "https://arxiv.org/abs/2402.12317v2",
+                "pdf_url": "https://arxiv.org/pdf/2402.12317v2.pdf",
+                "pdf_path": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\arxiv_papers\\2402.12317v2.pdf",
+                "txt_path": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\arxiv_papers\\2402.12317v2.txt",
+                "page_count": 16,
+                "pages_read": 5,
+                "chars_returned": 8000,
+                "items": [
+                  {
+                    "title": "arXiv paper 2402.12317v2",
+                    "url": "https://arxiv.org/abs/2402.12317v2",
+                    "source": "arxiv.org",
+                    "summary": "EVOR: Evolving Retrieval for Code Generation\nHongjin Su1, Shuyang Jiang2, Yuhang Lai2,\nHaoyuan Wu1, Boao Shi1, Che Liu1, Qian Liu3, Tao Yu1,\n1The University of Hong Kong, 2Fudan University, 3Sea AI Lab,\nCorrespondence: hjsu@cs.hku.hk\nAbstract\nRecently the retrieval-augmented generation\n(RAG) has been successfully applied in code\ngeneration. However, existing pipelines for\nretrieval-augmented code generation (RACG)\nemploy static knowledge bases with a single\nsource, limiting the adaptation capabilities of\nLarge Language Models (LLMs) to domains\nthey have insufficient knowledge of. In this\nwork, we develop a novel pipeline, EVOR, that\nemploys the synchronous evolution of both\nqueries and diverse knowledge bases. On two\nrealistic settings where the external knowledge\nis required to solve code generation tasks, we\ncompile four new datasets associated with fre-\nquently updated libraries and long-tail program-\nming languages, named EVOR-BENCH . Ex-\ntensive experiments demonstrate that EVOR\nachieves two to four times of execution accu-\nracy compared to other methods such as Reflex-\nion (Shinn et al., 2024), DocPrompting (Zhou\net al., 2023), etc. We demonstrate that EVOR\nis flexible and can be easily combined with\nthem to achieve further improvement. Further\nanalysis reveals that EVOR benefits from the\nsynchronous evolution of queries and docu-\nments and the diverse information sources in\nthe knowledge base. We hope that our studies\nwill inspire more insights into the design of\nadvanced RACG pipelines in future research.\nOur model, code, and data are available at\nhttps://arks-codegen.github.io.\n1 Introduction\nThe retrieval-augmented generation (RAG)\nparadigm has raised significant attention due\nto its efficiency in adapting large language\nmodels (LLMs) without training (Guu et al.,\n2020; Karpukhin et al., 2020; Izacard et al.,\n2023; Borgeaud et al., 2022; Asai et al., 2023).\nRecent research has demonstrated its successful\napplications in code generation. They implement\nthe retrieval-augmented code generation (RACG)\nWrite ponyc code to print odd numbers from 0 to n (inclusive)\nQuery GeneratorCode\n…\nThe Pony if condition allows actions when a condition is true.\nDocumentationThe Pony for loop iterates over a collection of items using an iterator …if n <= 0 then    n = -nend\nCode Snippetfor i in Range(1, n) do    a = a + 2 * iend\nExecution Feedbackmain.pony:10:syntax error: unterminated if expression       if (i % 2) != 0 then ^Web Search\nGithubStackOverflow…\nKnowledge Soup\n…\nWrite ponyc code to …\nRetrieve\nGenerate\nFeedbackExecuteGenerateEvolve\nEvolve\nFigure 1: Instead of using a given query to retrieve from\na static knowledge base, we design a novel pipeline to\ndynamically evolve both queries and knowledge soup\nin retrieval-augmented code generation.\npipelines either using a given query (Parvez\net al., 2021b), or a rewritten version (Jiang et al.,\n2023b) to retrieve from a static knowledge base\nwith a single type of information, e.g., syntax\ndocumentation (Zan et al., 2022; Zhou et al., 2023),\ncode repositories (Zhang et al., 2023a; Shrivastava\net al., 2023), etc.\nHowever, more knowledge sources are poten-\ntially helpful to generalization, e.g., web con-\ntent (Parvez et al., 2021a; Wang et al., 2022), code\nsnippets generated by LLM (Zhang et al., 2023b),\netc. This information is easily obtained and can en-\nrich knowledge bases, which are shared among all\ninstances of the same task. Furthermore, the unique\ncharacteristic of execution in code generation en-\nables more information collected on-the-fly. For\ninstance, if a code snippet generated by LLMs is\nsuccessfully executed without reporting error mes-\nsages, it is guaranteed to be syntactically correct\nand can serve as a concrete example to demonstrate\nthe corresponding grammar or function usage.\nIn this work, we introduce EVOR, a novel\npipeline that applies synchronous evolution of both\nqueries and documents in RACG. In the traces of\nmulti-round interactions among retrievers, LLMs\nand executors, both queries and knowledge bases\narXiv:2402.12317v2  [cs.CL]  3 Dec 2024\n\nare updated based on the execution feedback and\nLLM outputs in every iteration. This strategic re-\nfinement aims to facilitate the extraction of the most\npertinent information. Apart from the given library\ndocumentation, we construct a diverse knowledge\nsoup to further integrate the web search content,\nexecution feedback, and code snippets generated\nby LLMs in the inference time.\nTo prevent the issue of data leakage associated\nwith large language models pretrained on massive\npublic datasets, and assess EVOR under a reliable\ngeneralization setting, we compile a new bench-\nmark, EVOR-BENCH , comprising four datasets de-\nsigned to simulate realistic scenarios in RACG.\nSpecifically, two of these datasets focus on mod-\nifications made to widely-used Python libraries,\nScipy and Tensorflow. The remaining two datasets\nsimulate the introduction of new grammars, with\nthe help of two less-common programming lan-\nguages Ring and Pony. To conduct thorough experi-\nments, we employ both proprietary models, such as\nChatGPT (OpenAI, 2022), and open-source models\nlike CodeLlama (Roziere et al., 2023). Experimen-\ntal results across these four datasets demonstrate\nthat our method yields a significant improvement\nin the average performance over existing code gen-\neration methods. For example, EVOR outperforms\nDocPrompting (Zhou et al., 2023) by 18.6% on\naverage using CodeLlama (§3). Further analysis\nunveils that both synchronous evolution and diverse\nsources in knowledge bases are critical to the suc-\ncess of EVOR (§4.1, §4.2). We demonstrate that\nEVOR is flexible to integrate with many other code\ngeneration approaches including the agent-based\none, e.g., swe-agent, offering further performance\nenhancement in both EVOR-BENCH and existing\nbenchmarks (§4.3). Finally, we showcase EVOR\nis a more effective approach to using tokens, and\ndemonstrates superior results in all levels of token\nconsumption ranging from 4k to 24k (§4.4). In\nsummary, our contributions are:\n• We propose a novel pipeline, EVOR, high-\nlighting the complementary strength of syn-\nchronous evolution of queries and diverse\nknowledge bases in RACG.\n• We compile a new benchmark,EVOR-BENCH ,\non two realistic RACG settings related to fre-\nquently updated libraries and long-tail pro-\ngramming languages.\n• We conduct extensive analyses and find that\nEVOR can be easily combined with existing\ncode generation approaches including agent-\nbased ones to provide further improvements.\n2 Evolving Retrieval\nGiven a question n in natural language, the ob-\njective of retrieval-augmented code generation is\nto first retrieve relevant information K+ from ex-\nternal knowledge K and then augment large lan-\nguage models to generate a program p in the tar-\nget library/programming language, which LLM\nM is not familiar with. Distinct from the clas-\nsical retrieval-augmented generation, which usu-\nally focuses on static knowledge bases, we pro-\npose synchronous evolution of both queries and\ndiverse knowledge bases. Intuitively, this helps the\nretrieval model identify more relevant information\nand thus improves the quality of LLM generation\n(Shao et al., 2023). In this section, we present the\nprocess of query evolution (§2.1), the knowledge\nbase construction and evolution (§2.2), the EVOR\npipeline (§2.3) and the collection of EVOR-BENCH\n(§2.4).\n2.1 Query evolution\nStarting from the given question n, we first go\nthrough a warmup iteration i0 where q0 = n is\nused as the query in retrieval. Conditioned on\nboth n and the retrieved knowledge Kr, LLM M\nthen generates a draft program p0. We apply the\na compiler or interpreter to execute p0 on LLM-\ngenerated inputs I = [i1, i2, ..., in] (more details\non Appendix C), which provides execution feed-\nback F 0 = [f 0\n1 , f0\n2 , ..., f0\nn]. Based on n, p0, I, and\nF 0, we prompt an LLM Mq to write a new query\nq1 on what knowledge is currently required. In\ngeneral, given n, pi, I, and F i in the "
+                  }
+                ]
+              }
+            },
+            {
+              "tool": "paper_citations",
+              "args": {
+                "arxiv_id": "2402.12317v2"
+              },
+              "result": {
+                "tool": "paper_citations",
+                "arxiv_id": "2402.12317v2",
+                "found": false,
+                "message": "Không tìm thấy thông tin trích dẫn cho arXiv ID này."
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "Here is the summary of the paper I found on \"Retrieval Augmented Generation\":\n\n📌 **Tên paper:** [EVOR: Evolving Retrieval for Code Generation](https://arxiv.org/abs/2402.12317v2)  \n🔬 **Phương pháp:** The paper introduces a novel pipeline called EVOR, which employs synchronous evolution of both queries and diverse knowledge bases to enhance retrieval-augmented code generation (RACG). This method allows for dynamic updates of queries and knowledge sources based on execution feedback and outputs from large language models (LLMs).  \n📊 **Kết quả:** EVOR demonstrates a significant improvement in execution accuracy, achieving two to four times better performance compared to existing methods like Reflexion and DocPrompting. The authors compiled a new benchmark, EVOR-BENCH, which includes datasets for frequently updated libraries and long-tail programming languages.  \n📈 **Trích dẫn:** Currently, there are no citation metrics available for this paper.  \n✅ **Đáng đọc không:** The paper presents innovative methodologies and significant results, making it a valuable read for those interested in advancements in retrieval-augmented generation and code generation techniques.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Retrieval Augmented Generation 2024",
+            "max_results": 5,
+            "sort_by": "relevance"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "Retrieval Augmented Generation 2024",
+            "api_query": "all:Retrieval AND all:Augmented AND all:Generation AND all:2024",
+            "total_results": 1791,
+            "items": [
+              {
+                "arxiv_id": "2402.12317v2",
+                "title": "EVOR: Evolving Retrieval for Code Generation",
+                "summary": "Recently the retrieval-augmented generation (RAG) has been successfully applied in code generation. However, existing pipelines for retrieval-augmented code generation (RACG) employ static knowledge bases with a single source, limiting the adaptation capabilities of Large Language Models (LLMs) to domains they have insufficient knowledge of. In this work, we develop a novel pipeline, EVOR, that employs the synchronous evolution of both queries and diverse knowledge bases. On two realistic settings where the external knowledge is required to solve code generation tasks, we compile four new datasets associated with frequently updated libraries and long-tail programming languages, named EVOR-BENCH. Extensive experiments demonstrate that EVOR achieves two to four times of execution accuracy compared to other methods such as Reflexion (Shinn et al., 2024), DocPrompting (Zhou et al., 2023), etc. We demonstrate that EVOR is flexible and can be easily combined with them to achieve further improvement. Further analysis reveals that EVOR benefits from the synchronous evolution of queries and documents and the diverse information sources in the knowledge base. We hope that our studies will inspire more insights into the design of advanced RACG pipelines in future research. Our model, code, and data are available at https://arks-codegen.github.io.",
+                "authors": [
+                  "Hongjin Su",
+                  "Shuyang Jiang",
+                  "Yuhang Lai",
+                  "Haoyuan Wu",
+                  "Boao Shi",
+                  "Che Liu",
+                  "Qian Liu",
+                  "Tao Yu"
+                ],
+                "published": "2024-02-19T17:37:28Z",
+                "updated": "2024-12-03T15:56:26Z",
+                "url": "http://arxiv.org/abs/2402.12317v2",
+                "pdf_url": "https://arxiv.org/pdf/2402.12317v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2411.18583v1",
+                "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                "authors": [
+                  "Nurshat Fateh Ali",
+                  "Md. Mahdi Mohtasim",
+                  "Shakil Mosharrof",
+                  "T. Gopi Krishna"
+                ],
+                "published": "2024-11-27T18:27:07Z",
+                "updated": "2024-11-27T18:27:07Z",
+                "url": "http://arxiv.org/abs/2411.18583v1",
+                "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI",
+                  "cs.IR",
+                  "cs.LG"
+                ]
+              },
+              {
+                "arxiv_id": "2404.07220v2",
+                "title": "Blended RAG: Improving RAG (Retriever-Augmented Generation) Accuracy with Semantic Search and Hybrid Query-Based Retrievers",
+                "summary": "Retrieval-Augmented Generation (RAG) is a prevalent approach to infuse a private knowledge base of documents with Large Language Models (LLM) to build Generative Q\\&A (Question-Answering) systems. However, RAG accuracy becomes increasingly challenging as the corpus of documents scales up, with Retrievers playing an outsized role in the overall RAG accuracy by extracting the most relevant document from the corpus to provide context to the LLM. In this paper, we propose the 'Blended RAG' method of leveraging semantic search techniques, such as Dense Vector indexes and Sparse Encoder indexes, blended with hybrid query strategies. Our study achieves better retrieval results and sets new benchmarks for IR (Information Retrieval) datasets like NQ and TREC-COVID datasets. We further extend such a 'Blended Retriever' to the RAG system to demonstrate far superior results on Generative Q\\&A datasets like SQUAD, even surpassing fine-tuning performance.",
+                "authors": [
+                  "Kunal Sawarkar",
+                  "Abhilasha Mangal",
+                  "Shivam Raj Solanki"
+                ],
+                "published": "2024-03-22T17:13:46Z",
+                "updated": "2024-08-04T15:32:37Z",
+                "url": "http://arxiv.org/abs/2404.07220v2",
+                "pdf_url": "https://arxiv.org/pdf/2404.07220v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.IR",
+                "categories": [
+                  "cs.IR",
+                  "cs.AI",
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2405.17706v1",
+                "title": "Video Enriched Retrieval Augmented Generation Using Aligned Video Captions",
+                "summary": "In this work, we propose the use of \"aligned visual captions\" as a mechanism for integrating information contained within videos into retrieval augmented generation (RAG) based chat assistant systems. These captions are able to describe the visual and audio content of videos in a large corpus while having the advantage of being in a textual format that is both easy to reason about & incorporate into large language model (LLM) prompts, but also typically require less multimedia content to be inserted into the multimodal LLM context window, where typical configurations can aggressively fill up the context window by sampling video frames from the source video. Furthermore, visual captions can be adapted to specific use cases by prompting the original foundational model / captioner for particular visual details or fine tuning. In hopes of helping advancing progress in this area, we curate a dataset and describe automatic evaluation procedures on common RAG tasks.",
+                "authors": [
+                  "Kevin Dela Rosa"
+                ],
+                "published": "2024-05-27T23:39:17Z",
+                "updated": "2024-05-27T23:39:17Z",
+                "url": "http://arxiv.org/abs/2405.17706v1",
+                "pdf_url": "https://arxiv.org/pdf/2405.17706v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI",
+                  "cs.CV",
+                  "cs.IR"
+                ]
+              },
+              {
+                "arxiv_id": "2410.20598v2",
+                "title": "R^3AG: First Workshop on Refined and Reliable Retrieval Augmented Generation",
+                "summary": "Retrieval-augmented generation (RAG) has gained wide attention as the key component to improve generative models with external knowledge augmentation from information retrieval. It has shown great prominence in enhancing the functionality and performance of large language model (LLM)-based applications. However, with the comprehensive application of RAG, more and more problems and limitations have been identified, thus urgently requiring further fundamental exploration to improve current RAG frameworks. This workshop aims to explore in depth how to conduct refined and reliable RAG for downstream AI tasks. To this end, we propose to organize the first R3AG workshop at SIGIR-AP 2024 to call for participants to re-examine and formulate the basic principles and practical implementation of refined and reliable RAG. The workshop serves as a platform for both academia and industry researchers to conduct discussions, share insights, and foster research to build the next generation of RAG systems. Participants will engage in discussions and presentations focusing on fundamental challenges, cutting-edge research, and potential pathways to improve RAG. At the end of the workshop, we aim to have a clearer understanding of how to improve the reliability and applicability of RAG with more robust information retrieval and language generation.",
+                "authors": [
+                  "Zihan Wang",
+                  "Xuri Ge",
+                  "Joemon M. Jose",
+                  "Haitao Yu",
+                  "Weizhi Ma",
+                  "Zhaochun Ren",
+                  "Xin Xin"
+                ],
+                "published": "2024-10-27T21:12:12Z",
+                "updated": "2024-11-05T14:15:03Z",
+                "url": "http://arxiv.org/abs/2410.20598v2",
+                "pdf_url": "https://arxiv.org/pdf/2410.20598v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.IR",
+                "categories": [
+                  "cs.IR"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        },
+        {
+          "tool": "paper_text",
+          "args": {
+            "arxiv_url": "2402.12317v2"
+          },
+          "result": {
+            "tool": "get_arxiv_paper_text",
+            "arxiv_id": "2402.12317v2",
+            "url": "https://arxiv.org/abs/2402.12317v2",
+            "pdf_url": "https://arxiv.org/pdf/2402.12317v2.pdf",
+            "pdf_path": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\arxiv_papers\\2402.12317v2.pdf",
+            "txt_path": "C:\\Drive_D\\AI thuc chien\\LAB4v2\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\arxiv_papers\\2402.12317v2.txt",
+            "page_count": 16,
+            "pages_read": 5,
+            "chars_returned": 8000,
+            "items": [
+              {
+                "title": "arXiv paper 2402.12317v2",
+                "url": "https://arxiv.org/abs/2402.12317v2",
+                "source": "arxiv.org",
+                "summary": "EVOR: Evolving Retrieval for Code Generation\nHongjin Su1, Shuyang Jiang2, Yuhang Lai2,\nHaoyuan Wu1, Boao Shi1, Che Liu1, Qian Liu3, Tao Yu1,\n1The University of Hong Kong, 2Fudan University, 3Sea AI Lab,\nCorrespondence: hjsu@cs.hku.hk\nAbstract\nRecently the retrieval-augmented generation\n(RAG) has been successfully applied in code\ngeneration. However, existing pipelines for\nretrieval-augmented code generation (RACG)\nemploy static knowledge bases with a single\nsource, limiting the adaptation capabilities of\nLarge Language Models (LLMs) to domains\nthey have insufficient knowledge of. In this\nwork, we develop a novel pipeline, EVOR, that\nemploys the synchronous evolution of both\nqueries and diverse knowledge bases. On two\nrealistic settings where the external knowledge\nis required to solve code generation tasks, we\ncompile four new datasets associated with fre-\nquently updated libraries and long-tail program-\nming languages, named EVOR-BENCH . Ex-\ntensive experiments demonstrate that EVOR\nachieves two to four times of execution accu-\nracy compared to other methods such as Reflex-\nion (Shinn et al., 2024), DocPrompting (Zhou\net al., 2023), etc. We demonstrate that EVOR\nis flexible and can be easily combined with\nthem to achieve further improvement. Further\nanalysis reveals that EVOR benefits from the\nsynchronous evolution of queries and docu-\nments and the diverse information sources in\nthe knowledge base. We hope that our studies\nwill inspire more insights into the design of\nadvanced RACG pipelines in future research.\nOur model, code, and data are available at\nhttps://arks-codegen.github.io.\n1 Introduction\nThe retrieval-augmented generation (RAG)\nparadigm has raised significant attention due\nto its efficiency in adapting large language\nmodels (LLMs) without training (Guu et al.,\n2020; Karpukhin et al., 2020; Izacard et al.,\n2023; Borgeaud et al., 2022; Asai et al., 2023).\nRecent research has demonstrated its successful\napplications in code generation. They implement\nthe retrieval-augmented code generation (RACG)\nWrite ponyc code to print odd numbers from 0 to n (inclusive)\nQuery GeneratorCode\n…\nThe Pony if condition allows actions when a condition is true.\nDocumentationThe Pony for loop iterates over a collection of items using an iterator …if n <= 0 then    n = -nend\nCode Snippetfor i in Range(1, n) do    a = a + 2 * iend\nExecution Feedbackmain.pony:10:syntax error: unterminated if expression       if (i % 2) != 0 then ^Web Search\nGithubStackOverflow…\nKnowledge Soup\n…\nWrite ponyc code to …\nRetrieve\nGenerate\nFeedbackExecuteGenerateEvolve\nEvolve\nFigure 1: Instead of using a given query to retrieve from\na static knowledge base, we design a novel pipeline to\ndynamically evolve both queries and knowledge soup\nin retrieval-augmented code generation.\npipelines either using a given query (Parvez\net al., 2021b), or a rewritten version (Jiang et al.,\n2023b) to retrieve from a static knowledge base\nwith a single type of information, e.g., syntax\ndocumentation (Zan et al., 2022; Zhou et al., 2023),\ncode repositories (Zhang et al., 2023a; Shrivastava\net al., 2023), etc.\nHowever, more knowledge sources are poten-\ntially helpful to generalization, e.g., web con-\ntent (Parvez et al., 2021a; Wang et al., 2022), code\nsnippets generated by LLM (Zhang et al., 2023b),\netc. This information is easily obtained and can en-\nrich knowledge bases, which are shared among all\ninstances of the same task. Furthermore, the unique\ncharacteristic of execution in code generation en-\nables more information collected on-the-fly. For\ninstance, if a code snippet generated by LLMs is\nsuccessfully executed without reporting error mes-\nsages, it is guaranteed to be syntactically correct\nand can serve as a concrete example to demonstrate\nthe corresponding grammar or function usage.\nIn this work, we introduce EVOR, a novel\npipeline that applies synchronous evolution of both\nqueries and documents in RACG. In the traces of\nmulti-round interactions among retrievers, LLMs\nand executors, both queries and knowledge bases\narXiv:2402.12317v2  [cs.CL]  3 Dec 2024\n\nare updated based on the execution feedback and\nLLM outputs in every iteration. This strategic re-\nfinement aims to facilitate the extraction of the most\npertinent information. Apart from the given library\ndocumentation, we construct a diverse knowledge\nsoup to further integrate the web search content,\nexecution feedback, and code snippets generated\nby LLMs in the inference time.\nTo prevent the issue of data leakage associated\nwith large language models pretrained on massive\npublic datasets, and assess EVOR under a reliable\ngeneralization setting, we compile a new bench-\nmark, EVOR-BENCH , comprising four datasets de-\nsigned to simulate realistic scenarios in RACG.\nSpecifically, two of these datasets focus on mod-\nifications made to widely-used Python libraries,\nScipy and Tensorflow. The remaining two datasets\nsimulate the introduction of new grammars, with\nthe help of two less-common programming lan-\nguages Ring and Pony. To conduct thorough experi-\nments, we employ both proprietary models, such as\nChatGPT (OpenAI, 2022), and open-source models\nlike CodeLlama (Roziere et al., 2023). Experimen-\ntal results across these four datasets demonstrate\nthat our method yields a significant improvement\nin the average performance over existing code gen-\neration methods. For example, EVOR outperforms\nDocPrompting (Zhou et al., 2023) by 18.6% on\naverage using CodeLlama (§3). Further analysis\nunveils that both synchronous evolution and diverse\nsources in knowledge bases are critical to the suc-\ncess of EVOR (§4.1, §4.2). We demonstrate that\nEVOR is flexible to integrate with many other code\ngeneration approaches including the agent-based\none, e.g., swe-agent, offering further performance\nenhancement in both EVOR-BENCH and existing\nbenchmarks (§4.3). Finally, we showcase EVOR\nis a more effective approach to using tokens, and\ndemonstrates superior results in all levels of token\nconsumption ranging from 4k to 24k (§4.4). In\nsummary, our contributions are:\n• We propose a novel pipeline, EVOR, high-\nlighting the complementary strength of syn-\nchronous evolution of queries and diverse\nknowledge bases in RACG.\n• We compile a new benchmark,EVOR-BENCH ,\non two realistic RACG settings related to fre-\nquently updated libraries and long-tail pro-\ngramming languages.\n• We conduct extensive analyses and find that\nEVOR can be easily combined with existing\ncode generation approaches including agent-\nbased ones to provide further improvements.\n2 Evolving Retrieval\nGiven a question n in natural language, the ob-\njective of retrieval-augmented code generation is\nto first retrieve relevant information K+ from ex-\nternal knowledge K and then augment large lan-\nguage models to generate a program p in the tar-\nget library/programming language, which LLM\nM is not familiar with. Distinct from the clas-\nsical retrieval-augmented generation, which usu-\nally focuses on static knowledge bases, we pro-\npose synchronous evolution of both queries and\ndiverse knowledge bases. Intuitively, this helps the\nretrieval model identify more relevant information\nand thus improves the quality of LLM generation\n(Shao et al., 2023). In this section, we present the\nprocess of query evolution (§2.1), the knowledge\nbase construction and evolution (§2.2), the EVOR\npipeline (§2.3) and the collection of EVOR-BENCH\n(§2.4).\n2.1 Query evolution\nStarting from the given question n, we first go\nthrough a warmup iteration i0 where q0 = n is\nused as the query in retrieval. Conditioned on\nboth n and the retrieved knowledge Kr, LLM M\nthen generates a draft program p0. We apply the\na compiler or interpreter to execute p0 on LLM-\ngenerated inputs I = [i1, i2, ..., in] (more details\non Appendix C), which provides execution feed-\nback F 0 = [f 0\n1 , f0\n2 , ..., f0\nn]. Based on n, p0, I, and\nF 0, we prompt an LLM Mq to write a new query\nq1 on what knowledge is currently required. In\ngeneral, given n, pi, I, and F i in the "
+              }
+            ]
+          }
+        },
+        {
+          "tool": "paper_citations",
+          "args": {
+            "arxiv_id": "2402.12317v2"
+          },
+          "result": {
+            "tool": "paper_citations",
+            "arxiv_id": "2402.12317v2",
+            "found": false,
+            "message": "Không tìm thấy thông tin trích dẫn cho arXiv ID này."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T15:22:27"
+    }
+  ]
+}
