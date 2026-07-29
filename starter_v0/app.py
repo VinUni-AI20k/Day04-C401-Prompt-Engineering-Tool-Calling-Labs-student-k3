@@ -128,7 +128,7 @@ with st.sidebar:
 def render_tool_trace(rounds: list[dict]) -> None:
     for round_record in rounds:
         for event in round_record.get("tool_results", []):
-            is_error = isinstance(event["result"], dict) and event["result"].get("error")
+            is_error = bool(isinstance(event["result"], dict) and event["result"].get("error"))
             with st.expander(f"round {round_record['round']} · 🔧 {event['tool']}", expanded=is_error):
                 st.badge("error" if is_error else "ok", color="red" if is_error else "green")
                 col_args, col_result = st.columns(2)
