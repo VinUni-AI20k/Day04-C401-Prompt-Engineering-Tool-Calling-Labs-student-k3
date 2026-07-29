@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ ROOT = Path(__file__).parent
 PROMPT_PATH = ROOT / "artifacts" / "system_prompt.md"
 TOOLS_PATH = ROOT / "artifacts" / "tools.yaml"
 TRANSCRIPTS_DIR = ROOT / "transcripts"
+RUNS_DIR = ROOT / "runs"
 load_lab_env(ROOT)
 
 
@@ -47,6 +49,38 @@ def new_transcript(version_info: dict[str, str], provider_name: str, model: str 
     }
 
 
+def load_version_evidence() -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    preferred: dict[str, Path] = {}
+    for path in sorted(RUNS_DIR.glob("*_B_base_*.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        preferred[payload["version"]] = path
+
+    rows: list[dict[str, Any]] = []
+    payloads: dict[str, dict[str, Any]] = {}
+    for version in ("v0", "v1", "v2", "v3"):
+        path = preferred.get(version)
+        if not path:
+            continue
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        payloads[version] = payload
+        summary = payload["summary"]
+        rows.append({
+            "version": version,
+            "accuracy": summary["case_accuracy"],
+            "routing": summary.get("tool_routing_accuracy"),
+            "arguments": summary.get("argument_accuracy"),
+            "multi-turn": summary.get("multiturn_accuracy"),
+            "provider errors": summary["provider_error_cases"],
+            "artifact_version": payload["artifact_version"],
+            "run": path.name,
+        })
+    return rows, payloads
+
+
+def case_evidence(payload: dict[str, Any], case_id: str) -> dict[str, Any] | None:
+    return next((item for item in payload["results"] if item["id"] == case_id), None)
+
+
 st.set_page_config(page_title="G17 Research Agent", page_icon="🔎", layout="wide")
 st.title("🔎 G17 Research Agent")
 st.caption("Research có bằng chứng: response, tool trace, result/error và artifact version.")
@@ -65,6 +99,31 @@ st.sidebar.code(version_info["artifact_version"])
 st.sidebar.write(f"Model: `{selected_model}`")
 st.sidebar.write(f"Tools: **{len(openai_tools)}**")
 
+version_rows, version_payloads = load_version_evidence()
+with st.expander("📊 So sánh cùng scenario qua v0–v3", expanded=False):
+    st.dataframe(version_rows, use_container_width=True, hide_index=True)
+    available_cases = [
+        item["id"] for item in version_payloads.get("v3", {}).get("results", [])
+    ]
+    if available_cases:
+        default_case = available_cases.index("R10_missing_handle") if "R10_missing_handle" in available_cases else 0
+        selected_case = st.selectbox("Scenario", available_cases, index=default_case)
+        comparison: list[dict[str, Any]] = []
+        for version, payload in version_payloads.items():
+            item = case_evidence(payload, selected_case)
+            if not item:
+                continue
+            comparison.append({
+                "version": version,
+                "passed": item["result"]["passed"],
+                "status": "PASS" if item["result"]["passed"] else "FAIL",
+                "tool_calls": item["result"].get("actual_tool_calls", []),
+                "mismatch": item["result"].get("observed_mismatch"),
+                "artifact_version": payload["artifact_version"],
+                "run": payload["run_id"] + ".json",
+            })
+        st.json(comparison)
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
     st.session_state.history = []
@@ -80,6 +139,7 @@ for message in st.session_state.messages:
                 for round_record in message["trace"]:
                     st.markdown(f"**Round {round_record['round']}**")
                     st.json({
+                        "status": "tool_completed" if round_record.get("tool_calls") else "final_answer",
                         "tool_calls": round_record.get("tool_calls", []),
                         "tool_results": round_record.get("tool_results", []),
                     })
@@ -119,6 +179,12 @@ if prompt := st.chat_input("Nhập yêu cầu research…"):
                 for round_record in result["rounds"]:
                     st.markdown(f"**Round {round_record['round']}**")
                     st.json({
+                        "status": (
+                            result["status"]
+                            if not round_record.get("tool_calls")
+                            or round_record["round"] == result["rounds"][-1]["round"]
+                            else "tool_completed"
+                        ),
                         "tool_calls": round_record.get("tool_calls", []),
                         "tool_results": round_record.get("tool_results", []),
                     })
@@ -142,4 +208,7 @@ if prompt := st.chat_input("Nhập yêu cầu research…"):
     write_transcript(st.session_state.transcript_path, st.session_state.transcript)
 
 st.divider()
-st.caption(f"Transcript: {st.session_state.transcript_path} · Status được lưu sau mỗi turn.")
+st.caption(
+    f"Transcript: {st.session_state.transcript_path} · "
+    f"Artifact: {version_info['artifact_version']} · Status được lưu sau mỗi turn."
+)
