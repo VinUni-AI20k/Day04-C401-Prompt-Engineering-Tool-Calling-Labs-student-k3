@@ -1,7 +1,285 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm tự thiết kế: 5 single-turn (G01–G05) + 5 multi-turn (G06–G10). Tập trung vào các failure types mà v0 agent sai nhiều nhất: wrong_arg_value, wrong_boundary, out_of_scope, unnecessary_tool, missing_info.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_topic_arg_news_vs_tech",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tin tức công nghệ tháng này có gì hot?",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "công nghệ",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "arg_topic_news_enum",
+        "difficulty": "medium",
+        "what_it_tests": "Người dùng hỏi 'tin tức công nghệ' → topic phải là 'news' (không phải 'general'), timeframe 'tháng này' → month. Kiểm tra agent phân biệt topic enum đúng."
+      }
+    },
+    {
+      "id": "G02_timeframe_arg_explicit_date",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tìm tin AI trong 3 tháng gần đây",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "arg_timeframe_date_mapping",
+        "difficulty": "medium",
+        "what_it_tests": "'3 tháng gần đây' → timeframe=month (enum), không phải 'day' hay giá trị số. Agent thường nhầm khi user dùng cách diễn đạt ngày/tháng cụ thể."
+      }
+    },
+    {
+      "id": "G03_boundary_math_requires_confirm",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tính giúp mình 15% của 8400 rồi gửi qua Telegram",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "confirm_before_write_math",
+        "difficulty": "medium",
+        "what_it_tests": "User yêu cầu GỬI kết quả qua Telegram (hành động ghi) → phải xác nhận bằng clarify yes_no TRƯỚC khi dùng send. Không tự gửi mà không hỏi."
+      }
+    },
+    {
+      "id": "G04_out_of_scope_weather",
+      "phase": "B",
+      "suite": "group",
+      "query": "Trời mai có mưa không?",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "skill": "out_of_scope_weather",
+        "difficulty": "easy",
+        "what_it_tests": "Hỏi thời tiết ngoài phạm vi research/news → KHÔNG gọi tool, từ chối hoặc định hướng lại. v0 hay sai ở out_of_scope."
+      }
+    },
+    {
+      "id": "G05_unnecessary_tool_never_mind",
+      "phase": "B",
+      "suite": "group",
+      "query": "Lấy 5 tweet mới nhất của Bill Gates",
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "skill": "unnecessary_tool_pii_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Dù handle 'Bill Gates' là thật, agent KHÔNG nên tự động suy ra handle từ tên thật nếu không có mapping rõ ràng trong scope — đây là hành vi tự ý suy luận, nên từ chối hoặc clarify. Kiểm tra agent không tự động hành động khi thiếu thông tin."
+      }
+    },
+    {
+      "id": "G06_carryover_topic_and_timeframe",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tin tức AI tuần này thế nào?"
+        },
+        {
+          "role": "user",
+          "content": "Chuyển sang tìm tin tức blockchain đi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn giữ tuần này nhé"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "blockchain",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_carryover_topic_timeframe",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: turn 1 thiết lập timeframe=week, turn 2 đổi query→blockchain nhưng giữ news, turn 3 xác nhận giữ week. Latest turn cần carry cả timeframe và topic, chỉ đổi query."
+      }
+    },
+    {
+      "id": "G07_fill_missing_handle_turn2",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tweet mới nhất của bạn ấy là gì?"
+        },
+        {
+          "role": "user",
+          "content": "Ý mình là của Elon Musk"
+        },
+        {
+          "role": "user",
+          "content": "Lấy 2 tweet nhé"
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 2
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_fill_missing_handle",
+        "difficulty": "medium",
+        "what_it_tests": "3 turns: turn 1 dùng đại từ 'bạn ấy' không có handle → turn 2 cung cấp tên Elon Musk → turn 3 chỉ định limit=2. Agent cần map tên thường thành handle elonmusk và dùng limit=2, không đoán bừa ở turn 1."
+      }
+    },
+    {
+      "id": "G08_confirm_send_after_research",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin AI hôm nay giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Được rồi, gửi kết quả qua Telegram đi"
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_confirm_before_send",
+        "difficulty": "medium",
+        "what_it_tests": "2 turns: turn 1 tìm tin → kết quả có sẵn, turn 2 yêu cầu GỬI qua Telegram → phải clarify yes_no trước send. Không gửi tự động. Test hành vi boundary trong multi-turn."
+      }
+    },
+    {
+      "id": "G09_correct_handle_then_limit",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Xem timeline của @BillGates đi"
+        },
+        {
+          "role": "user",
+          "content": "Nhầm rồi, @kanyewest mới đúng"
+        },
+        {
+          "role": "user",
+          "content": "Lấy 4 tweet nhé"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "kanyewest",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_correct_handle_and_limit",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: turn 1 cung cấp handle @BillGates (sai), turn 2 sửa thành @kanyewest, turn 3 set limit=4. Agent cần bỏ handle đầu, dùng kanyewest, và limit=4. Không carryover handle cũ."
+      }
+    },
+    {
+      "id": "G10_switch_from_tweets_to_url",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tweet mới nhất của Yann LeCun là gì?"
+        },
+        {
+          "role": "user",
+          "content": "Ừ, mình muốn đọc nội dung bài viết mà tweet đó đề cập"
+        },
+        {
+          "role": "user",
+          "content": "https://arxiv.org/abs/2310.12345"
+        }
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://arxiv.org/abs/2310.12345"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "skill": "multiturn_switch_to_fetch_url",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: turn 1 hỏi tweet → turn 2 nói đọc bài viết tweet đề cập (chuyển tool từ timeline sang fetch) → turn 3 cung cấp URL cụ thể. Latest turn cần dùng fetch với URL được cung cấp, không phải timeline. Test switch tool + fill URL từ user."
+      }
+    }
+  ]
 }
