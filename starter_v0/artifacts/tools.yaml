@@ -1,4 +1,3 @@
-# v3 — final G11 declarations. Core routing is isolated; source_audit is coordinated with Member 3.
 tools:
   - name: clarify
     description: >-
