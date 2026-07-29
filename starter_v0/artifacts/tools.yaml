@@ -109,11 +109,11 @@ tools:
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Tìm bài báo khoa học trên arXiv theo chủ đề/từ khóa cụ thể. Nếu user không nêu chủ đề (chỉ nói \"mới nhất\", \"gần đây\"), không tự đoán query rỗng — dùng clarify hỏi lại chủ đề trước."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
+        query: {type: string, description: "Từ khóa/chủ đề, BẮT BUỘC có nội dung — không được là chuỗi rỗng"}
         max_results: {type: integer, default: 5, description: "Số lượng"}
         sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
       required: [query]

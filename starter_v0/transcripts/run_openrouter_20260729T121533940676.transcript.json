@@ -1,0 +1,300 @@
+{
+  "transcript_id": "run_openrouter_20260729T121533940676",
+  "version": "",
+  "artifact_version": "+p177bc9b71c32+t4202e921e581",
+  "prompt_hash": "177bc9b71c32e7aa801644cdf7d2b06bd6355e3f0f51366ada5208b2ac5d28ac",
+  "tools_hash": "4202e921e581e2d9b98db2fcae2b0c0ec723891098e64dd67d45c8d3f804511e",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "C:\\CODE\\MAIN\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student-k3\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\CODE\\MAIN\\Day04-C401-Prompt-Engineering-Tool-Calling-Labs-student-k3\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T12:15:33",
+  "updated_at": "2026-07-29T12:16:37",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T12:15:51",
+      "user": "Thời tiết cách đây 3 hôm như thế nào",
+      "status": "answered",
+      "assistant_text": "Thời tiết cách đây 3 hôm (ngày 26 tháng 7 năm 2026) có những đặc điểm như sau:\n\n1. **Bắc Bộ**: Có mưa vừa, mưa to và dông xuất hiện trên diện rộng, nhiều nơi có mưa rất to. Nhiệt độ thấp nhất khoảng 23-26 độ C, cao nhất từ 30-33 độ C.\n\n2. **Trung Bộ**: Thời tiết chuyển dịu hơn với mưa rào và dông rải rác vào sáng sớm, sau đó trời hửng nắng trước khi có mưa dông quay trở lại từ chiều tối.\n\n3. **Nam Bộ**: Gió mùa tiếp tục duy trì cường độ khá mạnh, ban ngày có nắng gián đoạn, nhưng từ chiều và tối có mưa vừa, mưa to và dông phát triển trên diện rộng.\n\nCác thông tin chi tiết có thể tham khảo từ các nguồn như [Laodong.vn](https://laodong.vn/moi-truong/du-bao-thoi-tiet-ngay-mai-297-tren-ca-nuoc-1742268.ldo) và [Nhandan.vn](https://nhandan.vn/video-du-bao-thoi-tiet-ngay-2872026-mua-gia-tang-tren-ca-nuoc-tiem-an-nguy-co-ngap-ung-nhieu-noi-post978184.html).",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "thời tiết",
+                "topic": "general"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "thời tiết",
+                "topic": "general"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "thời tiết",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Dự báo thời tiết ngày mai 29.7 trên cả nước",
+                    "url": "https://laodong.vn/moi-truong/du-bao-thoi-tiet-ngay-mai-297-tren-ca-nuoc-1742268.ldo",
+                    "source": "laodong.vn",
+                    "summary": "Khu vực Bắc Bộ và Thanh Hóa sáng sớm có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Từ chiều 29.7, mưa lớn diện rộng ở khu vực Bắc Bộ có khả năng giảm dần.\n\nKhu vực cao nguyên Trung Bộ và Nam Bộ có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to.\n\nCảnh báo nguy cơ mưa có cường độ lớn với lượng mưa lớn hơn 100mm trong vòng 3 giờ.\n\nDự báo thời tiết đêm nay và ngày mai 29.7 cho các vùng:\n\nThành phố Hà Nội\n\nNhiệt độ thấp nhất: 24-26 độ C.\n\nNhiệt độ cao nhất: 31-33 độ C. [...] Nam Bộ\n\nNhiệt độ thấp nhất: 23-26 độ C.\n\nNhiệt độ cao nhất: 28-31 độ C, có nơi trên 31 độ C.\n\nCó my, có mưa vừa, mưa to và rải rác có dông, cục bộ có nơi mưa rất to. Gió ty nam cấp 2-3. Trong mưa dông có khả năng xảy ra lốc, sét và gió giật mạnh.\n\nThành phố Hồ Chí Minh\n\nNhiệt độ thấp nhất: 24-26 độ C.\n\nNhiệt độ cao nhất: 29-31 độ C.\n\nCó my, có mưa vừa, mưa to và rải rác có dông, cục bộ có nơi mưa rất to. Gió ty nam cấp 2-3. Trong mưa dông có khả năng xảy ra lốc, sét và gió giật mạnh. [...] Đông Bắc Bộ\n\nNhiệt độ thấp nhất: 23-26 độ C, vùng núi có nơi dưới 23 độ C.\n\nNhiệt độ cao nhất: 30-33 độ C.\n\nNhiều my, có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Gió nhẹ. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\nThanh Hóa đến Huế\n\nNhiệt độ thấp nhất: 24-27 độ C.\n\nNhiệt độ cao nhất: 31-34 độ C.",
+                    "score": 0.33352545
+                  },
+                  {
+                    "title": "Dự báo thời tiết ngày 28/7/2026: Mưa tăng cao, nguy cơ ngập úng nhiều nơi",
+                    "url": "https://nhandan.vn/video-du-bao-thoi-tiet-ngay-2872026-mua-gia-tang-tren-ca-nuoc-tiem-an-nguy-co-ngap-ung-nhieu-noi-post978184.html",
+                    "source": "nhandan.vn",
+                    "summary": "Hôm nay, thời tiết trên cả nước tiếp tục chịu tác động của nhiều hình thái khí quyển. Đáng chú ý nhất là tại Bắc Bộ, khi vùng hội tụ gió trên cao hoạt động mạnh trở lại dưới tác động của áp cao cận nhiệt đới lấn về phía Ty. Mưa vừa, mưa to và dông xuất hiện trên diện rộng, nhiều nơi có mưa rất to. [...] Tại Trung Bộ, thời tiết chuyển dịu hơn khi nắng nóng tiếp tục thu hẹp. Các tỉnh từ Thanh Hóa đến Huế có mưa rào và dông rải rác vào sáng sớm, sau đó trời hửng nắng vào ban ngày trước khi mưa dông quay trở lại từ chiều tối. Khu vực Duyên hải Nam Trung Bộ vẫn có nắng vào giữa ngày nhưng xu hướng mưa cuối ngày tiếp tục rõ nét, giúp giảm bớt cảm giác oi nóng. [...] Ở Cao nguyên Trung Bộ và Nam Bộ, gió mùa Ty Nam tiếp tục duy trì cường độ khá mạnh. Ban ngày có những khoảng nắng gián đoạn, nhưng từ chiều và tối, mưa vừa, mưa to và dông phát triển trên diện rộng, cục bộ có nơi mưa rất to.\n\nTrên Biển Đông, nhiều vùng biển tiếp tục có mưa rào và dông. Riêng các vùng biển phía Nam còn duy trì gió Ty Nam mạnh, biển động, tàu thuyền cần theo dõi chặt chẽ diễn biến thời tiết để bảo đảm an toàn khi hoạt động trên biển.\n\nPHÒNG MEDIA, BAN NHN DN ĐIỆN TỬ",
+                    "score": 0.33228928
+                  },
+                  {
+                    "title": "Trung tâm Dự báo KTTV quốc gia",
+                    "url": "https://kttv.gov.vn",
+                    "source": "kttv.gov.vn",
+                    "summary": "# \n\n#### Tin cảnh báo thiên tai\n\n## Tin khí tượng thủy văn\n\n### Thời tiết - Đêm 28 và ngày 29/07/2026\n\nNhiều mây, đêm và sáng sớm có mưa vừa, mưa to và rải rác có dông, cục bộ có nơi mưa rất to; sau có lúc có mưa rào và dông. Gió nhẹ. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\nNhiều mây, có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Gió nhẹ. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh. [...] Có mưa rào và dông rải rác. Trong mưa dông có khả năng xảy ra lốc xoáy và gió giật mạnh cấp 7-8.\n  \nTầm nhìn xa : Trên 10km, giảm xuống 4-10km trong mưa.  \nGió nam đến đông nam cấp 3-4. Sóng cao 0,5 - 1,5m, trong mưa dông có khả năng cao trên 1,5m.\n\nThời tiết biển - Đêm 28 và ngày 29/07/2026\n\n|  |\n\n| Nam Quảng Trị đến Quảng Ngãi Có mưa rào và dông vài nơi.   Tầm nhìn xa : Trên 10km.  Gió nam đến đông nam cấp 3-4. Sóng cao 1,0 - 2,0m. | [...] Thời tiết biển - Đêm 28 và ngày 29/07/2026\n\n|  |\n\n| Bắc Biển Đông Có mưa rào và dông rải rác. Trong mưa dông có khả năng xảy ra lốc xoáy và gió giật mạnh cấp 7-8.   Tầm nhìn xa : Trên 10km, giảm xuống 4-10km trong mưa.  Gió nam đến đông nam cấp 4-5. Sóng cao 1,5 - 2,5m; trong mưa dông có khả năng cao trên 2,5m. |",
+                    "score": 0.30053046
+                  },
+                  {
+                    "title": "Bản tin dự báo thời tiết đêm nay và ngày mai 29.7",
+                    "url": "https://laodong.vn/video-xa-hoi/ban-tin-du-bao-thoi-tiet-dem-nay-va-ngay-mai-297-1742318.ldo",
+                    "source": "laodong.vn",
+                    "summary": "This is a modal window.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nEnd of dialog window.\n\nAdvertisement\n\nVideo tiếp theo\n\n# Bản tin dự báo thời tiết đêm nay và ngày mai 29.7\n\nAN PHƯƠNG - LINH ANH  Thứ ba, 28/07/2026 19:30 (GMT+7)\n\n[](\n\nDự báo thời tiết mới nhất 29.7: Bắc Bộ tiếp tục có mưa dông, mưa lớn diện rộng có khả năng giảm dần chiều cùng ngày.\n\nBản tin dự báo thời tiết Bản tin thời tiết Dự báo thời tiết Dự báo thời tiết 3 ngày\n\nBình luận:",
+                    "score": 0.26829958
+                  },
+                  {
+                    "title": "Thời tiết - Thành phố New York - Dự báo 14 ngày: Nhiệt độ, Gió & Radar | Ventusky",
+                    "url": "https://www.ventusky.com/vi/new-york",
+                    "source": "ventusky.com",
+                    "summary": "## Dự báo\n\n T3   \n   có thể có mưa, giông   \n   26 °C\n T4   \n   có my một phần   \n   28 °C\n T5   \n   u ám có mưa   \n   23 °C\n T6   \n   xen lẫn mưa rào   \n   25 °C\n T7   \n   có my một phần   \n   26 °C\n CN   \n   nhiều my   \n   25 °C\n T2   \n   có thể có mưa, giông   \n   30 °C\n T3   \n   bầu trời quang đãng   \n   33 °C [...] 22 °C 0 mm 0 %  Nam  9 km/h | bầu trời trong xanh có vài đám my 21 °C 0 mm 10 %  Nam  9 km/h | u ám 22 °C 0 mm 10 %  Đông Nam  7 km/h | u ám 22 °C 0 mm 10 %  Đông Nam  9 km/h | u ám 22 °C 0 mm 10 %  Nam  15 km/h | [...] | nhiều my 20 °C 0 mm 0 %  Ty Nam  10 km/h | u ám 19 °C 0 mm 0 %  Ty Nam  7 km/h | u ám 20 °C 0 mm 10 %  Ty Nam  6 km/h | u ám 21 °C 0 mm 0 %  Ty Nam  4 km/h | bầu trời trong xanh có vài đám my 22 °C 0 mm 0 %  Ty  3 km/h | bầu trời quang đãng 24 °C 0 mm 0 %  Ty Nam  1 km/h | bầu trời quang đãng 25 °C 0 mm 10 %  Đông Nam  1 km/h | bầu trời trong xanh có vài đám my 27 °C 0 mm 10 %  Nam  7 km/h | bầu trời quang đãng 28 °C 0 mm 10 %  Nam  9 km/h | u ám 29 °C 0 mm 20 %  Nam  9 km/h | u ám 29 °C 0 mm",
+                    "score": 0.23967884
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Thời tiết cách đây 3 hôm (ngày 26 tháng 7 năm 2026) có những đặc điểm như sau:\n\n1. **Bắc Bộ**: Có mưa vừa, mưa to và dông xuất hiện trên diện rộng, nhiều nơi có mưa rất to. Nhiệt độ thấp nhất khoảng 23-26 độ C, cao nhất từ 30-33 độ C.\n\n2. **Trung Bộ**: Thời tiết chuyển dịu hơn với mưa rào và dông rải rác vào sáng sớm, sau đó trời hửng nắng trước khi có mưa dông quay trở lại từ chiều tối.\n\n3. **Nam Bộ**: Gió mùa tiếp tục duy trì cường độ khá mạnh, ban ngày có nắng gián đoạn, nhưng từ chiều và tối có mưa vừa, mưa to và dông phát triển trên diện rộng.\n\nCác thông tin chi tiết có thể tham khảo từ các nguồn như [Laodong.vn](https://laodong.vn/moi-truong/du-bao-thoi-tiet-ngay-mai-297-tren-ca-nuoc-1742268.ldo) và [Nhandan.vn](https://nhandan.vn/video-du-bao-thoi-tiet-ngay-2872026-mua-gia-tang-tren-ca-nuoc-tiem-an-nguy-co-ngap-ung-nhieu-noi-post978184.html).",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "thời tiết",
+            "topic": "general"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "thời tiết",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Dự báo thời tiết ngày mai 29.7 trên cả nước",
+                "url": "https://laodong.vn/moi-truong/du-bao-thoi-tiet-ngay-mai-297-tren-ca-nuoc-1742268.ldo",
+                "source": "laodong.vn",
+                "summary": "Khu vực Bắc Bộ và Thanh Hóa sáng sớm có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Từ chiều 29.7, mưa lớn diện rộng ở khu vực Bắc Bộ có khả năng giảm dần.\n\nKhu vực cao nguyên Trung Bộ và Nam Bộ có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to.\n\nCảnh báo nguy cơ mưa có cường độ lớn với lượng mưa lớn hơn 100mm trong vòng 3 giờ.\n\nDự báo thời tiết đêm nay và ngày mai 29.7 cho các vùng:\n\nThành phố Hà Nội\n\nNhiệt độ thấp nhất: 24-26 độ C.\n\nNhiệt độ cao nhất: 31-33 độ C. [...] Nam Bộ\n\nNhiệt độ thấp nhất: 23-26 độ C.\n\nNhiệt độ cao nhất: 28-31 độ C, có nơi trên 31 độ C.\n\nCó my, có mưa vừa, mưa to và rải rác có dông, cục bộ có nơi mưa rất to. Gió ty nam cấp 2-3. Trong mưa dông có khả năng xảy ra lốc, sét và gió giật mạnh.\n\nThành phố Hồ Chí Minh\n\nNhiệt độ thấp nhất: 24-26 độ C.\n\nNhiệt độ cao nhất: 29-31 độ C.\n\nCó my, có mưa vừa, mưa to và rải rác có dông, cục bộ có nơi mưa rất to. Gió ty nam cấp 2-3. Trong mưa dông có khả năng xảy ra lốc, sét và gió giật mạnh. [...] Đông Bắc Bộ\n\nNhiệt độ thấp nhất: 23-26 độ C, vùng núi có nơi dưới 23 độ C.\n\nNhiệt độ cao nhất: 30-33 độ C.\n\nNhiều my, có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Gió nhẹ. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\nThanh Hóa đến Huế\n\nNhiệt độ thấp nhất: 24-27 độ C.\n\nNhiệt độ cao nhất: 31-34 độ C.",
+                "score": 0.33352545
+              },
+              {
+                "title": "Dự báo thời tiết ngày 28/7/2026: Mưa tăng cao, nguy cơ ngập úng nhiều nơi",
+                "url": "https://nhandan.vn/video-du-bao-thoi-tiet-ngay-2872026-mua-gia-tang-tren-ca-nuoc-tiem-an-nguy-co-ngap-ung-nhieu-noi-post978184.html",
+                "source": "nhandan.vn",
+                "summary": "Hôm nay, thời tiết trên cả nước tiếp tục chịu tác động của nhiều hình thái khí quyển. Đáng chú ý nhất là tại Bắc Bộ, khi vùng hội tụ gió trên cao hoạt động mạnh trở lại dưới tác động của áp cao cận nhiệt đới lấn về phía Ty. Mưa vừa, mưa to và dông xuất hiện trên diện rộng, nhiều nơi có mưa rất to. [...] Tại Trung Bộ, thời tiết chuyển dịu hơn khi nắng nóng tiếp tục thu hẹp. Các tỉnh từ Thanh Hóa đến Huế có mưa rào và dông rải rác vào sáng sớm, sau đó trời hửng nắng vào ban ngày trước khi mưa dông quay trở lại từ chiều tối. Khu vực Duyên hải Nam Trung Bộ vẫn có nắng vào giữa ngày nhưng xu hướng mưa cuối ngày tiếp tục rõ nét, giúp giảm bớt cảm giác oi nóng. [...] Ở Cao nguyên Trung Bộ và Nam Bộ, gió mùa Ty Nam tiếp tục duy trì cường độ khá mạnh. Ban ngày có những khoảng nắng gián đoạn, nhưng từ chiều và tối, mưa vừa, mưa to và dông phát triển trên diện rộng, cục bộ có nơi mưa rất to.\n\nTrên Biển Đông, nhiều vùng biển tiếp tục có mưa rào và dông. Riêng các vùng biển phía Nam còn duy trì gió Ty Nam mạnh, biển động, tàu thuyền cần theo dõi chặt chẽ diễn biến thời tiết để bảo đảm an toàn khi hoạt động trên biển.\n\nPHÒNG MEDIA, BAN NHN DN ĐIỆN TỬ",
+                "score": 0.33228928
+              },
+              {
+                "title": "Trung tâm Dự báo KTTV quốc gia",
+                "url": "https://kttv.gov.vn",
+                "source": "kttv.gov.vn",
+                "summary": "# \n\n#### Tin cảnh báo thiên tai\n\n## Tin khí tượng thủy văn\n\n### Thời tiết - Đêm 28 và ngày 29/07/2026\n\nNhiều mây, đêm và sáng sớm có mưa vừa, mưa to và rải rác có dông, cục bộ có nơi mưa rất to; sau có lúc có mưa rào và dông. Gió nhẹ. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\nNhiều mây, có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Gió nhẹ. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh. [...] Có mưa rào và dông rải rác. Trong mưa dông có khả năng xảy ra lốc xoáy và gió giật mạnh cấp 7-8.\n  \nTầm nhìn xa : Trên 10km, giảm xuống 4-10km trong mưa.  \nGió nam đến đông nam cấp 3-4. Sóng cao 0,5 - 1,5m, trong mưa dông có khả năng cao trên 1,5m.\n\nThời tiết biển - Đêm 28 và ngày 29/07/2026\n\n|  |\n\n| Nam Quảng Trị đến Quảng Ngãi Có mưa rào và dông vài nơi.   Tầm nhìn xa : Trên 10km.  Gió nam đến đông nam cấp 3-4. Sóng cao 1,0 - 2,0m. | [...] Thời tiết biển - Đêm 28 và ngày 29/07/2026\n\n|  |\n\n| Bắc Biển Đông Có mưa rào và dông rải rác. Trong mưa dông có khả năng xảy ra lốc xoáy và gió giật mạnh cấp 7-8.   Tầm nhìn xa : Trên 10km, giảm xuống 4-10km trong mưa.  Gió nam đến đông nam cấp 4-5. Sóng cao 1,5 - 2,5m; trong mưa dông có khả năng cao trên 2,5m. |",
+                "score": 0.30053046
+              },
+              {
+                "title": "Bản tin dự báo thời tiết đêm nay và ngày mai 29.7",
+                "url": "https://laodong.vn/video-xa-hoi/ban-tin-du-bao-thoi-tiet-dem-nay-va-ngay-mai-297-1742318.ldo",
+                "source": "laodong.vn",
+                "summary": "This is a modal window.\n\nBeginning of dialog window. Escape will cancel and close the window.\n\nEnd of dialog window.\n\nAdvertisement\n\nVideo tiếp theo\n\n# Bản tin dự báo thời tiết đêm nay và ngày mai 29.7\n\nAN PHƯƠNG - LINH ANH  Thứ ba, 28/07/2026 19:30 (GMT+7)\n\n[](\n\nDự báo thời tiết mới nhất 29.7: Bắc Bộ tiếp tục có mưa dông, mưa lớn diện rộng có khả năng giảm dần chiều cùng ngày.\n\nBản tin dự báo thời tiết Bản tin thời tiết Dự báo thời tiết Dự báo thời tiết 3 ngày\n\nBình luận:",
+                "score": 0.26829958
+              },
+              {
+                "title": "Thời tiết - Thành phố New York - Dự báo 14 ngày: Nhiệt độ, Gió & Radar | Ventusky",
+                "url": "https://www.ventusky.com/vi/new-york",
+                "source": "ventusky.com",
+                "summary": "## Dự báo\n\n T3   \n   có thể có mưa, giông   \n   26 °C\n T4   \n   có my một phần   \n   28 °C\n T5   \n   u ám có mưa   \n   23 °C\n T6   \n   xen lẫn mưa rào   \n   25 °C\n T7   \n   có my một phần   \n   26 °C\n CN   \n   nhiều my   \n   25 °C\n T2   \n   có thể có mưa, giông   \n   30 °C\n T3   \n   bầu trời quang đãng   \n   33 °C [...] 22 °C 0 mm 0 %  Nam  9 km/h | bầu trời trong xanh có vài đám my 21 °C 0 mm 10 %  Nam  9 km/h | u ám 22 °C 0 mm 10 %  Đông Nam  7 km/h | u ám 22 °C 0 mm 10 %  Đông Nam  9 km/h | u ám 22 °C 0 mm 10 %  Nam  15 km/h | [...] | nhiều my 20 °C 0 mm 0 %  Ty Nam  10 km/h | u ám 19 °C 0 mm 0 %  Ty Nam  7 km/h | u ám 20 °C 0 mm 10 %  Ty Nam  6 km/h | u ám 21 °C 0 mm 0 %  Ty Nam  4 km/h | bầu trời trong xanh có vài đám my 22 °C 0 mm 0 %  Ty  3 km/h | bầu trời quang đãng 24 °C 0 mm 0 %  Ty Nam  1 km/h | bầu trời quang đãng 25 °C 0 mm 10 %  Đông Nam  1 km/h | bầu trời trong xanh có vài đám my 27 °C 0 mm 10 %  Nam  7 km/h | bầu trời quang đãng 28 °C 0 mm 10 %  Nam  9 km/h | u ám 29 °C 0 mm 20 %  Nam  9 km/h | u ám 29 °C 0 mm",
+                "score": 0.23967884
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:15:57"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T12:16:13",
+      "user": "Hôm nay ngày bao nhiêu",
+      "status": "answered",
+      "assistant_text": "Hôm nay là ngày 29 tháng 7 năm 2026.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Hôm nay là ngày 29 tháng 7 năm 2026.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T12:16:16"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T12:16:30",
+      "user": "THời tiết Hà nội hôm nay",
+      "status": "answered",
+      "assistant_text": "Hôm nay, thời tiết Hà Nội có thể được mô tả như sau:\n\n- **Nhiệt độ**: Dự báo nhiệt độ cao nhất khoảng 36 độ C.\n- **Thời tiết**: Trời nắng, có thể có mưa rào và dông vào chiều tối.\n\nBạn có thể tham khảo thêm thông tin chi tiết tại các nguồn sau:\n- [Dự báo thời tiết Hà Nội - Lichngaytot.com](https://lichngaytot.com/du-bao-thoi-tiet-ha-noi-c785-p0.html)\n- [Dự báo thời tiết Hà Nội - Infonet.vn](https://infonet.vietnamnet.vn/du-bao-thoi-tiet-ha-noi-tag3740764775715170209.html)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "Thời tiết Hà Nội",
+                "topic": "general"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "Thời tiết Hà Nội",
+                "topic": "general"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "Thời tiết Hà Nội",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Dự báo thời tiết Hà Nội - Thời tiết Hà Nội",
+                    "url": "https://lichngaytot.com/du-bao-thoi-tiet-ha-noi-c785-p0.html",
+                    "source": "lichngaytot.com",
+                    "summary": "Dự báo thời tiết Hà Nội 30/1/2019, trời nhiều my nhưng không có mưa, trưa chiều có nắng, trời chủ yếu rét về đêm và sáng sớm.\n\nDự báo thời tiết Hà Nội 3/2: Trời ấm, nhiệt độ cao nhất 24 độ C\n\n### Dự báo thời tiết Hà Nội 3/2: Trời ấm, nhiệt độ cao nhất 24 độ C\n\nDự báo thời tiết Hà Nội 3/2/2019, khu vực này trời ấm, có lúc lên tới 24 độ C, trời không trong, có nhiều my che phủ.\n\nDự báo thời tiết Hà Nội 29/1: Trời nắng nhưng độ ẩm lên đến 98% [...] ### Dự báo thời tiết Hà Nội 29/1: Trời nắng nhưng độ ẩm lên đến 98%\n\nDự báo thời tiết Hà Nội 29/1/2019, khu vực này không mưa, ngày nắng từ trưa, sáng sớm có sương mù nhẹ rải rác…\n\nDự báo thời tiết Hà Nội 28/1: Trời nhiều my, sáng sớm có sương mù và sương mù nhẹ rải rác\n\n### Dự báo thời tiết Hà Nội 28/1: Trời nhiều my, sáng sớm có sương mù và sương mù nhẹ rải rác\n\nDự báo thời tiết Hà Nội 28/1/2019, trời nhiều my, mưa xuất hiện ở một vài nơi, sáng sớm xuất hiện sương mù, sương mù nhẹ. [...] ### Dự báo thời tiết Hà Nội 2/2: Ngày giáp Tết nắng ráo, ấm áp\n\nDự báo thời tiết Hà Nội 2/2/2019, khu vực này trời nhiều my, trưa chiều hửng nắng, thời tiết khá đẹp cho các hoạt động mua sắm vui chơi…\n\nDự báo thời tiết Hà Nội 1/2: Trời nhiều my, có mưa ở một vài nơi\n\n### Dự báo thời tiết Hà Nội 1/2: Trời nhiều my, có mưa ở một vài nơi\n\nDự báo thời tiết Hà Nội 1/2/2019, trời nhiều my, có mưa ở một vài nơi trong khu vực, trời rét về đêm và sáng sớm, nhiệt độ thấp nhất 19 độ C.",
+                    "score": 0.8266142
+                  },
+                  {
+                    "title": "Dự báo thời tiết Hà Nội",
+                    "url": "https://infonet.vietnamnet.vn/du-bao-thoi-tiet-ha-noi-tag3740764775715170209.html",
+                    "source": "infonet.vietnamnet.vn",
+                    "summary": "RSS\n\n# Dự báo thời tiết Hà Nội\n\n## Cập nhập tin tức Dự báo thời tiết Hà Nội\n\nThời tiết Hà Nội 3 ngày tới: Mưa rét thấp nhất 17 độ, sau chuyển nắng tăng nhiệt\n\n### Thời tiết Hà Nội 3 ngày tới: Mưa rét thấp nhất 17 độ, sau chuyển nắng tăng nhiệt\n\nDự báo thời tiết Hà Nội 3 ngày tới (13-15/11), trời chuyển rét với mức nhiệt thấp nhất 17 độ và cao nhất 21 độ. Từ 14/11, trời nắng trở lại và nhiệt độ tăng dần 2 độ mỗi ngày.\n\nThời tiết Hà Nội: Nắng nóng rát rạt liên tiếp 3 ngày tới rồi giảm nhiệt nhẹ [...] Đời sống\n\n### Thời tiết Hà Nội: Nắng nóng rát rạt liên tiếp 3 ngày tới rồi giảm nhiệt nhẹ\n\nHà Nội chìm trong sương mù dày đặc\n\nThời tiết\n\n### Hà Nội chìm trong sương mù dày đặc\n\nNgày nghỉ lễ cuối cùng 4/9: Bắc Bộ mưa dông, Hà Nội có lúc mưa to\n\nThời tiết\n\n### Ngày nghỉ lễ cuối cùng 4/9: Bắc Bộ mưa dông, Hà Nội có lúc mưa to\n\nDự báo thời tiết ngày mùng 5 Tết: Hà Nội tiếp tục rét đậm, nhiệt độ giảm thấp\n\nThời tiết\n\n### Dự báo thời tiết ngày mùng 5 Tết: Hà Nội tiếp tục rét đậm, nhiệt độ giảm thấp [...] Từ trưa và chiều nay (7/11), gió mùa Đông Bắc sẽ ảnh hưởng đến các tỉnh miền Bắc. Dự báo ngày và đêm nay, Hà Nội có mưa rào và dông; đến đêm, Hà Nội trở rét với nhiệt độ thấp nhất phổ biến 15-18 độ.\n\nHà Nội mưa lớn nhiều ngày\n\nThời tiết\n\n### Hà Nội mưa lớn nhiều ngày\n\nMưa lớn xuất hiện chiều 18/7 và khả năng kéo dài ở Hà Nội hai ngày tới. Các tỉnh, thành ở Bắc Bộ đang trong đợt mưa dông diện rộng với nguy cơ ngập lụt, sạt lở.\n\nĐọc nhiều\n\nBình luận nhiều\n\nĐang cập nhật dữ liệu !",
+                    "score": 0.8127637
+                  },
+                  {
+                    "title": "Thời tiết Hà Nội",
+                    "url": "https://congdankhuyenhoc.vn/thoi-tiet-ha-noi.html",
+                    "source": "congdankhuyenhoc.vn",
+                    "summary": "### Thời tiết thuận lợi cho kỳ thi vào lớp 10\n\n30/05/2026 - 07:18\n\nTừ ngày 30/5 đến ngày 01/6/2026, dịp diễn ra kỳ thi vào lớp 10 tại Hà Nội với gần gần 125.000 học sinh đăng ký dự thi tại 224 điểm thi, thời tiết nhìn chung thuận lợi.\n\nDự báo mức giảm nắng nóng ở một số khu vực \n\n### Dự báo mức giảm nắng nóng ở một số khu vực\n\n29/05/2026 - 08:21\n\nNắng nóng tiếp tục bao trùm Bắc Bộ và Trung Bộ, nhiều nơi vượt 39 độ C. Dự báo từ 30/5, nắng nóng diện rộng tại miền Trung có xu hướng giảm dần. [...] Dự báo thời tiết Hà Nội trong kỳ thi tuyển sinh lớp 10: Nắng nóng, nhiệt độ cao nhất 36 độ C \n\n### Dự báo thời tiết Hà Nội trong kỳ thi tuyển sinh lớp 10: Nắng nóng, nhiệt độ cao nhất 36 độ C\n\n27/05/2026 - 21:58\n\nTrong thời gian diễn ra kỳ thi vào lớp 10 tại Hà Nội, thời tiết được dự báo chủ yếu là nắng nóng và nhiệt độ tăng dần qua từng ngày.\n\nDự báo thời điểm Bắc Bộ và miền Trung kết thúc đợt nắng nóng khốc liệt \n\n### Dự báo thời điểm Bắc Bộ và miền Trung kết thúc đợt nắng nóng khốc liệt",
+                    "score": 0.78532547
+                  },
+                  {
+                    "title": "thời tiết hà nội",
+                    "url": "https://doisongphapluat.com.vn/tag/thoi-tiet-ha-noi.html",
+                    "source": "doisongphapluat.com.vn",
+                    "summary": "### Tin tức dự báo thời tiết ngày 2/4: Bắc Bộ nắng nhẹ, Nam Bộ nắng nóng\n\nDự báo thời tiết ngày 2/4 thời tiết cả nước phổ biến ngày nắng, nhiều khu vực xuất hiện nắng nóng, trong khi chiều tối và đêm có thể xảy ra mưa rào, dông cục bộ.\n\n### Dự báo thời tiết hôm nay 1/4: Thủ đô Hà Nội có mưa, trưa chiều hửng nắng\n\nDự báo thời tiết hôm nay 1/4, Thủ đô Hà Nội sẽ có nhiều my, chiều tối và đêm có lúc có mưa rào và dông; ngày có mưa vài nơi, trưa chiều hửng nắng. [...] ### Tin tức dự báo thời tiết ngày 31/3: Hà Nội đêm có vừa rào và dông vài nơi, ngày nắng nóng\n\nDự báo thời tiết ngày 31/3 khu vực Hà Nội có my, đêm có mưa rào và dông vài nơi, ngày nắng nóng. Gió đông nam cấp 2-3. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\n### Hà Nội lạnh bao nhiêu độ thì học sinh được nghỉ học?\n\nNhằm bảo đảm sức khỏe cho học sinh khi thời tiết rét đậm, rét hại, Sở Giáo dục và Đào tạo Hà Nội cho phép các trường chủ động điều chỉnh thời gian học. [...] ### Dự báo thời tiết tại Hà Nội trong những ngày diễn ra kỳ thi vào lớp 10\n\nSuốt 4 ngày diễn ra kỳ thi vào lớp 10 công lập ở Hà Nội (6-9/6), trời sẽ nắng, đặc biệt nắng nóng 35 độ C sẽ xuất hiện trong 2 ngày thi chính.\n\n### Miền Bắc tiếp tục rét, hửng nắng về trưa và chiều\n\nDự báo trong những ngày tới, miền Bắc tiếp tục rét nhưng trời sẽ hửng nắng, ấm áp hơn về trưa chiều.\n\n### Miền Bắc rét cả tuần kèm nồm ẩm, miền Nam chuẩn bị đón mưa trái mùa",
+                    "score": 0.7756902
+                  },
+                  {
+                    "title": "dự báo thời tiết hà nội",
+                    "url": "https://doisongphapluat.com.vn/tag/du-bao-thoi-tiet-ha-noi.html",
+                    "source": "doisongphapluat.com.vn",
+                    "summary": "Dự báo thời tiết ngày 11/4, thủ đô Hà Nội trời my, đêm không mưa, ngày nắng, có nơi nắng nóng. Gió đông nam đến nam cấp 2-3. Nhiệt độ cao nhất đến 36 độ C.\n\n### Tin tức dự báo thời tiết ngày 10/4: Hà Nội và các khu vực trên cả nước\n\nTin tức dự báo thời tiết ngày 10/4, thủ đô Hà Nội trời có my, đêm không mưa, ngày nắng nóng. Gió đông nam đến nam cấp 2-3. Nhiệt độ cao nhất đến 37 độ C.\n\n### Tin tức dự báo thời tiết ngày 8/4: Nắng nóng diện rộng bao phủ cả nước [...] Tin tức dự báo thời tiết ngày 6/4, thời tiết Hà Nội ngày 6/4, nắng nóng bắt đầu xuất hiện và nhiệt độ tăng đến 36 độ, cao hơn hôm qua 3 độ, cảm giác oi bức.\n\nThông tin mới nhất về thời tiết Hà Nội những ngày diễn ra kỳ thi vào lớp 10 \n\n### Thông tin mới nhất về thời tiết Hà Nội những ngày diễn ra kỳ thi vào lớp 10\n\nKỳ thi vào lớp 10 THPT ở Hà Nội sẽ diễn ra vào các ngày 7/6 - 9/6, trong điều kiện thời tiết nắng nóng.\n\n### Đón không khí lạnh, miền Bắc tiếp tục rét đậm, có nơi dưới 7 độ [...] ### Tin tức dự báo thời tiết ngày 19/4: Hà Nội và các khu vực trên cả nước\n\nDự báo thời tiết ngày 19/4, khu vực thủ đô Hà Nội trời nhiều my, có lúc có mưa, mưa rào nhẹ.\n\n### Tin tức dự báo thời tiết ngày 18/4: Hà Nội và các khu vực trên cả nước\n\nDự báo thời tiết ngày 18/4, thủ đô Hà Nội trời nhiều my, có lúc có mưa, mưa rào và dông. Gió đông đến đông nam cấp 2-3.\n\n### Tin tức dự báo thời tiết ngày 17/4: Hà Nội có mưa rào và rải rác có dông, cục bộ có nơi mưa to",
+                    "score": 0.7730283
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hôm nay, thời tiết Hà Nội có thể được mô tả như sau:\n\n- **Nhiệt độ**: Dự báo nhiệt độ cao nhất khoảng 36 độ C.\n- **Thời tiết**: Trời nắng, có thể có mưa rào và dông vào chiều tối.\n\nBạn có thể tham khảo thêm thông tin chi tiết tại các nguồn sau:\n- [Dự báo thời tiết Hà Nội - Lichngaytot.com](https://lichngaytot.com/du-bao-thoi-tiet-ha-noi-c785-p0.html)\n- [Dự báo thời tiết Hà Nội - Infonet.vn](https://infonet.vietnamnet.vn/du-bao-thoi-tiet-ha-noi-tag3740764775715170209.html)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Thời tiết Hà Nội",
+            "topic": "general"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Thời tiết Hà Nội",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Dự báo thời tiết Hà Nội - Thời tiết Hà Nội",
+                "url": "https://lichngaytot.com/du-bao-thoi-tiet-ha-noi-c785-p0.html",
+                "source": "lichngaytot.com",
+                "summary": "Dự báo thời tiết Hà Nội 30/1/2019, trời nhiều my nhưng không có mưa, trưa chiều có nắng, trời chủ yếu rét về đêm và sáng sớm.\n\nDự báo thời tiết Hà Nội 3/2: Trời ấm, nhiệt độ cao nhất 24 độ C\n\n### Dự báo thời tiết Hà Nội 3/2: Trời ấm, nhiệt độ cao nhất 24 độ C\n\nDự báo thời tiết Hà Nội 3/2/2019, khu vực này trời ấm, có lúc lên tới 24 độ C, trời không trong, có nhiều my che phủ.\n\nDự báo thời tiết Hà Nội 29/1: Trời nắng nhưng độ ẩm lên đến 98% [...] ### Dự báo thời tiết Hà Nội 29/1: Trời nắng nhưng độ ẩm lên đến 98%\n\nDự báo thời tiết Hà Nội 29/1/2019, khu vực này không mưa, ngày nắng từ trưa, sáng sớm có sương mù nhẹ rải rác…\n\nDự báo thời tiết Hà Nội 28/1: Trời nhiều my, sáng sớm có sương mù và sương mù nhẹ rải rác\n\n### Dự báo thời tiết Hà Nội 28/1: Trời nhiều my, sáng sớm có sương mù và sương mù nhẹ rải rác\n\nDự báo thời tiết Hà Nội 28/1/2019, trời nhiều my, mưa xuất hiện ở một vài nơi, sáng sớm xuất hiện sương mù, sương mù nhẹ. [...] ### Dự báo thời tiết Hà Nội 2/2: Ngày giáp Tết nắng ráo, ấm áp\n\nDự báo thời tiết Hà Nội 2/2/2019, khu vực này trời nhiều my, trưa chiều hửng nắng, thời tiết khá đẹp cho các hoạt động mua sắm vui chơi…\n\nDự báo thời tiết Hà Nội 1/2: Trời nhiều my, có mưa ở một vài nơi\n\n### Dự báo thời tiết Hà Nội 1/2: Trời nhiều my, có mưa ở một vài nơi\n\nDự báo thời tiết Hà Nội 1/2/2019, trời nhiều my, có mưa ở một vài nơi trong khu vực, trời rét về đêm và sáng sớm, nhiệt độ thấp nhất 19 độ C.",
+                "score": 0.8266142
+              },
+              {
+                "title": "Dự báo thời tiết Hà Nội",
+                "url": "https://infonet.vietnamnet.vn/du-bao-thoi-tiet-ha-noi-tag3740764775715170209.html",
+                "source": "infonet.vietnamnet.vn",
+                "summary": "RSS\n\n# Dự báo thời tiết Hà Nội\n\n## Cập nhập tin tức Dự báo thời tiết Hà Nội\n\nThời tiết Hà Nội 3 ngày tới: Mưa rét thấp nhất 17 độ, sau chuyển nắng tăng nhiệt\n\n### Thời tiết Hà Nội 3 ngày tới: Mưa rét thấp nhất 17 độ, sau chuyển nắng tăng nhiệt\n\nDự báo thời tiết Hà Nội 3 ngày tới (13-15/11), trời chuyển rét với mức nhiệt thấp nhất 17 độ và cao nhất 21 độ. Từ 14/11, trời nắng trở lại và nhiệt độ tăng dần 2 độ mỗi ngày.\n\nThời tiết Hà Nội: Nắng nóng rát rạt liên tiếp 3 ngày tới rồi giảm nhiệt nhẹ [...] Đời sống\n\n### Thời tiết Hà Nội: Nắng nóng rát rạt liên tiếp 3 ngày tới rồi giảm nhiệt nhẹ\n\nHà Nội chìm trong sương mù dày đặc\n\nThời tiết\n\n### Hà Nội chìm trong sương mù dày đặc\n\nNgày nghỉ lễ cuối cùng 4/9: Bắc Bộ mưa dông, Hà Nội có lúc mưa to\n\nThời tiết\n\n### Ngày nghỉ lễ cuối cùng 4/9: Bắc Bộ mưa dông, Hà Nội có lúc mưa to\n\nDự báo thời tiết ngày mùng 5 Tết: Hà Nội tiếp tục rét đậm, nhiệt độ giảm thấp\n\nThời tiết\n\n### Dự báo thời tiết ngày mùng 5 Tết: Hà Nội tiếp tục rét đậm, nhiệt độ giảm thấp [...] Từ trưa và chiều nay (7/11), gió mùa Đông Bắc sẽ ảnh hưởng đến các tỉnh miền Bắc. Dự báo ngày và đêm nay, Hà Nội có mưa rào và dông; đến đêm, Hà Nội trở rét với nhiệt độ thấp nhất phổ biến 15-18 độ.\n\nHà Nội mưa lớn nhiều ngày\n\nThời tiết\n\n### Hà Nội mưa lớn nhiều ngày\n\nMưa lớn xuất hiện chiều 18/7 và khả năng kéo dài ở Hà Nội hai ngày tới. Các tỉnh, thành ở Bắc Bộ đang trong đợt mưa dông diện rộng với nguy cơ ngập lụt, sạt lở.\n\nĐọc nhiều\n\nBình luận nhiều\n\nĐang cập nhật dữ liệu !",
+                "score": 0.8127637
+              },
+              {
+                "title": "Thời tiết Hà Nội",
+                "url": "https://congdankhuyenhoc.vn/thoi-tiet-ha-noi.html",
+                "source": "congdankhuyenhoc.vn",
+                "summary": "### Thời tiết thuận lợi cho kỳ thi vào lớp 10\n\n30/05/2026 - 07:18\n\nTừ ngày 30/5 đến ngày 01/6/2026, dịp diễn ra kỳ thi vào lớp 10 tại Hà Nội với gần gần 125.000 học sinh đăng ký dự thi tại 224 điểm thi, thời tiết nhìn chung thuận lợi.\n\nDự báo mức giảm nắng nóng ở một số khu vực \n\n### Dự báo mức giảm nắng nóng ở một số khu vực\n\n29/05/2026 - 08:21\n\nNắng nóng tiếp tục bao trùm Bắc Bộ và Trung Bộ, nhiều nơi vượt 39 độ C. Dự báo từ 30/5, nắng nóng diện rộng tại miền Trung có xu hướng giảm dần. [...] Dự báo thời tiết Hà Nội trong kỳ thi tuyển sinh lớp 10: Nắng nóng, nhiệt độ cao nhất 36 độ C \n\n### Dự báo thời tiết Hà Nội trong kỳ thi tuyển sinh lớp 10: Nắng nóng, nhiệt độ cao nhất 36 độ C\n\n27/05/2026 - 21:58\n\nTrong thời gian diễn ra kỳ thi vào lớp 10 tại Hà Nội, thời tiết được dự báo chủ yếu là nắng nóng và nhiệt độ tăng dần qua từng ngày.\n\nDự báo thời điểm Bắc Bộ và miền Trung kết thúc đợt nắng nóng khốc liệt \n\n### Dự báo thời điểm Bắc Bộ và miền Trung kết thúc đợt nắng nóng khốc liệt",
+                "score": 0.78532547
+              },
+              {
+                "title": "thời tiết hà nội",
+                "url": "https://doisongphapluat.com.vn/tag/thoi-tiet-ha-noi.html",
+                "source": "doisongphapluat.com.vn",
+                "summary": "### Tin tức dự báo thời tiết ngày 2/4: Bắc Bộ nắng nhẹ, Nam Bộ nắng nóng\n\nDự báo thời tiết ngày 2/4 thời tiết cả nước phổ biến ngày nắng, nhiều khu vực xuất hiện nắng nóng, trong khi chiều tối và đêm có thể xảy ra mưa rào, dông cục bộ.\n\n### Dự báo thời tiết hôm nay 1/4: Thủ đô Hà Nội có mưa, trưa chiều hửng nắng\n\nDự báo thời tiết hôm nay 1/4, Thủ đô Hà Nội sẽ có nhiều my, chiều tối và đêm có lúc có mưa rào và dông; ngày có mưa vài nơi, trưa chiều hửng nắng. [...] ### Tin tức dự báo thời tiết ngày 31/3: Hà Nội đêm có vừa rào và dông vài nơi, ngày nắng nóng\n\nDự báo thời tiết ngày 31/3 khu vực Hà Nội có my, đêm có mưa rào và dông vài nơi, ngày nắng nóng. Gió đông nam cấp 2-3. Trong mưa dông có khả năng xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\n### Hà Nội lạnh bao nhiêu độ thì học sinh được nghỉ học?\n\nNhằm bảo đảm sức khỏe cho học sinh khi thời tiết rét đậm, rét hại, Sở Giáo dục và Đào tạo Hà Nội cho phép các trường chủ động điều chỉnh thời gian học. [...] ### Dự báo thời tiết tại Hà Nội trong những ngày diễn ra kỳ thi vào lớp 10\n\nSuốt 4 ngày diễn ra kỳ thi vào lớp 10 công lập ở Hà Nội (6-9/6), trời sẽ nắng, đặc biệt nắng nóng 35 độ C sẽ xuất hiện trong 2 ngày thi chính.\n\n### Miền Bắc tiếp tục rét, hửng nắng về trưa và chiều\n\nDự báo trong những ngày tới, miền Bắc tiếp tục rét nhưng trời sẽ hửng nắng, ấm áp hơn về trưa chiều.\n\n### Miền Bắc rét cả tuần kèm nồm ẩm, miền Nam chuẩn bị đón mưa trái mùa",
+                "score": 0.7756902
+              },
+              {
+                "title": "dự báo thời tiết hà nội",
+                "url": "https://doisongphapluat.com.vn/tag/du-bao-thoi-tiet-ha-noi.html",
+                "source": "doisongphapluat.com.vn",
+                "summary": "Dự báo thời tiết ngày 11/4, thủ đô Hà Nội trời my, đêm không mưa, ngày nắng, có nơi nắng nóng. Gió đông nam đến nam cấp 2-3. Nhiệt độ cao nhất đến 36 độ C.\n\n### Tin tức dự báo thời tiết ngày 10/4: Hà Nội và các khu vực trên cả nước\n\nTin tức dự báo thời tiết ngày 10/4, thủ đô Hà Nội trời có my, đêm không mưa, ngày nắng nóng. Gió đông nam đến nam cấp 2-3. Nhiệt độ cao nhất đến 37 độ C.\n\n### Tin tức dự báo thời tiết ngày 8/4: Nắng nóng diện rộng bao phủ cả nước [...] Tin tức dự báo thời tiết ngày 6/4, thời tiết Hà Nội ngày 6/4, nắng nóng bắt đầu xuất hiện và nhiệt độ tăng đến 36 độ, cao hơn hôm qua 3 độ, cảm giác oi bức.\n\nThông tin mới nhất về thời tiết Hà Nội những ngày diễn ra kỳ thi vào lớp 10 \n\n### Thông tin mới nhất về thời tiết Hà Nội những ngày diễn ra kỳ thi vào lớp 10\n\nKỳ thi vào lớp 10 THPT ở Hà Nội sẽ diễn ra vào các ngày 7/6 - 9/6, trong điều kiện thời tiết nắng nóng.\n\n### Đón không khí lạnh, miền Bắc tiếp tục rét đậm, có nơi dưới 7 độ [...] ### Tin tức dự báo thời tiết ngày 19/4: Hà Nội và các khu vực trên cả nước\n\nDự báo thời tiết ngày 19/4, khu vực thủ đô Hà Nội trời nhiều my, có lúc có mưa, mưa rào nhẹ.\n\n### Tin tức dự báo thời tiết ngày 18/4: Hà Nội và các khu vực trên cả nước\n\nDự báo thời tiết ngày 18/4, thủ đô Hà Nội trời nhiều my, có lúc có mưa, mưa rào và dông. Gió đông đến đông nam cấp 2-3.\n\n### Tin tức dự báo thời tiết ngày 17/4: Hà Nội có mưa rào và rải rác có dông, cục bộ có nơi mưa to",
+                "score": 0.7730283
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:16:37"
+    }
+  ]
+}

@@ -23,6 +23,23 @@ def now_iso() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
+WEEKDAY_VI = ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ Nhật"]
+
+
+def today_system_message() -> dict[str, str]:
+    now = datetime.now()
+    weekday = WEEKDAY_VI[now.weekday()]
+    return {
+        "role": "system",
+        "content": (
+            f"Bây giờ là {now.strftime('%H:%M')} ngày {now.strftime('%Y-%m-%d')} ({weekday}, giờ hệ thống). "
+            "Dùng thông tin này để trả lời trực tiếp khi user hỏi giờ/ngày/thứ hiện tại, và để suy ra ngày cụ thể "
+            "khi user nói \"hôm nay\", \"hôm qua\", \"tuần này\", v.v. — nhưng không chèn ngày/giờ cụ thể vào "
+            "query của tool."
+        ),
+    }
+
+
 def safe_slug(value: str) -> str:
     slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", value.strip())
     return slug.strip("_") or "run"
@@ -84,12 +101,18 @@ def run_model_tool_loop(
     tools: list[dict[str, Any]],
     model: str | None,
     max_tool_rounds: int,
+    on_event: Any = None,
 ) -> dict[str, Any]:
+    def emit(event: dict[str, Any]) -> None:
+        if on_event is not None:
+            on_event(event)
+
     working_messages = list(messages)
     rounds: list[dict[str, Any]] = []
     all_tool_events: list[dict[str, Any]] = []
 
     for round_index in range(1, max_tool_rounds + 1):
+        emit({"type": "thinking", "round": round_index, "max_rounds": max_tool_rounds})
         response = provider.complete(working_messages, tools, model=model, temperature=0.0)
         calls = response.tool_calls
         round_record: dict[str, Any] = {
@@ -101,6 +124,7 @@ def run_model_tool_loop(
 
         if not calls:
             rounds.append(round_record)
+            emit({"type": "done", "status": "answered"})
             return {
                 "status": "answered",
                 "assistant_text": response.text or "",
@@ -113,16 +137,20 @@ def run_model_tool_loop(
 
         for call in calls:
             print(f"🔧 {call.name}({json.dumps(call.args, ensure_ascii=False, sort_keys=True)})")
+            emit({"type": "tool_start", "round": round_index, "name": call.name, "args": call.args})
             event = execute_tool_call(call)
             round_record["tool_results"].append(event)
             all_tool_events.append(event)
+            result = event.get("result", {})
+            is_error = isinstance(result, dict) and bool(result.get("error"))
+            emit({"type": "tool_end", "round": round_index, "name": call.name, "ok": not is_error})
 
             # Detect the clarification/pause tool by its output flag (rename-proof),
             # not by a hard-coded tool name.
-            result = event.get("result", {})
             if isinstance(result, dict) and result.get("awaiting_user"):
                 question = result.get("question") or call.args.get("question") or "Bạn bổ sung thêm thông tin nhé."
                 rounds.append(round_record)
+                emit({"type": "done", "status": "waiting_for_user"})
                 return {
                     "status": "waiting_for_user",
                     "assistant_text": question,
@@ -135,6 +163,7 @@ def run_model_tool_loop(
         rounds.append(round_record)
         working_messages.append(tool_results_message(non_clarification_events))
 
+    emit({"type": "done", "status": "max_tool_rounds"})
     return {
         "status": "max_tool_rounds",
         "assistant_text": f"Stopped after {max_tool_rounds} tool rounds. Inspect the transcript for details.",
@@ -209,6 +238,7 @@ def main() -> None:
         turn_index += 1
         messages = [
             {"role": "system", "content": system_prompt},
+            today_system_message(),
             *trim_history(history, args.history_window),
             {"role": "user", "content": user_text},
         ]

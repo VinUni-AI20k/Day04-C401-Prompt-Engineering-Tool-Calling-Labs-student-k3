@@ -6,7 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from chat import now_iso, run_model_tool_loop, safe_slug, trim_history, write_transcript
+from chat import now_iso, run_model_tool_loop, safe_slug, today_system_message, trim_history, write_transcript
 from env_loader import load_lab_env
 from providers import make_provider
 from tools import load_tool_declarations, to_openai_tools
@@ -128,6 +128,7 @@ if user_text:
 
     messages = [
         {"role": "system", "content": system_prompt},
+        today_system_message(),
         *trim_history(st.session_state.history, history_window),
         {"role": "user", "content": user_text},
     ]
@@ -143,22 +144,43 @@ if user_text:
     }
 
     with st.chat_message("assistant"):
-        with st.spinner("Đang xử lý..."):
-            try:
-                result = run_model_tool_loop(
-                    provider=provider,
-                    messages=messages,
-                    tools=openai_tools,
-                    model=model_override.strip() or None,
-                    max_tool_rounds=max_tool_rounds,
-                )
-                turn_record.update(result)
-                assistant_text = result["assistant_text"]
-                st.session_state.history.append({"role": "user", "content": user_text})
-                st.session_state.history.append({"role": "assistant", "content": assistant_text})
-            except Exception as exc:
-                assistant_text = f"[provider_error] {type(exc).__name__}: {exc}"
-                turn_record.update({"status": "provider_error", "error": f"{type(exc).__name__}: {exc}"})
+        status_box = st.status("Đang xử lý...", expanded=True)
+        progress_bar = status_box.progress(0, text="Khởi động...")
+        log_area = status_box.container()
+
+        def on_event(evt: dict) -> None:
+            etype = evt.get("type")
+            if etype == "thinking":
+                r, mx = evt["round"], evt["max_rounds"]
+                progress_bar.progress(min(r / mx, 1.0), text=f"Round {r}/{mx} — model đang suy nghĩ...")
+                status_box.update(label=f"Đang xử lý — round {r}/{mx}...")
+            elif etype == "tool_start":
+                log_area.write(f"🔧 Gọi `{evt['name']}`({json.dumps(evt['args'], ensure_ascii=False)})")
+                status_box.update(label=f"Đang gọi tool `{evt['name']}`...")
+            elif etype == "tool_end":
+                icon = "✅" if evt["ok"] else "❌"
+                log_area.write(f"{icon} `{evt['name']}` hoàn tất")
+            elif etype == "done":
+                progress_bar.progress(1.0, text="Hoàn tất")
+
+        try:
+            result = run_model_tool_loop(
+                provider=provider,
+                messages=messages,
+                tools=openai_tools,
+                model=model_override.strip() or None,
+                max_tool_rounds=max_tool_rounds,
+                on_event=on_event,
+            )
+            turn_record.update(result)
+            assistant_text = result["assistant_text"]
+            st.session_state.history.append({"role": "user", "content": user_text})
+            st.session_state.history.append({"role": "assistant", "content": assistant_text})
+            status_box.update(label="Hoàn tất", state="complete", expanded=False)
+        except Exception as exc:
+            assistant_text = f"[provider_error] {type(exc).__name__}: {exc}"
+            turn_record.update({"status": "provider_error", "error": f"{type(exc).__name__}: {exc}"})
+            status_box.update(label="Lỗi", state="error", expanded=True)
 
         st.write(assistant_text)
         st.caption(f"status=`{turn_record.get('status')}`")
