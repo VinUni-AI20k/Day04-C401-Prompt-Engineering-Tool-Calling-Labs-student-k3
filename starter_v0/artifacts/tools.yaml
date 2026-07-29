@@ -9,7 +9,7 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Dừng để hỏi người dùng khi thiếu dữ kiện bắt buộc hoặc cần xác nhận action bên ngoài. Dùng response_type=text cho thiếu topic, account, URL, paper ID hoặc tiêu chí; dùng yes_no trước gửi/đăng/xóa/thay đổi external state. Không dùng khi thông tin cần thiết đã có hoặc có thể trả lời trực tiếp."
     parameters:
       type: object
       properties:
@@ -19,7 +19,7 @@ tools:
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lấy bài đăng mới nhất từ MỘT tài khoản X/Twitter đã xác định. Dùng khi user hỏi tweet/bài đăng CỦA một người; screenname là handle không có @, ví dụ sama hoặc elonmusk. Không dùng để tìm thảo luận theo chủ đề; trường hợp đó dùng social_search."
     parameters:
       type: object
       properties:
@@ -28,7 +28,7 @@ tools:
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Tìm bài đăng X/Twitter theo chủ đề hoặc keyword trên nhiều tài khoản. Dùng search_type=Top khi user nói top/phổ biến/nổi bật; nếu không dùng Latest. Không dùng khi user yêu cầu bài đăng của một account cụ thể; trường hợp đó dùng timeline."
     parameters:
       type: object
       properties:
@@ -38,7 +38,7 @@ tools:
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Tìm kiếm thông tin công khai trên web theo query. Dùng topic=news cho tin tức thời sự; map hôm nay/day, tuần này/week, tháng này/month, năm nay/year vào timeframe. Dùng topic=general cho discovery không mang tính news. Không dùng khi user đã cung cấp URL cụ thể; dùng fetch."
     parameters:
       type: object
       properties:
@@ -49,7 +49,7 @@ tools:
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Đọc nội dung của MỘT URL cụ thể do user cung cấp. Dùng đúng URL đã cho, không đoán hoặc thay URL khác. Với nhiều URL, gọi một fetch cho mỗi URL. Không dùng để tìm URL hoặc tìm tin tức theo topic; dùng lookup."
     parameters:
       type: object
       properties:
@@ -57,7 +57,7 @@ tools:
       required: [url]
 
   - name: format
-    description: "Trình bày dữ liệu đã có thành văn bản."
+    description: "Biến items ĐÃ thu thập thành markdown digest. Chỉ dùng sau tool trả về items hoặc khi user đưa items; không tìm kiếm, đọc URL, xếp hạng hay tự tạo dữ liệu. Chọn template theo format user yêu cầu."
     parameters:
       type: object
       properties:
@@ -79,7 +79,7 @@ tools:
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Gửi text lên Telegram, tạo external side effect. Chỉ gọi với confirmed=true sau khi user xác nhận rõ trong cuộc trò chuyện hiện tại về đúng nội dung và action. Nếu chưa có xác nhận, dùng clarify response_type=yes_no; không tự gửi."
     parameters:
       type: object
       properties:
@@ -88,7 +88,7 @@ tools:
       required: [text]
 
   - name: policy
-    description: "Tìm trong tài liệu nội bộ."
+    description: "Tra policy nội bộ tĩnh trong company_policy. Dùng cho câu hỏi quy định nội bộ về research workflow, citation, privacy, publishing hoặc tool usage; chọn policy_area cụ thể khi biết. Không dùng để tìm tin tức, paper, URL, hay dữ liệu công khai mới nhất."
     parameters:
       type: object
       properties:
@@ -98,7 +98,7 @@ tools:
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Tìm paper/preprint trên arXiv theo chủ đề. Dùng để discovery, không dùng khi user đã chỉ định một arXiv ID/URL cụ thể; khi đó dùng get_paper_details cho metadata/abstract hoặc paper_text để đọc PDF. sort_by=relevance mặc định; dùng submittedDate/lastUpdatedDate chỉ khi user ưu tiên paper mới. arXiv không mặc định peer-reviewed."
     parameters:
       type: object
       properties:
@@ -108,7 +108,7 @@ tools:
       required: [query]
 
   - name: paper_text
-    description: "Lấy nội dung text của một bài báo."
+    description: "Tải PDF arXiv và trích text cục bộ từ MỘT arXiv ID/URL cụ thể. Dùng khi cần đọc nội dung, phương pháp, kết quả hoặc trang được yêu cầu; truyền đúng max_pages/max_chars. Không dùng để tìm paper theo topic hoặc tra metadata nhanh; dùng papers/get_paper_details. Output có local file paths và chỉ phản ánh các trang đã đọc."
     parameters:
       type: object
       properties:
