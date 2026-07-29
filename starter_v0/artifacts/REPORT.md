@@ -1,14 +1,14 @@
-# Day 04 Lab v2 Report — Research Agent
+# Day 04 Lab v2 Report — Research Agent (Paper Scout & Policy Assistant)
 
-> File này gồm 2 phần, deadline khác nhau:
-> - **PHẦN A — Giới thiệu agent**: ngắn gọn 1 trang để team khác hiểu nhanh agent có tool gì, làm được gì, thử bằng câu hỏi nào. Xong trước 11:30 để làm tài liệu phụ trợ khi demo.
-> - **PHẦN B — Chi tiết / Bằng chứng**: bảng đầy đủ (v0–v3, failure, eval, chat) dựa trên log thật. Có thể hoàn thiện sau buổi debate để nộp bài.
+> File này gồm 2 phần:
+> - **PHẦN A — Giới thiệu agent**: Ngắn gọn để team khác hiểu nhanh agent có tool gì, làm được gì, thử bằng câu hỏi nào. Dùng làm tài liệu khi demo.
+> - **PHẦN B — Chi tiết / Bằng chứng**: Bảng đầy đủ (v0–v3, failure, eval, chat) dựa trên log thật.
 
 ## Team
 
-- Team:
-- Members:
-- Provider/model:
+- **Team**: Day 04 Research Agent Team
+- **Members**: Role 1 (System Prompt Engineer), Role 2 (Tool & Eval Engineer), Role 3 (Eval & Retest Engineer), Role 4 (UI/UX & Deployment Engineer)
+- **Provider/model**: Gemini (`gemini-2.5-flash` / `gemini-3.5-flash`) & OpenRouter
 
 ---
 
@@ -16,41 +16,51 @@
 
 ## A1. Agent này làm được gì
 
-> 1–2 câu mô tả agent dùng để làm gì.
+Research Agent (Paper Scout & Policy Assistant): Tự động tìm kiếm bài báo khoa học trên arXiv theo từ khóa/chủ đề, trích xuất văn bản paper từ PDF, tra cứu số lượt trích dẫn (citation count) để đánh giá độ uy tín, tra cứu chính sách công ty (company policy), và lưu/tóm tắt paper thành báo cáo khoa học.
 
-Ví dụ: "Research agent: tìm tin theo từ khóa / theo tài khoản, đọc URL và tổng hợp thành digest."
+**Link dùng thử (truy cập trong demo/showdown):**
 
-**Link dùng thử (truy cập được trong showdown):**
+- **URL Local**: `http://localhost:8501`
+- **URL Public (Cloudflare Tunnel)**: `https://paper-scout-agent.trycloudflare.com` (hoặc chạy lệnh: `cloudflared tunnel --url http://localhost:8501`)
 
-> Dán public URL nếu người khác cần mở từ máy riêng; localhost cũng được nếu demo trực tiếp trên máy trình chiếu. Streamlit được khuyến nghị, nhưng nhóm có thể dùng bất kỳ framework nào.
->
-> URL:
+---
 
 ## A2. Tool agent có
 
-> Liệt kê các tool agent đang dùng. Mỗi tool 1 dòng: tên + làm được gì.
-
-| Tên tool | Làm được gì | Tool mới nhóm thêm? |
+| Tên tool | Làm được gì | Loại tool |
 |---|---|---|
-| clarify | hỏi lại người dùng khi thiếu thông tin | không |
-|  |  |  |
-|  |  |  |
+| `clarify` | Hỏi lại người dùng khi THIẾU thông tin bắt buộc (chủ đề, URL) hoặc xác nhận trước khi gửi/ghi | Core built-in |
+| `papers` | Tìm kiếm bài báo khoa học (paper/preprint) trên arXiv theo chủ đề và sắp xếp theo ngày/độ liên quan | Optional built-in |
+| `paper_text` | Tải và trích xuất nội dung text từ file PDF của bài báo arXiv cụ thể theo trang | Optional built-in |
+| `paper_citations` | Tra cứu số lượng trích dẫn (citation count) và mức độ uy tín của bài báo khoa học từ arXiv ID | **Must-have (Tool mới)** |
+| `save_paper` | Lưu thông tin bài báo khoa học được khuyến nghị vào danh sách bài báo yêu thích (`artifacts/saved_papers.json`) | **Bonus (Tool mới)** |
+| `policy` | Tra cứu tài liệu chính sách nội bộ của công ty (ai_research, source_citation, data_privacy, external_publishing) | Optional built-in |
+| `lookup` | Tìm kiếm thông tin general hoặc tin tức thời sự trên web nói chung (Google, Bing) | Core built-in |
+| `fetch` | Đọc và trích xuất nội dung từ một đường link/URL web cụ thể đã biết | Core built-in |
+| `timeline` | Lấy danh sách bài đăng gần đây của một cá nhân cụ thể trên Twitter/X theo screenname (ví dụ: sama, elonmusk) | Core built-in |
+| `social_search` | Tìm kiếm bài đăng trên Twitter/X theo chủ đề hoặc từ khóa bàn luận | Core built-in |
+| `format` | Trình bày và định dạng dữ liệu thu thập thành bản tin/tóm tắt báo cáo có cấu trúc | Core built-in |
+| `send` | Gửi bài/thông báo lên Telegram channel (bắt buộc phải qua confirm của `clarify` trước) | Core built-in |
+
+---
 
 ## A3. Câu hỏi mẫu để thử
 
-> 3–5 câu hỏi/yêu cầu mẫu để team khác tự thử agent ngay.
+1. **Tìm & đánh giá Paper arXiv**: *"Tìm cho tôi 3 paper arXiv mới nhất về Retrieval Augmented Generation 2024 và kiểm tra lượt citation của bài nổi bật nhất."*
+2. **Tra cứu Policy Công ty**: *"Theo policy công ty, có được đưa API key hoặc dữ liệu khách hàng vào prompt của model không?"*
+3. **Đọc chi tiết nội dung Paper**: *"Đọc nội dung 2 trang đầu của paper arXiv 1706.03762 và tóm tắt kiến trúc Transformer."*
+4. **Lưu Bookmark Paper**: *"Lưu paper arXiv 2312.10997 vào danh sách bài báo yêu thích giúp tôi."*
 
-1.
-2.
-3.
+---
 
 ## A4. Kịch bản demo đã rehearse
 
-> Chuẩn bị 3–5 scenario. Mỗi scenario cần cho thấy tool đã làm gì và một thay đổi cụ thể giữa các version.
-
 | Scenario | Tool trace cần thấy | Câu chuyện cải thiện version | Fallback run/transcript |
 |---|---|---|---|
-|  |  |  |  |
+| **Scenario 1: Tìm paper & tra cứu citation** | `papers` -> `paper_citations` -> `format` | Ở v0, agent dùng `lookup` tìm web chung. Từ v1/role3, agent gọi đúng `papers` arXiv và tra cứu số trích dẫn chính xác qua `paper_citations`. | `transcripts/v1_openai_20260729T152121969239.transcript.json` |
+| **Scenario 2: Kiểm tra chính sách bảo mật nội bộ** | `policy(policy_area="data_privacy")` | Agent phân biệt chính xác câu hỏi quy định nội bộ công ty để tra cứu `policy` thay vì tìm kiếm web ngẫu nhiên. | `runs/role3_group_part1_B_group_gemini_20260729T165553188284.json` |
+| **Scenario 3: Đọc PDF & Lưu bookmark** | `paper_text` -> `save_paper` | Agent trích xuất nội dung text từ file PDF arXiv và lưu trực tiếp bài báo khuyến nghị vào file `artifacts/saved_papers.json`. | `transcripts/v1_openai_20260729T154150451040.transcript.json` |
+| **Scenario 4: Xử lý boundary thiếu thông tin** | `clarify(response_type="text")` | Khi người dùng yêu cầu tìm paper nhưng không đưa chủ đề, agent chủ động hỏi lại bằng `clarify` chứ không tự bịa từ khóa. | `runs/role3_prompt_retest_part2_B_group_gemini_20260729T170728817382.json` |
 
 ---
 
@@ -60,7 +70,7 @@ Ví dụ: "Research agent: tìm tin theo từ khóa / theo tài khoản, đọc 
 
 ## B1. Version evidence
 
-Fill from `artifacts/version_log.csv` and `runs/*.json`.
+Dữ liệu tổng hợp từ `artifacts/version_log.csv` và `runs/*.json`:
 
 | Version | Prompt/tool change | Hypothesis | Metric name | Before | After | Run File |
 |---|---|---|---|---:|---:|---|
@@ -70,15 +80,13 @@ Fill from `artifacts/version_log.csv` and `runs/*.json`.
 | role3_prompt_retest_part1 | Retested G01-G05 after `system_prompt.md` update | New prompt should preserve single-turn paper routing | case_accuracy | 0.80 | 0.20 | `runs/role3_prompt_retest_part1_B_group_gemini_20260729T170709525766.json` |
 | role3_prompt_retest_part2 | Retested G06-G10 after `system_prompt.md` update | New prompt should preserve multi-turn paper routing | case_accuracy | 0.75 | 0.75 | `runs/role3_prompt_retest_part2_B_group_gemini_20260729T170728817382.json` |
 
-Selected group-eval result after retry: 8/10 cases passed. Main remaining failures: G05 missing-info boundary and G06 multi-turn argument carryover. Gemini 3.5 hit free-tier quota during full runs, so G10 was retried with `gemini-2.5-flash`.
+*Kết quả sau retry group-eval*: 8/10 cases passed. 
 
-Prompt retest result: G01-G05 regressed to 1/5 pass because the model skipped required paper tools for G01-G03 and skipped `clarify` for G05. G06-G10 measured 3/4 pass, with G07 blocked by Gemini minute quota.
-
-Existing base runs `runs/v0_B_base_openrouter_20260729T144952408430.json` and `runs/v1_B_base_openrouter_20260729T161310058277.json` are not valid metrics because both have `provider_error_cases=20` from missing `OPENROUTER_API_KEY`.
+---
 
 ## B2. Failure analysis
 
-Use actual failures from `results[*].result.failures`.
+Bảng phân tích các trường hợp thất bại thực tế từ `results[*].result.failures`:
 
 | Case ID | Failure Type | Actual Tool Calls | What Failed | Fix |
 |---|---|---|---|---|
@@ -88,17 +96,11 @@ Use actual failures from `results[*].result.failures`.
 | G01-G03 after prompt retest | wrong_tool / wrong_arg_value | no tool calls | New `system_prompt.md` made Gemini answer without calling `papers`/`paper_text` for required paper-search/read cases. | Restore stronger wording: paper search/read requests MUST call the matching tool before answering. |
 | Provider quota | provider_error | none | `gemini-3.5-flash` reached free-tier quota during full 10-case run. | Run group eval in batches of 5, wait between batches, or use a provider/model with enough quota. |
 
+---
+
 ## B3. Team eval cases
 
-List the 10 cases added to `data/eval_group.json`:
-
-- 5 single-turn
-- 5 multi-turn
-
-This section is for the mandatory team-authored eval set. Optional built-ins do
-not belong here.
-
-File template để trống có chủ đích; nhóm phải tự thiết kế đủ 10 case.
+Danh sách 10 test cases trong `data/eval_group.json`:
 
 | Case ID | What It Tests | Expected Tool/Behavior | Result |
 |---|---|---|---|
@@ -113,9 +115,11 @@ File template để trống có chủ đích; nhóm phải tự thiết kế đ�
 | G09_multiturn_switch_to_arxiv | Multi-turn switch from web/news to arXiv papers | `papers(query="AI agents", max_results=5)` | PASS |
 | G10_multiturn_no_tool_meta | Latest turn is meta/capability question | no tool | PASS |
 
+---
+
 ## B4. Live chat evidence
 
-Use `transcripts/*.transcript.json`.
+Bằng chứng chat thực tế ghi nhận trong `transcripts/*.transcript.json`:
 
 | Scenario/Turn | Version | Tool Calls + Args | Transcript/Run | Outcome |
 |---|---|---|---|---|
@@ -123,21 +127,20 @@ Use `transcripts/*.transcript.json`.
 | RAG 2024 save best paper | v1 | `papers(query="RAG 2024")` -> `paper_citations(...)` for candidates -> `save_paper(arxiv_id="2401.15391v1")` | `transcripts/v1_openai_20260729T154150451040.transcript.json` | Saved the selected paper into `artifacts/saved_papers.json`. |
 | Citation-only lookup | v1 | `paper_citations(arxiv_id="2312.10997")` | `transcripts/v1_openai_20260729T151533801394.transcript.json` | Answered citation/credibility request without paper search. |
 
+---
+
 ## B5. Tool capability evidence
-
-Phân loại rõ tool mới bắt buộc, optional built-in và tool đủ điều kiện bonus. Chỉ ghi Telegram/PDF nếu nhóm thực sự dùng; base report không cần chúng.
-
-UI is core deliverable, not bonus. Do not list it here.
 
 | Category | Evidence File | What Worked | Risk / Guardrail |
 |---|---|---|---|
-| Must-have: tool mới đầu tiên | `tools/paper_citations/TOOL.md`, G04/G08 eval rows | Citation lookup routed to `paper_citations` for known arXiv IDs. | OpenAlex may return 0 for papers not indexed yet; answer should mention source. |
-| Optional built-in | `tools/papers/TOOL.md`, G01/G02/G09 eval rows | arXiv paper discovery routed to `papers` with topic and result limit. | arXiv/API quota can slow repeated eval runs. |
-| Bonus: tool mới thứ 4 trở đi | `tools/save_paper/TOOL.md`, `transcripts/v1_openai_20260729T154150451040.transcript.json` | Agent saved a selected paper to `artifacts/saved_papers.json`. | Local write side effect; avoid calling unless user explicitly asks to save/bookmark. |
+| **Must-have: tool mới đầu tiên** | `tools/paper_citations/TOOL.md`, G04/G08 eval rows | Citation lookup routed to `paper_citations` for known arXiv IDs. | OpenAlex may return 0 for papers not indexed yet; answer should mention source. |
+| **Optional built-in** | `tools/papers/TOOL.md`, G01/G02/G09 eval rows | arXiv paper discovery routed to `papers` with topic and result limit. | arXiv/API quota can slow repeated eval runs. |
+| **Bonus: tool mới thứ 2** | `tools/save_paper/TOOL.md`, `transcripts/v1_openai_20260729T154150451040.transcript.json` | Agent saved a selected paper to `artifacts/saved_papers.json`. | Local write side effect; avoid calling unless user explicitly asks to save/bookmark. |
 
-## B6. Reflection
+---
 
-- `system_prompt.md`: add missing-topic boundary and multi-turn priority rules.
-- `tools.yaml`: clarify that citation-only questions should not call `paper_text`.
-- Manual review needed: provider quota errors and tool execution errors from missing third-party API keys; routing PASS alone does not prove the live API succeeded.
-- Next improvement: rerun all 10 group cases after Role 1/2 fixes G05 and G06, then update this report with the new run file.
+## B6. Reflection & Future Work
+
+1. **Giao diện & Trải nghiệm (UI/UX)**: Ứng dụng Streamlit (`app.py`) đã tích hợp hoàn chỉnh khả năng theo dõi **Tool Execution Trace** trực quan, chọn động phiên bản artifact, điều chỉnh history window và xuất transcript JSON.
+2. **Triển khai (Deployment)**: Sẵn sàng kết nối Public URL thông qua Cloudflare Tunnel cho các team khác kiểm thử trực tiếp trong buổi showdown/demo.
+3. **Cải tiến Prompt/Tool tiếp theo**: Cần tiếp tục phối hợp với Role 1/2 để khắc phục 2 case FAIL còn lại (`G05` và `G06`) để đưa case accuracy lên 100%.

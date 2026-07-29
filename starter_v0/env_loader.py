@@ -19,6 +19,14 @@ def load_dotenv(path: Path, *, override: bool = True) -> None:
 
 
 def load_lab_env(root: Path) -> None:
+    import sys
+    if hasattr(sys.stdout, "reconfigure"):
+        try:
+            sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+            sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
     external_path = os.getenv("DAY04_ENV_FILE")
     if external_path:
         load_dotenv(Path(external_path).expanduser())

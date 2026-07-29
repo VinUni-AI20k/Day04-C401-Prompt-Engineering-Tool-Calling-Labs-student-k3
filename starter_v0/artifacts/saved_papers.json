@@ -1,23 +1,37 @@
 [
   {
+    "arxiv_id": "2506.06962",
+    "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
+    "summary": "Giới thiệu AR-RAG, một phương pháp mới kết hợp việc truy xuất thông tin ở cấp độ patch trong quá trình sinh ảnh.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T09:36:57"
+  },
+  {
+    "arxiv_id": "2411.18583",
+    "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+    "summary": "Nghiên cứu tự động hóa việc tạo ra các bài đánh giá tài liệu bằng cách sử dụng các kỹ thuật NLP và RAG với mô hình ngôn ngữ lớn.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T09:36:57"
+  },
+  {
     "arxiv_id": "2402.12317",
-    "title": "EVOR Paper",
-    "summary": "Evolving Retrieval",
-    "citation_count": 1,
-    "saved_at": "2026-07-29T15:27:02"
+    "title": "EVOR: Evolving Retrieval for Code Generation",
+    "summary": "Phát triển một pipeline mới cho việc sinh mã bằng cách sử dụng sự tiến hóa đồng bộ của truy vấn và cơ sở dữ liệu kiến thức.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T09:36:57"
   },
   {
-    "arxiv_id": "2312.10997",
-    "title": "RAG Survey Paper",
-    "summary": "",
-    "citation_count": 687,
-    "saved_at": "2026-07-29T15:41:27"
+    "arxiv_id": "2502.00306",
+    "title": "Riddle Me This! Stealthy Membership Inference for Retrieval-Augmented Generation",
+    "summary": "Trình bày một kỹ thuật tấn công để suy diễn thành viên trong cơ sở dữ liệu RAG bằng cách sử dụng các truy vấn văn bản tự nhiên.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T09:36:57"
   },
   {
-    "arxiv_id": "2401.15391",
-    "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
-    "summary": "This paper develops a novel dataset, MultiHop-RAG, to benchmark retrieval-augmented generation (RAG) systems for multi-hop queries, demonstrating the inadequacy of existing RAG methods in this area.",
-    "citation_count": 15,
-    "saved_at": "2026-07-29T15:42:17"
+    "arxiv_id": "2309.15217",
+    "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+    "summary": "Giới thiệu Ragas, một framework để đánh giá tự động các pipeline RAG mà không cần dựa vào chú thích của con người.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T09:36:57"
   }
 ]

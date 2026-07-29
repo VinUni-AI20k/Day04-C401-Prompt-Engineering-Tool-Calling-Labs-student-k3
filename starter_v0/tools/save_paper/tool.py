@@ -41,28 +41,34 @@ def save_paper(
             except Exception:
                 saved_items = []
 
-        # Kiểm tra trùng lặp
-        for item in saved_items:
+        # Kiểm tra nếu bài báo đã tồn tại thì cập nhật (Upsert)
+        existing_index = -1
+        for idx, item in enumerate(saved_items):
             if clean_id and item.get("arxiv_id") == clean_id:
-                return {
-                    "tool": "save_paper",
-                    "saved": False,
-                    "arxiv_id": clean_id,
-                    "title": item.get("title", title),
-                    "message": "Bài báo này đã có trong danh sách yêu thích từ trước.",
-                    "total_saved": len(saved_items),
-                    "file_path": str(SAVED_PAPERS_FILE),
-                }
+                existing_index = idx
+                break
 
-        new_entry = {
-            "arxiv_id": clean_id,
-            "title": title or f"arXiv:{clean_id}",
-            "summary": summary,
-            "citation_count": citation_count,
-            "saved_at": datetime.now().isoformat(timespec="seconds"),
-        }
+        if existing_index >= 0:
+            existing = saved_items[existing_index]
+            existing["title"] = title or existing.get("title") or f"arXiv:{clean_id}"
+            if summary:
+                existing["summary"] = summary
+            if citation_count is not None and citation_count > 0:
+                existing["citation_count"] = citation_count
+            existing["updated_at"] = datetime.now().isoformat(timespec="seconds")
+            saved_items[existing_index] = existing
+            msg = f"Đã cập nhật bài báo '{existing['title']}' trong danh sách yêu thích."
+        else:
+            new_entry = {
+                "arxiv_id": clean_id,
+                "title": title or f"arXiv:{clean_id}",
+                "summary": summary or "",
+                "citation_count": citation_count or 0,
+                "saved_at": datetime.now().isoformat(timespec="seconds"),
+            }
+            saved_items.insert(0, new_entry)
+            msg = f"Đã lưu thành công bài báo '{new_entry['title']}' vào danh sách yêu thích."
 
-        saved_items.append(new_entry)
         SAVED_PAPERS_FILE.write_text(
             json.dumps(saved_items, ensure_ascii=False, indent=2),
             encoding="utf-8",
@@ -72,10 +78,10 @@ def save_paper(
             "tool": "save_paper",
             "saved": True,
             "arxiv_id": clean_id,
-            "title": new_entry["title"],
+            "title": title or f"arXiv:{clean_id}",
             "total_saved": len(saved_items),
             "file_path": str(SAVED_PAPERS_FILE),
-            "message": f"Đã lưu thành công bài báo '{new_entry['title']}' vào danh sách yêu thích.",
+            "message": msg,
         }
 
     except Exception as exc:
