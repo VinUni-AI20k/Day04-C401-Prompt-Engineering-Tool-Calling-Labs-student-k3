@@ -4,10 +4,10 @@
 
 - Team: chưa cung cấp tên nhóm
 - Member:
-  Ngô Thị Hằng - 2A202601365
-  Nguyễn Huy Hoàng - 2A202601113
-  Quách Xuân Trường - 2A202601371
-  Nguyễn Thị Hoàng Yến -2A202601959
+  Ngô Thị Hằng - 2A202601365 - Thành viên
+  Nguyễn Huy Hoàng - 2A202601113 - Thành viên
+  Quách Xuân Trường - 2A202601371 - Nhóm trưởng
+  Nguyễn Thị Hoàng Yến -2A202601959 - Thành viên
 - Provider/model dùng cho evidence chính: OpenAI / `gpt-4o-mini`
 
 
