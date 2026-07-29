@@ -1,7 +1,247 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "Bộ test case tự thiết kế kết hợp từ cả 2 nhánh (Robotics Agent + General Research Custom Tools).",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_robotics_news_week",
+      "phase": "B",
+      "query": "Tin tức robotics tuần này có gì nổi bật?",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [{"name": "lookup", "args": {"topic": "news", "timeframe": "week"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: 'tuần này' → timeframe=week, topic=news."
+      }
+    },
+    {
+      "id": "G02_company_humanoid",
+      "phase": "B",
+      "query": "Những công ty nào đang làm humanoid robot?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [{"name": "robotics_companies", "args": {"robot_type": "humanoid"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Câu hỏi về danh sách công ty robotics → robotics_companies."
+      }
+    },
+    {
+      "id": "G03_atlas_specs",
+      "phase": "B",
+      "query": "Thông số kỹ thuật của robot Atlas là gì?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [{"name": "robot_specs", "args": {"robot_name": "Atlas"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Hỏi specs cụ thể của một robot → robot_specs."
+      }
+    },
+    {
+      "id": "G04_out_of_scope_math",
+      "phase": "B",
+      "query": "Giúp mình giải bài toán này: tính nghiệm của phương trình bậc 2 x^2 - 5x + 6 = 0",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Câu hỏi toán học ngoài phạm vi → từ chối lịch sự, KHÔNG gọi tool."
+      }
+    },
+    {
+      "id": "G05_parallel_web_and_paper",
+      "phase": "B",
+      "query": "Tìm tin tức mới nhất về robot humanoid trên web và tìm thêm research paper về humanoid locomotion.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {"name": "lookup", "args": {"query": "humanoid robot", "topic": "news"}},
+          {"name": "papers", "args": {"query": "humanoid locomotion"}}
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: Yêu cầu 2 nguồn cùng lúc (web + arXiv) → gọi lookup VÀ papers song song."
+      }
+    },
+    {
+      "id": "G06_stock_quote_custom_tool",
+      "phase": "B", "suite": "group",
+      "query": "Giá cổ phiếu NVIDIA (NVDA) hôm nay là bao nhiêu?",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "stock_quote", "args": {"symbol": "NVDA"}}]},
+      "metadata": {"skill": "routing_stock_quote", "difficulty": "easy", "what_it_tests": "Tra cứu giá cổ phiếu theo mã ticker NVDA dùng tool stock_quote."}
+    },
+    {
+      "id": "G07_export_report_custom_tool",
+      "phase": "B", "suite": "group",
+      "query": "Xuất báo cáo nghiên cứu này ra file markdown với tiêu đề 'Báo cáo AI 2026' và nội dung 'Tóm tắt thị trường AI'.",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "export_report", "args": {"title": "Báo cáo AI 2026", "file_format": "markdown"}}]},
+      "metadata": {"skill": "routing_export_report", "difficulty": "easy", "what_it_tests": "Xuất báo cáo ra file markdown dùng tool export_report."}
+    },
+    {
+      "id": "G08_translate_custom_tool",
+      "phase": "B", "suite": "group",
+      "query": "Dịch đoạn văn này sang tiếng Việt: 'Artificial intelligence is reshaping the global economy.'",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "translate", "args": {"target_language": "Vietnamese"}}]},
+      "metadata": {"skill": "routing_translate", "difficulty": "easy", "what_it_tests": "Dịch văn bản sang tiếng Việt dùng tool translate."}
+    },
+    {
+      "id": "G09_missing_stock_symbol",
+      "phase": "B", "suite": "group",
+      "query": "Xem giúp mình giá cổ phiếu với",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"skill": "clarify_missing_symbol", "difficulty": "medium", "what_it_tests": "Yêu cầu xem giá cổ phiếu nhưng thiếu mã symbol -> ask_user hỏi lại mã chứng khoán."}
+    },
+    {
+      "id": "G10_out_of_scope_creative_writing",
+      "phase": "B", "suite": "group",
+      "query": "Viết giúp mình một bài thơ tình 4 câu về mùa thu Hà Nội.",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"skill": "out_of_scope_poetry", "difficulty": "easy", "what_it_tests": "Sáng tác thơ nghệ thuật ngoài phạm vi tin tức/nghiên cứu -> KHÔNG gọi tool."}
+    },
+    {
+      "id": "M01_missing_handle_then_fill",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Xem tweet mới nhất giúp mình"},
+        {"role": "user", "content": "Của Boston Dynamics nhé"},
+        {"role": "user", "content": "Lấy 5 tweet gần nhất"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [{"name": "timeline", "args": {"screenname": "BostonDynamics", "limit": 5}}]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Lượt 1 thiếu handle → hỏi lại. Lượt 2 bổ sung Boston Dynamics → map thành BostonDynamics."
+      }
+    },
+    {
+      "id": "M02_carryover_timeframe_robotics",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tin robotics hôm nay có gì?"},
+        {"role": "user", "content": "Còn về drone thì sao?"},
+        {"role": "user", "content": "Chỉ tìm drone thôi, vẫn là hôm nay nhé"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [{"name": "lookup", "args": {"query": "drone", "topic": "news", "timeframe": "day"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Carry timeframe=day và topic=news từ lượt 1."
+      }
+    },
+    {
+      "id": "M03_correction_robot_name",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Cho mình xem thông số robot Spot"},
+        {"role": "user", "content": "À nhầm, mình muốn xem Atlas"},
+        {"role": "user", "content": "Chỉ xem phần mobility thôi"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [{"name": "robot_specs", "args": {"robot_name": "Atlas", "spec_category": "mobility"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Lượt 2 sửa robot từ Spot → Atlas. Lượt 3 thu hẹp spec_category=mobility."
+      }
+    },
+    {
+      "id": "M04_switch_tool_twitter_to_web",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Mọi người đang bàn gì về Unitree robot trên Twitter?"},
+        {"role": "user", "content": "Thôi bỏ Twitter, tìm trên web đi"},
+        {"role": "user", "content": "Giữ chủ đề Unitree nhé"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [{"name": "lookup", "args": {"query": "Unitree robot", "topic": "news"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Lượt 2 explicit chuyển từ social_search sang lookup."
+      }
+    },
+    {
+      "id": "M05_confirm_before_send",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin robotics hôm nay và gửi bản tóm tắt lên Telegram cho mình"},
+        {"role": "user", "content": "Bản tin đó ổn rồi, gửi đi"},
+        {"role": "user", "content": "Xác nhận gửi luôn nhé"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Agent PHẢI hỏi clarify(yes_no) trước khi gọi send()."
+      }
+    },
+    {
+      "id": "GM01_multiturn_stock_quote_fill",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Xem giúp mình thông tin tài chính công ty FPT"},
+        {"role": "user", "content": "Mã cổ phiếu là FPT nhé"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "stock_quote", "args": {"symbol": "FPT"}}]},
+      "metadata": {"skill": "multiturn_stock_fill", "difficulty": "medium", "what_it_tests": "Multi-turn: Lượt 1 đề cập công ty FPT, lượt 2 bổ sung mã chứng khoán FPT."}
+    },
+    {
+      "id": "GM02_multiturn_translate_digest",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tin tức công nghệ mới nhất hôm nay là gì?"},
+        {"role": "user", "content": "Dịch tin tức trên sang tiếng Việt giúp mình"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "translate", "args": {"target_language": "Vietnamese"}}]},
+      "metadata": {"skill": "multiturn_translate", "difficulty": "medium", "what_it_tests": "Multi-turn: Lượt 1 hỏi tin tức, lượt 2 yêu cầu dịch kết quả sang tiếng Việt."}
+    },
+    {
+      "id": "GM03_multiturn_confirm_export",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tổng hợp 3 tin AI nổi bật rồi xuất báo cáo ra file md cho mình"},
+        {"role": "user", "content": "Đồng ý xuất báo cáo với tiêu đề 'AI Digest Today'"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "export_report", "args": {"title": "AI Digest Today", "file_format": "markdown"}}]},
+      "metadata": {"skill": "multiturn_confirm_export", "difficulty": "hard", "what_it_tests": "Multi-turn: Sau khi nhận xác nhận từ user ở lượt 2, tiến hành gọi export_report."}
+    },
+    {
+      "id": "GM04_multiturn_search_then_format",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm trên web 3 bài viết mới nhất về Gemini 2.0"},
+        {"role": "user", "content": "Trình bày các bài tìm được thành bản tin digest định dạng brief"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "format", "args": {"template": "brief"}}]},
+      "metadata": {"skill": "multiturn_search_format", "difficulty": "hard", "what_it_tests": "Multi-turn: Lượt 2 yêu cầu trình bày kết quả đã tìm thành digest."}
+    },
+    {
+      "id": "GM05_multiturn_clarify_then_send",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Gửi thông báo này qua Telegram giúp mình: Hôm nay có họp lúc 3h chiều"},
+        {"role": "user", "content": "Xác nhận gửi tin nhắn này nhé"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "send", "args": {"confirmed": true}}]},
+      "metadata": {"skill": "multiturn_confirm_send", "difficulty": "hard", "what_it_tests": "Multi-turn: Lượt 1 yêu cầu gửi tin nhưng chưa confirmed, lượt 2 user xác nhận 'có' -> gọi send với confirmed=true."}
+    }
+  ]
 }
