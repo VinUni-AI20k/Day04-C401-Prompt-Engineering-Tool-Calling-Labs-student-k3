@@ -28,23 +28,59 @@ tools:
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: >-
+      Search public posts by topic on Twitter/X or another social network.
+      Use this tool only when the user explicitly mentions Twitter, X, tweets,
+      posts, or social media. Do not use it for generic web news requests.
+      If the user explicitly asks for both web news and tweets, call both
+      lookup and social_search.
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
+        query:
+          type: string
+          default: ""
+          description: >-
+            The core subject exactly as requested by the user. Do not add words such
+            as news, today, latest, popular, artificial intelligence, a year, or a
+            social-network name. Temporal and sorting intent belongs in other fields.
         search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
         limit: {type: integer, default: 5, description: "Số lượng"}
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: >-
+      Search the public web for general information or news. Use lookup for
+      requests about web news, current news, or information from websites.
+      Do not call social_search unless the user explicitly asks for Twitter,
+      X, tweets, posts, or social media. If the user asks to stop using
+      Twitter and switch to web news, call only lookup.
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
+        query:
+          type: string
+          default: ""
+          description: >-
+            The core subject or entity only. Preserve the user's topic without adding
+            words for intent or time. Do not append news, today, this week, latest,
+            a year, or translations. Put news intent in topic and time intent in
+            timeframe.
+        topic:
+          type: string
+          enum: [general, news]
+          default: general
+          description: >-
+            Use news when the user asks for news or current events; otherwise use
+            general.
+
+        timeframe:
+          type: string
+          enum: [day, week, month, year]
+          default: week
+          description: >-
+            Map today or hôm nay to day; this week or tuần này to week; this month to
+            month; this year to year. Do not copy these time words into query.
         max_results: {type: integer, default: 5, description: "Số kết quả"}
       required: [query]
 
