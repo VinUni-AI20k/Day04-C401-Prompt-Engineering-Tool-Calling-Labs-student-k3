@@ -113,6 +113,86 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  # ---------------- Team medical appointment tools ----------------
+  - name: suggest_specialty
+    description: >-
+      Route a symptom description to a medical booking specialty. Use this only
+      when symptoms are known but the specialty is unknown. This tool does not
+      diagnose or prescribe. Do not call it for emergency symptoms; stop and
+      advise urgent medical assistance instead.
+    parameters:
+      type: object
+      properties:
+        symptoms:
+          type: string
+          default: ""
+          description: >-
+            Only the symptom description supplied by the user. Do not add a
+            diagnosis, treatment, date, patient name, or booking instruction.
+      required: [symptoms]
+
+  - name: list_doctors
+    description: >-
+      List doctors for one exact specialty. A date is optional: omit it to
+      return doctors with any current availability plus their experience,
+      available dates and next available slot; provide it to filter doctors
+      who still have availability on that exact date. The result supplies
+      stable doctor IDs for check_slots and book_appointment.
+    parameters:
+      type: object
+      properties:
+        specialty:
+          type: string
+          enum: [Tiêu hóa, Ngoại tổng quát, Tai Mũi Họng, Tim mạch]
+          description: "Exact medical specialty."
+        appointment_date:
+          type: string
+          description: "Optional appointment date in YYYY-MM-DD format."
+      required: [specialty]
+
+  - name: check_slots
+    description: >-
+      Check current demo appointment slots for one stable doctor ID and date.
+      It is read-only and does not reserve or create an appointment. For a
+      booking-intent request that already contains doctor, date, time and
+      patient but lacks explicit confirmation, ask yes/no with clarify first;
+      do not call this tool.
+    parameters:
+      type: object
+      properties:
+        doctor_id:
+          type: string
+          description: "Stable doctor ID returned by list_doctors, such as GI001."
+        appointment_date:
+          type: string
+          description: "Appointment date in YYYY-MM-DD format."
+      required: [doctor_id, appointment_date]
+
+  - name: book_appointment
+    description: >-
+      Create one in-memory demo appointment. This is a state-changing action.
+      Call only after the exact doctor, date, time, patient name and explicit
+      user confirmation are present. Never invent confirmed=true.
+    parameters:
+      type: object
+      properties:
+        doctor_id:
+          type: string
+          description: "Stable doctor ID previously returned by list_doctors."
+        appointment_date:
+          type: string
+          description: "Confirmed appointment date in YYYY-MM-DD format."
+        appointment_time:
+          type: string
+          description: "Confirmed available time in HH:MM format."
+        patient_name:
+          type: string
+          description: "Patient name supplied by the user."
+        confirmed:
+          type: boolean
+          description: "True only after explicit confirmation of the exact booking."
+      required: [doctor_id, appointment_date, appointment_time, patient_name, confirmed]
+
   # ---------------- Bonus tools ----------------
   - name: send
     description: "Gửi một đoạn văn bản đi."
