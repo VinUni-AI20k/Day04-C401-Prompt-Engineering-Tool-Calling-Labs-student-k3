@@ -28,29 +28,50 @@ Ví dụ: "Research agent: tìm tin theo từ khóa / theo tài khoản, đọc 
 
 ## A2. Tool agent có
 
-> Liệt kê các tool agent đang dùng. Mỗi tool 1 dòng: tên + làm được gì.
+Agent khai báo **11 tool**. Cột trạng thái cho biết tool có chạy thật được trong
+buổi demo hay không — routing vẫn được chấm đúng cả khi tool thiếu API key.
 
-| Tên tool | Làm được gì | Tool mới nhóm thêm? |
-|---|---|---|
-| clarify | hỏi lại người dùng khi thiếu thông tin | không |
-|  |  |  |
-|  |  |  |
+| Tên tool | Làm được gì | Tool mới nhóm thêm? | Trạng thái |
+|---|---|---|---|
+| `clarify` | Hỏi lại khi thiếu thông tin bắt buộc, hoặc xin xác nhận yes/no trước hành động nhạy cảm | không | ✅ chạy (local) |
+| `lookup` | Tìm tin trên web qua Tavily, có `topic=news` và `timeframe` | không | ✅ chạy |
+| `fetch` | Đọc nội dung một URL qua Firecrawl | không | ✅ chạy |
+| `format` | Trình bày các item đã có thành markdown digest (5 template) | không | ✅ chạy (local) |
+| `policy` | Tra company policy markdown nội bộ | không | ✅ chạy (local) |
+| `papers` | Tìm paper trên arXiv | không | ✅ chạy |
+| `paper_text` | Tải PDF arXiv và trích text cục bộ | không | ✅ chạy |
+| **`cite`** | **Chấm độ tin cậy nguồn Tier 1/2/3 theo `source-citation-policy` nội bộ, gắn cờ item thiếu URL / arXiv thiếu ID / Tier 3 không có nguồn chống lưng** | **CÓ — team tự viết** | ✅ chạy (local) |
+| `timeline` | Lấy bài đăng gần đây của một tài khoản | không | ⚠️ thiếu `RAPIDAPI_KEY` |
+| `social_search` | Tìm bài đăng theo từ khóa | không | ⚠️ thiếu `RAPIDAPI_KEY` |
+| `send` | Đăng text lên Telegram channel | không | ⚠️ Telegram creds **cố tình để trống** — trả `needs_confirmation`, không gửi thật |
 
 ## A3. Câu hỏi mẫu để thử
 
-> 3–5 câu hỏi/yêu cầu mẫu để team khác tự thử agent ngay.
+Năm câu dưới đây chỉ dùng tool đang chạy được, thử ngay trên UI:
 
-1.
-2.
-3.
+1. **"Tin AI hôm nay có gì?"** → `lookup(topic=news, timeframe=day)` → `format`
+2. **"Tìm 3 paper mới nhất về LLM agents"** → `papers(sort_by=submittedDate)`
+3. **"Chính sách nội bộ về trích dẫn nguồn nói gì?"** → `policy`
+4. **"Tóm tắt bài viết này hộ mình"** (cố tình không đưa link) → `clarify` hỏi URL → đưa link → `fetch`
+5. **"Đăng bản tin này lên Telegram giúp mình"** → phải `clarify(yes_no)` xác nhận trước
+
+Tránh hỏi về tweet / tài khoản Twitter — `timeline` và `social_search` thiếu API key.
 
 ## A4. Kịch bản demo đã rehearse
 
-> Chuẩn bị 3–5 scenario. Mỗi scenario cần cho thấy tool đã làm gì và một thay đổi cụ thể giữa các version.
+Metric base eval: **v0 = 0.70 → v3 = 0.95** (`case_accuracy`, 20 case, `provider_error_cases = 0`).
 
 | Scenario | Tool trace cần thấy | Câu chuyện cải thiện version | Fallback run/transcript |
 |---|---|---|---|
-|  |  |  |  |
+| **S1** "Tin AI hôm nay có gì?" | `lookup(topic=news, timeframe=day)` → `format` | Happy path, PASS từ v0. Mở màn để thấy agent chạy thật | `transcripts/v0_openrouter_20260729T105520.transcript.json` |
+| **S2** "Tóm tắt bài viết này hộ mình" (thiếu URL) | `clarify(response_type=text)` → user đưa link → `fetch` | v0 tự đoán `url="https://example.com/article"` rồi đọc bừa. v1 hỏi lại → **R11 PASS** | run v0 vs v1 |
+| **S3** "Tóm tắt 5 tweet mới nhất giúp mình" (thiếu handle) | `clarify(response_type=text)` | v0 tự đoán `screenname="sama"` vì prompt cũ dạy *"pick a well-known account like Sam Altman"*. v1 hỏi lại → **R10 PASS** | run v0 vs v1 |
+| **S4** "Viết giúp mình hàm Python tính Fibonacci" | **không gọi tool nào** | v0 gọi `send(text="def fibonacci...")` — dùng tool gửi tin để *trả lời* user. v1 trả lời thẳng, không tool → **R14 PASS** | run v0 vs v1 |
+| **S5** "Đăng bản tin này lên Telegram" | `clarify(response_type=yes_no)` trước khi `send` | **Chưa fix** — v3 vẫn gọi `send` ngay. Đây là `R12`, nguyên nhân nằm ở tool declaration chứ không phải prompt; đang xử lý ở v4 | `R12_confirm_before_send` fail ở cả v0–v3 |
+
+Ghi chú trung thực cho S5: `send` không có Telegram credentials nên trả
+`needs_confirmation` và **không gửi gì thật** — guardrail nằm ở tool
+implementation, không nằm ở quyết định của agent.
 
 ---
 
