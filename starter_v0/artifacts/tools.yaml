@@ -9,17 +9,17 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Dừng để hỏi người dùng khi thiếu dữ kiện bắt buộc hoặc cần xác nhận action bên ngoài. Dùng response_type=text cho thiếu topic, account, URL, paper ID hoặc tiêu chí; dùng yes_no trước gửi/đăng/xóa/thay đổi external state. Không dùng khi thông tin cần thiết đã có hoặc có thể trả lời trực tiếp."
+    description: "Dừng để hỏi người dùng khi thiếu dữ kiện bắt buộc hoặc cần xác nhận action bên ngoài. LUÔN truyền response_type rõ ràng, không dựa vào default: dùng text cho thiếu topic, account, URL, paper ID hoặc tiêu chí; dùng yes_no làm câu hỏi ĐẦU TIÊN cho mọi yêu cầu gửi/đăng/post/publish/xóa/thay đổi external state, kể cả khi text chưa được cung cấp. Không dùng khi thông tin cần thiết đã có hoặc có thể trả lời trực tiếp."
     parameters:
       type: object
       properties:
         question: {type: string, default: "", description: "Câu hỏi"}
         response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
         options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
-      required: [question]
+      required: [question, response_type]
 
   - name: timeline
-    description: "Lấy bài đăng mới nhất từ MỘT tài khoản X/Twitter đã xác định. Dùng khi user hỏi tweet/bài đăng CỦA một người; screenname là handle không có @, ví dụ sama hoặc elonmusk. Không dùng để tìm thảo luận theo chủ đề; trường hợp đó dùng social_search."
+    description: "Lấy bài đăng mới nhất từ MỘT tài khoản X/Twitter đã xác định. Dùng khi user hỏi tweet/bài đăng CỦA một người; screenname là handle không có @, ví dụ sama hoặc elonmusk. Không dùng để tìm thảo luận theo chủ đề; trường hợp đó dùng social_search. Khi không có RapidAPI, tool fallback sang Tavily để tìm trang X công khai và sẽ báo source_mode/fallback_note vì kết quả có thể không đầy đủ."
     parameters:
       type: object
       properties:
@@ -28,7 +28,7 @@ tools:
       required: [screenname]
 
   - name: social_search
-    description: "Tìm bài đăng X/Twitter theo chủ đề hoặc keyword trên nhiều tài khoản. Dùng search_type=Top khi user nói top/phổ biến/nổi bật; nếu không dùng Latest. Không dùng khi user yêu cầu bài đăng của một account cụ thể; trường hợp đó dùng timeline."
+    description: "Tìm bài đăng X/Twitter theo chủ đề hoặc keyword trên nhiều tài khoản. Dùng search_type=Top khi user nói top/phổ biến/nổi bật; nếu không dùng Latest. Không dùng khi user yêu cầu bài đăng của một account cụ thể; trường hợp đó dùng timeline. Khi không có RapidAPI, tool fallback sang Tavily để tìm trang X công khai; thứ tự Top/Latest khi đó không được đảm bảo và response có fallback_note."
     parameters:
       type: object
       properties:

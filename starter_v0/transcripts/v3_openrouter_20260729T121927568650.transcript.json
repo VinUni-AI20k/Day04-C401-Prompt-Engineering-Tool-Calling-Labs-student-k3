@@ -1,0 +1,28 @@
+{
+  "transcript_id": "v3_openrouter_20260729T121927568650",
+  "version": "v3",
+  "artifact_version": "v3+pbbfec08086bb+t082a038d02f4",
+  "prompt_hash": "bbfec08086bbdad1752ed2646d573e95c45e0f5049b58807043705bec2701bd1",
+  "tools_hash": "082a038d02f418d2e514478ec5c476ad73280239d48adda3504cfe20332cea84",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T12:19:27",
+  "updated_at": "2026-07-29T12:20:29",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T12:19:30",
+      "user": "hi",
+      "status": "provider_error",
+      "assistant_text": null,
+      "rounds": [],
+      "tool_events": [],
+      "error": "RuntimeError: Missing API key env var: OPENROUTER_API_KEY",
+      "ended_at": "2026-07-29T12:19:31"
+    }
+  ]
+}

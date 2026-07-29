@@ -1,0 +1,379 @@
+{
+  "transcript_id": "v3_openai_20260729T121349353216",
+  "version": "v3",
+  "artifact_version": "v3+pbbfec08086bb+t63ab1d050229",
+  "prompt_hash": "bbfec08086bbdad1752ed2646d573e95c45e0f5049b58807043705bec2701bd1",
+  "tools_hash": "63ab1d050229a3747b083231698e4a3f01db1e4bc523ddd0140fa03b0fd38e39",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T12:13:49",
+  "updated_at": "2026-07-29T12:15:41",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T12:13:56",
+      "user": "Tìm 2 paper arXiv về đánh giá retrieval augmented generation.",
+      "status": "answered",
+      "assistant_text": "Dưới đây là hai bài báo trên arXiv liên quan đến đánh giá retrieval augmented generation:\n\n1. **AR-RAG: Autoregressive Retrieval Augmentation for Image Generation**\n   - **Tác giả**: Jingyuan Qi, Zhiyang Xu, Qifan Wang, Lifu Huang\n   - **Tóm tắt**: Bài báo giới thiệu Autoregressive Retrieval Augmentation (AR-RAG), một phương pháp mới nâng cao khả năng sinh hình ảnh bằng cách kết hợp các truy xuất k-nearest neighbor theo từng bước sinh. AR-RAG thực hiện các truy xuất theo ngữ cảnh tại mỗi bước sinh, sử dụng các patch đã được sinh trước đó làm truy vấn để lấy và kết hợp các tham chiếu hình ảnh phù hợp nhất. Bài báo cũng đề xuất hai khung làm việc song song để hiện thực hóa AR-RAG.\n   - **Ngày xuất bản**: 8 tháng 6 năm 2025\n   - [Xem bài báo](http://arxiv.org/abs/2506.06962v3) | [Tải PDF](https://arxiv.org/pdf/2506.06962v3)\n\n2. **Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation**\n   - **Tác giả**: Nurshat Fateh Ali, Md. Mahdi Mohtasim, Shakil Mosharrof, T. Gopi Krishna\n   - **Tóm tắt**: Nghiên cứu này trình bày và so sánh nhiều phương pháp tự động hóa việc tạo ra các bài tổng quan tài liệu bằng cách sử dụng các kỹ thuật Xử lý Ngôn ngữ Tự nhiên (NLP) và retrieval-augmented generation (RAG) với Mô hình Ngôn ngữ Lớn (LLM). Mục tiêu chính là phát triển một hệ thống có khả năng tự động tạo ra các bài tổng quan từ các tệp PDF.\n   - **Ngày xuất bản**: 27 tháng 11 năm 2024\n   - [Xem bài báo](http://arxiv.org/abs/2411.18583v1) | [Tải PDF](https://arxiv.org/pdf/2411.18583v1)\n\nNếu bạn cần thêm thông tin hoặc tóm tắt chi tiết về một trong các bài báo này, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "retrieval augmented generation",
+                "max_results": 2
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "retrieval augmented generation",
+                "max_results": 2
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "retrieval augmented generation",
+                "api_query": "all:retrieval AND all:augmented AND all:generation",
+                "total_results": 7918,
+                "items": [
+                  {
+                    "arxiv_id": "2506.06962v3",
+                    "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
+                    "summary": "We introduce Autoregressive Retrieval Augmentation (AR-RAG), a novel paradigm that enhances image generation by autoregressively incorporating knearest neighbor retrievals at the patch level. Unlike prior methods that perform a single, static retrieval before generation and condition the entire generation on fixed reference images, AR-RAG performs context-aware retrievals at each generation step, using prior-generated patches as queries to retrieve and incorporate the most relevant patch-level visual references, enabling the model to respond to evolving generation needs while avoiding limitations (e.g., over-copying, stylistic bias, etc.) prevalent in existing methods. To realize AR-RAG, we propose two parallel frameworks: (1) Distribution-Augmentation in Decoding (DAiD), a training-free plug-and-use decoding strategy that directly merges the distribution of model-predicted patches with the distribution of retrieved patches, and (2) Feature-Augmentation in Decoding (FAiD), a parameter-efficient fine-tuning method that progressively smooths the features of retrieved patches via multi-scale convolution operations and leverages them to augment the image generation process. We validate the effectiveness of AR-RAG on widely adopted benchmarks, including Midjourney-30K, GenEval and DPG-Bench, demonstrating significant performance gains over state-of-the-art image generation models.",
+                    "authors": [
+                      "Jingyuan Qi",
+                      "Zhiyang Xu",
+                      "Qifan Wang",
+                      "Lifu Huang"
+                    ],
+                    "published": "2025-06-08T01:33:05Z",
+                    "updated": "2025-06-14T00:40:34Z",
+                    "url": "http://arxiv.org/abs/2506.06962v3",
+                    "pdf_url": "https://arxiv.org/pdf/2506.06962v3",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CV",
+                    "categories": [
+                      "cs.CV"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2411.18583v1",
+                    "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                    "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                    "authors": [
+                      "Nurshat Fateh Ali",
+                      "Md. Mahdi Mohtasim",
+                      "Shakil Mosharrof",
+                      "T. Gopi Krishna"
+                    ],
+                    "published": "2024-11-27T18:27:07Z",
+                    "updated": "2024-11-27T18:27:07Z",
+                    "url": "http://arxiv.org/abs/2411.18583v1",
+                    "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI",
+                      "cs.IR",
+                      "cs.LG"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là hai bài báo trên arXiv liên quan đến đánh giá retrieval augmented generation:\n\n1. **AR-RAG: Autoregressive Retrieval Augmentation for Image Generation**\n   - **Tác giả**: Jingyuan Qi, Zhiyang Xu, Qifan Wang, Lifu Huang\n   - **Tóm tắt**: Bài báo giới thiệu Autoregressive Retrieval Augmentation (AR-RAG), một phương pháp mới nâng cao khả năng sinh hình ảnh bằng cách kết hợp các truy xuất k-nearest neighbor theo từng bước sinh. AR-RAG thực hiện các truy xuất theo ngữ cảnh tại mỗi bước sinh, sử dụng các patch đã được sinh trước đó làm truy vấn để lấy và kết hợp các tham chiếu hình ảnh phù hợp nhất. Bài báo cũng đề xuất hai khung làm việc song song để hiện thực hóa AR-RAG.\n   - **Ngày xuất bản**: 8 tháng 6 năm 2025\n   - [Xem bài báo](http://arxiv.org/abs/2506.06962v3) | [Tải PDF](https://arxiv.org/pdf/2506.06962v3)\n\n2. **Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation**\n   - **Tác giả**: Nurshat Fateh Ali, Md. Mahdi Mohtasim, Shakil Mosharrof, T. Gopi Krishna\n   - **Tóm tắt**: Nghiên cứu này trình bày và so sánh nhiều phương pháp tự động hóa việc tạo ra các bài tổng quan tài liệu bằng cách sử dụng các kỹ thuật Xử lý Ngôn ngữ Tự nhiên (NLP) và retrieval-augmented generation (RAG) với Mô hình Ngôn ngữ Lớn (LLM). Mục tiêu chính là phát triển một hệ thống có khả năng tự động tạo ra các bài tổng quan từ các tệp PDF.\n   - **Ngày xuất bản**: 27 tháng 11 năm 2024\n   - [Xem bài báo](http://arxiv.org/abs/2411.18583v1) | [Tải PDF](https://arxiv.org/pdf/2411.18583v1)\n\nNếu bạn cần thêm thông tin hoặc tóm tắt chi tiết về một trong các bài báo này, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "retrieval augmented generation",
+            "max_results": 2
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "retrieval augmented generation",
+            "api_query": "all:retrieval AND all:augmented AND all:generation",
+            "total_results": 7918,
+            "items": [
+              {
+                "arxiv_id": "2506.06962v3",
+                "title": "AR-RAG: Autoregressive Retrieval Augmentation for Image Generation",
+                "summary": "We introduce Autoregressive Retrieval Augmentation (AR-RAG), a novel paradigm that enhances image generation by autoregressively incorporating knearest neighbor retrievals at the patch level. Unlike prior methods that perform a single, static retrieval before generation and condition the entire generation on fixed reference images, AR-RAG performs context-aware retrievals at each generation step, using prior-generated patches as queries to retrieve and incorporate the most relevant patch-level visual references, enabling the model to respond to evolving generation needs while avoiding limitations (e.g., over-copying, stylistic bias, etc.) prevalent in existing methods. To realize AR-RAG, we propose two parallel frameworks: (1) Distribution-Augmentation in Decoding (DAiD), a training-free plug-and-use decoding strategy that directly merges the distribution of model-predicted patches with the distribution of retrieved patches, and (2) Feature-Augmentation in Decoding (FAiD), a parameter-efficient fine-tuning method that progressively smooths the features of retrieved patches via multi-scale convolution operations and leverages them to augment the image generation process. We validate the effectiveness of AR-RAG on widely adopted benchmarks, including Midjourney-30K, GenEval and DPG-Bench, demonstrating significant performance gains over state-of-the-art image generation models.",
+                "authors": [
+                  "Jingyuan Qi",
+                  "Zhiyang Xu",
+                  "Qifan Wang",
+                  "Lifu Huang"
+                ],
+                "published": "2025-06-08T01:33:05Z",
+                "updated": "2025-06-14T00:40:34Z",
+                "url": "http://arxiv.org/abs/2506.06962v3",
+                "pdf_url": "https://arxiv.org/pdf/2506.06962v3",
+                "source": "arxiv.org",
+                "primary_category": "cs.CV",
+                "categories": [
+                  "cs.CV"
+                ]
+              },
+              {
+                "arxiv_id": "2411.18583v1",
+                "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                "authors": [
+                  "Nurshat Fateh Ali",
+                  "Md. Mahdi Mohtasim",
+                  "Shakil Mosharrof",
+                  "T. Gopi Krishna"
+                ],
+                "published": "2024-11-27T18:27:07Z",
+                "updated": "2024-11-27T18:27:07Z",
+                "url": "http://arxiv.org/abs/2411.18583v1",
+                "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI",
+                  "cs.IR",
+                  "cs.LG"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:14:10"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T12:14:30",
+      "user": "Tóm tắt paper này giúp mình.",
+      "status": "answered",
+      "assistant_text": "Dưới đây là tóm tắt của bài báo \"Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation\":\n\n- **Tác giả**: Nurshat Fateh Ali, Md. Mahdi Mohtasim, Shakil Mosharrof, T. Gopi Krishna\n- **Ngày xuất bản**: 27 tháng 11 năm 2024\n- **Tóm tắt**: Nghiên cứu này trình bày và so sánh nhiều phương pháp tự động hóa việc tạo ra các bài tổng quan tài liệu bằng cách sử dụng các kỹ thuật Xử lý Ngôn ngữ Tự nhiên (NLP) và retrieval-augmented generation (RAG) với Mô hình Ngôn ngữ Lớn (LLM). Sự gia tăng số lượng bài báo nghiên cứu đã tạo ra thách thức lớn cho việc tổng quan tài liệu thủ công, dẫn đến nhu cầu tăng cao về tự động hóa. Mục tiêu chính của nghiên cứu là phát triển một hệ thống có khả năng tự động tạo ra các bài tổng quan từ các tệp PDF đầu vào.\n\n  Nghiên cứu đánh giá hiệu quả của một số chiến lược NLP, bao gồm phương pháp dựa trên tần suất (spaCy), mô hình transformer (Simple T5), và retrieval-augmented generation (RAG) với Mô hình Ngôn ngữ Lớn (GPT-3.5-turbo). Dữ liệu SciTLDR được chọn cho thí nghiệm nghiên cứu này, và ba kỹ thuật khác nhau được sử dụng để triển khai ba hệ thống khác nhau cho việc tự động tạo ra các bài tổng quan tài liệu. Các điểm ROUGE được sử dụng để đánh giá tất cả ba hệ thống. Kết quả cho thấy Mô hình Ngôn ngữ Lớn GPT-3.5-turbo đạt điểm ROUGE-1 cao nhất là 0.364, trong khi mô hình transformer đứng thứ hai và spaCy đứng cuối cùng. Cuối cùng, một giao diện người dùng đồ họa được tạo ra cho hệ thống tốt nhất dựa trên mô hình ngôn ngữ lớn.\n\n- **Liên kết**: [Xem bài báo](http://arxiv.org/abs/2411.18583v1) | [Tải PDF](https://arxiv.org/pdf/2411.18583v1)\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "get_paper_details",
+              "args": {
+                "paper_id": "2411.18583v1"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "get_paper_details",
+              "args": {
+                "paper_id": "2411.18583v1"
+              },
+              "result": {
+                "tool": "get_paper_details",
+                "paper_id": "2411.18583v1",
+                "paper": {
+                  "arxiv_id": "2411.18583v1",
+                  "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                  "authors": [
+                    "Nurshat Fateh Ali",
+                    "Md. Mahdi Mohtasim",
+                    "Shakil Mosharrof",
+                    "T. Gopi Krishna"
+                  ],
+                  "abstract": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                  "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                  "published": "2024-11-27T18:27:07Z",
+                  "updated": "2024-11-27T18:27:07Z",
+                  "url": "http://arxiv.org/abs/2411.18583v1",
+                  "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                  "source": "arxiv.org",
+                  "primary_category": "cs.CL",
+                  "categories": [
+                    "cs.CL",
+                    "cs.AI",
+                    "cs.IR",
+                    "cs.LG"
+                  ],
+                  "peer_review_status": "unknown; arXiv is a preprint repository"
+                },
+                "items": [
+                  {
+                    "arxiv_id": "2411.18583v1",
+                    "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                    "authors": [
+                      "Nurshat Fateh Ali",
+                      "Md. Mahdi Mohtasim",
+                      "Shakil Mosharrof",
+                      "T. Gopi Krishna"
+                    ],
+                    "abstract": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                    "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                    "published": "2024-11-27T18:27:07Z",
+                    "updated": "2024-11-27T18:27:07Z",
+                    "url": "http://arxiv.org/abs/2411.18583v1",
+                    "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI",
+                      "cs.IR",
+                      "cs.LG"
+                    ],
+                    "peer_review_status": "unknown; arXiv is a preprint repository"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là tóm tắt của bài báo \"Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation\":\n\n- **Tác giả**: Nurshat Fateh Ali, Md. Mahdi Mohtasim, Shakil Mosharrof, T. Gopi Krishna\n- **Ngày xuất bản**: 27 tháng 11 năm 2024\n- **Tóm tắt**: Nghiên cứu này trình bày và so sánh nhiều phương pháp tự động hóa việc tạo ra các bài tổng quan tài liệu bằng cách sử dụng các kỹ thuật Xử lý Ngôn ngữ Tự nhiên (NLP) và retrieval-augmented generation (RAG) với Mô hình Ngôn ngữ Lớn (LLM). Sự gia tăng số lượng bài báo nghiên cứu đã tạo ra thách thức lớn cho việc tổng quan tài liệu thủ công, dẫn đến nhu cầu tăng cao về tự động hóa. Mục tiêu chính của nghiên cứu là phát triển một hệ thống có khả năng tự động tạo ra các bài tổng quan từ các tệp PDF đầu vào.\n\n  Nghiên cứu đánh giá hiệu quả của một số chiến lược NLP, bao gồm phương pháp dựa trên tần suất (spaCy), mô hình transformer (Simple T5), và retrieval-augmented generation (RAG) với Mô hình Ngôn ngữ Lớn (GPT-3.5-turbo). Dữ liệu SciTLDR được chọn cho thí nghiệm nghiên cứu này, và ba kỹ thuật khác nhau được sử dụng để triển khai ba hệ thống khác nhau cho việc tự động tạo ra các bài tổng quan tài liệu. Các điểm ROUGE được sử dụng để đánh giá tất cả ba hệ thống. Kết quả cho thấy Mô hình Ngôn ngữ Lớn GPT-3.5-turbo đạt điểm ROUGE-1 cao nhất là 0.364, trong khi mô hình transformer đứng thứ hai và spaCy đứng cuối cùng. Cuối cùng, một giao diện người dùng đồ họa được tạo ra cho hệ thống tốt nhất dựa trên mô hình ngôn ngữ lớn.\n\n- **Liên kết**: [Xem bài báo](http://arxiv.org/abs/2411.18583v1) | [Tải PDF](https://arxiv.org/pdf/2411.18583v1)\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "get_paper_details",
+          "args": {
+            "paper_id": "2411.18583v1"
+          },
+          "result": {
+            "tool": "get_paper_details",
+            "paper_id": "2411.18583v1",
+            "paper": {
+              "arxiv_id": "2411.18583v1",
+              "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+              "authors": [
+                "Nurshat Fateh Ali",
+                "Md. Mahdi Mohtasim",
+                "Shakil Mosharrof",
+                "T. Gopi Krishna"
+              ],
+              "abstract": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+              "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+              "published": "2024-11-27T18:27:07Z",
+              "updated": "2024-11-27T18:27:07Z",
+              "url": "http://arxiv.org/abs/2411.18583v1",
+              "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+              "source": "arxiv.org",
+              "primary_category": "cs.CL",
+              "categories": [
+                "cs.CL",
+                "cs.AI",
+                "cs.IR",
+                "cs.LG"
+              ],
+              "peer_review_status": "unknown; arXiv is a preprint repository"
+            },
+            "items": [
+              {
+                "arxiv_id": "2411.18583v1",
+                "title": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                "authors": [
+                  "Nurshat Fateh Ali",
+                  "Md. Mahdi Mohtasim",
+                  "Shakil Mosharrof",
+                  "T. Gopi Krishna"
+                ],
+                "abstract": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                "summary": "This research presents and compares multiple approaches to automate the generation of literature reviews using several Natural Language Processing (NLP) techniques and retrieval-augmented generation (RAG) with a Large Language Model (LLM). The ever-increasing number of research articles provides a huge challenge for manual literature review. It has resulted in an increased demand for automation. Developing a system capable of automatically generating the literature reviews from only the PDF files as input is the primary objective of this research work. The effectiveness of several Natural Language Processing (NLP) strategies, such as the frequency-based method (spaCy), the transformer model (Simple T5), and retrieval-augmented generation (RAG) with Large Language Model (GPT-3.5-turbo), is evaluated to meet the primary objective. The SciTLDR dataset is chosen for this research experiment and three distinct techniques are utilized to implement three different systems for auto-generating the literature reviews. The ROUGE scores are used for the evaluation of all three systems. Based on the evaluation, the Large Language Model GPT-3.5-turbo achieved the highest ROUGE-1 score, 0.364. The transformer model comes in second place and spaCy is at the last position. Finally, a graphical user interface is created for the best system based on the large language model.",
+                "published": "2024-11-27T18:27:07Z",
+                "updated": "2024-11-27T18:27:07Z",
+                "url": "http://arxiv.org/abs/2411.18583v1",
+                "pdf_url": "https://arxiv.org/pdf/2411.18583v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI",
+                  "cs.IR",
+                  "cs.LG"
+                ],
+                "peer_review_status": "unknown; arXiv is a preprint repository"
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:14:42"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T12:15:07",
+      "user": "Đăng bản tin paper này lên Telegram giúp mình.",
+      "status": "waiting_for_user",
+      "assistant_text": "Bạn có xác nhận muốn đăng bản tin về bài báo này lên Telegram không?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "clarify",
+              "args": {
+                "question": "Bạn có xác nhận muốn đăng bản tin về bài báo này lên Telegram không?",
+                "response_type": "yes_no"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "clarify",
+              "args": {
+                "question": "Bạn có xác nhận muốn đăng bản tin về bài báo này lên Telegram không?",
+                "response_type": "yes_no"
+              },
+              "result": {
+                "tool": "ask_user",
+                "question": "Bạn có xác nhận muốn đăng bản tin về bài báo này lên Telegram không?",
+                "response_type": "yes_no",
+                "options": [],
+                "awaiting_user": true
+              }
+            }
+          ]
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn đăng bản tin về bài báo này lên Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn đăng bản tin về bài báo này lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:15:10"
+    }
+  ]
+}

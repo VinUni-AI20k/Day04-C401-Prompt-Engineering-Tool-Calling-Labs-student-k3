@@ -6,6 +6,7 @@ from typing import Any
 import requests
 
 from tools._shared import TIMEOUT, err
+from tools.lookup.tool import web_search
 
 
 def _twitter_get(path: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -43,8 +44,36 @@ def _tweets_from(data: dict[str, Any], limit: int) -> list[dict[str, Any]]:
     return items[: int(limit or 5)]
 
 
+def _social_search_via_tavily(query: str, search_type: str, limit: int) -> dict[str, Any]:
+    result = web_search(
+        f"site:x.com OR site:twitter.com {query}",
+        topic="general",
+        timeframe="week",
+        max_results=limit,
+    )
+    if result.get("error"):
+        return {
+            "tool": "search_tweets",
+            "query": query,
+            "search_type": search_type,
+            "items": [],
+            "error": result.get("error"),
+            "message": result.get("message"),
+        }
+    return {
+        "tool": "search_tweets",
+        "query": query,
+        "search_type": search_type,
+        "items": result.get("items") or [],
+        "source_mode": "tavily_x_search_fallback",
+        "fallback_note": "RapidAPI is unavailable; Top/Latest is not guaranteed when results come from public X/Twitter pages found through Tavily.",
+    }
+
+
 def search_tweets(query: str = "", search_type: str = "Latest", limit: int = 5) -> dict[str, Any]:
     try:
+        if not os.getenv("RAPIDAPI_KEY"):
+            return _social_search_via_tavily(query, search_type, limit)
         data = _twitter_get("/search.php", {"query": query, "search_type": search_type})
         return {"tool": "search_tweets", "query": query, "search_type": search_type, "items": _tweets_from(data, limit)}
     except Exception as exc:
