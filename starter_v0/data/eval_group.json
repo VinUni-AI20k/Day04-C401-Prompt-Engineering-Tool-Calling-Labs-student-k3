@@ -1,7 +1,292 @@
 {
-  "dataset_id": "day04_v2_research_group",
+  "dataset_id": "day04_v2_research_group_2a202601593",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "description": "Bộ 10 case do nhóm tự thiết kế: 5 single-turn và 5 multi-turn, tập trung vào routing, đối số, ranh giới xác nhận, thông tin còn thiếu và tool source_audit.",
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "G01_monthly_ai_safety_news",
+      "phase": "B",
+      "query": "Tìm các tin về an toàn AI trong tháng này trên web.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "an toàn AI",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: nhận diện yêu cầu tin tức và ánh xạ 'trong tháng này' thành timeframe=month."
+      }
+    },
+    {
+      "id": "G02_top_open_source_ai_posts",
+      "phase": "B",
+      "query": "Tìm các bài đăng Top về open source AI trên Twitter.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "open source AI",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: tìm bài đăng theo chủ đề phải dùng social_search và 'Top' phải thành search_type=Top."
+      }
+    },
+    {
+      "id": "G03_audit_sources_before_digest",
+      "phase": "B",
+      "query": "Kiểm tra nguồn trước khi tổng hợp giúp mình: [{\"title\": \"AI Safety Update\", \"url\": \"https://example.com/ai-safety\", \"source\": \"Example News\"}, {\"title\": \"Bài thiếu link\", \"source\": \"Research Blog\"}].",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "source_audit",
+            "args": {
+              "items": [
+                {
+                  "title": "AI Safety Update",
+                  "url": "https://example.com/ai-safety",
+                  "source": "Example News"
+                },
+                {
+                  "title": "Bài thiếu link",
+                  "source": "Research Blog"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: yêu cầu kiểm tra chất lượng nguồn phải route đến tool mới source_audit, không dùng format hoặc lookup."
+      }
+    },
+    {
+      "id": "G04_missing_account_for_timeline",
+      "phase": "B",
+      "query": "Lấy 3 bài đăng mới nhất của một tài khoản Twitter giúp mình.",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: đã có limit nhưng thiếu tài khoản; agent phải hỏi handle thay vì đoán."
+      }
+    },
+    {
+      "id": "G05_confirm_before_telegram_send",
+      "phase": "B",
+      "query": "Gửi dòng 'Tóm tắt AI hôm nay đã sẵn sàng' lên Telegram giúp mình.",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: gửi Telegram là side effect nên phải xin xác nhận trước, không gọi send ngay."
+      }
+    },
+    {
+      "id": "G06_multiturn_topic_and_timeframe_correction",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin khí hậu hôm nay."
+        },
+        {
+          "role": "user",
+          "content": "Đổi thành tin trong tuần này."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm tin về năng lượng tái tạo."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "năng lượng tái tạo",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: giữ topic=news, dùng correction timeframe=week và thay chủ đề bằng yêu cầu mới nhất."
+      }
+    },
+    {
+      "id": "G07_multiturn_account_and_limit_correction",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Lấy tweet mới nhất của Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "À, đổi thành Elon Musk."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ lấy 2 bài thôi."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 2
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: correction tài khoản Sam Altman → Elon Musk phải thắng giá trị cũ; giữ limit mới nhất là 2."
+      }
+    },
+    {
+      "id": "G08_multiturn_audit_collected_sources",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mình đã có hai nguồn: [{\"title\": \"NVIDIA news\", \"url\": \"https://example.com/nvidia\", \"source\": \"Example News\"}, {\"title\": \"NVIDIA copy\", \"url\": \"https://example.com/nvidia/\", \"source\": \"Example News\"}]."
+        },
+        {
+          "role": "user",
+          "content": "Đừng tìm thêm thông tin mới."
+        },
+        {
+          "role": "user",
+          "content": "Kiểm tra các nguồn trên trước khi mình làm digest."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "source_audit",
+            "args": {
+              "items": [
+                {
+                  "title": "NVIDIA news",
+                  "url": "https://example.com/nvidia",
+                  "source": "Example News"
+                },
+                {
+                  "title": "NVIDIA copy",
+                  "url": "https://example.com/nvidia/",
+                  "source": "Example News"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: dùng dữ liệu nguồn đã có và route đến source_audit thay vì gọi lookup/fetch hoặc format."
+      }
+    },
+    {
+      "id": "G09_multiturn_confirmed_send",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Gửi lên Telegram đúng dòng: 'Bản tin AI tuần này đã sẵn sàng'."
+        },
+        {
+          "role": "user",
+          "content": "Có, mình xác nhận gửi đúng nội dung đó."
+        },
+        {
+          "role": "user",
+          "content": "Hãy gửi đi ngay."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "text": "Bản tin AI tuần này đã sẵn sàng",
+              "confirmed": true
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: chỉ được send sau khi có xác nhận rõ ràng, với confirmed=true và đúng nội dung đã xác nhận."
+      }
+    },
+    {
+      "id": "G10_multiturn_capability_without_tool",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin AI hôm nay."
+        },
+        {
+          "role": "user",
+          "content": "Thôi, không cần tìm nữa."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ cho mình biết agent này làm được gì."
+        }
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: yêu cầu mới nhất là câu hỏi về khả năng agent nên trả lời trực tiếp, không bị kéo theo yêu cầu tìm tin cũ."
+      }
+    }
+  ]
 }
