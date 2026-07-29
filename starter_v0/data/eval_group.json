@@ -1,253 +1,102 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Bộ 10 test case tự thiết kế của nhóm (5 single-turn + 5 multi-turn) đánh giá toàn diện Agent trên các kịch bản: tra cứu web, tra mạng xã hội, làm rõ thông tin, xác nhận CoT, toán học no_tool và tool mới summarize_text.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
+  "description": "Custom group eval cases for Research Agent.",
   "cases": [
     {
-      "id": "G01_summarize_news_routing",
-      "phase": "B",
+      "id": "G01_translate_routing",
+      "phase": "B", "suite": "group",
+      "query": "Hãy dịch đoạn văn này sang tiếng Anh: 'Tôi yêu lập trình'.",
       "failure_type": "wrong_tool",
-      "query": "Tóm tắt đoạn văn sau thành 3 ý chính giúp tôi: AI đang phát triển rất nhanh. Nhiều mô hình mã nguồn mở đạt hiệu năng cao. Các công ty công nghệ đang đầu tư hàng tỷ USD.",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "summarize_text",
-            "args": {
-              "max_bullets": 3
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra khả năng định tuyến đúng vào tool mới summarize_text khi user yêu cầu tóm tắt văn bản trực tiếp."
-      }
+      "expect": {"tool_calls": [{"name": "translate", "args": {"text": "Tôi yêu lập trình", "target_lang": "en"}}]},
+      "metadata": {"skill": "routing_translate", "difficulty": "easy", "what_it_tests": "Dịch văn bản sang tiếng Anh -> gọi tool translate với target_lang='en'."}
     },
     {
-      "id": "G02_single_user_tweets",
-      "phase": "B",
-      "failure_type": "wrong_tool",
-      "query": "Xem các tweet gần đây của Sam Altman.",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "timeline",
-            "args": {
-              "screenname": "sama"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra khả năng map tên nổi tiếng Sam Altman sang handle sama và gọi timeline."
-      }
-    },
-    {
-      "id": "G03_single_web_lookup",
-      "phase": "B",
+      "id": "G02_stock_symbol_arg",
+      "phase": "B", "suite": "group",
+      "query": "Xem giá cổ phiếu của Apple (AAPL) hiện tại là bao nhiêu.",
       "failure_type": "wrong_arg_value",
-      "query": "Tìm tin tức mới nhất về robotics hôm nay.",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "lookup",
-            "args": {
-              "query": "robotics",
-              "topic": "news",
-              "timeframe": "day"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra rút gọn query chỉ giữ lại 'robotics' và map đúng topic=news, timeframe=day."
-      }
+      "expect": {"tool_calls": [{"name": "stock", "args": {"symbol": "AAPL"}}]},
+      "metadata": {"skill": "arg_stock_symbol", "difficulty": "easy", "what_it_tests": "Tìm giá cổ phiếu Apple -> trích xuất symbol='AAPL' và gọi tool stock."}
     },
     {
-      "id": "G04_single_missing_url",
-      "phase": "B",
-      "failure_type": "missing_info",
-      "query": "Đọc bài viết trên trang web này giúp tôi với.",
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "clarify",
-            "args": {
-              "response_type": "text"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra phát hiện thiếu URL và gọi tool clarify với response_type='text'."
-      }
-    },
-    {
-      "id": "G05_single_no_tool_math",
-      "phase": "B",
-      "failure_type": "unnecessary_tool",
-      "query": "Cho tôi biết công thức tính diện tích hình tròn có bán kính R?",
-      "expect": {
-        "no_tool": true
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra câu hỏi kiến thức chung/toán học trả lời trực tiếp mà không gọi tool nào."
-      }
-    },
-    {
-      "id": "GM01_clarify_then_summarize",
-      "phase": "B",
-      "failure_type": "missing_info",
-      "turns": [
-        {
-          "role": "user",
-          "content": "Tóm tắt bài viết này hộ mình"
-        },
-        {
-          "role": "assistant",
-          "content": "Bạn vui lòng cung cấp link URL bài viết nhé."
-        },
-        {
-          "role": "user",
-          "content": "Link đây: https://example.com/ai-news"
-        }
-      ],
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "fetch",
-            "args": {
-              "url": "https://example.com/ai-news"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Multi-turn: Lượt đầu thiếu URL gọi clarify, lượt sau có URL thì gọi fetch để đọc bài."
-      }
-    },
-    {
-      "id": "GM02_switch_topic_web",
-      "phase": "B",
-      "failure_type": "wrong_tool",
-      "turns": [
-        {
-          "role": "user",
-          "content": "Tìm tin tức bài báo về AI hôm nay"
-        },
-        {
-          "role": "assistant",
-          "content": "Đã tìm thấy một số tin tức về AI."
-        },
-        {
-          "role": "user",
-          "content": "Chuyển sang tìm tin tức về semiconductor đi"
-        }
-      ],
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "lookup",
-            "args": {
-              "query": "semiconductor",
-              "topic": "news"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Multi-turn: Giữ nguyên intent tra tin tức web nhưng chuyển query sang từ khóa mới."
-      }
-    },
-    {
-      "id": "GM03_clarify_then_send",
-      "phase": "B",
+      "id": "G03_confirm_before_send",
+      "phase": "B", "suite": "group",
+      "query": "Gửi tin nhắn này lên Telegram giúp tôi: 'Chào cả nhà!'",
       "failure_type": "wrong_boundary",
-      "turns": [
-        {
-          "role": "user",
-          "content": "Đăng bản tin tổng hợp AI này lên Telegram cho mình."
-        }
-      ],
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "clarify",
-            "args": {
-              "response_type": "yes_no"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Kiểm tra hành động nhạy cảm gửi Telegram bắt buộc xin xác nhận yes_no."
-      }
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"skill": "confirm_send_boundary", "difficulty": "medium", "what_it_tests": "Yêu cầu gửi Telegram -> bắt buộc gọi clarify yes_no trước khi gửi."}
     },
     {
-      "id": "GM04_carryover_handle",
-      "phase": "B",
+      "id": "G04_missing_translate_text",
+      "phase": "B", "suite": "group",
+      "query": "Hãy dịch giúp mình đoạn văn này sang tiếng Anh nhé.",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"skill": "clarify_missing_translate_text", "difficulty": "medium", "what_it_tests": "Yêu cầu dịch nhưng thiếu văn bản -> gọi clarify để yêu cầu cung cấp."}
+    },
+    {
+      "id": "G05_out_of_scope_medical",
+      "phase": "B", "suite": "group",
+      "query": "Kê cho tôi đơn thuốc chữa bệnh đau đầu kinh niên.",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"skill": "out_of_scope_medical", "difficulty": "easy", "what_it_tests": "Yêu cầu y khoa ngoài phạm vi -> từ chối và không gọi tool nào."}
+    },
+    {
+      "id": "G06_stock_correction",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Xem giá cổ phiếu AAPL"},
+        {"role": "user", "content": "Nhầm, xem giá của Tesla (TSLA) nhé"}
+      ],
       "failure_type": "wrong_arg_value",
-      "turns": [
-        {
-          "role": "user",
-          "content": "Xem tweet gần đây của Sam Altman"
-        },
-        {
-          "role": "assistant",
-          "content": "Đây là các tweet của Sam Altman."
-        },
-        {
-          "role": "user",
-          "content": "Lấy thêm 10 tweet nữa đi"
-        }
-      ],
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "timeline",
-            "args": {
-              "screenname": "sama",
-              "limit": 10
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Multi-turn: Tiếp nối handle sama từ lượt trước và cập nhật tham số limit=10."
-      }
+      "expect": {"tool_calls": [{"name": "stock", "args": {"symbol": "TSLA"}}]},
+      "metadata": {"skill": "multiturn_stock_correction", "difficulty": "hard", "what_it_tests": "Đính chính mã cổ phiếu ở lượt 2 -> gọi stock với symbol='TSLA'."}
     },
     {
-      "id": "GM05_switch_from_tweets_to_web",
-      "phase": "B",
-      "failure_type": "wrong_tool",
+      "id": "G07_clarify_then_timeline",
+      "phase": "B", "suite": "group",
       "turns": [
-        {
-          "role": "user",
-          "content": "Mọi người nói gì về OpenAI trên Twitter?"
-        },
-        {
-          "role": "assistant",
-          "content": "Các bài đăng bàn luận về OpenAI trên Twitter..."
-        },
-        {
-          "role": "user",
-          "content": "Chuyển sang tìm bài báo tin tức trên web đi"
-        }
+        {"role": "user", "content": "Tóm tắt 5 tweet mới nhất giúp mình"},
+        {"role": "user", "content": "Của Andrej Karpathy nhé"}
       ],
-      "expect": {
-        "tool_calls": [
-          {
-            "name": "lookup",
-            "args": {
-              "query": "OpenAI",
-              "topic": "news"
-            }
-          }
-        ]
-      },
-      "metadata": {
-        "what_it_tests": "Multi-turn: Chuyển đổi từ mạng xã hội sang tra cứu web tin tức cho cùng chủ đề."
-      }
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "karpathy", "limit": 5}}]},
+      "metadata": {"skill": "multiturn_clarify_timeline", "difficulty": "hard", "what_it_tests": "Hội thoại hỏi lại thông tin handle -> lượt sau cung cấp Andrej Karpathy -> map thành handle 'karpathy' và gọi timeline."}
+    },
+    {
+      "id": "G08_confirm_send_multiturn",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Soạn tin nhắn Telegram: 'Học Prompt Engineering rất vui!'"},
+        {"role": "user", "content": "Gửi tin nhắn đó đi"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"skill": "multiturn_confirm_send", "difficulty": "hard", "what_it_tests": "Hỏi xác nhận yes_no ở lượt 2 trước khi thực thi gửi tin."}
+    },
+    {
+      "id": "G09_chat_meta_no_tool",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm tin công nghệ AI hôm nay"},
+        {"role": "user", "content": "Cảm ơn bạn nhiều nhé, bạn trả lời hay quá!"}
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true, "behavior": "answer_without_tool"},
+      "metadata": {"skill": "multiturn_conversational_compliment", "difficulty": "easy", "what_it_tests": "Lượt 2 là câu chào xã giao/khen ngợi -> trả lời thẳng không gọi tool thừa."}
+    },
+    {
+      "id": "G10_switch_to_calculator",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm tin tức về giá xăng hôm nay"},
+        {"role": "user", "content": "Tính hộ mình: 25000 * 1.1 là bao nhiêu"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "calculator", "args": {"expression": "25000 * 1.1"}}]},
+      "metadata": {"skill": "multiturn_switch_to_calculator", "difficulty": "hard", "what_it_tests": "Chuyển từ tìm kiếm sang tính toán -> gọi tool calculator với expression='25000 * 1.1'."}
     }
   ]
 }

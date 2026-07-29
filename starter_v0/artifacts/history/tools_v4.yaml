@@ -1,0 +1,158 @@
+# starter_v0 — tool declarations (Enhanced for precise routing & parameter mapping)
+
+tools:
+  # ---------------- Core tools ----------------
+  - name: clarify
+    description: "Hỏi lại người dùng khi thiếu thông tin bắt buộc (ví dụ: thiếu URL, thiếu tên người) hoặc xin xác nhận (Yes/No) trước khi thực hiện hành động gửi tin (`send`)."
+    parameters:
+      type: object
+      properties:
+        question: {type: string, default: "", description: "Nội dung câu hỏi chi tiết gửi cho người dùng."}
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Dùng 'text' khi cần người dùng nhập thông tin tự do (URL, tên handle). Dùng 'yes_no' khi cần xin xác nhận đồng ý/từ chối trước khi thực hiện hành động."}
+        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn gợi ý (nếu có)."}
+      required: [question, response_type]
+
+  - name: timeline
+    description: "Lấy các bài đăng Twitter/X gần đây CỦA một cá nhân cụ thể theo tên tài khoản (screenname)."
+    parameters:
+      type: object
+      properties:
+        screenname: {type: string, default: "", description: "Tên tài khoản Twitter/X của cá nhân (ví dụ: Sam Altman -> 'sama', Elon Musk -> 'elonmusk'). KHÔNG chứa dấu @."}
+        limit: {type: integer, default: 5, description: "Số lượng bài đăng cần lấy (mặc định 5)."}
+      required: [screenname]
+
+  - name: social_search
+    description: "Tìm kiếm bài đăng trên mạng xã hội Twitter/X theo từ khóa chủ đề chung."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Từ khóa danh từ chủ đề chính (ví dụ: 'AI', 'robotics'). Rút gọn triệt để, KHÔNG bao gồm các từ thừa như 'news', 'tweets'."}
+        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp bài đăng: 'Latest' (mới nhất) hoặc 'Top' (nổi bật nhất)."}
+        limit: {type: integer, default: 5, description: "Số lượng bài đăng tối đa."}
+      required: [query]
+
+  - name: lookup
+    description: "Tra cứu tin tức, bài báo, bài viết thông tin trên Internet thông qua công cụ tìm kiếm web."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Từ khóa truy vấn tìm kiếm sạch trên internet (ví dụ: 'AI')."}
+        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại: 'general' cho tìm kiếm thông tin chung, 'news' cho tin tức thời sự/mới nhất."}
+        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian giới hạn: 'day' cho hôm nay, 'week' cho tuần này, 'month' cho tháng này, 'year' cho năm nay."}
+        max_results: {type: integer, default: 5, description: "Số lượng kết quả tối đa."}
+      required: [query]
+
+  - name: fetch
+    description: "Đọc và trích xuất nội dung từ một địa chỉ đường link trang web (URL) cụ thể. Bắt buộc phải có URL hợp lệ."
+    parameters:
+      type: object
+      properties:
+        url: {type: string, default: "", description: "Địa chỉ đường link URL đầy đủ (bắt đầu bằng http:// hoặc https://)."}
+      required: [url]
+
+  - name: format
+    description: "Trình bày danh sách các tin tức/dữ liệu đã thu thập được thành bản tin markdown đẹp mắt."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          default: []
+          description: "Danh sách các item tin tức."
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              url: {type: string}
+              source: {type: string}
+              summary: {type: string}
+              section: {type: string}
+        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Mẫu trình bày văn bản."}
+        headline: {type: string, default: "", description: "Tiêu đề bản tin."}
+      required: [items, template]
+
+  # ---------------- Bonus tools ----------------
+  - name: send
+    description: "Gửi hoặc xuất bản nội dung tin nhắn lên kênh Telegram. BẮT BUỘC phải xin xác nhận từ người dùng trước khi gọi tool này."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "Nội dung tin nhắn cần gửi."}
+        confirmed: {type: boolean, default: false, description: "Cờ xác nhận đã xin phép người dùng."}
+      required: [text]
+
+  - name: policy
+    description: "Tìm kiếm trong tài liệu quy định/chính sách nội bộ của công ty."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Từ khóa cần tra cứu chính sách."}
+        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm chính sách."}
+        top_k: {type: integer, default: 3, description: "Số lượng mục quy định trả về."}
+      required: [query]
+
+  - name: papers
+    description: "Tìm kiếm các bài báo nghiên cứu khoa học trên thư viện arXiv."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Từ khóa khoa học/chủ đề nghiên cứu."}
+        max_results: {type: integer, default: 5, description: "Số lượng bài báo tối đa."}
+        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Cách sắp xếp."}
+      required: [query]
+
+  - name: paper_text
+    description: "Tải và trích xuất văn bản chi tiết từ một bài báo khoa học trên arXiv theo URL/ID."
+    parameters:
+      type: object
+      properties:
+        arxiv_url: {type: string, default: "", description: "ID hoặc đường link bài báo arXiv."}
+        max_pages: {type: integer, default: 5, description: "Số trang tối đa."}
+        max_chars: {type: integer, default: 8000, description: "Số ký tự tối đa."}
+      required: [arxiv_url]
+
+  - name: summarize_text
+    description: "Tóm tắt một đoạn văn bản dài hoặc bài viết thành các ý chính ngắn gọn (bullet points)."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "Đoạn văn bản cần tóm tắt."}
+        max_bullets: {type: integer, default: 3, description: "Số lượng ý chính tối đa cần rút ra."}
+        language: {type: string, default: "vi", description: "Ngôn ngữ tóm tắt (vi hoặc en)."}
+      required: [text]
+
+  - name: github_search
+    description: "Tìm kiếm các kho lưu trữ mã nguồn (repositories) trên GitHub theo từ khóa, ngôn ngữ hoặc chủ đề công nghệ."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Từ khóa hoặc chủ đề cần tìm kiếm trên GitHub (ví dụ: 'agent', 'rag', 'llm')."}
+        language: {type: string, default: "", description: "Ngôn ngữ lập trình cần lọc (ví dụ: 'python', 'typescript', 'rust'). Để trống nếu không lọc."}
+        sort: {type: string, enum: [stars, forks, updated], default: "stars", description: "Cách sắp xếp kết quả: 'stars' (nhiều sao nhất), 'forks', hoặc 'updated' (mới cập nhật)."}
+        limit: {type: integer, default: 5, description: "Số lượng repository tối đa trả về (tối đa 10)."}
+      required: [query]
+
+  - name: calculator
+    description: "Thực hiện tính toán biểu thức số học cơ bản một cách an toàn. Chỉ sử dụng cho phép cộng, trừ, nhân, chia, đóng mở ngoặc và phần trăm (ví dụ: '25000 * 1.1'). KHÔNG sử dụng cho toán cao cấp, tích phân, đạo hàm, phương trình đại số."
+    parameters:
+      type: object
+      properties:
+        expression: {type: string, description: "Biểu thức toán học cơ bản cần tính toán."}
+      required: [expression]
+
+  - name: translate
+    description: "Dịch văn bản được cung cấp sang ngôn ngữ đích được yêu cầu. Chỉ sử dụng khi văn bản cần dịch đã rõ ràng."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, description: "Đoạn văn bản cần dịch."}
+        target_lang: {type: string, default: "vi", description: "Ngôn ngữ đích cần dịch sang (ví dụ: 'vi' cho tiếng Việt, 'en' cho tiếng Anh)."}
+      required: [text]
+
+  - name: stock
+    description: "Tra cứu giá cả hiện hành và phần trăm thay đổi của cổ phiếu hoặc tiền điện tử theo mã giao dịch ticker symbol."
+    parameters:
+      type: object
+      properties:
+        symbol: {type: string, description: "Mã giao dịch ticker symbol (ví dụ: 'AAPL' cho Apple, 'TSLA' cho Tesla, 'BTC' cho Bitcoin)."}
+      required: [symbol]

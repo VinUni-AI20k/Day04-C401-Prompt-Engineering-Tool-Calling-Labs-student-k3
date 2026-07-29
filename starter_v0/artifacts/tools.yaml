@@ -132,3 +132,28 @@ tools:
         limit: {type: integer, default: 5, description: "Số lượng repository tối đa trả về (tối đa 10)."}
       required: [query]
 
+  - name: calculator
+    description: "Thực hiện tính toán biểu thức số học cơ bản một cách an toàn. Chỉ sử dụng cho phép cộng, trừ, nhân, chia, đóng mở ngoặc và phần trăm (ví dụ: '25000 * 1.1'). KHÔNG sử dụng cho toán cao cấp, tích phân, đạo hàm, phương trình đại số."
+    parameters:
+      type: object
+      properties:
+        expression: {type: string, description: "Biểu thức toán học cơ bản cần tính toán."}
+      required: [expression]
+
+  - name: translate
+    description: "Dịch văn bản được cung cấp sang ngôn ngữ đích được yêu cầu. Chỉ sử dụng khi văn bản cần dịch đã rõ ràng."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, description: "Đoạn văn bản cần dịch."}
+        target_lang: {type: string, default: "vi", description: "Ngôn ngữ đích cần dịch sang (ví dụ: 'vi' cho tiếng Việt, 'en' cho tiếng Anh)."}
+      required: [text]
+
+  - name: stock
+    description: "Tra cứu giá cả hiện hành và phần trăm thay đổi của cổ phiếu hoặc tiền điện tử theo mã giao dịch ticker symbol."
+    parameters:
+      type: object
+      properties:
+        symbol: {type: string, description: "Mã giao dịch ticker symbol (ví dụ: 'AAPL' cho Apple, 'TSLA' cho Tesla, 'BTC' cho Bitcoin)."}
+      required: [symbol]
+
