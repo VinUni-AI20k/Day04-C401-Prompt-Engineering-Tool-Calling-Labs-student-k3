@@ -6,9 +6,13 @@
 
 ## Team
 
-- Team:
+- Team: _(điền tên nhóm)_
 - Members:
-- Provider/model:
+  - Trần Văn Hiếu — 2A202602030 — Prompt & Routing Engineer
+  - Phạm Quốc Tuấn — 2A202601983 — UI / Infra
+  - Trần Trung Hiếu — 2A202602002 — Eval / QA
+  - Trương Công Thái Đức — 2A202601581 — Tool Builder (team lead)
+- Provider/model: `openrouter` / `openai/gpt-4o-mini` (temperature = 0)
 
 ---
 
@@ -16,15 +20,19 @@
 
 ## A1. Agent này làm được gì
 
-> 1–2 câu mô tả agent dùng để làm gì.
+Research agent tìm tin trên web theo từ khóa, đọc nội dung URL, tra policy nội bộ
+và tìm paper arXiv, rồi tổng hợp thành markdown digest có chấm độ tin cậy nguồn.
 
-Ví dụ: "Research agent: tìm tin theo từ khóa / theo tài khoản, đọc URL và tổng hợp thành digest."
+Điểm khác biệt so với chatbot thường: agent **hỏi lại khi thiếu thông tin bắt buộc**
+thay vì đoán, và **xin xác nhận trước hành động không thể hoàn tác** (đăng lên
+channel). Hai hành vi này là kết quả đo được qua 6 vòng eval — không phải mặc định
+của model.
 
 **Link dùng thử (truy cập được trong showdown):**
 
-> Dán public URL nếu người khác cần mở từ máy riêng; localhost cũng được nếu demo trực tiếp trên máy trình chiếu. Streamlit được khuyến nghị, nhưng nhóm có thể dùng bất kỳ framework nào.
+> URL: _(dán link trycloudflare.com sau khi chạy `cloudflared tunnel --url http://localhost:8501`)_
 >
-> URL:
+> Fallback: `http://localhost:8501` trên máy trình chiếu.
 
 ## A2. Tool agent có
 
