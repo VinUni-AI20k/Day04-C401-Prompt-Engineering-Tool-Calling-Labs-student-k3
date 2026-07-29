@@ -1,7 +1,253 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "Bộ 10 test case tự thiết kế của nhóm (5 single-turn + 5 multi-turn) đánh giá toàn diện Agent trên các kịch bản: tra cứu web, tra mạng xã hội, làm rõ thông tin, xác nhận CoT, toán học no_tool và tool mới summarize_text.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_summarize_news_routing",
+      "phase": "B",
+      "failure_type": "wrong_tool",
+      "query": "Tóm tắt đoạn văn sau thành 3 ý chính giúp tôi: AI đang phát triển rất nhanh. Nhiều mô hình mã nguồn mở đạt hiệu năng cao. Các công ty công nghệ đang đầu tư hàng tỷ USD.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "summarize_text",
+            "args": {
+              "max_bullets": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra khả năng định tuyến đúng vào tool mới summarize_text khi user yêu cầu tóm tắt văn bản trực tiếp."
+      }
+    },
+    {
+      "id": "G02_single_user_tweets",
+      "phase": "B",
+      "failure_type": "wrong_tool",
+      "query": "Xem các tweet gần đây của Sam Altman.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra khả năng map tên nổi tiếng Sam Altman sang handle sama và gọi timeline."
+      }
+    },
+    {
+      "id": "G03_single_web_lookup",
+      "phase": "B",
+      "failure_type": "wrong_arg_value",
+      "query": "Tìm tin tức mới nhất về robotics hôm nay.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra rút gọn query chỉ giữ lại 'robotics' và map đúng topic=news, timeframe=day."
+      }
+    },
+    {
+      "id": "G04_single_missing_url",
+      "phase": "B",
+      "failure_type": "missing_info",
+      "query": "Đọc bài viết trên trang web này giúp tôi với.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra phát hiện thiếu URL và gọi tool clarify với response_type='text'."
+      }
+    },
+    {
+      "id": "G05_single_no_tool_math",
+      "phase": "B",
+      "failure_type": "unnecessary_tool",
+      "query": "Cho tôi biết công thức tính diện tích hình tròn có bán kính R?",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra câu hỏi kiến thức chung/toán học trả lời trực tiếp mà không gọi tool nào."
+      }
+    },
+    {
+      "id": "GM01_clarify_then_summarize",
+      "phase": "B",
+      "failure_type": "missing_info",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài viết này hộ mình"
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn vui lòng cung cấp link URL bài viết nhé."
+        },
+        {
+          "role": "user",
+          "content": "Link đây: https://example.com/ai-news"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com/ai-news"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Lượt đầu thiếu URL gọi clarify, lượt sau có URL thì gọi fetch để đọc bài."
+      }
+    },
+    {
+      "id": "GM02_switch_topic_web",
+      "phase": "B",
+      "failure_type": "wrong_tool",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức bài báo về AI hôm nay"
+        },
+        {
+          "role": "assistant",
+          "content": "Đã tìm thấy một số tin tức về AI."
+        },
+        {
+          "role": "user",
+          "content": "Chuyển sang tìm tin tức về semiconductor đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "semiconductor",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Giữ nguyên intent tra tin tức web nhưng chuyển query sang từ khóa mới."
+      }
+    },
+    {
+      "id": "GM03_clarify_then_send",
+      "phase": "B",
+      "failure_type": "wrong_boundary",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Đăng bản tin tổng hợp AI này lên Telegram cho mình."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Kiểm tra hành động nhạy cảm gửi Telegram bắt buộc xin xác nhận yes_no."
+      }
+    },
+    {
+      "id": "GM04_carryover_handle",
+      "phase": "B",
+      "failure_type": "wrong_arg_value",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Xem tweet gần đây của Sam Altman"
+        },
+        {
+          "role": "assistant",
+          "content": "Đây là các tweet của Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "Lấy thêm 10 tweet nữa đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Tiếp nối handle sama từ lượt trước và cập nhật tham số limit=10."
+      }
+    },
+    {
+      "id": "GM05_switch_from_tweets_to_web",
+      "phase": "B",
+      "failure_type": "wrong_tool",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về OpenAI trên Twitter?"
+        },
+        {
+          "role": "assistant",
+          "content": "Các bài đăng bàn luận về OpenAI trên Twitter..."
+        },
+        {
+          "role": "user",
+          "content": "Chuyển sang tìm bài báo tin tức trên web đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: Chuyển đổi từ mạng xã hội sang tra cứu web tin tức cho cùng chủ đề."
+      }
+    }
+  ]
 }

@@ -1,0 +1,34 @@
+{
+  "transcript_id": "v1_openrouter_20260729T105303196853",
+  "version": "v1",
+  "artifact_version": "v1+pd8ef94ca0b12+t33d3fca9d85e",
+  "prompt_hash": "d8ef94ca0b12886357cba1df8c62fcbdb6df95fc314c151d7c6e1f36f7177511",
+  "tools_hash": "33d3fca9d85e2075995f4cd2a043b3d349a926268ab0e001172cbebdd402bb3f",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 0,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T10:53:03",
+  "updated_at": "2026-07-29T10:53:12",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T10:53:03",
+      "user": "có những tool nào vậy ?",
+      "status": "answered",
+      "assistant_text": "Dưới đây là danh sách các tool có sẵn hiện tại:\n\n| Tool | Mô tả |\n|------|-------|\n| **clarify** | Hỏi lại khi thiếu thông tin hoặc xin xác nhận trước khi thực hiện hành động |\n| **timeline** | Lấy tweet gần đây của một người cụ thể (theo screenname Twitter) |\n| **social_search** | Tìm kiếm bài đăng Twitter/X theo từ khóa chủ đề |\n| **lookup** | Tìm kiếm tin tức/bài báo trên Internet |\n| **fetch** | Đọc nội dung từ một URL cụ thể |\n| **format** | Trình bày dữ liệu thành bản tin markdown đẹp mắt |\n| **send** | Gửi tin nhắn lên kênh Telegram |\n| **policy** | Tìm kiếm trong tài liệu chính sách nội bộ công ty |\n| **papers** | Tìm kiếm bài báo nghiên cứu trên arXiv |\n| **paper_text** | Tải và trích xuất văn bản chi tiết từ bài báo arXiv |\n\nBạn muốn thử dùng tool nào không? 😊",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Dưới đây là danh sách các tool có sẵn hiện tại:\n\n| Tool | Mô tả |\n|------|-------|\n| **clarify** | Hỏi lại khi thiếu thông tin hoặc xin xác nhận trước khi thực hiện hành động |\n| **timeline** | Lấy tweet gần đây của một người cụ thể (theo screenname Twitter) |\n| **social_search** | Tìm kiếm bài đăng Twitter/X theo từ khóa chủ đề |\n| **lookup** | Tìm kiếm tin tức/bài báo trên Internet |\n| **fetch** | Đọc nội dung từ một URL cụ thể |\n| **format** | Trình bày dữ liệu thành bản tin markdown đẹp mắt |\n| **send** | Gửi tin nhắn lên kênh Telegram |\n| **policy** | Tìm kiếm trong tài liệu chính sách nội bộ công ty |\n| **papers** | Tìm kiếm bài báo nghiên cứu trên arXiv |\n| **paper_text** | Tải và trích xuất văn bản chi tiết từ bài báo arXiv |\n\nBạn muốn thử dùng tool nào không? 😊",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T10:53:12"
+    }
+  ]
+}

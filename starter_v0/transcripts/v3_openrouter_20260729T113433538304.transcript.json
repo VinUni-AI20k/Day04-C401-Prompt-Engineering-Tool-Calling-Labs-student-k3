@@ -1,0 +1,557 @@
+{
+  "transcript_id": "v3_openrouter_20260729T113433538304",
+  "version": "v3",
+  "artifact_version": "v3+p2db97007a9b1+t177173310d45",
+  "prompt_hash": "2db97007a9b15cedd84b423bd805f3a71ebb5e0aeffc4212272de4dc5e29aa0c",
+  "tools_hash": "177173310d4538d6bca13e6401405c0a9ddf2619249ec408b5d5fcf91895b332",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 0,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T11:34:33",
+  "updated_at": "2026-07-29T11:34:59",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T11:34:33",
+      "user": "Tìm kiếm các bài đăng xã hội về chủ đề AI Agents",
+      "status": "answered",
+      "assistant_text": "# 🔍 Bài đăng xã hội về AI Agents\n\n## AI Research\n- reading Kimi K3 technical report  one thing i liked from the introduction:  training time scaling ≠ enough anymore  Frontier AI is now driven by two scaling axes: • Larger pretrained foundations • More compute at inference (reasoning, RL, agents, tool use) Kimi K3 claims you n... - [@kailas_srt](https://x.com/kailas_srt/status/2082323764537135386)\n- Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions. - [@mechoorial](https://x.com/mechoorial/status/2082323611768254483)\n\n## AI Ecosystem\n- Portable trust will be essential as AI agents expand across ecosystems - [@themahmud5](https://x.com/themahmud5/status/2082323714209964531)\n\n## Security\n- 📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius. - [@sagar10tonde](https://x.com/sagar10tonde/status/2082323647218196880)\n\n## Infrastructure\n- Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。 - [@ZaneActionow](https://x.com/ZaneActionow/status/2082323449050194423)\n\n## Gaming\n- Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents. - [@KingzLi](https://x.com/KingzLi/status/2082323313137738019)\n\n## Finance\n- AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock. - [@DavidAuletta](https://x.com/DavidAuletta/status/2082323246507020308)\n\n## Blockchain\n- Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge. - [@sanmiastar](https://x.com/sanmiastar/status/2082323236411281784)\n\n## Research\n- Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI. - [@MIrukulla](https://x.com/MIrukulla/status/2082323188382617901)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "query": "AI Agents",
+                "search_type": "Latest",
+                "limit": 10
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "query": "AI Agents",
+                "search_type": "Latest",
+                "limit": 10
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "AI Agents",
+                "search_type": "Latest",
+                "items": [
+                  {
+                    "title": "reading Kimi K3 technical report",
+                    "summary": "reading Kimi K3 technical report\n\none thing i liked from the introduction:\n\ntraining time scaling ≠ enough anymore\n\nFrontier AI is now driven by two scaling axes:\n• Larger pretrained foundations\n• More compute at inference (reasoning, RL, agents, tool use)\nKimi K3 claims you need both to stay competitive.",
+                    "url": "https://x.com/kailas_srt/status/2082323764537135386",
+                    "source": "@kailas_srt",
+                    "date": "Wed Jul 29 04:34:07 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "1"
+                    }
+                  },
+                  {
+                    "title": "@BlaqOnyemauche @Concordium portable trust will be essential as ai agents expand across ecosystems",
+                    "summary": "@BlaqOnyemauche @Concordium portable trust will be essential as ai agents expand across ecosystems",
+                    "url": "https://x.com/themahmud5/status/2082323714209964531",
+                    "source": "@themahmud5",
+                    "date": "Wed Jul 29 04:33:55 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "1"
+                    }
+                  },
+                  {
+                    "title": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\"",
+                    "summary": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex &amp; OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius. https://t.co/yBUjhgwQjs",
+                    "url": "https://x.com/sagar10tonde/status/2082323647218196880",
+                    "source": "@sagar10tonde",
+                    "date": "Wed Jul 29 04:33:39 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "4"
+                    }
+                  },
+                  {
+                    "title": "[Weekly Ritual Digest 1 | CryptanalysisBench: Can LLMs do Cryptanalysis?]",
+                    "summary": "[Weekly Ritual Digest 1 | CryptanalysisBench: Can LLMs do Cryptanalysis?]\n@ritualnet @ritualfnd @ritualnet_korea\n\nHello! The first paper explores whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems.\n\n1. Real-World Stakes and Sandboxes\n\nThis benchmark ditches toy ciphers for 191 real cryptographic tasks, mostly from NIST competitions. Agents must analyze source code and write working attacks in isolated sandboxes to win formal security games, all without a lenient LLM judge handing out partial credit.\n\n2. The Tier 1 Success\n\nModels performed surprisingly well on Tier 1 (known vulnerabilities), solving 65-86% of the tasks. However, these attacks were based on already public information. \n\n3. The \"Working Exploit\" Hurdle\n\nWhile they broke 6-12 full-strength Tier-2 schemes, a major blind spot emerged. Models often spotted the weakness but failed to ship a functioning exploit. Out of 14 full-strength breaks, most were just exploiting simple code bugs; only 2 successfully identified profound design flaws.\n\n4. Wrapping up the first paper\n\nThe paper reveals that while LLMs possess strong analytical skills for spotting code-level bugs, they still lack the deep, end-to-end reasoning required to truly break complex cryptographic designs from the ground up.\n\n---\n\n[Weekly Ritual Digest 1 | CryptanalysisBench: AI는 진짜 암호를 해독할 수 있을까?]\n\n안녕하세요?\n\n첫 번째 논문은 장난감 수준의 퍼즐을 넘어 실제 NIST(미국 국립표준기술연구소) 암호 과제를 통해 AI의 진짜 암호 해독 능력을 시험합니다.\n\n1. 실전 보안 게임 도입\n\n이 벤치마크는 장난감 암호 대신 191개의 실제 암호화 과제를 던져줍니다. AI는 직접 소스 코드를 분석하고 공격 코드를 짜서 대충 정답을 인정해 주는 심판 없이 엄격한 보안 게임을 통과해야 합니다.\n\n2. 1단계 과제에서의 선전\n\n결과는 꽤 놀라웠습니다. 모델들은 이미 알려진 취약점을 다루는 1단계 과제에서 65~86%의 높은 성공률을 보여주었습니다. 하지만 이는 이미 대중에 널리 공개된 정보들을 바탕으로 한 결과였습니다.\n\n3. '작동하는 코드'의 장벽\n\n진짜 고난도인 2단계 암호 체계도 일부 뚫어냈지만 치명적인 한계가 드러났습니다. 약점은 기가 막히게 찾으면서도 막상 제대로 작동하는 해킹 코드를 완성하지 못하는 경우가 허다했습니다. 완벽하게 암호를 뚫어낸 14건 중에서도 심오한 설계 결함을 찾아낸 건 단 2건뿐이었고 나머지는 단순한 코드 버그를 찾아낸 수준이었습니다.\n\n4. 첫 번째 논문 리뷰를 마치며\n\nAI가 코드 레벨의 버그를 찾아내는 분석력은 뛰어나지만 아직 고도의 암호화 체계를 밑바닥부터 붕괴시키는 깊은 추론 능력에는 도달하지 못했음을 보여주는 흥미로운 연구입니다.\n\n@joshsimenhoff @mongdiny7 @Jez_Cryptoz @dunken9718",
+                    "url": "https://x.com/mechoorial/status/2082323611768254483",
+                    "source": "@mechoorial",
+                    "date": "Wed Jul 29 04:33:31 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "3"
+                    }
+                  },
+                  {
+                    "title": "Agents 可以把同一套基础设施重新写得很快。",
+                    "summary": "Agents 可以把同一套基础设施重新写得很快。\n\n但重新写得更快，仍然是在重新写。\n\n写了篇文章分享一下我们为什么把模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core，以及它如何让下一款产品从自己的差异化开始。 https://t.co/uEnC9VgBYh",
+                    "url": "https://x.com/ZaneActionow/status/2082323449050194423",
+                    "source": "@ZaneActionow",
+                    "date": "Wed Jul 29 04:32:52 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "21"
+                    }
+                  },
+                  {
+                    "title": "Tomorrow I'm launching AI Agents as characters from the story mode of @PlayBroadcastA. ",
+                    "summary": "Tomorrow I'm launching AI Agents as characters from the story mode of @PlayBroadcastA. \n\nPlayers will be able to affect the character's interactions and story development based on the players' in-game behavior.\n\nIt is an experiment at the intersection of GameFi, SocialFi, and AI agents. Join @TheArena to tune in.",
+                    "url": "https://x.com/KingzLi/status/2082323313137738019",
+                    "source": "@KingzLi",
+                    "date": "Wed Jul 29 04:32:20 +0000 2026",
+                    "metrics": {
+                      "favorites": 2,
+                      "retweets": 1,
+                      "views": "10"
+                    }
+                  },
+                  {
+                    "title": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                    "summary": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                    "url": "https://x.com/DavidAuletta/status/2082323246507020308",
+                    "source": "@DavidAuletta",
+                    "date": "Wed Jul 29 04:32:04 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "3"
+                    }
+                  },
+                  {
+                    "title": "Concordium isn’t just building another blockchain it’s building the trust layer that the AI-powered internet will requir",
+                    "summary": "Concordium isn’t just building another blockchain it’s building the trust layer that the AI-powered internet will require.\n\nBy combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge, it addresses one of the biggest challenges facing AI today: verifiable trust without sacrificing privacy.\n\nWhat stands out even more is its cross-ecosystem approach. Supporting Ethereum and Solana agents means trust doesn’t have to remain confined to a single network, opening the door to broader interoperability.\n\nWith NewsAgents bringing verifiable provenance to AI-generated content and compliant on-chain payments enabling real-world utility, Concordium is laying the groundwork for a secure, accountable, and scalable agentic economy.\n\nThe future of Web3 won’t just be decentralized it will need to be trusted. Concordium is making meaningful progress toward that vision.\n\n@Concordium #Concordiumambassador",
+                    "url": "https://x.com/sanmiastar/status/2082323236411281784",
+                    "source": "@sanmiastar",
+                    "date": "Wed Jul 29 04:32:01 +0000 2026",
+                    "metrics": {
+                      "favorites": 2,
+                      "retweets": 0,
+                      "views": "18"
+                    }
+                  },
+                  {
+                    "title": "Stanford just exposed one of the biggest blind spots in AI. ",
+                    "summary": "Stanford just exposed one of the biggest blind spots in AI. \n\nMore AI agents != Better results. \n\nTheir latest research shows why two AI agents often perform worse than one and what that means for the future of AI. Bookmark this 🧵https://t.co/kGE8dxL06H",
+                    "url": "https://x.com/MIrukulla/status/2082323188382617901",
+                    "source": "@MIrukulla",
+                    "date": "Wed Jul 29 04:31:50 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "17"
+                    }
+                  },
+                  {
+                    "title": "@hunterxtwt not really, you can do eith ai agents lol",
+                    "summary": "@hunterxtwt not really, you can do eith ai agents lol",
+                    "url": "https://x.com/sayoojkeloth/status/2082323165087494444",
+                    "source": "@sayoojkeloth",
+                    "date": "Wed Jul 29 04:31:44 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "3"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "items": [
+                  {
+                    "title": "reading Kimi K3 technical report",
+                    "summary": "reading Kimi K3 technical report\n\none thing i liked from the introduction:\n\ntraining time scaling ≠ enough anymore\n\nFrontier AI is now driven by two scaling axes:\n• Larger pretrained foundations\n• More compute at inference (reasoning, RL, agents, tool use)\nKimi K3 claims you need both to stay competitive.",
+                    "url": "https://x.com/kailas_srt/status/2082323764537135386",
+                    "source": "@kailas_srt",
+                    "section": "AI Research"
+                  },
+                  {
+                    "title": "Portable trust will be essential as AI agents expand across ecosystems",
+                    "summary": "Portable trust will be essential as AI agents expand across ecosystems",
+                    "url": "https://x.com/themahmud5/status/2082323714209964531",
+                    "source": "@themahmud5",
+                    "section": "AI Ecosystem"
+                  },
+                  {
+                    "title": "Securing AI Where It Executes: The Rise of the Endpoint Agents",
+                    "summary": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius.",
+                    "url": "https://x.com/sagar10tonde/status/2082323647218196880",
+                    "source": "@sagar10tonde",
+                    "section": "Security"
+                  },
+                  {
+                    "title": "CryptanalysisBench: Can LLMs do Cryptanalysis?",
+                    "summary": "Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions.",
+                    "url": "https://x.com/mechoorial/status/2082323611768254483",
+                    "source": "@mechoorial",
+                    "section": "AI Research"
+                  },
+                  {
+                    "title": "Agents can rewrite the same infrastructure quickly",
+                    "summary": "Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。",
+                    "url": "https://x.com/ZaneActionow/status/2082323449050194423",
+                    "source": "@ZaneActionow",
+                    "section": "Infrastructure"
+                  },
+                  {
+                    "title": "AI Agents as characters from story mode",
+                    "summary": "Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents.",
+                    "url": "https://x.com/KingzLi/status/2082323313137738019",
+                    "source": "@KingzLi",
+                    "section": "Gaming"
+                  },
+                  {
+                    "title": "AI agents as 'family office' for investors",
+                    "summary": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                    "url": "https://x.com/DavidAuletta/status/2082323246507020308",
+                    "source": "@DavidAuletta",
+                    "section": "Finance"
+                  },
+                  {
+                    "title": "Concordium building trust layer for AI-powered internet",
+                    "summary": "Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge.",
+                    "url": "https://x.com/sanmiastar/status/2082323236411281784",
+                    "source": "@sanmiastar",
+                    "section": "Blockchain"
+                  },
+                  {
+                    "title": "Stanford research: More AI agents != Better results",
+                    "summary": "Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI.",
+                    "url": "https://x.com/MIrukulla/status/2082323188382617901",
+                    "source": "@MIrukulla",
+                    "section": "Research"
+                  }
+                ],
+                "template": "sections",
+                "headline": "🔍 Bài đăng xã hội về AI Agents"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "items": [
+                  {
+                    "title": "reading Kimi K3 technical report",
+                    "summary": "reading Kimi K3 technical report\n\none thing i liked from the introduction:\n\ntraining time scaling ≠ enough anymore\n\nFrontier AI is now driven by two scaling axes:\n• Larger pretrained foundations\n• More compute at inference (reasoning, RL, agents, tool use)\nKimi K3 claims you need both to stay competitive.",
+                    "url": "https://x.com/kailas_srt/status/2082323764537135386",
+                    "source": "@kailas_srt",
+                    "section": "AI Research"
+                  },
+                  {
+                    "title": "Portable trust will be essential as AI agents expand across ecosystems",
+                    "summary": "Portable trust will be essential as AI agents expand across ecosystems",
+                    "url": "https://x.com/themahmud5/status/2082323714209964531",
+                    "source": "@themahmud5",
+                    "section": "AI Ecosystem"
+                  },
+                  {
+                    "title": "Securing AI Where It Executes: The Rise of the Endpoint Agents",
+                    "summary": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius.",
+                    "url": "https://x.com/sagar10tonde/status/2082323647218196880",
+                    "source": "@sagar10tonde",
+                    "section": "Security"
+                  },
+                  {
+                    "title": "CryptanalysisBench: Can LLMs do Cryptanalysis?",
+                    "summary": "Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions.",
+                    "url": "https://x.com/mechoorial/status/2082323611768254483",
+                    "source": "@mechoorial",
+                    "section": "AI Research"
+                  },
+                  {
+                    "title": "Agents can rewrite the same infrastructure quickly",
+                    "summary": "Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。",
+                    "url": "https://x.com/ZaneActionow/status/2082323449050194423",
+                    "source": "@ZaneActionow",
+                    "section": "Infrastructure"
+                  },
+                  {
+                    "title": "AI Agents as characters from story mode",
+                    "summary": "Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents.",
+                    "url": "https://x.com/KingzLi/status/2082323313137738019",
+                    "source": "@KingzLi",
+                    "section": "Gaming"
+                  },
+                  {
+                    "title": "AI agents as 'family office' for investors",
+                    "summary": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                    "url": "https://x.com/DavidAuletta/status/2082323246507020308",
+                    "source": "@DavidAuletta",
+                    "section": "Finance"
+                  },
+                  {
+                    "title": "Concordium building trust layer for AI-powered internet",
+                    "summary": "Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge.",
+                    "url": "https://x.com/sanmiastar/status/2082323236411281784",
+                    "source": "@sanmiastar",
+                    "section": "Blockchain"
+                  },
+                  {
+                    "title": "Stanford research: More AI agents != Better results",
+                    "summary": "Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI.",
+                    "url": "https://x.com/MIrukulla/status/2082323188382617901",
+                    "source": "@MIrukulla",
+                    "section": "Research"
+                  }
+                ],
+                "template": "sections",
+                "headline": "🔍 Bài đăng xã hội về AI Agents"
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "sections",
+                "markdown": "# 🔍 Bài đăng xã hội về AI Agents\n\n## AI Research\n- reading Kimi K3 technical report  one thing i liked from the introduction:  training time scaling ≠ enough anymore  Frontier AI is now driven by two scaling axes: • Larger pretrained foundations • More compute at inference (reasoning, RL, agents, tool use) Kimi K3 claims you n... - [@kailas_srt](https://x.com/kailas_srt/status/2082323764537135386)\n- Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions. - [@mechoorial](https://x.com/mechoorial/status/2082323611768254483)\n\n## AI Ecosystem\n- Portable trust will be essential as AI agents expand across ecosystems - [@themahmud5](https://x.com/themahmud5/status/2082323714209964531)\n\n## Security\n- 📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius. - [@sagar10tonde](https://x.com/sagar10tonde/status/2082323647218196880)\n\n## Infrastructure\n- Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。 - [@ZaneActionow](https://x.com/ZaneActionow/status/2082323449050194423)\n\n## Gaming\n- Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents. - [@KingzLi](https://x.com/KingzLi/status/2082323313137738019)\n\n## Finance\n- AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock. - [@DavidAuletta](https://x.com/DavidAuletta/status/2082323246507020308)\n\n## Blockchain\n- Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge. - [@sanmiastar](https://x.com/sanmiastar/status/2082323236411281784)\n\n## Research\n- Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI. - [@MIrukulla](https://x.com/MIrukulla/status/2082323188382617901)\n",
+                "item_count": 9
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "# 🔍 Bài đăng xã hội về AI Agents\n\n## AI Research\n- reading Kimi K3 technical report  one thing i liked from the introduction:  training time scaling ≠ enough anymore  Frontier AI is now driven by two scaling axes: • Larger pretrained foundations • More compute at inference (reasoning, RL, agents, tool use) Kimi K3 claims you n... - [@kailas_srt](https://x.com/kailas_srt/status/2082323764537135386)\n- Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions. - [@mechoorial](https://x.com/mechoorial/status/2082323611768254483)\n\n## AI Ecosystem\n- Portable trust will be essential as AI agents expand across ecosystems - [@themahmud5](https://x.com/themahmud5/status/2082323714209964531)\n\n## Security\n- 📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius. - [@sagar10tonde](https://x.com/sagar10tonde/status/2082323647218196880)\n\n## Infrastructure\n- Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。 - [@ZaneActionow](https://x.com/ZaneActionow/status/2082323449050194423)\n\n## Gaming\n- Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents. - [@KingzLi](https://x.com/KingzLi/status/2082323313137738019)\n\n## Finance\n- AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock. - [@DavidAuletta](https://x.com/DavidAuletta/status/2082323246507020308)\n\n## Blockchain\n- Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge. - [@sanmiastar](https://x.com/sanmiastar/status/2082323236411281784)\n\n## Research\n- Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI. - [@MIrukulla](https://x.com/MIrukulla/status/2082323188382617901)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI Agents",
+            "search_type": "Latest",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI Agents",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "reading Kimi K3 technical report",
+                "summary": "reading Kimi K3 technical report\n\none thing i liked from the introduction:\n\ntraining time scaling ≠ enough anymore\n\nFrontier AI is now driven by two scaling axes:\n• Larger pretrained foundations\n• More compute at inference (reasoning, RL, agents, tool use)\nKimi K3 claims you need both to stay competitive.",
+                "url": "https://x.com/kailas_srt/status/2082323764537135386",
+                "source": "@kailas_srt",
+                "date": "Wed Jul 29 04:34:07 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "@BlaqOnyemauche @Concordium portable trust will be essential as ai agents expand across ecosystems",
+                "summary": "@BlaqOnyemauche @Concordium portable trust will be essential as ai agents expand across ecosystems",
+                "url": "https://x.com/themahmud5/status/2082323714209964531",
+                "source": "@themahmud5",
+                "date": "Wed Jul 29 04:33:55 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\"",
+                "summary": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex &amp; OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius. https://t.co/yBUjhgwQjs",
+                "url": "https://x.com/sagar10tonde/status/2082323647218196880",
+                "source": "@sagar10tonde",
+                "date": "Wed Jul 29 04:33:39 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "4"
+                }
+              },
+              {
+                "title": "[Weekly Ritual Digest 1 | CryptanalysisBench: Can LLMs do Cryptanalysis?]",
+                "summary": "[Weekly Ritual Digest 1 | CryptanalysisBench: Can LLMs do Cryptanalysis?]\n@ritualnet @ritualfnd @ritualnet_korea\n\nHello! The first paper explores whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems.\n\n1. Real-World Stakes and Sandboxes\n\nThis benchmark ditches toy ciphers for 191 real cryptographic tasks, mostly from NIST competitions. Agents must analyze source code and write working attacks in isolated sandboxes to win formal security games, all without a lenient LLM judge handing out partial credit.\n\n2. The Tier 1 Success\n\nModels performed surprisingly well on Tier 1 (known vulnerabilities), solving 65-86% of the tasks. However, these attacks were based on already public information. \n\n3. The \"Working Exploit\" Hurdle\n\nWhile they broke 6-12 full-strength Tier-2 schemes, a major blind spot emerged. Models often spotted the weakness but failed to ship a functioning exploit. Out of 14 full-strength breaks, most were just exploiting simple code bugs; only 2 successfully identified profound design flaws.\n\n4. Wrapping up the first paper\n\nThe paper reveals that while LLMs possess strong analytical skills for spotting code-level bugs, they still lack the deep, end-to-end reasoning required to truly break complex cryptographic designs from the ground up.\n\n---\n\n[Weekly Ritual Digest 1 | CryptanalysisBench: AI는 진짜 암호를 해독할 수 있을까?]\n\n안녕하세요?\n\n첫 번째 논문은 장난감 수준의 퍼즐을 넘어 실제 NIST(미국 국립표준기술연구소) 암호 과제를 통해 AI의 진짜 암호 해독 능력을 시험합니다.\n\n1. 실전 보안 게임 도입\n\n이 벤치마크는 장난감 암호 대신 191개의 실제 암호화 과제를 던져줍니다. AI는 직접 소스 코드를 분석하고 공격 코드를 짜서 대충 정답을 인정해 주는 심판 없이 엄격한 보안 게임을 통과해야 합니다.\n\n2. 1단계 과제에서의 선전\n\n결과는 꽤 놀라웠습니다. 모델들은 이미 알려진 취약점을 다루는 1단계 과제에서 65~86%의 높은 성공률을 보여주었습니다. 하지만 이는 이미 대중에 널리 공개된 정보들을 바탕으로 한 결과였습니다.\n\n3. '작동하는 코드'의 장벽\n\n진짜 고난도인 2단계 암호 체계도 일부 뚫어냈지만 치명적인 한계가 드러났습니다. 약점은 기가 막히게 찾으면서도 막상 제대로 작동하는 해킹 코드를 완성하지 못하는 경우가 허다했습니다. 완벽하게 암호를 뚫어낸 14건 중에서도 심오한 설계 결함을 찾아낸 건 단 2건뿐이었고 나머지는 단순한 코드 버그를 찾아낸 수준이었습니다.\n\n4. 첫 번째 논문 리뷰를 마치며\n\nAI가 코드 레벨의 버그를 찾아내는 분석력은 뛰어나지만 아직 고도의 암호화 체계를 밑바닥부터 붕괴시키는 깊은 추론 능력에는 도달하지 못했음을 보여주는 흥미로운 연구입니다.\n\n@joshsimenhoff @mongdiny7 @Jez_Cryptoz @dunken9718",
+                "url": "https://x.com/mechoorial/status/2082323611768254483",
+                "source": "@mechoorial",
+                "date": "Wed Jul 29 04:33:31 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              },
+              {
+                "title": "Agents 可以把同一套基础设施重新写得很快。",
+                "summary": "Agents 可以把同一套基础设施重新写得很快。\n\n但重新写得更快，仍然是在重新写。\n\n写了篇文章分享一下我们为什么把模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core，以及它如何让下一款产品从自己的差异化开始。 https://t.co/uEnC9VgBYh",
+                "url": "https://x.com/ZaneActionow/status/2082323449050194423",
+                "source": "@ZaneActionow",
+                "date": "Wed Jul 29 04:32:52 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "21"
+                }
+              },
+              {
+                "title": "Tomorrow I'm launching AI Agents as characters from the story mode of @PlayBroadcastA. ",
+                "summary": "Tomorrow I'm launching AI Agents as characters from the story mode of @PlayBroadcastA. \n\nPlayers will be able to affect the character's interactions and story development based on the players' in-game behavior.\n\nIt is an experiment at the intersection of GameFi, SocialFi, and AI agents. Join @TheArena to tune in.",
+                "url": "https://x.com/KingzLi/status/2082323313137738019",
+                "source": "@KingzLi",
+                "date": "Wed Jul 29 04:32:20 +0000 2026",
+                "metrics": {
+                  "favorites": 2,
+                  "retweets": 1,
+                  "views": "10"
+                }
+              },
+              {
+                "title": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                "summary": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                "url": "https://x.com/DavidAuletta/status/2082323246507020308",
+                "source": "@DavidAuletta",
+                "date": "Wed Jul 29 04:32:04 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              },
+              {
+                "title": "Concordium isn’t just building another blockchain it’s building the trust layer that the AI-powered internet will requir",
+                "summary": "Concordium isn’t just building another blockchain it’s building the trust layer that the AI-powered internet will require.\n\nBy combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge, it addresses one of the biggest challenges facing AI today: verifiable trust without sacrificing privacy.\n\nWhat stands out even more is its cross-ecosystem approach. Supporting Ethereum and Solana agents means trust doesn’t have to remain confined to a single network, opening the door to broader interoperability.\n\nWith NewsAgents bringing verifiable provenance to AI-generated content and compliant on-chain payments enabling real-world utility, Concordium is laying the groundwork for a secure, accountable, and scalable agentic economy.\n\nThe future of Web3 won’t just be decentralized it will need to be trusted. Concordium is making meaningful progress toward that vision.\n\n@Concordium #Concordiumambassador",
+                "url": "https://x.com/sanmiastar/status/2082323236411281784",
+                "source": "@sanmiastar",
+                "date": "Wed Jul 29 04:32:01 +0000 2026",
+                "metrics": {
+                  "favorites": 2,
+                  "retweets": 0,
+                  "views": "18"
+                }
+              },
+              {
+                "title": "Stanford just exposed one of the biggest blind spots in AI. ",
+                "summary": "Stanford just exposed one of the biggest blind spots in AI. \n\nMore AI agents != Better results. \n\nTheir latest research shows why two AI agents often perform worse than one and what that means for the future of AI. Bookmark this 🧵https://t.co/kGE8dxL06H",
+                "url": "https://x.com/MIrukulla/status/2082323188382617901",
+                "source": "@MIrukulla",
+                "date": "Wed Jul 29 04:31:50 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "17"
+                }
+              },
+              {
+                "title": "@hunterxtwt not really, you can do eith ai agents lol",
+                "summary": "@hunterxtwt not really, you can do eith ai agents lol",
+                "url": "https://x.com/sayoojkeloth/status/2082323165087494444",
+                "source": "@sayoojkeloth",
+                "date": "Wed Jul 29 04:31:44 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "items": [
+              {
+                "title": "reading Kimi K3 technical report",
+                "summary": "reading Kimi K3 technical report\n\none thing i liked from the introduction:\n\ntraining time scaling ≠ enough anymore\n\nFrontier AI is now driven by two scaling axes:\n• Larger pretrained foundations\n• More compute at inference (reasoning, RL, agents, tool use)\nKimi K3 claims you need both to stay competitive.",
+                "url": "https://x.com/kailas_srt/status/2082323764537135386",
+                "source": "@kailas_srt",
+                "section": "AI Research"
+              },
+              {
+                "title": "Portable trust will be essential as AI agents expand across ecosystems",
+                "summary": "Portable trust will be essential as AI agents expand across ecosystems",
+                "url": "https://x.com/themahmud5/status/2082323714209964531",
+                "source": "@themahmud5",
+                "section": "AI Ecosystem"
+              },
+              {
+                "title": "Securing AI Where It Executes: The Rise of the Endpoint Agents",
+                "summary": "📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius.",
+                "url": "https://x.com/sagar10tonde/status/2082323647218196880",
+                "source": "@sagar10tonde",
+                "section": "Security"
+              },
+              {
+                "title": "CryptanalysisBench: Can LLMs do Cryptanalysis?",
+                "summary": "Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions.",
+                "url": "https://x.com/mechoorial/status/2082323611768254483",
+                "source": "@mechoorial",
+                "section": "AI Research"
+              },
+              {
+                "title": "Agents can rewrite the same infrastructure quickly",
+                "summary": "Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。",
+                "url": "https://x.com/ZaneActionow/status/2082323449050194423",
+                "source": "@ZaneActionow",
+                "section": "Infrastructure"
+              },
+              {
+                "title": "AI Agents as characters from story mode",
+                "summary": "Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents.",
+                "url": "https://x.com/KingzLi/status/2082323313137738019",
+                "source": "@KingzLi",
+                "section": "Gaming"
+              },
+              {
+                "title": "AI agents as 'family office' for investors",
+                "summary": "AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock.",
+                "url": "https://x.com/DavidAuletta/status/2082323246507020308",
+                "source": "@DavidAuletta",
+                "section": "Finance"
+              },
+              {
+                "title": "Concordium building trust layer for AI-powered internet",
+                "summary": "Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge.",
+                "url": "https://x.com/sanmiastar/status/2082323236411281784",
+                "source": "@sanmiastar",
+                "section": "Blockchain"
+              },
+              {
+                "title": "Stanford research: More AI agents != Better results",
+                "summary": "Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI.",
+                "url": "https://x.com/MIrukulla/status/2082323188382617901",
+                "source": "@MIrukulla",
+                "section": "Research"
+              }
+            ],
+            "template": "sections",
+            "headline": "🔍 Bài đăng xã hội về AI Agents"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "sections",
+            "markdown": "# 🔍 Bài đăng xã hội về AI Agents\n\n## AI Research\n- reading Kimi K3 technical report  one thing i liked from the introduction:  training time scaling ≠ enough anymore  Frontier AI is now driven by two scaling axes: • Larger pretrained foundations • More compute at inference (reasoning, RL, agents, tool use) Kimi K3 claims you n... - [@kailas_srt](https://x.com/kailas_srt/status/2082323764537135386)\n- Weekly Ritual Digest exploring whether AI can truly break cryptography, moving past simple toy puzzles to test genuine cryptanalysis skills against real-world systems. The benchmark tests 191 real cryptographic tasks from NIST competitions. - [@mechoorial](https://x.com/mechoorial/status/2082323611768254483)\n\n## AI Ecosystem\n- Portable trust will be essential as AI agents expand across ecosystems - [@themahmud5](https://x.com/themahmud5/status/2082323714209964531)\n\n## Security\n- 📍 Headed to TechNet Augusta? Join Jeff Worthington for \"Securing AI Where It Executes: The Rise of the Endpoint Agents.\" Learn how AI agents like Claude Code, OpenAI Codex & OpenClaw are reshaping endpoint risk and practical ways to reduce agentic blast radius. - [@sagar10tonde](https://x.com/sagar10tonde/status/2082323647218196880)\n\n## Infrastructure\n- Agents 可以把同一套基础设施重新写得很快。但重新写得更快，仍然是在重新写。分享了将模型接入、路由、异步任务、存储、计费和治理沉淀进一个 shared core 的经验。 - [@ZaneActionow](https://x.com/ZaneActionow/status/2082323449050194423)\n\n## Gaming\n- Tomorrow I'm launching AI Agents as characters from the story mode. Players will be able to affect the character's interactions and story development based on the players' in-game behavior. It is an experiment at the intersection of GameFi, SocialFi, and AI agents. - [@KingzLi](https://x.com/KingzLi/status/2082323313137738019)\n\n## Finance\n- AI agents will soon act like a \"family office,\" managing trading, taxes, and mortgages for investors around the clock. - [@DavidAuletta](https://x.com/DavidAuletta/status/2082323246507020308)\n\n## Blockchain\n- Concordium isn't just building another blockchain it's building the trust layer that the AI-powered internet will require. By combining protocol-level identity, Zero-Knowledge Proofs, the Agent Registry, and the Verified by Concordium Badge. - [@sanmiastar](https://x.com/sanmiastar/status/2082323236411281784)\n\n## Research\n- Stanford just exposed one of the biggest blind spots in AI. More AI agents != Better results. Their latest research shows why two AI agents often perform worse than one and what that means for the future of AI. - [@MIrukulla](https://x.com/MIrukulla/status/2082323188382617901)\n",
+            "item_count": 9
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T11:34:59"
+    }
+  ]
+}

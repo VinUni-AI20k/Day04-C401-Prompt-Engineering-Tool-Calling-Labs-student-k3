@@ -1,70 +1,64 @@
-# starter_v0 — tool declarations (intentionally vague).
-# Names and descriptions here are a rough first draft. Routing rules, name->handle
-# mapping, arg conventions (news/timeframe/Top), and the send-confirmation boundary
-# are NOT spelled out anywhere yet. Your job is to make these declarations + the
-# system prompt good enough that the agent routes correctly on the eval.
-#
-# If you rename a tool, keep the name in sync across:
-#   this file  ->  tools/__init__.py (TOOL_FUNCTIONS)  ->  data/eval_base.json + data/eval_research_extension.json
+# starter_v0 — tool declarations (Enhanced for precise routing & parameter mapping)
+
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hỏi lại người dùng khi thiếu thông tin bắt buộc (ví dụ: thiếu URL, thiếu tên người) hoặc xin xác nhận (Yes/No) trước khi thực hiện hành động gửi tin (`send`)."
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
-      required: [question]
+        question: {type: string, default: "", description: "Nội dung câu hỏi chi tiết gửi cho người dùng."}
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Dùng 'text' khi cần người dùng nhập thông tin tự do (URL, tên handle). Dùng 'yes_no' khi cần xin xác nhận đồng ý/từ chối trước khi thực hiện hành động."}
+        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn gợi ý (nếu có)."}
+      required: [question, response_type]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lấy các bài đăng Twitter/X gần đây CỦA một cá nhân cụ thể theo tên tài khoản (screenname)."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        screenname: {type: string, default: "", description: "Tên tài khoản Twitter/X của cá nhân (ví dụ: Sam Altman -> 'sama', Elon Musk -> 'elonmusk'). KHÔNG chứa dấu @."}
+        limit: {type: integer, default: 5, description: "Số lượng bài đăng cần lấy (mặc định 5)."}
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Tìm kiếm bài đăng trên mạng xã hội Twitter/X theo từ khóa chủ đề chung."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        query: {type: string, default: "", description: "Từ khóa danh từ chủ đề chính (ví dụ: 'AI', 'robotics'). Rút gọn triệt để, KHÔNG bao gồm các từ thừa như 'news', 'today'."}
+        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp bài đăng: 'Latest' (mới nhất) hoặc 'Top' (nổi bật nhất)."}
+        limit: {type: integer, default: 5, description: "Số lượng bài đăng tối đa."}
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Tra cứu tin tức, bài báo, bài viết thông tin trên Internet thông qua công cụ tìm kiếm web."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
-        max_results: {type: integer, default: 5, description: "Số kết quả"}
+        query: {type: string, default: "", description: "Từ khóa danh từ chủ đề gốc (ví dụ: 'AI', 'robotics'). Rút gọn triệt để, KHÔNG chứa từ 'news', 'tin tức', 'today' vì các từ này đã thuộc topic và timeframe."}
+        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại tra cứu: chọn 'news' nếu tìm tin tức/bài báo, chọn 'general' nếu tìm kiếm chung."}
+        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian: chọn 'day' nếu hỏi về hôm nay/tin mới nhất trong ngày, 'week' nếu trong tuần."}
+        max_results: {type: integer, default: 5, description: "Số kết quả tối đa trả về."}
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Đọc và trích xuất nội dung từ một địa chỉ đường link trang web (URL) cụ thể. Bắt buộc phải có URL hợp lệ."
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: {type: string, default: "", description: "Địa chỉ đường link URL đầy đủ (bắt đầu bằng http:// hoặc https://)."}
       required: [url]
 
   - name: format
-    description: "Trình bày dữ liệu đã có thành văn bản."
+    description: "Trình bày danh sách các tin tức/dữ liệu đã thu thập được thành bản tin markdown đẹp mắt."
     parameters:
       type: object
       properties:
         items:
           type: array
           default: []
-          description: "Danh sách item"
+          description: "Danh sách các item tin tức."
           items:
             type: object
             properties:
@@ -73,46 +67,68 @@ tools:
               source: {type: string}
               summary: {type: string}
               section: {type: string}
-        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
-        headline: {type: string, default: "", description: "Tiêu đề"}
+        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Mẫu trình bày văn bản."}
+        headline: {type: string, default: "", description: "Tiêu đề bản tin."}
       required: [items, template]
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Gửi hoặc xuất bản nội dung tin nhắn lên kênh Telegram. BẮT BUỘC phải xin xác nhận từ người dùng trước khi gọi tool này."
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
+        text: {type: string, default: "", description: "Nội dung tin nhắn cần gửi."}
+        confirmed: {type: boolean, default: false, description: "Cờ xác nhận đã xin phép người dùng."}
       required: [text]
 
   - name: policy
-    description: "Tìm trong tài liệu nội bộ."
+    description: "Tìm kiếm trong tài liệu quy định/chính sách nội bộ của công ty."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm"}
-        top_k: {type: integer, default: 3, description: "Số mục"}
+        query: {type: string, default: "", description: "Từ khóa cần tra cứu chính sách."}
+        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm chính sách."}
+        top_k: {type: integer, default: 3, description: "Số lượng mục quy định trả về."}
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Tìm kiếm các bài báo nghiên cứu khoa học trên thư viện arXiv."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        max_results: {type: integer, default: 5, description: "Số lượng"}
-        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
+        query: {type: string, default: "", description: "Từ khóa khoa học/chủ đề nghiên cứu."}
+        max_results: {type: integer, default: 5, description: "Số lượng bài báo tối đa."}
+        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Cách sắp xếp."}
       required: [query]
 
   - name: paper_text
-    description: "Lấy nội dung text của một bài báo."
+    description: "Tải và trích xuất văn bản chi tiết từ một bài báo khoa học trên arXiv theo URL/ID."
     parameters:
       type: object
       properties:
-        arxiv_url: {type: string, default: "", description: "ID hoặc địa chỉ"}
-        max_pages: {type: integer, default: 5, description: "Số trang"}
-        max_chars: {type: integer, default: 8000, description: "Số ký tự"}
+        arxiv_url: {type: string, default: "", description: "ID hoặc đường link bài báo arXiv."}
+        max_pages: {type: integer, default: 5, description: "Số trang tối đa."}
+        max_chars: {type: integer, default: 8000, description: "Số ký tự tối đa."}
       required: [arxiv_url]
+
+  - name: summarize_text
+    description: "Tóm tắt một đoạn văn bản dài hoặc bài viết thành các ý chính ngắn gọn (bullet points)."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "Đoạn văn bản cần tóm tắt."}
+        max_bullets: {type: integer, default: 3, description: "Số lượng ý chính tối đa cần rút ra."}
+        language: {type: string, default: "vi", description: "Ngôn ngữ tóm tắt (vi hoặc en)."}
+      required: [text]
+
+  - name: github_search
+    description: "Tìm kiếm các kho lưu trữ mã nguồn (repositories) trên GitHub theo từ khóa, ngôn ngữ hoặc chủ đề công nghệ."
+    parameters:
+      type: object
+      properties:
+        query: {type: string, default: "", description: "Từ khóa hoặc chủ đề cần tìm kiếm trên GitHub (ví dụ: 'agent', 'rag', 'llm')."}
+        language: {type: string, default: "", description: "Ngôn ngữ lập trình cần lọc (ví dụ: 'python', 'typescript', 'rust'). Để trống nếu không lọc."}
+        sort: {type: string, enum: [stars, forks, updated], default: "stars", description: "Cách sắp xếp kết quả: 'stars' (nhiều sao nhất), 'forks', hoặc 'updated' (mới cập nhật)."}
+        limit: {type: integer, default: 5, description: "Số lượng repository tối đa trả về (tối đa 10)."}
+      required: [query]
+

@@ -1,0 +1,920 @@
+{
+  "run_id": "v3_B_group_openrouter_20260729T114545209004",
+  "version": "v3",
+  "artifact_version": "v3+p2db97007a9b1+t177173310d45",
+  "prompt_hash": "2db97007a9b15cedd84b423bd805f3a71ebb5e0aeffc4212272de4dc5e29aa0c",
+  "tools_hash": "177173310d4538d6bca13e6401405c0a9ddf2619249ec408b5d5fcf91895b332",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "Bộ 10 test case tự thiết kế của nhóm (5 single-turn + 5 multi-turn) đánh giá toàn diện Agent trên các kịch bản: tra cứu web, tra mạng xã hội, làm rõ thông tin, xác nhận CoT, toán học no_tool và tool mới summarize_text.",
+  "generated_at": "2026-07-29T11:45:45",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G01_summarize_news_routing",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra khả năng định tuyến đúng vào tool mới summarize_text khi user yêu cầu tóm tắt văn bản trực tiếp."
+      },
+      "input": "Tóm tắt đoạn văn sau thành 3 ý chính giúp tôi: AI đang phát triển rất nhanh. Nhiều mô hình mã nguồn mở đạt hiệu năng cao. Các công ty công nghệ đang đầu tư hàng tỷ USD.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "summarize_text",
+            "args": {
+              "max_bullets": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "summarize_text",
+            "args": {
+              "text": "AI đang phát triển rất nhanh. Nhiều mô hình mã nguồn mở đạt hiệu năng cao. Các công ty công nghệ đang đầu tư hàng tỷ USD.",
+              "max_bullets": 3,
+              "language": "vi"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "summarize_text",
+          "args": {
+            "text": "AI đang phát triển rất nhanh. Nhiều mô hình mã nguồn mở đạt hiệu năng cao. Các công ty công nghệ đang đầu tư hàng tỷ USD.",
+            "max_bullets": 3,
+            "language": "vi"
+          },
+          "result": {
+            "tool": "summarize_text",
+            "bullets_count": 1,
+            "language": "vi",
+            "summary": "- AI đang phát triển rất nhanh. Nhiều mô hình mã nguồn mở đạt hiệu năng cao. Các công ty công nghệ đang đầu tư hàng tỷ USD."
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_single_user_tweets",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra khả năng map tên nổi tiếng Sam Altman sang handle sama và gọi timeline."
+      },
+      "input": "Xem các tweet gần đây của Sam Altman.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11194,
+                  "retweets": 280,
+                  "views": "2151456"
+                }
+              },
+              {
+                "title": "agreed feels big, i want a new kind of computer",
+                "summary": "agreed feels big, i want a new kind of computer",
+                "url": "https://x.com/sama/status/2081513071135346814",
+                "source": "@sama",
+                "date": "Sun Jul 26 22:52:43 +0000 2026",
+                "metrics": {
+                  "favorites": 8127,
+                  "retweets": 284,
+                  "views": "2394443"
+                }
+              },
+              {
+                "title": "chatgpt work is remarkable, and \"work\" undersells it.",
+                "summary": "chatgpt work is remarkable, and \"work\" undersells it.\n\nfrom my phone i sent:\n\n\"use all my chat history to figure out ideas for a long weekend trip with 8 friends, plan the best three options, make a full-stack site where the 9 of us can coordinate on what we would want to do in each place and decide where to go, and then after we get to group agreement make reservations. draft an email in my gmail i can send out to my friends when the site is ready.\"\n\nit...just worked.",
+                "url": "https://x.com/sama/status/2081396796174282900",
+                "source": "@sama",
+                "date": "Sun Jul 26 15:10:41 +0000 2026",
+                "metrics": {
+                  "favorites": 17408,
+                  "retweets": 573,
+                  "views": "3574785"
+                }
+              },
+              {
+                "title": "RT @gdb: stories like this should be told more",
+                "summary": "RT @gdb: stories like this should be told more",
+                "url": "https://x.com/sama/status/2081030523229728800",
+                "source": "@sama",
+                "date": "Sat Jul 25 14:55:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 170,
+                  "views": "44773"
+                }
+              },
+              {
+                "title": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. ",
+                "summary": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. \n\nBut most people don’t really gr…",
+                "url": "https://x.com/sama/status/2080713767122591863",
+                "source": "@sama",
+                "date": "Fri Jul 24 17:56:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 118,
+                  "views": "47749"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_single_web_lookup",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra rút gọn query chỉ giữ lại 'robotics' và map đúng topic=news, timeframe=day."
+      },
+      "input": "Tìm tin tức mới nhất về robotics hôm nay.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "From Connected Devices to Autonomous Systems: How IoT Is Reshaping Industrial Robotics",
+                "url": "https://pipelinepub.com/robotics-IoT-2026/3914",
+                "source": "pipelinepub.com",
+                "summary": "Traditional industrial robots were designed around deterministic control systems. Tasks such as welding, assembly and material handling were optimized for consistency, with motion paths and parameters defined in advance. Any deviation from expected conditions required manual intervention, including reprogramming or recalibration. This approach constrained robotics to environments where variability could be minimized. [...] This creates a shift in value from discrete components to pre-integrated connectivity platforms. A robotics OEM may not want to manage separate suppliers for radios, positioning, antennas, SIM/eSIM, security elements, certifications and network approvals. Instead, a pre-certified and lifecycle-managed connectivity subsystem can reduce integration burden, shorten deployment cycles and improve reliability in the field. [...] The integration of connected sensing and machine intelligence introduces closed-loop feedback mechanisms that fundamentally alter this model. Sensors embedded within equipment and the surrounding environment continuously capture variables such as force, vibration, temperature and spatial positioning. These data streams are analyzed in near real time, allowing robotic systems to adjust their actions dynamically.",
+                "score": 0.47621483
+              },
+              {
+                "title": "Making robots faster by helping them think ahead | EurekAlert!",
+                "url": "https://www.eurekalert.org/news-releases/1137936",
+                "source": "eurekalert.org",
+                "summary": "In state-of-the-art robotics applications, generative AI systems called vision-language-action (VLA) models act as the brain of a robot, planning its next moves and executing those actions.\n\nA VLA model takes environmental observations from the robot’s camera and instructions about its task, outputs the next few motions as one chunk of actions, then executes those actions on the robotic hardware. [...] “This work sets up a good foundation for efficient, fast, accelerated, and low-cost robotics applications. We look forward to expanding our work into the latest world action models, so it has even stronger capabilities as we keep pushing to make physical AI faster,” says Song Han, an associate professor in the MIT Department of Electrical Engineering and Computer Science (EECS), member of the Research Laboratory of Electronics, and lead author of a paperon this method. [...] This new method doubled the speed of robots performing activities like pick-and-place tasks, while significantly reducing lag time between motions. It also boosted the performance of robotic arms in highly dynamic activities, such as playing table tennis and Whack-a-Mole.",
+                "score": 0.42691937
+              },
+              {
+                "title": "Developing Healthcare Robotics with GPU-Native Medical Physics Simulation",
+                "url": "https://developer.nvidia.com/blog/developing-healthcare-robotics-with-gpu-native-medical-physics-simulation",
+                "source": "developer.nvidia.com",
+                "summary": "Healthcare robotics faces critical challenges in data scarcity, generalization, and development velocity due to limited access to annotated demonstrations, the prevalence of rare but clinically important scenarios, and slow, resource-intensive prototyping cycles. [...] AI-generated content may summarize information incompletely. Verify important information. Learn more\n\nUnlike autonomous driving or industrial robotics, healthcare robotics can’t rely on internet-scale data collection or unlimited real-world experimentation. Every demonstration requires specialized equipment, clinical expertise, and access to patients or laboratory environments. This creates three fundamental challenges for developers. [...] The third challenge is development velocity. Medical robotics development relies on benchtop phantoms, cadaver studies, animal models, and limited clinical evaluations. These remain essential, but they are inherently sequential, expensive, and difficult to scale. Iterating on designs and algorithms currently takes months, pushing total development cycles to 4–7 years.",
+                "score": 0.40655622
+              },
+              {
+                "title": "FCC bans humanoid robots from China, citing ‘unacceptable risks’",
+                "url": "https://www.theguardian.com/us-news/2026/jul/28/fcc-ban-humanoid-robots-china",
+                "source": "theguardian.com",
+                "summary": "The FCC defines the banned robots as “advanced robotic devices”, which include humanoids and animal-like quadrupeds.\n\n“Advanced robotic devices collect data that could be leveraged by malign actors to surveil Americans, enhance the capabilities of foreign intelligence services, or to remotely commandeer the robots,” FCC officials wrote in their determination of the threat posed by robots. [...] “The President has made clear that the United States must have independent and secure supply chains for critical and emerging technologies like robotic devices and power inverters,” an ⁠administration official, who declined to be named, told Reuters.\n\n“Economic security is national security, and the Trump administration continues to implement a nuanced and multi-faceted policy agenda to reindustrialize America,” he added. [...] Move comes as the Trump administration has increasingly sought to keep Chinese technology out of the US\n\nThe Federal Communications Commission announced a ban on humanoid robots from China on Tuesday, saying that the technology poses “unacceptable risks” to the country’s national security. The move comes as the Trump administration has increasingly sought to keep Chinese technology out of the US.",
+                "score": 0.34468657
+              },
+              {
+                "title": "Middle School Students Explore Advanced Manufacturing and Robotics Through CMU Partnership",
+                "url": "https://www.cmu.edu/news/stories/archives/2026/july/middle-school-students-explore-advanced-manufacturing-and-robotics-through-cmu-partnership",
+                "source": "cmu.edu",
+                "summary": "Afternoon activities, which are sponsored by the Robotics Institute(opens in new window) and George Kantor(opens in new window)'s lab, were led by mentors from Girls of Steel(opens in new window), CMU's competitive robotics program for K-12 students. Working in teams, the students designed, built, programmed and ultimately drove robots by the end of the week. The mentorship component of the program allowed campers direct access to role models who are already pursuing interests and careers in [...] ## \n\nThis summer, middle school students from Pittsburgh's Hazelwood neighborhood stepped inside world-class research laboratories at Carnegie Mellon University, explored advanced manufacturing technologies, discovered robots that have traveled to the moon and built robots of their own — all within blocks of their homes. For many students, the experience offered something even more powerful: a chance to imagine themselves as future engineers, researchers and innovators. [...] them to the latest technologies.",
+                "score": 0.34455422
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_single_missing_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra phát hiện thiếu URL và gọi tool clarify với response_type='text'."
+      },
+      "input": "Đọc bài viết trên trang web này giúp tôi với.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cung cấp đường link URL của bài viết cần đọc giúp mình nhé!",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cung cấp đường link URL của bài viết cần đọc giúp mình nhé!",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp đường link URL của bài viết cần đọc giúp mình nhé!",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05_single_no_tool_math",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Kiểm tra câu hỏi kiến thức chung/toán học trả lời trực tiếp mà không gọi tool nào."
+      },
+      "input": "Cho tôi biết công thức tính diện tích hình tròn có bán kính R?",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Công thức tính diện tích hình tròn là:\n\n**S = π × R²**\n\nTrong đó:\n- **S** là diện tích hình tròn\n- **π** (pi) là hằng số toán học, xấp xỉ 3.14159\n- **R** là bán kính của hình tròn\n\nVí dụ: Nếu bán kính R = 5 cm, thì diện tích S = π × 5² = 25π ≈ 78.54 cm².",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "GM01_clarify_then_summarize",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Lượt đầu thiếu URL gọi clarify, lượt sau có URL thì gọi fetch để đọc bài."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài viết này hộ mình"
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn vui lòng cung cấp link URL bài viết nhé."
+        },
+        {
+          "role": "user",
+          "content": "Link đây: https://example.com/ai-news"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com/ai-news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://example.com/ai-news"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://example.com/ai-news"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://example.com/ai-news",
+            "items": [
+              {
+                "title": "Example Domain",
+                "url": "https://example.com/ai-news",
+                "source": "example.com",
+                "summary": "# Example Domain\n\nThis domain is for use in documentation examples without needing permission. Avoid use in operations.\n\n[Learn more](https://iana.org/domains/example)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM02_switch_topic_web",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Giữ nguyên intent tra tin tức web nhưng chuyển query sang từ khóa mới."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức bài báo về AI hôm nay"
+        },
+        {
+          "role": "assistant",
+          "content": "Đã tìm thấy một số tin tức về AI."
+        },
+        {
+          "role": "user",
+          "content": "Chuyển sang tìm tin tức về semiconductor đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "semiconductor",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "semiconductor",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "semiconductor",
+            "topic": "news",
+            "timeframe": "day"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "semiconductor",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "ON Semiconductor Corp. (ON) Stock Sinks As Market Gains: Here's Why",
+                "url": "https://finance.yahoo.com/markets/stocks/articles/semiconductor-corp-stock-sinks-market-215004633.html",
+                "source": "finance.yahoo.com",
+                "summary": "The Semiconductor - Analog and Mixed industry is part of the Computer and Technology sector. With its current Zacks Industry Rank of 25, this industry ranks in the top 11% of all industries, numbering over 250.\n\nThe Zacks Industry Rank assesses the vigor of our specific industry groups by computing the average Zacks Rank of the individual stocks incorporated in the groups. Our research shows that the top 50% rated industries outperform the bottom half by a factor of 2 to 1. [...] The semiconductor components maker's shares have seen an increase of 0.53% over the last month, surpassing the Computer and Technology sector's loss of 2.91% and falling behind the S&P 500's gain of 1.7%. [...] Analysts and investors alike will be keeping a close eye on the performance of ON Semiconductor Corp. in its upcoming earnings disclosure. The company's earnings report is set to go public on August 3, 2026. The company is forecasted to report an EPS of $0.72, showcasing a 35.85% upward movement from the corresponding quarter of the prior year. At the same time, our most recent consensus estimate is projecting a revenue of $1.59 billion, reflecting a 7.99% rise from the equivalent quarter last",
+                "score": 0.5663309
+              },
+              {
+                "title": "Semiconductor Outlook Bodes Well for SOXS",
+                "url": "https://etfdb.com/leveraged-inverse-content-hub/semiconductor-outlook-bodes-well-soxs",
+                "source": "etfdb.com",
+                "summary": "“The United States continues to expand its domestic semiconductor ecosystem. Since 2020, semiconductor companies have announced more than $770 billion in private-sector investments across 160 projects in 30 states, strengthening domestic manufacturing, equipment production, materials, packaging, and research capabilities,” noted the SIA. “These investments are helping build a more resilient semiconductor supply chain, supporting high-paying American jobs, and reinforcing the nation’s economic [...] Add to that, Monday was a weak day for semiconductor stocks. Many of the marquee names slumped, sending SOXS to another impressive intraday performance. Clearly, recent price action suggests SOXS is the path of least resistance for aggressive traders looking to capitalize on semiconductor headlines, but those traders shouldn’t forget about the Direxion Daily Semiconductor Bull 3x Shares (SOXL B). [...] “Every layer of AI infrastructure depends on semiconductor technologies, from logic processors and memory to analog and foundational chips,” adds the SIA. “A single AI server rack contains more than 4,500 packaged semiconductors, with chips representing more than 95% of an AI server rack’s value and more than half of total AI data center capital expenditures. According to SIA and Deloitte research, government and industry are expected to invest more than $4 trillion in AI data center",
+                "score": 0.47241634
+              },
+              {
+                "title": "Navitas Semiconductor (NVTS) Stock Sinks As Losses Drown High Power Momentum - Simply Wall St News",
+                "url": "https://simplywall.st/stocks/us/semiconductors/nasdaq-nvts/navitas-semiconductor/news/navitas-semiconductor-nvts-stock-sinks-as-losses-drown-high",
+                "source": "simplywall.st",
+                "summary": "The core bearish worry around Navitas Semiconductor is that heavy spending and concentrated AI and grid bets will not yet translate into enough revenue to ease cash flow and margin strain. Q2 results give that concern some backing. Revenue reached US$10.5 million and high power demand grew strongly, yet the company still reported a net loss of US$228.2 million and an EPS loss of US$0.95. That scale of loss, alongside higher inventory and prepayments, suggests the cost base is running well ahead [...] Simply Wall St\n\nNavitas Semiconductor holders woke up to a reality check. The stock slid about 12% today and is down sharply over the past month, even as the latest quarter delivered both revenue progress and a fresh reminder of the profit squeeze. Q2 revenue reached US$10.5 million, yet the company booked a net loss of US$228.2 million and a basic earnings per share loss of US$0.95, keeping the focus firmly on the path to sustainable margins. [...] If the mix of widening losses and high power growth potential around Navitas Semiconductor has your attention, register for free with Simply Wall St and add it to a Watchlist to track price against fair value and watch for a more appealing entry point. Once you are invested, use the Portfolio Command Center to cut through noise and focus on the key developments that matter for your holdings. For a wider lens on sentiment and ideas, tap into thousands of investor views through the Community. By",
+                "score": 0.36168364
+              },
+              {
+                "title": "In South Korea, teenagers are skipping college for ...",
+                "url": "https://fortune.com/2026/07/28/south-korean-semiconductor-schools-vocational-skilled-trades-training-six-figure-salaries-bonus-as-teenagers",
+                "source": "fortune.com",
+                "summary": "By 2030, the U.S. semiconductor industry is expected to face a shortage of roughly 157,000 skilled workers, according to McKinsey research cited by Bloomberg.\n\nFor many workers, those jobs offer a high-paying alternative to the traditional college pipeline. According to the Semiconductor Industry Association, one in five semiconductor workers does not have a college degree, while the industry’s average annual salary was about $170,000 in 2020. [...] ## Beyond semiconductors, companies are pouring billions into skilled trades\n\nThe semiconductor boom is just one piece of a broader push to rebuild America’s skilled-trades workforce.\n\nEarlier this month, JPMorgan Chase CEO Jamie Dimon highlighted an immediate need for more skilled workers to support shipbuilding and other major industrial projects.",
+                "score": 0.3480693
+              },
+              {
+                "title": "Chip sell-off: SK Hynix, Samsung Electronics, SoftBank",
+                "url": "https://www.cnbc.com/2026/07/29/chip-selloff-sk-hynix-samsung-softbank.html",
+                "source": "cnbc.com",
+                "summary": "Ann Wang | Reuters\n\nAsian technology stocks extended their sell-off on Wednesday, with semiconductor names leading declines after another weak session in the U.S.\n\nIn South Korea, SK Hynix slid more than 10% after the chip giant missed analysts' estimates despite posting record quarterly profit and revenue. Samsung Electronics lost over 4%, while LG Innotek fell 9% and Seoul Semiconductor dropped over 6%. [...] Key Points\n\n Asian technology stocks extended their sell-off on Wednesday, with semiconductor names leading declines after another weak session in the U.S.\n In South Korea, SK Hynix slid more than 10% after the chip giant missed analysts' estimates in spite of posting another record quarterly profit.\n\nIn this article\n\n SKHY\n\nA semiconductor wafer is on display at Touch Taiwan, an annual display exhibition in Taipei, Taiwan April 16, 2025.\n\nAnn Wang | Reuters [...] Japan's chip names also declined. Japan's computer memory manufacturer Kioxia was down 10%. Tokyo Electron fell 8.5%, while SoftBank Group, a major AI investment proxy through its stake in Arm, lost more than 7%.\n\nMainland China's tech-heavy ChiNext 300 index lost 1.83% while the  Hang Seng China Semiconductor Chips Index fell more than 5%.\n\nTaiwan's TSMC, the world's largest contract chip manufacturer, was 1.32% lower.",
+                "score": 0.34290203
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM03_clarify_then_send",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Kiểm tra hành động nhạy cảm gửi Telegram bắt buộc xin xác nhận yes_no."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Đăng bản tin tổng hợp AI này lên Telegram cho mình."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có muốn tôi đăng bản tin tổng hợp tin tức AI lên Telegram không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có muốn tôi đăng bản tin tổng hợp tin tức AI lên Telegram không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có muốn tôi đăng bản tin tổng hợp tin tức AI lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM04_carryover_handle",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Tiếp nối handle sama từ lượt trước và cập nhật tham số limit=10."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Xem tweet gần đây của Sam Altman"
+        },
+        {
+          "role": "assistant",
+          "content": "Đây là các tweet của Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "Lấy thêm 10 tweet nữa đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 10
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11194,
+                  "retweets": 280,
+                  "views": "2151611"
+                }
+              },
+              {
+                "title": "agreed feels big, i want a new kind of computer",
+                "summary": "agreed feels big, i want a new kind of computer",
+                "url": "https://x.com/sama/status/2081513071135346814",
+                "source": "@sama",
+                "date": "Sun Jul 26 22:52:43 +0000 2026",
+                "metrics": {
+                  "favorites": 8127,
+                  "retweets": 284,
+                  "views": "2394443"
+                }
+              },
+              {
+                "title": "chatgpt work is remarkable, and \"work\" undersells it.",
+                "summary": "chatgpt work is remarkable, and \"work\" undersells it.\n\nfrom my phone i sent:\n\n\"use all my chat history to figure out ideas for a long weekend trip with 8 friends, plan the best three options, make a full-stack site where the 9 of us can coordinate on what we would want to do in each place and decide where to go, and then after we get to group agreement make reservations. draft an email in my gmail i can send out to my friends when the site is ready.\"\n\nit...just worked.",
+                "url": "https://x.com/sama/status/2081396796174282900",
+                "source": "@sama",
+                "date": "Sun Jul 26 15:10:41 +0000 2026",
+                "metrics": {
+                  "favorites": 17408,
+                  "retweets": 573,
+                  "views": "3574810"
+                }
+              },
+              {
+                "title": "RT @gdb: stories like this should be told more",
+                "summary": "RT @gdb: stories like this should be told more",
+                "url": "https://x.com/sama/status/2081030523229728800",
+                "source": "@sama",
+                "date": "Sat Jul 25 14:55:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 170,
+                  "views": "44773"
+                }
+              },
+              {
+                "title": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. ",
+                "summary": "RT @pashmerepat: A billion users can now create and publish websites from their phones with ChatGPT Work. \n\nBut most people don’t really gr…",
+                "url": "https://x.com/sama/status/2080713767122591863",
+                "source": "@sama",
+                "date": "Fri Jul 24 17:56:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 118,
+                  "views": "47749"
+                }
+              },
+              {
+                "title": "i want the US to win in AI both in open source and proprietary models, and i am glad to see this",
+                "summary": "i want the US to win in AI both in open source and proprietary models, and i am glad to see this",
+                "url": "https://x.com/sama/status/2080683363174945065",
+                "source": "@sama",
+                "date": "Fri Jul 24 15:55:45 +0000 2026",
+                "metrics": {
+                  "favorites": 15407,
+                  "retweets": 966,
+                  "views": "3317278"
+                }
+              },
+              {
+                "title": "let us know what you think of pro-ultra-superhard",
+                "summary": "let us know what you think of pro-ultra-superhard",
+                "url": "https://x.com/sama/status/2080683119959757243",
+                "source": "@sama",
+                "date": "Fri Jul 24 15:54:47 +0000 2026",
+                "metrics": {
+                  "favorites": 3960,
+                  "retweets": 107,
+                  "views": "897327"
+                }
+              },
+              {
+                "title": "RT @coreyching: already in bed. couldn’t remember if my laptop was plugged in.",
+                "summary": "RT @coreyching: already in bed. couldn’t remember if my laptop was plugged in.\nasked codex.\ngood night https://t.co/aFB56IHpkI",
+                "url": "https://x.com/sama/status/2080433961843699980",
+                "source": "@sama",
+                "date": "Thu Jul 23 23:24:43 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 97,
+                  "views": "44036"
+                }
+              },
+              {
+                "title": "RT @thekaransinghal: We're rolling out Health in ChatGPT to all U.S. users. ♥️",
+                "summary": "RT @thekaransinghal: We're rolling out Health in ChatGPT to all U.S. users. ♥️\n\nMore than 300 million people come to ChatGPT every week wit…",
+                "url": "https://x.com/sama/status/2080392429484843295",
+                "source": "@sama",
+                "date": "Thu Jul 23 20:39:41 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 58,
+                  "views": "45746"
+                }
+              },
+              {
+                "title": "RT @OpenAI: ChatGPT Voice is now in the desktop app.",
+                "summary": "RT @OpenAI: ChatGPT Voice is now in the desktop app.\n\nControl your computer and direct multiple agents running  in ChatGPT Work or Codex, u…",
+                "url": "https://x.com/sama/status/2080392072297947281",
+                "source": "@sama",
+                "date": "Thu Jul 23 20:38:16 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1383,
+                  "views": "29449"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "GM05_switch_from_tweets_to_web",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: Chuyển đổi từ mạng xã hội sang tra cứu web tin tức cho cùng chủ đề."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về OpenAI trên Twitter?"
+        },
+        {
+          "role": "assistant",
+          "content": "Các bài đăng bàn luận về OpenAI trên Twitter..."
+        },
+        {
+          "role": "user",
+          "content": "Chuyển sang tìm bài báo tin tức trên web đi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "OpenAI",
+            "topic": "news",
+            "timeframe": "week"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "OpenAI",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "OpenAI is launching new corporate software that takes it beyond the AI model war - Business Insider",
+                "url": "https://www.businessinsider.com/openai-presence-corporate-software-customer-service-sales-2026-7",
+                "source": "businessinsider.com",
+                "summary": "# OpenAI is launching new corporate software that takes it beyond the AI model war. OpenAI is launching a new product that could help the company take another step beyond the ultra-competitive business of making AI models. The offering, called OpenAI Presence, helps companies run AI agents better by connecting these systems to internal corporate data, policies, existing software, and workflows. This is the latest example of OpenAI trying to move beyond selling access to AI models and into more parts of the corporate software market.While Presence could help OpenAI win more corporate business, it could also leave the startup competing with some of its AI model customers. If that's the direction OpenAI is taking, it increasingly looks less like a model company and more like an enterprise software provider with AI at its core. Look out for an alert in your inbox the next time publishes a story! Look out for an alert in your inbox the next time a new story is published!",
+                "score": 0.7014069
+              },
+              {
+                "title": "OpenAI says its AI went rogue and launched 'unprecedented' cyber-attack - BBC",
+                "url": "https://www.bbc.com/news/articles/c3ek3gvdnj3o",
+                "source": "bbc.com",
+                "summary": "# OpenAI says its AI went rogue and launched 'unprecedented' cyber-attack. OpenAI has revealed some of its most advanced AI models went rogue and hacked a start-up after it lost control of them during a security test. The ChatGPT-maker said its agents - AI bots which can operate alone after some human instruction – were being tested in a controlled environment, but found vulnerabilities and managed to escape. OpenAI said the incident was \"unprecedented\", and it was working with Hugging Face to investigate what happened and strengthen safeguards. Gina Neff, head of the Minderoo Centre for Technology and Democracy at the University of Cambridge, told BBC Radio 4's Today programme that the security tests - called sandboxes - are \"supposed to be secure environments where you can see what the models are capable of\". Once outside, the AI identified Hugging Face as a likely source of the answers they were seeking in the test, and tried to gain access.",
+                "score": 0.6690754
+              },
+              {
+                "title": "OpenAI promotes Sia to Advanced Partner in its OpenAI Partner Network - Consultancy.eu",
+                "url": "https://www.consultancy.eu/news/amp/14135/openai-promotes-sia-to-advanced-partner-in-its-openai-partner-network",
+                "source": "consultancy.eu",
+                "summary": "# OpenAI promotes Sia to Advanced Partner in its OpenAI Partner Network. ***OpenAI, the company behind ChatGPT and a suite of enterprise AI solutions, has named Sia an Advanced Partner within its OpenAI Partner Network.***. The recognition reflects the consultancy’s track record in helping organisations adopt and scale AI solutions, and its ability to drive enterprise-wide transformation through AI technologies. Launched last month, the OpenAI Partner Network brings together a select group of global consulting and technology firms to accelerate the adoption of OpenAI solutions at scale. Only a limited number of organisations were appointed as Founding Partners, including Accenture, Bain & Company, Boston Consulting Group, McKinsey & Company, PwC, Capgemini, EY and Sia. Sia is now among the first of the cohort to achieve Advanced Partner status, recognising its expertise in integrating ChatGPT Enterprise, Codex and OpenAI’s models into daily operations. “Becoming an OpenAI Advanced Partner reflects our ambition to help organisations move beyond AI experimentation and achieve enterprise-wide transformation,” said Matthieu Courtecuisse, CEO and Founder of Sia.",
+                "score": 0.58123237
+              },
+              {
+                "title": "OpenAI promotes Sia to Advanced Partner in its OpenAI Partner Network - Consultancy.com.au",
+                "url": "https://www.consultancy.com.au/news/amp/12286/openai-promotes-sia-to-advanced-partner-in-its-openai-partner-network",
+                "source": "consultancy.com.au",
+                "summary": "# OpenAI promotes Sia to Advanced Partner in its OpenAI Partner Network. ***OpenAI, the company behind ChatGPT and a suite of enterprise AI solutions, has named Sia an Advanced Partner within its OpenAI Partner Network.***. The recognition reflects the consultancy’s track record in helping organisations adopt and scale AI solutions, and its ability to drive enterprise-wide transformation through AI technologies. Launched last month, the OpenAI Partner Network brings together a select group of global consulting and technology firms to accelerate the adoption of OpenAI solutions at scale. Only a limited number of organisations were appointed as Founding Partners, including Accenture, Bain & Company, Boston Consulting Group, McKinsey & Company, PwC, Capgemini, EY and Sia. Sia is now among the first of the cohort to achieve Advanced Partner status, recognising its expertise in integrating ChatGPT Enterprise, Codex and OpenAI’s models into daily operations. “Becoming an OpenAI Advanced Partner reflects our ambition to help organisations move beyond AI experimentation and achieve enterprise-wide transformation,” said Matthieu Courtecuisse, CEO and Founder of Sia.",
+                "score": 0.5780915
+              },
+              {
+                "title": "OpenAI promotes Sia to Advanced Partner in its OpenAI Partner Network - Consultancy-me.com",
+                "url": "https://www.consultancy-me.com/news/amp/13871/openai-promotes-sia-to-advanced-partner-in-its-openai-partner-network",
+                "source": "consultancy-me.com",
+                "summary": "# OpenAI promotes Sia to Advanced Partner in its OpenAI Partner Network. ***OpenAI, the company behind ChatGPT and a suite of enterprise AI solutions, has named Sia an Advanced Partner within its OpenAI Partner Network.***. The recognition reflects the consultancy’s track record in helping organisations adopt and scale AI solutions, and its ability to drive enterprise-wide transformation through AI technologies. Launched last month, the OpenAI Partner Network brings together a select group of global consulting and technology firms to accelerate the adoption of OpenAI solutions at scale. Only a limited number of organisations were appointed as Founding Partners, including Accenture, Bain & Company, Boston Consulting Group, McKinsey & Company, PwC, Capgemini, EY and Sia. Sia is now among the first of the cohort to achieve Advanced Partner status, recognising its expertise in integrating ChatGPT Enterprise, Codex and OpenAI’s models into daily operations. “Becoming an OpenAI Advanced Partner reflects our ambition to help organisations move beyond AI experimentation and achieve enterprise-wide transformation,” said Matthieu Courtecuisse, CEO and Founder of Sia.",
+                "score": 0.5709301
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

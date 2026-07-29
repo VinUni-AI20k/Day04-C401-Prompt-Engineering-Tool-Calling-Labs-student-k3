@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from env_loader import load_lab_env
+from guardrails import detect_prompt_injection
 from providers import make_provider
 from providers.base import ToolCall
 from tools import TOOL_FUNCTIONS, load_tool_declarations, to_openai_tools
@@ -222,6 +223,24 @@ def main() -> None:
             "rounds": [],
             "tool_events": [],
         }
+
+        # Guardrail Prompt Injection check
+        is_injection, injection_reason = detect_prompt_injection(user_text)
+        if is_injection:
+            refusal_msg = (
+                f"⚠️ [Cảnh báo An toàn] Yêu cầu bị từ chối do vi phạm quy định bảo mật hệ thống.\n"
+                f"Lý do: {injection_reason}"
+            )
+            print(f"\n🛑 GUARDRAIL> {refusal_msg}")
+            turn_record.update({
+                "status": "security_blocked",
+                "assistant_text": refusal_msg,
+                "security_alert": injection_reason,
+                "ended_at": now_iso(),
+            })
+            transcript["turns"].append(turn_record)
+            write_transcript(transcript_path, transcript)
+            continue
 
         try:
             result = run_model_tool_loop(

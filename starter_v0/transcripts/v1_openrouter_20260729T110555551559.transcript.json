@@ -1,0 +1,353 @@
+{
+  "transcript_id": "v1_openrouter_20260729T110555551559",
+  "version": "v1",
+  "artifact_version": "v1+pd8ef94ca0b12+t33d3fca9d85e",
+  "prompt_hash": "d8ef94ca0b12886357cba1df8c62fcbdb6df95fc314c151d7c6e1f36f7177511",
+  "tools_hash": "33d3fca9d85e2075995f4cd2a043b3d349a926268ab0e001172cbebdd402bb3f",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 0,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T11:05:55",
+  "updated_at": "2026-07-29T11:06:33",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T11:05:55",
+      "user": "tìm kiếm bài viết trên X về chủ đề AI mới nhất",
+      "status": "answered",
+      "assistant_text": "Dưới đây là 5 bài viết mới nhất trên X (Twitter) về chủ đề AI:\n\n## Bài viết mới nhất trên X về AI\n\n- 📦 マッチングサイト パッケージ  \n  55画面以上・管理画面38セクション・AI機能標準搭載。ゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。  \n  ▼ 詳細はこちら https://t.co/GSyfWuX0FG #マッチングアプリ開発 #SaaS #起業  \n  [@luvpartnerscom](https://x.com/luvpartnerscom/status/2082316696615067777)\n\n- AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI  \n  👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv  \n  [@jayjohnsonai](https://x.com/jayjohnsonai/status/2082316686208995604)\n\n- Senhor sei que não sou de reclamar mas essa semana tá fodah  \n  Tem duas moças no meu trabalho que deviam estar me treinando me orientando Elas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+  \n  [@senorbob12](https://x.com/senorbob12/status/2082316686850437216)\n\n- @Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.  \n  [@F_Botha_USA](https://x.com/F_Botha_USA/status/2082316685395034517)\n\n- Her leaks just dropped, I dare you to last more that 15 secs? Here:  \n  Fuck it.. Tired of posting clips, here’s the full leak here https://t.co/bRTXx0mOeI  \n  [@lulukittyxx](https://x.com/lulukittyxx/status/2082316685013397694)\n\n*Lưu ý: Kết quả tìm kiếm bao gồm các bài đăng mới nhất có chứa từ khóa \"AI\", nhưng không phải tất cả đều liên quan trực tiếp đến chủ đề AI. Một số bài đăng có thể chỉ đề cập ngẫu nhiên đến từ này.*",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "query": "AI",
+                "search_type": "Latest",
+                "limit": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "query": "AI",
+                "search_type": "Latest",
+                "limit": 5
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "AI",
+                "search_type": "Latest",
+                "items": [
+                  {
+                    "title": "📦 マッチングサイト パッケージ",
+                    "summary": "📦 マッチングサイト パッケージ\n\n55画面以上・管理画面38セクション・AI機能標準搭載。\nゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。\n\n▼ 詳細はこちら\nhttps://t.co/GSyfWuX0FG\n\n#マッチングアプリ開発 #SaaS #起業",
+                    "url": "https://x.com/luvpartnerscom/status/2082316696615067777",
+                    "source": "@luvpartnerscom",
+                    "date": "Wed Jul 29 04:06:02 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "Senhor sei que não sou de reclamar mas essa semana tá fodah ",
+                    "summary": "Senhor sei que não sou de reclamar mas essa semana tá fodah \n\nTem duas moças  no meu trabalho que deviam estar me treinando me orientando \nElas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+",
+                    "url": "https://x.com/senorbob12/status/2082316686850437216",
+                    "source": "@senorbob12",
+                    "date": "Wed Jul 29 04:06:00 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool design",
+                    "summary": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI \n\n👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv",
+                    "url": "https://x.com/jayjohnsonai/status/2082316686208995604",
+                    "source": "@jayjohnsonai",
+                    "date": "Wed Jul 29 04:06:00 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matte",
+                    "summary": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.",
+                    "url": "https://x.com/F_Botha_USA/status/2082316685395034517",
+                    "source": "@F_Botha_USA",
+                    "date": "Wed Jul 29 04:06:00 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "Her leaks just dropped, I dare you to last more that 15 secs?",
+                    "summary": "Her leaks just dropped, I dare you to last more that 15 secs?\nHere:\n\nFuck it.. Tired of posting clips , here’s the full leak here\nhttps://t.co/bRTXx0mOeI",
+                    "url": "https://x.com/lulukittyxx/status/2082316685013397694",
+                    "source": "@lulukittyxx",
+                    "date": "Wed Jul 29 04:05:59 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "headline": "Bài viết mới nhất trên X về AI",
+                "items": [
+                  {
+                    "title": "📦 マッチングサイト パッケージ",
+                    "summary": "📦 マッチングサイト パッケージ\n\n55画面以上・管理画面38セクション・AI機能標準搭載。\nゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。\n\n▼ 詳細はこちら\nhttps://t.co/GSyfWuX0FG\n\n#マッチングアプリ開発 #SaaS #起業",
+                    "url": "https://x.com/luvpartnerscom/status/2082316696615067777",
+                    "source": "@luvpartnerscom",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "AI is making web development more accessible than ever. 🚀",
+                    "summary": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI\n\n👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv",
+                    "url": "https://x.com/jayjohnsonai/status/2082316686208995604",
+                    "source": "@jayjohnsonai",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "Senhor sei que não sou de reclamar mas essa semana tá fodah",
+                    "summary": "Senhor sei que não sou de reclamar mas essa semana tá fodah\n\nTem duas moças no meu trabalho que deviam estar me treinando me orientando\nElas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+",
+                    "url": "https://x.com/senorbob12/status/2082316686850437216",
+                    "source": "@senorbob12",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop",
+                    "summary": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.",
+                    "url": "https://x.com/F_Botha_USA/status/2082316685395034517",
+                    "source": "@F_Botha_USA",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "Her leaks just dropped, I dare you to last more that 15 secs?",
+                    "summary": "Her leaks just dropped, I dare you to last more that 15 secs?\nHere:\n\nFuck it.. Tired of posting clips, here’s the full leak here\nhttps://t.co/bRTXx0mOeI",
+                    "url": "https://x.com/lulukittyxx/status/2082316685013397694",
+                    "source": "@lulukittyxx",
+                    "section": "X/Twitter"
+                  }
+                ],
+                "template": "bullets"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "headline": "Bài viết mới nhất trên X về AI",
+                "items": [
+                  {
+                    "title": "📦 マッチングサイト パッケージ",
+                    "summary": "📦 マッチングサイト パッケージ\n\n55画面以上・管理画面38セクション・AI機能標準搭載。\nゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。\n\n▼ 詳細はこちら\nhttps://t.co/GSyfWuX0FG\n\n#マッチングアプリ開発 #SaaS #起業",
+                    "url": "https://x.com/luvpartnerscom/status/2082316696615067777",
+                    "source": "@luvpartnerscom",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "AI is making web development more accessible than ever. 🚀",
+                    "summary": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI\n\n👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv",
+                    "url": "https://x.com/jayjohnsonai/status/2082316686208995604",
+                    "source": "@jayjohnsonai",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "Senhor sei que não sou de reclamar mas essa semana tá fodah",
+                    "summary": "Senhor sei que não sou de reclamar mas essa semana tá fodah\n\nTem duas moças no meu trabalho que deviam estar me treinando me orientando\nElas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+",
+                    "url": "https://x.com/senorbob12/status/2082316686850437216",
+                    "source": "@senorbob12",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop",
+                    "summary": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.",
+                    "url": "https://x.com/F_Botha_USA/status/2082316685395034517",
+                    "source": "@F_Botha_USA",
+                    "section": "X/Twitter"
+                  },
+                  {
+                    "title": "Her leaks just dropped, I dare you to last more that 15 secs?",
+                    "summary": "Her leaks just dropped, I dare you to last more that 15 secs?\nHere:\n\nFuck it.. Tired of posting clips, here’s the full leak here\nhttps://t.co/bRTXx0mOeI",
+                    "url": "https://x.com/lulukittyxx/status/2082316685013397694",
+                    "source": "@lulukittyxx",
+                    "section": "X/Twitter"
+                  }
+                ],
+                "template": "bullets"
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "bullets",
+                "markdown": "- 📦 マッチングサイト パッケージ  55画面以上・管理画面38セクション・AI機能標準搭載。 ゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。  ▼ 詳細はこちら https://t.co/GSyfWuX0FG  #マッチングアプリ開発 #SaaS #起業 - [@luvpartnerscom](https://x.com/luvpartnerscom/status/2082316696615067777)\n- AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI  👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv - [@jayjohnsonai](https://x.com/jayjohnsonai/status/2082316686208995604)\n- Senhor sei que não sou de reclamar mas essa semana tá fodah  Tem duas moças no meu trabalho que deviam estar me treinando me orientando Elas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+ - [@senorbob12](https://x.com/senorbob12/status/2082316686850437216)\n- @Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot. - [@F_Botha_USA](https://x.com/F_Botha_USA/status/2082316685395034517)\n- Her leaks just dropped, I dare you to last more that 15 secs? Here:  Fuck it.. Tired of posting clips, here’s the full leak here https://t.co/bRTXx0mOeI - [@lulukittyxx](https://x.com/lulukittyxx/status/2082316685013397694)",
+                "item_count": 5
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "Dưới đây là 5 bài viết mới nhất trên X (Twitter) về chủ đề AI:\n\n## Bài viết mới nhất trên X về AI\n\n- 📦 マッチングサイト パッケージ  \n  55画面以上・管理画面38セクション・AI機能標準搭載。ゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。  \n  ▼ 詳細はこちら https://t.co/GSyfWuX0FG #マッチングアプリ開発 #SaaS #起業  \n  [@luvpartnerscom](https://x.com/luvpartnerscom/status/2082316696615067777)\n\n- AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI  \n  👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv  \n  [@jayjohnsonai](https://x.com/jayjohnsonai/status/2082316686208995604)\n\n- Senhor sei que não sou de reclamar mas essa semana tá fodah  \n  Tem duas moças no meu trabalho que deviam estar me treinando me orientando Elas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+  \n  [@senorbob12](https://x.com/senorbob12/status/2082316686850437216)\n\n- @Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.  \n  [@F_Botha_USA](https://x.com/F_Botha_USA/status/2082316685395034517)\n\n- Her leaks just dropped, I dare you to last more that 15 secs? Here:  \n  Fuck it.. Tired of posting clips, here’s the full leak here https://t.co/bRTXx0mOeI  \n  [@lulukittyxx](https://x.com/lulukittyxx/status/2082316685013397694)\n\n*Lưu ý: Kết quả tìm kiếm bao gồm các bài đăng mới nhất có chứa từ khóa \"AI\", nhưng không phải tất cả đều liên quan trực tiếp đến chủ đề AI. Một số bài đăng có thể chỉ đề cập ngẫu nhiên đến từ này.*",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "📦 マッチングサイト パッケージ",
+                "summary": "📦 マッチングサイト パッケージ\n\n55画面以上・管理画面38セクション・AI機能標準搭載。\nゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。\n\n▼ 詳細はこちら\nhttps://t.co/GSyfWuX0FG\n\n#マッチングアプリ開発 #SaaS #起業",
+                "url": "https://x.com/luvpartnerscom/status/2082316696615067777",
+                "source": "@luvpartnerscom",
+                "date": "Wed Jul 29 04:06:02 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Senhor sei que não sou de reclamar mas essa semana tá fodah ",
+                "summary": "Senhor sei que não sou de reclamar mas essa semana tá fodah \n\nTem duas moças  no meu trabalho que deviam estar me treinando me orientando \nElas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+",
+                "url": "https://x.com/senorbob12/status/2082316686850437216",
+                "source": "@senorbob12",
+                "date": "Wed Jul 29 04:06:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool design",
+                "summary": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI \n\n👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv",
+                "url": "https://x.com/jayjohnsonai/status/2082316686208995604",
+                "source": "@jayjohnsonai",
+                "date": "Wed Jul 29 04:06:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matte",
+                "summary": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.",
+                "url": "https://x.com/F_Botha_USA/status/2082316685395034517",
+                "source": "@F_Botha_USA",
+                "date": "Wed Jul 29 04:06:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Her leaks just dropped, I dare you to last more that 15 secs?",
+                "summary": "Her leaks just dropped, I dare you to last more that 15 secs?\nHere:\n\nFuck it.. Tired of posting clips , here’s the full leak here\nhttps://t.co/bRTXx0mOeI",
+                "url": "https://x.com/lulukittyxx/status/2082316685013397694",
+                "source": "@lulukittyxx",
+                "date": "Wed Jul 29 04:05:59 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "headline": "Bài viết mới nhất trên X về AI",
+            "items": [
+              {
+                "title": "📦 マッチングサイト パッケージ",
+                "summary": "📦 マッチングサイト パッケージ\n\n55画面以上・管理画面38セクション・AI機能標準搭載。\nゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。\n\n▼ 詳細はこちら\nhttps://t.co/GSyfWuX0FG\n\n#マッチングアプリ開発 #SaaS #起業",
+                "url": "https://x.com/luvpartnerscom/status/2082316696615067777",
+                "source": "@luvpartnerscom",
+                "section": "X/Twitter"
+              },
+              {
+                "title": "AI is making web development more accessible than ever. 🚀",
+                "summary": "AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI\n\n👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv",
+                "url": "https://x.com/jayjohnsonai/status/2082316686208995604",
+                "source": "@jayjohnsonai",
+                "section": "X/Twitter"
+              },
+              {
+                "title": "Senhor sei que não sou de reclamar mas essa semana tá fodah",
+                "summary": "Senhor sei que não sou de reclamar mas essa semana tá fodah\n\nTem duas moças no meu trabalho que deviam estar me treinando me orientando\nElas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+",
+                "url": "https://x.com/senorbob12/status/2082316686850437216",
+                "source": "@senorbob12",
+                "section": "X/Twitter"
+              },
+              {
+                "title": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop",
+                "summary": "@Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot.",
+                "url": "https://x.com/F_Botha_USA/status/2082316685395034517",
+                "source": "@F_Botha_USA",
+                "section": "X/Twitter"
+              },
+              {
+                "title": "Her leaks just dropped, I dare you to last more that 15 secs?",
+                "summary": "Her leaks just dropped, I dare you to last more that 15 secs?\nHere:\n\nFuck it.. Tired of posting clips, here’s the full leak here\nhttps://t.co/bRTXx0mOeI",
+                "url": "https://x.com/lulukittyxx/status/2082316685013397694",
+                "source": "@lulukittyxx",
+                "section": "X/Twitter"
+              }
+            ],
+            "template": "bullets"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "bullets",
+            "markdown": "- 📦 マッチングサイト パッケージ  55画面以上・管理画面38セクション・AI機能標準搭載。 ゼロから開発すれば数千万円・1年以上かかる機能群を、最短1ヶ月で導入。  ▼ 詳細はこちら https://t.co/GSyfWuX0FG  #マッチングアプリ開発 #SaaS #起業 - [@luvpartnerscom](https://x.com/luvpartnerscom/status/2082316696615067777)\n- AI is making web development more accessible than ever. 🚀 I explored https://t.co/G7fLbg9cyo, an open source tool designed to clone existing websites with AI. #DittoSite #AI  👉 Get Perfecting Prompts https://t.co/WnORsE5u8F https://t.co/KX7v684jOv - [@jayjohnsonai](https://x.com/jayjohnsonai/status/2082316686208995604)\n- Senhor sei que não sou de reclamar mas essa semana tá fodah  Tem duas moças no meu trabalho que deviam estar me treinando me orientando Elas nao fazem nada tenho que ficar perguntando toda hora,ai eu me sinto mau por nao saber mecher nos sistemas,tento evitar nao perguntar+ - [@senorbob12](https://x.com/senorbob12/status/2082316686850437216)\n- @Mike__Baier Some people are going to go totally skitzo believing everything is slop, poor primative minds, only a matter of time before someone stabs their wife and rants about her being an AI robot. - [@F_Botha_USA](https://x.com/F_Botha_USA/status/2082316685395034517)\n- Her leaks just dropped, I dare you to last more that 15 secs? Here:  Fuck it.. Tired of posting clips, here’s the full leak here https://t.co/bRTXx0mOeI - [@lulukittyxx](https://x.com/lulukittyxx/status/2082316685013397694)",
+            "item_count": 5
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T11:06:33"
+    }
+  ]
+}
