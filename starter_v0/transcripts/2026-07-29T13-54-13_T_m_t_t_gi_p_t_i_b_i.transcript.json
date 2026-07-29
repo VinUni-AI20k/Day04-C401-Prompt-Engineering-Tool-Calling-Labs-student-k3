@@ -1,0 +1,180 @@
+{
+  "session_id": "2026-07-29T13-54-13",
+  "provider": "openai",
+  "version": "v3",
+  "artifact_version": "v3+pe5965ad1c3d7+tefce4ca7c62e",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Chỉnh sách của công ty là gì?"
+    },
+    {
+      "role": "user",
+      "content": "Chính sách của công ty là gì?"
+    },
+    {
+      "role": "assistant",
+      "content": "Bạn có thể cho tôi biết rõ hơn về lĩnh vực chính sách mà bạn muốn tìm hiểu không? Ví dụ như chính sách về quyền riêng tư, xuất bản bên ngoài, hay sử dụng công cụ?"
+    },
+    {
+      "role": "user",
+      "content": "Chính sách phát hành bên ngoài với chatbot trong Telegram là gì?"
+    },
+    {
+      "role": "assistant",
+      "content": "Chính sách phát hành bên ngoài với chatbot trong Telegram của công ty bao gồm các điểm chính sau:\n\n1. **Chính sách kênh Telegram**:\n   - Bot Telegram chỉ có thể gửi tin nhắn sau khi có sự xác nhận rõ ràng. \n   - Nếu người dùng nói \"đăng\", \"gửi\", hoặc \"post\" mà không xác nhận văn bản cụ thể, cần hỏi lại để xác nhận có/không trước khi gửi.\n   - Giữ lại bản sao cho thấy sự xác nhận trước khi gửi.\n\n2. **Phê duyệt phát hành**:\n   - Các bản nháp có thể được chuẩn bị mà không cần phê duyệt.\n   - Việc đăng lên các kênh bên ngoài yêu cầu sự xác nhận rõ ràng từ người dùng trong cuộc trò chuyện hiện tại.\n   - Việc phát hành thông tin nhạy cảm của khách hàng, tài chính, pháp lý, y tế, hoặc thông tin sản phẩm chưa phát hành cần có sự xem xét của con người.\n\n3. **Công bố công khai**:\n   - Các bài đăng công khai phải tránh việc tuyên bố quá mức về khả năng của mô hình, kết quả benchmark, hoặc tính khả dụng của sản phẩm.\n   - Bao gồm các liên kết nguồn cho các tuyên bố thực tế khi có thể.\n\nNguồn: [Company Research Policy Handbook v1](#) (có hiệu lực từ ngày 01 tháng 06 năm 2026)."
+    },
+    {
+      "role": "user",
+      "content": "Tóm tắt giúp tôi bài báo này: https://arxiv.org/abs/2412.13663 (Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference)"
+    },
+    {
+      "role": "assistant",
+      "content": "**Summary of ModernBERT Paper**\n\n- This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification tasks and retrieval applications. It is designed for efficiency, processing sequences almost twice as fast as previous models, making it suitable for common GPUs. The paper discusses architectural improvements, efficiency enhancements, and the release of a modular architecture framework for future research.\n\nYou can read the full paper [here](https://arxiv.org/abs/2412.13663)."
+    }
+  ],
+  "last_loop_result": {
+    "status": "answered",
+    "assistant_text": "**Summary of ModernBERT Paper**\n\n- This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification tasks and retrieval applications. It is designed for efficiency, processing sequences almost twice as fast as previous models, making it suitable for common GPUs. The paper discusses architectural improvements, efficiency enhancements, and the release of a modular architecture framework for future research.\n\nYou can read the full paper [here](https://arxiv.org/abs/2412.13663).",
+    "rounds": [
+      {
+        "round": 1,
+        "assistant_text": null,
+        "tool_calls": [
+          {
+            "name": "paper_text",
+            "args": {
+              "arxiv_url": "https://arxiv.org/abs/2412.13663"
+            }
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "paper_text",
+            "args": {
+              "arxiv_url": "https://arxiv.org/abs/2412.13663"
+            },
+            "result": {
+              "tool": "get_arxiv_paper_text",
+              "arxiv_id": "2412.13663",
+              "url": "https://arxiv.org/abs/2412.13663",
+              "pdf_url": "https://arxiv.org/pdf/2412.13663.pdf",
+              "pdf_path": "C:\\Users\\admin\\K3_DAY04_2A202601101_TongNguyenMinhKhang\\starter_v0\\arxiv_papers\\2412.13663.pdf",
+              "txt_path": "C:\\Users\\admin\\K3_DAY04_2A202601101_TongNguyenMinhKhang\\starter_v0\\arxiv_papers\\2412.13663.txt",
+              "page_count": 20,
+              "pages_read": 5,
+              "chars_returned": 8000,
+              "items": [
+                {
+                  "title": "arXiv paper 2412.13663",
+                  "url": "https://arxiv.org/abs/2412.13663",
+                  "source": "arxiv.org",
+                  "summary": "Smarter, Better, F aster, Longer: A Modern Bidirectional Encoder for Fast,\nMemory Efficient, and Long Context Finetuning and Inference\nBenjamin Warner1† Antoine Chaffin2† Benjamin Clavié1†\nOrion Weller3 Oskar Hallström2 Said Taghadouini2\nAlexis Gallagher1 Raja Biswas1 Faisal Ladhak4* Tom Aarsen5\nNathan Cooper1 Griffin Adams1 Jeremy Howard1 Iacopo Poli2\n1Answer.AI 2LightOn 3Johns Hopkins University 4NVIDIA 5HuggingFace\n†: core authors, *: work done while at Answer.AI\nCorrespondence: {bw,bc}@answer.ai, antoine.chaffin@lighton.ai\nAbstract\nEncoder-only transformer models such as\nBERT offer a great performance-size tradeoff\nfor retrieval and classification tasks with re-\nspect to larger decoder-only models. Despite\nbeing the workhorse of numerous production\npipelines, there have been limited Pareto im-\nprovements to BERT since its release. In this\npaper, we introduce ModernBERT, bringing\nmodern model optimizations to encoder-only\nmodels and representing a major Pareto im-\nprovement over older encoders. Trained on\n2 trillion tokens with a native 8192 sequence\nlength, ModernBERT models exhibit state-of-\nthe-art results on a large pool of evaluations\nencompassing diverse classification tasks and\nboth single and multi-vector retrieval on dif-\nferent domains (including code). In addition\nto strong downstream performance, Modern-\nBERT is also the most speed and memory effi-\ncient encoder and is designed for inference on\ncommon GPUs.\n1 Introduction\nAfter the release of BERT (Devlin et al., 2019),\nencoder-only transformer-based (Vaswani et al.,\n2017) language models dominated most appli-\ncations of modern Natural Language Processing\n(NLP). Despite the rising popularity of Large Lan-\nguage Models (LLMs) such as GPT (Radford et al.,\n2018, 2019; Brown et al., 2020), Llama (Touvron\net al., 2023; Dubey et al., 2024), and Qwen (Bai\net al., 2023; Yang et al., 2024), encoder-only\nmodels remain widely used in a variety of non-\ngenerative downstream applications.\nThe encoder’s popularity is largely due to their\nmodest inference requirements, enabling them to\nefficiently process corpora of documents at scale\nfor retrieval and quickly perform discriminative\ntasks. Encoder models offer a compelling trade-\noff in quality versus size, making them a popular\nhttps://github.com/AnswerDotAI/ModernBERT\noption against encoder-decoder and decoder-only\nlanguage models when dealing with substantial\namounts of data (Penedo et al., 2024).\nEncoder models are particularly popular in In-\nformation Retrieval (IR) applications, e.g., seman-\ntic search, with notable progress on leveraging en-\ncoders for this task (Karpukhin et al., 2020; Khat-\ntab and Zaharia, 2020). While LLMs have taken\nthe spotlight in recent years, they have also moti-\nvated a renewed interest in encoder-only models\nfor IR. Indeed, encoder-based semantic search is\na core component of Retrieval-Augmented Gener-\nation (RAG) pipelines (Lewis et al., 2020), where\nencoder models are used to retrieve and feed LLMs\nwith context relevant to user queries.\nEncoder-only models are also still frequently\nused for a variety of discriminative tasks such as\nclassification (Tunstall et al., 2022) or Natural En-\ntity Recognition (NER) (Zaratiana et al., 2024),\nwhere they often match the performance of special-\nized LLMs. Here again, they can be used in con-\njunction with LLMs, for example detecting toxic\nprompts (Ji et al., 2023; Jiang et al., 2024b) and pre-\nventing responses, or routing queries in an agentic\nframework (Yao et al., 2023; Schick et al., 2023).\nSurprisingly, these pipelines currently rely on\nolder models, and quite often on the original BERT\nitself as their backbone (Wang et al., 2022; Xiao\net al., 2023), without leveraging improvements de-\nveloped in recent years. Practitioners face many\ndrawbacks: sequence lengths limited to 512 tokens,\nsuboptimal model design (Anthony et al., 2024)\nand vocabulary sizes (Karpathy, 2023), and gen-\nerally inefficient architectures, whether in terms\nof downstream performance or computational ef-\nficiency. Finally, training data is limited in vol-\nume and restricted to narrow domains (especially\nlacking code data) or lacking knowledge of recent\nevents.\nRecent modernization efforts have only partially\naddressed the shortcomings of encoder-only mod-\n1\narXiv:2412.13663v2  [cs.CL]  19 Dec 2024\n\nels due to limited breadth. MosaicBERT (Portes\net al., 2023), CrammingBERT (Geiping and Gold-\nstein, 2023), and AcademicBERT (Izsak et al.,\n2021) focused on matching BERT performance\nwith better training efficiency. NomicBERT (Nuss-\nbaum et al., 2024) and GTE-en-MLM (Zhang et al.,\n2024) (developed concurrently to this work) intro-\nduced longer-context encoder models focused on\nretrieval applications, but did not optimize for effi-\nciency or classification performance, and re-used\nolder training data mixtures which is especially\napparent in programming-related tasks.\nContributions We present ModernBERT, a mod-\nernized encoder-only transformer model, with an\nimproved architecture designed to increase down-\nstream performance and efficiency, especially over\nlonger sequence lengths. We also bring encoder-\nonly models to modern, larger data scales, by\ntraining on 2 trillion tokens, with a data mix-\nture including code data. We release two mod-\nels, ModernBERT-baseand ModernBERT-large,\nwhich reach state-of-the-art overall performance\nagainst all existing encoder models on a wide vari-\nety of downstream tasks. These results are achieved\nwith considerably higher inference efficiency, pro-\ncessing sequences of 8192 tokens almost two times\nfaster than previous models.\nTo support future research on encoder-only mod-\nels, we release FlexBERT1, our modular architec-\nture framework allowing easy experimentation, and\ninspired by Pythia (Biderman et al., 2023), all in-\ntermediate training checkpoints (further detailed in\nSection 2.2.2).\n2 Methods\n2.1 Architectural Improvements\nOur model architecture extends the standard trans-\nformer architecture (Vaswani et al., 2017) by incor-\nporating extensively tested recent advances (Sec-\ntion 2.1.1). We introduce additional efficiency-\noriented modifications, through both architectural\nand implementation improvements (Section 2.1.2)\nand a GPU optimized model design (Section 2.1.3).\nAll of our architectural decisions were informed by\nablations, which we detail in Appendix D.\n2.1.1 Modern Transformer\nBias Terms Following (Dayma et al., 2021), we\ndisable bias terms in all linear layers except for the\n1FlexBERT is built on top of a revised Mo-\nsaicBERT (Portes et al., 2023) codebase.\nfinal decoder linear layer2. We also disable all bias\nterms in Layer Norms (Xu et al., 2019). These two\nchanges allow us to spend more of our parameter\nbudget in linear layers.\nPositional Embeddings We use rotary posi-\ntional embeddings (RoPE) (Su et al., 2024) instead\nof absolute positional embeddings. This choice is\nmotivated by the proven performance of RoPE in\nshort- and long-context language models (Black\net al., 2022; Dubey et al., 2024; Gemma et al.,\n2024), efficient implementations in most frame-\nworks, and ease of context extension.\nNormalization We use a pre-normalization\nblock (Xiong et al., 2020) with the standard layer\nnormalization (Lei Ba et al., 2016), which is known\nto help stabilize training (Xiong et al., 2020). Sim-\nilar to CrammingBERT (Geiping and Goldstein,\n2023) which also uses pre-normalization, we add\na LayerNorm after the embedding layer. To avoid\nrepetition, we remove the first LayerNorm in the\nfirst attention layer.\nActivation We adopt GeGLU (Shazeer, 2020),\na Gated-Linear Units (GLU)-based (Dauphin et al.,\n2017) activation function built on top of the origi-\nnal BERT’s GeLU (Hendrycks and Gimpel, 2016)\nactivation function. This is in line with recent work\nshowing consistent empirical improvements when\nusing GLU variants (Shazeer, 2020; Geiping and\nGoldstein, 2023).\n2.1.2 Efficiency Improvements\nAlternating Attention Following recent work on\nefficient long context models (Gemma"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "assistant_text": null,
+        "tool_calls": [
+          {
+            "name": "format",
+            "args": {
+              "items": [
+                {
+                  "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+                  "url": "https://arxiv.org/abs/2412.13663",
+                  "source": "arxiv.org",
+                  "summary": "This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification tasks and retrieval applications. It is designed for efficiency, processing sequences almost twice as fast as previous models, making it suitable for common GPUs. The paper discusses architectural improvements, efficiency enhancements, and the release of a modular architecture framework for future research."
+                }
+              ],
+              "template": "brief",
+              "headline": "Summary of ModernBERT Paper"
+            }
+          }
+        ],
+        "tool_results": [
+          {
+            "tool": "format",
+            "args": {
+              "items": [
+                {
+                  "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+                  "url": "https://arxiv.org/abs/2412.13663",
+                  "source": "arxiv.org",
+                  "summary": "This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification tasks and retrieval applications. It is designed for efficiency, processing sequences almost twice as fast as previous models, making it suitable for common GPUs. The paper discusses architectural improvements, efficiency enhancements, and the release of a modular architecture framework for future research."
+                }
+              ],
+              "template": "brief",
+              "headline": "Summary of ModernBERT Paper"
+            },
+            "result": {
+              "tool": "render_digest",
+              "template": "brief",
+              "markdown": "**Summary of ModernBERT Paper**\n\n- This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification task... - [arxiv.org](https://arxiv.org/abs/2412.13663)",
+              "item_count": 1
+            }
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "assistant_text": "**Summary of ModernBERT Paper**\n\n- This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification tasks and retrieval applications. It is designed for efficiency, processing sequences almost twice as fast as previous models, making it suitable for common GPUs. The paper discusses architectural improvements, efficiency enhancements, and the release of a modular architecture framework for future research.\n\nYou can read the full paper [here](https://arxiv.org/abs/2412.13663).",
+        "tool_calls": [],
+        "tool_results": []
+      }
+    ],
+    "tool_events": [
+      {
+        "tool": "paper_text",
+        "args": {
+          "arxiv_url": "https://arxiv.org/abs/2412.13663"
+        },
+        "result": {
+          "tool": "get_arxiv_paper_text",
+          "arxiv_id": "2412.13663",
+          "url": "https://arxiv.org/abs/2412.13663",
+          "pdf_url": "https://arxiv.org/pdf/2412.13663.pdf",
+          "pdf_path": "C:\\Users\\admin\\K3_DAY04_2A202601101_TongNguyenMinhKhang\\starter_v0\\arxiv_papers\\2412.13663.pdf",
+          "txt_path": "C:\\Users\\admin\\K3_DAY04_2A202601101_TongNguyenMinhKhang\\starter_v0\\arxiv_papers\\2412.13663.txt",
+          "page_count": 20,
+          "pages_read": 5,
+          "chars_returned": 8000,
+          "items": [
+            {
+              "title": "arXiv paper 2412.13663",
+              "url": "https://arxiv.org/abs/2412.13663",
+              "source": "arxiv.org",
+              "summary": "Smarter, Better, F aster, Longer: A Modern Bidirectional Encoder for Fast,\nMemory Efficient, and Long Context Finetuning and Inference\nBenjamin Warner1† Antoine Chaffin2† Benjamin Clavié1†\nOrion Weller3 Oskar Hallström2 Said Taghadouini2\nAlexis Gallagher1 Raja Biswas1 Faisal Ladhak4* Tom Aarsen5\nNathan Cooper1 Griffin Adams1 Jeremy Howard1 Iacopo Poli2\n1Answer.AI 2LightOn 3Johns Hopkins University 4NVIDIA 5HuggingFace\n†: core authors, *: work done while at Answer.AI\nCorrespondence: {bw,bc}@answer.ai, antoine.chaffin@lighton.ai\nAbstract\nEncoder-only transformer models such as\nBERT offer a great performance-size tradeoff\nfor retrieval and classification tasks with re-\nspect to larger decoder-only models. Despite\nbeing the workhorse of numerous production\npipelines, there have been limited Pareto im-\nprovements to BERT since its release. In this\npaper, we introduce ModernBERT, bringing\nmodern model optimizations to encoder-only\nmodels and representing a major Pareto im-\nprovement over older encoders. Trained on\n2 trillion tokens with a native 8192 sequence\nlength, ModernBERT models exhibit state-of-\nthe-art results on a large pool of evaluations\nencompassing diverse classification tasks and\nboth single and multi-vector retrieval on dif-\nferent domains (including code). In addition\nto strong downstream performance, Modern-\nBERT is also the most speed and memory effi-\ncient encoder and is designed for inference on\ncommon GPUs.\n1 Introduction\nAfter the release of BERT (Devlin et al., 2019),\nencoder-only transformer-based (Vaswani et al.,\n2017) language models dominated most appli-\ncations of modern Natural Language Processing\n(NLP). Despite the rising popularity of Large Lan-\nguage Models (LLMs) such as GPT (Radford et al.,\n2018, 2019; Brown et al., 2020), Llama (Touvron\net al., 2023; Dubey et al., 2024), and Qwen (Bai\net al., 2023; Yang et al., 2024), encoder-only\nmodels remain widely used in a variety of non-\ngenerative downstream applications.\nThe encoder’s popularity is largely due to their\nmodest inference requirements, enabling them to\nefficiently process corpora of documents at scale\nfor retrieval and quickly perform discriminative\ntasks. Encoder models offer a compelling trade-\noff in quality versus size, making them a popular\nhttps://github.com/AnswerDotAI/ModernBERT\noption against encoder-decoder and decoder-only\nlanguage models when dealing with substantial\namounts of data (Penedo et al., 2024).\nEncoder models are particularly popular in In-\nformation Retrieval (IR) applications, e.g., seman-\ntic search, with notable progress on leveraging en-\ncoders for this task (Karpukhin et al., 2020; Khat-\ntab and Zaharia, 2020). While LLMs have taken\nthe spotlight in recent years, they have also moti-\nvated a renewed interest in encoder-only models\nfor IR. Indeed, encoder-based semantic search is\na core component of Retrieval-Augmented Gener-\nation (RAG) pipelines (Lewis et al., 2020), where\nencoder models are used to retrieve and feed LLMs\nwith context relevant to user queries.\nEncoder-only models are also still frequently\nused for a variety of discriminative tasks such as\nclassification (Tunstall et al., 2022) or Natural En-\ntity Recognition (NER) (Zaratiana et al., 2024),\nwhere they often match the performance of special-\nized LLMs. Here again, they can be used in con-\njunction with LLMs, for example detecting toxic\nprompts (Ji et al., 2023; Jiang et al., 2024b) and pre-\nventing responses, or routing queries in an agentic\nframework (Yao et al., 2023; Schick et al., 2023).\nSurprisingly, these pipelines currently rely on\nolder models, and quite often on the original BERT\nitself as their backbone (Wang et al., 2022; Xiao\net al., 2023), without leveraging improvements de-\nveloped in recent years. Practitioners face many\ndrawbacks: sequence lengths limited to 512 tokens,\nsuboptimal model design (Anthony et al., 2024)\nand vocabulary sizes (Karpathy, 2023), and gen-\nerally inefficient architectures, whether in terms\nof downstream performance or computational ef-\nficiency. Finally, training data is limited in vol-\nume and restricted to narrow domains (especially\nlacking code data) or lacking knowledge of recent\nevents.\nRecent modernization efforts have only partially\naddressed the shortcomings of encoder-only mod-\n1\narXiv:2412.13663v2  [cs.CL]  19 Dec 2024\n\nels due to limited breadth. MosaicBERT (Portes\net al., 2023), CrammingBERT (Geiping and Gold-\nstein, 2023), and AcademicBERT (Izsak et al.,\n2021) focused on matching BERT performance\nwith better training efficiency. NomicBERT (Nuss-\nbaum et al., 2024) and GTE-en-MLM (Zhang et al.,\n2024) (developed concurrently to this work) intro-\nduced longer-context encoder models focused on\nretrieval applications, but did not optimize for effi-\nciency or classification performance, and re-used\nolder training data mixtures which is especially\napparent in programming-related tasks.\nContributions We present ModernBERT, a mod-\nernized encoder-only transformer model, with an\nimproved architecture designed to increase down-\nstream performance and efficiency, especially over\nlonger sequence lengths. We also bring encoder-\nonly models to modern, larger data scales, by\ntraining on 2 trillion tokens, with a data mix-\nture including code data. We release two mod-\nels, ModernBERT-baseand ModernBERT-large,\nwhich reach state-of-the-art overall performance\nagainst all existing encoder models on a wide vari-\nety of downstream tasks. These results are achieved\nwith considerably higher inference efficiency, pro-\ncessing sequences of 8192 tokens almost two times\nfaster than previous models.\nTo support future research on encoder-only mod-\nels, we release FlexBERT1, our modular architec-\nture framework allowing easy experimentation, and\ninspired by Pythia (Biderman et al., 2023), all in-\ntermediate training checkpoints (further detailed in\nSection 2.2.2).\n2 Methods\n2.1 Architectural Improvements\nOur model architecture extends the standard trans-\nformer architecture (Vaswani et al., 2017) by incor-\nporating extensively tested recent advances (Sec-\ntion 2.1.1). We introduce additional efficiency-\noriented modifications, through both architectural\nand implementation improvements (Section 2.1.2)\nand a GPU optimized model design (Section 2.1.3).\nAll of our architectural decisions were informed by\nablations, which we detail in Appendix D.\n2.1.1 Modern Transformer\nBias Terms Following (Dayma et al., 2021), we\ndisable bias terms in all linear layers except for the\n1FlexBERT is built on top of a revised Mo-\nsaicBERT (Portes et al., 2023) codebase.\nfinal decoder linear layer2. We also disable all bias\nterms in Layer Norms (Xu et al., 2019). These two\nchanges allow us to spend more of our parameter\nbudget in linear layers.\nPositional Embeddings We use rotary posi-\ntional embeddings (RoPE) (Su et al., 2024) instead\nof absolute positional embeddings. This choice is\nmotivated by the proven performance of RoPE in\nshort- and long-context language models (Black\net al., 2022; Dubey et al., 2024; Gemma et al.,\n2024), efficient implementations in most frame-\nworks, and ease of context extension.\nNormalization We use a pre-normalization\nblock (Xiong et al., 2020) with the standard layer\nnormalization (Lei Ba et al., 2016), which is known\nto help stabilize training (Xiong et al., 2020). Sim-\nilar to CrammingBERT (Geiping and Goldstein,\n2023) which also uses pre-normalization, we add\na LayerNorm after the embedding layer. To avoid\nrepetition, we remove the first LayerNorm in the\nfirst attention layer.\nActivation We adopt GeGLU (Shazeer, 2020),\na Gated-Linear Units (GLU)-based (Dauphin et al.,\n2017) activation function built on top of the origi-\nnal BERT’s GeLU (Hendrycks and Gimpel, 2016)\nactivation function. This is in line with recent work\nshowing consistent empirical improvements when\nusing GLU variants (Shazeer, 2020; Geiping and\nGoldstein, 2023).\n2.1.2 Efficiency Improvements\nAlternating Attention Following recent work on\nefficient long context models (Gemma"
+            }
+          ]
+        }
+      },
+      {
+        "tool": "format",
+        "args": {
+          "items": [
+            {
+              "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+              "url": "https://arxiv.org/abs/2412.13663",
+              "source": "arxiv.org",
+              "summary": "This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification tasks and retrieval applications. It is designed for efficiency, processing sequences almost twice as fast as previous models, making it suitable for common GPUs. The paper discusses architectural improvements, efficiency enhancements, and the release of a modular architecture framework for future research."
+            }
+          ],
+          "template": "brief",
+          "headline": "Summary of ModernBERT Paper"
+        },
+        "result": {
+          "tool": "render_digest",
+          "template": "brief",
+          "markdown": "**Summary of ModernBERT Paper**\n\n- This paper introduces ModernBERT, a modernized encoder-only transformer model that improves upon BERT by incorporating recent optimizations. Trained on 2 trillion tokens with a sequence length of 8192, ModernBERT achieves state-of-the-art results in various classification task... - [arxiv.org](https://arxiv.org/abs/2412.13663)",
+          "item_count": 1
+        }
+      }
+    ]
+  },
+  "updated_at": "2026-07-29T13:57:31"
+}
