@@ -1,0 +1,190 @@
+{
+  "transcript_id": "v0_openrouter_20260729T104820",
+  "version": "v0",
+  "artifact_version": "v0+pf0c107a9d7a1+t011c271ef0bb",
+  "prompt_hash": "f0c107a9d7a14032c948d642d7c36f2a85cb6d69a099530093a874c94d472446",
+  "tools_hash": "011c271ef0bbad1e19a5d7b660b2ed481b7d72950f1faa8a0798c3bdd8784ee1",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "/home/tuan/LAP/Day04-2A202602030-TranHieu/starter_v0/artifacts/system_prompt.md",
+  "tools": "/home/tuan/LAP/Day04-2A202602030-TranHieu/starter_v0/artifacts/tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T10:48:20",
+  "updated_at": "2026-07-29T10:49:21",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T10:48:37",
+      "user": "hello",
+      "status": "answered",
+      "assistant_text": "Hello! How can I assist you today?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Hello! How can I assist you today?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T10:48:39"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T10:48:52",
+      "user": "bạn có thể nói tiếng việt không",
+      "status": "answered",
+      "assistant_text": "Có, tôi có thể nói tiếng Việt. Bạn cần tôi giúp gì?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Có, tôi có thể nói tiếng Việt. Bạn cần tôi giúp gì?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T10:48:55"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T10:49:13",
+      "user": "tìm kiếm giá vàng hôm nay",
+      "status": "answered",
+      "assistant_text": "Giá vàng hôm nay (29/7/2026) được cập nhật như sau:\n\n1. **Giá vàng SJC**:\n   - Mua vào: 137,5 triệu đồng/lượng\n   - Bán ra: 141,5 triệu đồng/lượng\n   - [Xem thêm tại VOV.VN](https://vov.vn/thi-truong/gia-vang-hom-nay-297-vang-trong-nuoc-giu-nguyen-vang-the-gioi-giam-post1319253.vov)\n\n2. **Giá vàng Doji**:\n   - Vàng miếng SJC: 13,750,000 đồng/chỉ (mua vào) - 14,150,000 đồng/chỉ (bán ra)\n   - [Xem thêm tại Kenh14.vn](https://kenh14.vn/gia-vang-9999-doji-hom-nay-29-7-2026-bao-nhieu-1-chi-215260729065625612.chn)\n\n3. **Giá vàng thế giới**:\n   - Giao dịch quanh mức 4,022.2 USD/oz.\n   - [Xem thêm tại Lao Động](https://laodong.vn/tien-te-dau-tu/gia-vang-hom-nay-287-vang-mieng-vang-nhan-dong-loat-giam-1741544.ldo)\n\nNếu bạn cần thêm thông tin chi tiết, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "giá vàng hôm nay",
+                "topic": "general",
+                "timeframe": "day",
+                "max_results": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "giá vàng hôm nay",
+                "topic": "general",
+                "timeframe": "day",
+                "max_results": 5
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "giá vàng hôm nay",
+                "topic": "general",
+                "timeframe": "day",
+                "items": [
+                  {
+                    "title": "Giá vàng hôm nay 29/7: Vàng trong nước giữ nguyên ...",
+                    "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-297-vang-trong-nuoc-giu-nguyen-vang-the-gioi-giam-post1319253.vov",
+                    "source": "vov.vn",
+                    "summary": "## VOV.VN - Giá vàng hôm nay, trước phiên giao dịch 29/7, vàng SJC được niêm yết ở mức 137,5   – 141,5 triệu đồng/lượng, giá vàng thế giới giao ngay trên sàn Kitco giảm về mức 4.022,2 USD/oz.\n\nChốt phiên giao dịch cuối ngày 28/7, Công ty VBĐQ Sài Gòn SJC niêm yết giá vàng mua vào ở mức 137,5 triệu đồng/lượng; giá bán là 141,5 triệu đồng/lượng, giữ nguyên ở chiều mua vào và bán ra so với chốt phiên giao dịch trước. Chênh lệch giá mua – bán vàng SJC ở mức 4 triệu đồng/lượng. [...] VOV.VN - Giá vàng hôm nay, phiên giao dịch sáng 27/7, giá vàng SJC trong nước tăng, giá mua vào ở ở mức 139 triệu đồng/lượng và giá bán ra là 143 triệu đồng/lượng. Trong khi đó, giá vàng thế giới trên sàn Kitco giao ngay ở mức 4.106,5 USD/oz.\n\nGiá vàng hôm nay 27/7: Vàng SJC bán ra ở mức 143 triệu đồng/lượng \n\n### Giá vàng hôm nay 27/7: Vàng SJC bán ra ở mức 143 triệu đồng/lượng [...] VOV.VN - Giá vàng hôm nay (26/7), giá vàng SJC trong nước không có biến động, giá mua vào ở ở mức 137,5 triệu đồng/lượng và giá bán ra là 141,5 triệu đồng/lượng.\n\nGiá vàng hôm nay 26/7: Vàng SJC giao dịch quanh mốc 137,5-141,5 triệu đồng/lượng \n\n### Giá vàng hôm nay 26/7: Vàng SJC giao dịch quanh mốc 137,5-141,5 triệu đồng/lượng\n\nVOV.VN - Giá vàng hôm nay (26/7), giá vàng SJC trong nước không có biến động, giá mua vào ở ở mức 137,5 triệu đồng/lượng và giá bán ra là 141,5 triệu đồng/lượng.",
+                    "score": 0.89324445
+                  },
+                  {
+                    "title": "Giá vàng hôm nay 28.7: Vàng miếng, vàng nhẫn đồng loạt ...",
+                    "url": "https://laodong.vn/tien-te-dau-tu/gia-vang-hom-nay-287-vang-mieng-vang-nhan-dong-loat-giam-1741544.ldo",
+                    "source": "laodong.vn",
+                    "summary": "English  -  Korean  -  French  -  Spanish   -   Japanese   -   Russian   -   Chinese\n\nLao Động TV   Du Lịch   Công Đoàn   Dn Tộc Tôn Giáo   Lao Động Trẻ   Công Đoàn Việt Nam\n\n### Kinh doanh\n\n### Thị trường\n\n - \n\n### Tiền tệ & Đầu tư\n\n - \n\n### Doanh nghiệp - Doanh nhn\n\n# Giá vàng hôm nay 28.7: Vàng miếng, vàng nhẫn đồng loạt giảm\n\nKhương Duy   -    Thứ ba, 28/07/2026 11:02 (GMT+7)\n\n, giảm 1,5 triệu đồng/lượng cả hai chiều. Chênh lệch mua vào - bán ra ở mức 4 triệu đồng/lượng. [...] Giá vàng thế giới\n\nLúc 9h30, giá vàng thế giới niêm yết quanh ngưỡng 4.046,5 USD/ounce, giảm 45,2 USD/ounce.\n\nDiễn biến giá vàng thế giới những phiên giao dịch gần đy. Biểu đồ: AI\n\nDiễn biến giá vàng thế giới những phiên giao dịch gần đy. Biểu đồ: AI\n\nDự báo giá vàng [...] Về kỹ thuật, vùng 4.041-4.072 USD/ounce đang đóng vai trò hỗ trợ gần. Nếu đánh mất khu vực này, giá vàng có thể lùi về 3.960 USD/ounce, su hơn là 3.886 USD/ounce. Ngược lại, nếu vượt vùng cản 4.162-4.214 USD/ounce, đà tăng có thể được củng cố, hướng tới mốc 4.221 USD/ounce và xa hơn là 4.382 USD/ounce.\n\nTrong ngắn hạn, giá vàng được dự báo tiếp tục biến động mạnh, phụ thuộc lớn vào thông điệp của Fed, diễn biến lợi suất trái phiếu và tình hình tại eo biển Hormuz.",
+                    "score": 0.8449346
+                  },
+                  {
+                    "title": "Giá vàng SJC - hôm nay - Cập nhật lúc 06:25:04 29/07/2026",
+                    "url": "https://giavang.org/trong-nuoc/sjc",
+                    "source": "giavang.org",
+                    "summary": "## Cập nhật giá vàng tại Công Ty Vàng Bạc Đá Quý Sài Gòn\n\nGiá vàng tại thời điểm 06:55:04 23/07/2026 như sau:\n\nGiá vàng Vàng SJC 1L, 10L, 1KG khu vực Hồ Chí Minh đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 5 chỉ khu vực Hồ Chí Minh đang là 142,00 triệu đồng/ lượng mua vào và 146,02 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 0.5 chỉ, 1 chỉ, 2 chỉ khu vực Hồ Chí Minh đang là 142,00 triệu đồng/ lượng mua vào và 146,03 triệu đồng/ lượng bán ra. [...] Giá vàng Vàng nhẫn SJC 99,99% 1 chỉ, 2 chỉ, 5 chỉ khu vực Hồ Chí Minh đang là 141,00 triệu đồng/ lượng mua vào và 145,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng nhẫn SJC 99,99% 0.5 chỉ, 0.3 chỉ khu vực Hồ Chí Minh đang là 141,00 triệu đồng/ lượng mua vào và 145,10 triệu đồng/ lượng bán ra.\n\nGiá vàng Nữ trang 99,99% khu vực Hồ Chí Minh đang là 138,00 triệu đồng/ lượng mua vào và 143,00 triệu đồng/ lượng bán ra. [...] Giá vàng Vàng SJC 1L, 10L, 1KG khu vực Hải Phòng đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 1L, 10L, 1KG khu vực Miền Trung đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 1L, 10L, 1KG khu vực Huế đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.",
+                    "score": 0.8351749
+                  },
+                  {
+                    "title": "Trực tiếp giá vàng Chiều hôm nay ngày 28/7/2026 - Đồng loạt ...",
+                    "url": "https://www.youtube.com/watch?v=F9HQfSkC0O8",
+                    "source": "youtube.com",
+                    "summary": "Xin mến chào quý cô bác, anh chị em và các bạn cùng đến với bản tin cập nhật giá vàng chiều nay ngày 28 tháng năm 2026. Mình tên là Nguyễn Hưng, chủ kênh Cuộc sống VN. Xin được chúc anh chị em, quý vị và các bạn có thật nhiều sức khỏe, nhiều niềm vui, hạnh phúc và luôn thành công trong cuộc sống nhé. Bây giờ mình sẽ cập nhật nhanh giá vàng cũng như là giá bạc trong nước và thế giới để mọi người cùng được biết ạ. Hiện tại giá vàng thế giới đang ở mốc là 4.43 đô la trên một ao. So với mức giá mở [...] cho một lượng giảm 600.000 so với chiều hôm qua. Hải Hậu Nam Định thì mua vàng 129.5 triệu bán ra 132 triệu giảm 300.000đ. Kiêm Phát ở thành phố Hồ Chí Minh hiện nay mua vào 127.5 triệu bán ra 131 triệu đồng cho một lượng giảm 500.000đ. Kim Thành ở Bình Tân thì vẫn dự vững mức giảm là 2 triệu. Hiện nay giá mua là 128, giá bán là 131.5 triệu00000đ trên một lượng. Kim Trọng Nghĩa, thành phố Hồ Chí Minh hiện nay giá mua là 126 giá bán là 130.5 triệu giảm 500.000đ. Hoàng Chiêu ở Thủ Đức, thành phố [...] ra 128,9 triệu giảm 900.000đ anh chị nhá. Phú Hào Biên Che là loại vàng 3 số9 Phú Tài ở Bạch Ma Hà Nội. Hiện nay giá mua vàng 4 số9 là 130.2 triệu còn giá bán là 133.2 triệu giảm 11 triệu. Đa Phúc ở Sơn T Hà Nội mua vào hiện nay 130 bán ra 1328 triệu giảm 200.000đ. Mai Linh Châu ở Trần Phú, Thanh Hóa hiện nay giá mua là 130.5 triệu, giá bán là 132 triệu, giảm 500.000đ. Phú Nguyên ở thành phố Vinh Nghệ An chiều nay giá mua là 130.2 triệu giá bán là 133.7 triệu00.000đ trên một lượng, giảm",
+                    "score": 0.82492816
+                  },
+                  {
+                    "title": "Giá vàng 9999 Doji hôm nay 29/7/2026 bao nhiêu 1 chỉ?",
+                    "url": "https://kenh14.vn/gia-vang-9999-doji-hom-nay-29-7-2026-bao-nhieu-1-chi-215260729065625612.chn",
+                    "source": "kenh14.vn",
+                    "summary": "Vàng nhẫn 9999. (Ảnh minh họa: AI)\n\n \n\nCập nhật lúc 6h40 sáng nay (29/7/2026), giá vàng miếng SJC tại Tập đoàn Doji được niêm yết ở mức 13,75 - 14,15 triệu đồng/chỉ (mua vào - bán ra), giảm 150.000 đồng/chỉ ở cả hai chiều so với cùng thời điểm sáng qua.\n\nNhẫn tròn 9999 Hưng Thịnh Vượng tại Doji giao dịch ở mức 13,850 - 14,250 triệu đồng/chỉ (mua vào - bán ra), giảm 170.000 đồng/chỉ ở cả hai chiều so với cùng thời điểm sáng qua.\n\nBảng giá vàng tại Doji cập nhật lúc 6h40 ngày 29/7/2026 [...] |  |  |  |  |  |\n ---  --- \n| Thương hiệu | Loại vàng | Giá mua vào | Giá bán ra | Đơn vị |\n| SJC | Vàng SJC 1L, 10L, 1KG | 13.750.000 | 14.150.000 | đồng/chỉ |\n| Vàng SJC 5 chỉ | 13.750.000 | 14.152.000 | đồng/chỉ |\n| Vàng nhẫn SJC 99,99% 1 chỉ, 2 chỉ, 5 chỉ | 13.700.000 | 14.100.000 | đồng/chỉ |\n| Vàng nhẫn SJC 99,99% 0,5 chỉ, 0,3 chỉ | 13.700.000 | 14.110.000 | đồng/chỉ |\n| Nữ trang 99,99% | 13.400.000 | 13.900.000 | đồng/chỉ | [...] |  |  |  |  |\n ---  --- |\n| Loại vàng | Giá mua vào | Giá bán ra | Đơn vị |\n| Vàng miếng SJC | 13.750.000 | 14.150.000 | đồng/chỉ |\n| Nhẫn tròn 9999 Hưng Thịnh Vượng | 13.850.000 | 14.250.000 | đồng/chỉ |\n| Vàng nguyên liệu 9999 | 13.150.000 | 13.350.000 | đồng/chỉ |\n| Vàng nguyên liệu 999 | 13.100.000 | 13.300.000 | đồng/chỉ |\n| Nữ trang 9999 | 13.650.000 | 14.150.000 | đồng/chỉ |\n| Nữ trang 999 | 13.600.000 | 14.100.000 | đồng/chỉ |\n| Nữ trang 99 | 13.530.000 | 14.100.000 | đồng/chỉ |",
+                    "score": 0.8018276
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Giá vàng hôm nay (29/7/2026) được cập nhật như sau:\n\n1. **Giá vàng SJC**:\n   - Mua vào: 137,5 triệu đồng/lượng\n   - Bán ra: 141,5 triệu đồng/lượng\n   - [Xem thêm tại VOV.VN](https://vov.vn/thi-truong/gia-vang-hom-nay-297-vang-trong-nuoc-giu-nguyen-vang-the-gioi-giam-post1319253.vov)\n\n2. **Giá vàng Doji**:\n   - Vàng miếng SJC: 13,750,000 đồng/chỉ (mua vào) - 14,150,000 đồng/chỉ (bán ra)\n   - [Xem thêm tại Kenh14.vn](https://kenh14.vn/gia-vang-9999-doji-hom-nay-29-7-2026-bao-nhieu-1-chi-215260729065625612.chn)\n\n3. **Giá vàng thế giới**:\n   - Giao dịch quanh mức 4,022.2 USD/oz.\n   - [Xem thêm tại Lao Động](https://laodong.vn/tien-te-dau-tu/gia-vang-hom-nay-287-vang-mieng-vang-nhan-dong-loat-giam-1741544.ldo)\n\nNếu bạn cần thêm thông tin chi tiết, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "giá vàng hôm nay",
+            "topic": "general",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "giá vàng hôm nay",
+            "topic": "general",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Giá vàng hôm nay 29/7: Vàng trong nước giữ nguyên ...",
+                "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-297-vang-trong-nuoc-giu-nguyen-vang-the-gioi-giam-post1319253.vov",
+                "source": "vov.vn",
+                "summary": "## VOV.VN - Giá vàng hôm nay, trước phiên giao dịch 29/7, vàng SJC được niêm yết ở mức 137,5   – 141,5 triệu đồng/lượng, giá vàng thế giới giao ngay trên sàn Kitco giảm về mức 4.022,2 USD/oz.\n\nChốt phiên giao dịch cuối ngày 28/7, Công ty VBĐQ Sài Gòn SJC niêm yết giá vàng mua vào ở mức 137,5 triệu đồng/lượng; giá bán là 141,5 triệu đồng/lượng, giữ nguyên ở chiều mua vào và bán ra so với chốt phiên giao dịch trước. Chênh lệch giá mua – bán vàng SJC ở mức 4 triệu đồng/lượng. [...] VOV.VN - Giá vàng hôm nay, phiên giao dịch sáng 27/7, giá vàng SJC trong nước tăng, giá mua vào ở ở mức 139 triệu đồng/lượng và giá bán ra là 143 triệu đồng/lượng. Trong khi đó, giá vàng thế giới trên sàn Kitco giao ngay ở mức 4.106,5 USD/oz.\n\nGiá vàng hôm nay 27/7: Vàng SJC bán ra ở mức 143 triệu đồng/lượng \n\n### Giá vàng hôm nay 27/7: Vàng SJC bán ra ở mức 143 triệu đồng/lượng [...] VOV.VN - Giá vàng hôm nay (26/7), giá vàng SJC trong nước không có biến động, giá mua vào ở ở mức 137,5 triệu đồng/lượng và giá bán ra là 141,5 triệu đồng/lượng.\n\nGiá vàng hôm nay 26/7: Vàng SJC giao dịch quanh mốc 137,5-141,5 triệu đồng/lượng \n\n### Giá vàng hôm nay 26/7: Vàng SJC giao dịch quanh mốc 137,5-141,5 triệu đồng/lượng\n\nVOV.VN - Giá vàng hôm nay (26/7), giá vàng SJC trong nước không có biến động, giá mua vào ở ở mức 137,5 triệu đồng/lượng và giá bán ra là 141,5 triệu đồng/lượng.",
+                "score": 0.89324445
+              },
+              {
+                "title": "Giá vàng hôm nay 28.7: Vàng miếng, vàng nhẫn đồng loạt ...",
+                "url": "https://laodong.vn/tien-te-dau-tu/gia-vang-hom-nay-287-vang-mieng-vang-nhan-dong-loat-giam-1741544.ldo",
+                "source": "laodong.vn",
+                "summary": "English  -  Korean  -  French  -  Spanish   -   Japanese   -   Russian   -   Chinese\n\nLao Động TV   Du Lịch   Công Đoàn   Dn Tộc Tôn Giáo   Lao Động Trẻ   Công Đoàn Việt Nam\n\n### Kinh doanh\n\n### Thị trường\n\n - \n\n### Tiền tệ & Đầu tư\n\n - \n\n### Doanh nghiệp - Doanh nhn\n\n# Giá vàng hôm nay 28.7: Vàng miếng, vàng nhẫn đồng loạt giảm\n\nKhương Duy   -    Thứ ba, 28/07/2026 11:02 (GMT+7)\n\n, giảm 1,5 triệu đồng/lượng cả hai chiều. Chênh lệch mua vào - bán ra ở mức 4 triệu đồng/lượng. [...] Giá vàng thế giới\n\nLúc 9h30, giá vàng thế giới niêm yết quanh ngưỡng 4.046,5 USD/ounce, giảm 45,2 USD/ounce.\n\nDiễn biến giá vàng thế giới những phiên giao dịch gần đy. Biểu đồ: AI\n\nDiễn biến giá vàng thế giới những phiên giao dịch gần đy. Biểu đồ: AI\n\nDự báo giá vàng [...] Về kỹ thuật, vùng 4.041-4.072 USD/ounce đang đóng vai trò hỗ trợ gần. Nếu đánh mất khu vực này, giá vàng có thể lùi về 3.960 USD/ounce, su hơn là 3.886 USD/ounce. Ngược lại, nếu vượt vùng cản 4.162-4.214 USD/ounce, đà tăng có thể được củng cố, hướng tới mốc 4.221 USD/ounce và xa hơn là 4.382 USD/ounce.\n\nTrong ngắn hạn, giá vàng được dự báo tiếp tục biến động mạnh, phụ thuộc lớn vào thông điệp của Fed, diễn biến lợi suất trái phiếu và tình hình tại eo biển Hormuz.",
+                "score": 0.8449346
+              },
+              {
+                "title": "Giá vàng SJC - hôm nay - Cập nhật lúc 06:25:04 29/07/2026",
+                "url": "https://giavang.org/trong-nuoc/sjc",
+                "source": "giavang.org",
+                "summary": "## Cập nhật giá vàng tại Công Ty Vàng Bạc Đá Quý Sài Gòn\n\nGiá vàng tại thời điểm 06:55:04 23/07/2026 như sau:\n\nGiá vàng Vàng SJC 1L, 10L, 1KG khu vực Hồ Chí Minh đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 5 chỉ khu vực Hồ Chí Minh đang là 142,00 triệu đồng/ lượng mua vào và 146,02 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 0.5 chỉ, 1 chỉ, 2 chỉ khu vực Hồ Chí Minh đang là 142,00 triệu đồng/ lượng mua vào và 146,03 triệu đồng/ lượng bán ra. [...] Giá vàng Vàng nhẫn SJC 99,99% 1 chỉ, 2 chỉ, 5 chỉ khu vực Hồ Chí Minh đang là 141,00 triệu đồng/ lượng mua vào và 145,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng nhẫn SJC 99,99% 0.5 chỉ, 0.3 chỉ khu vực Hồ Chí Minh đang là 141,00 triệu đồng/ lượng mua vào và 145,10 triệu đồng/ lượng bán ra.\n\nGiá vàng Nữ trang 99,99% khu vực Hồ Chí Minh đang là 138,00 triệu đồng/ lượng mua vào và 143,00 triệu đồng/ lượng bán ra. [...] Giá vàng Vàng SJC 1L, 10L, 1KG khu vực Hải Phòng đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 1L, 10L, 1KG khu vực Miền Trung đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.\n\nGiá vàng Vàng SJC 1L, 10L, 1KG khu vực Huế đang là 142,00 triệu đồng/ lượng mua vào và 146,00 triệu đồng/ lượng bán ra.",
+                "score": 0.8351749
+              },
+              {
+                "title": "Trực tiếp giá vàng Chiều hôm nay ngày 28/7/2026 - Đồng loạt ...",
+                "url": "https://www.youtube.com/watch?v=F9HQfSkC0O8",
+                "source": "youtube.com",
+                "summary": "Xin mến chào quý cô bác, anh chị em và các bạn cùng đến với bản tin cập nhật giá vàng chiều nay ngày 28 tháng năm 2026. Mình tên là Nguyễn Hưng, chủ kênh Cuộc sống VN. Xin được chúc anh chị em, quý vị và các bạn có thật nhiều sức khỏe, nhiều niềm vui, hạnh phúc và luôn thành công trong cuộc sống nhé. Bây giờ mình sẽ cập nhật nhanh giá vàng cũng như là giá bạc trong nước và thế giới để mọi người cùng được biết ạ. Hiện tại giá vàng thế giới đang ở mốc là 4.43 đô la trên một ao. So với mức giá mở [...] cho một lượng giảm 600.000 so với chiều hôm qua. Hải Hậu Nam Định thì mua vàng 129.5 triệu bán ra 132 triệu giảm 300.000đ. Kiêm Phát ở thành phố Hồ Chí Minh hiện nay mua vào 127.5 triệu bán ra 131 triệu đồng cho một lượng giảm 500.000đ. Kim Thành ở Bình Tân thì vẫn dự vững mức giảm là 2 triệu. Hiện nay giá mua là 128, giá bán là 131.5 triệu00000đ trên một lượng. Kim Trọng Nghĩa, thành phố Hồ Chí Minh hiện nay giá mua là 126 giá bán là 130.5 triệu giảm 500.000đ. Hoàng Chiêu ở Thủ Đức, thành phố [...] ra 128,9 triệu giảm 900.000đ anh chị nhá. Phú Hào Biên Che là loại vàng 3 số9 Phú Tài ở Bạch Ma Hà Nội. Hiện nay giá mua vàng 4 số9 là 130.2 triệu còn giá bán là 133.2 triệu giảm 11 triệu. Đa Phúc ở Sơn T Hà Nội mua vào hiện nay 130 bán ra 1328 triệu giảm 200.000đ. Mai Linh Châu ở Trần Phú, Thanh Hóa hiện nay giá mua là 130.5 triệu, giá bán là 132 triệu, giảm 500.000đ. Phú Nguyên ở thành phố Vinh Nghệ An chiều nay giá mua là 130.2 triệu giá bán là 133.7 triệu00.000đ trên một lượng, giảm",
+                "score": 0.82492816
+              },
+              {
+                "title": "Giá vàng 9999 Doji hôm nay 29/7/2026 bao nhiêu 1 chỉ?",
+                "url": "https://kenh14.vn/gia-vang-9999-doji-hom-nay-29-7-2026-bao-nhieu-1-chi-215260729065625612.chn",
+                "source": "kenh14.vn",
+                "summary": "Vàng nhẫn 9999. (Ảnh minh họa: AI)\n\n \n\nCập nhật lúc 6h40 sáng nay (29/7/2026), giá vàng miếng SJC tại Tập đoàn Doji được niêm yết ở mức 13,75 - 14,15 triệu đồng/chỉ (mua vào - bán ra), giảm 150.000 đồng/chỉ ở cả hai chiều so với cùng thời điểm sáng qua.\n\nNhẫn tròn 9999 Hưng Thịnh Vượng tại Doji giao dịch ở mức 13,850 - 14,250 triệu đồng/chỉ (mua vào - bán ra), giảm 170.000 đồng/chỉ ở cả hai chiều so với cùng thời điểm sáng qua.\n\nBảng giá vàng tại Doji cập nhật lúc 6h40 ngày 29/7/2026 [...] |  |  |  |  |  |\n ---  --- \n| Thương hiệu | Loại vàng | Giá mua vào | Giá bán ra | Đơn vị |\n| SJC | Vàng SJC 1L, 10L, 1KG | 13.750.000 | 14.150.000 | đồng/chỉ |\n| Vàng SJC 5 chỉ | 13.750.000 | 14.152.000 | đồng/chỉ |\n| Vàng nhẫn SJC 99,99% 1 chỉ, 2 chỉ, 5 chỉ | 13.700.000 | 14.100.000 | đồng/chỉ |\n| Vàng nhẫn SJC 99,99% 0,5 chỉ, 0,3 chỉ | 13.700.000 | 14.110.000 | đồng/chỉ |\n| Nữ trang 99,99% | 13.400.000 | 13.900.000 | đồng/chỉ | [...] |  |  |  |  |\n ---  --- |\n| Loại vàng | Giá mua vào | Giá bán ra | Đơn vị |\n| Vàng miếng SJC | 13.750.000 | 14.150.000 | đồng/chỉ |\n| Nhẫn tròn 9999 Hưng Thịnh Vượng | 13.850.000 | 14.250.000 | đồng/chỉ |\n| Vàng nguyên liệu 9999 | 13.150.000 | 13.350.000 | đồng/chỉ |\n| Vàng nguyên liệu 999 | 13.100.000 | 13.300.000 | đồng/chỉ |\n| Nữ trang 9999 | 13.650.000 | 14.150.000 | đồng/chỉ |\n| Nữ trang 999 | 13.600.000 | 14.100.000 | đồng/chỉ |\n| Nữ trang 99 | 13.530.000 | 14.100.000 | đồng/chỉ |",
+                "score": 0.8018276
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T10:49:21"
+    }
+  ]
+}
