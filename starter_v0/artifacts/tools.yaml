@@ -19,7 +19,7 @@ tools:
       required: [question, response_type]
 
   - name: timeline
-    description: "Lấy bài đăng mới nhất từ MỘT tài khoản X/Twitter đã xác định. Dùng khi user hỏi tweet/bài đăng CỦA một người; screenname là handle không có @, ví dụ sama hoặc elonmusk. Không dùng để tìm thảo luận theo chủ đề; trường hợp đó dùng social_search. Khi không có RapidAPI, tool fallback sang Tavily để tìm trang X công khai và sẽ báo source_mode/fallback_note vì kết quả có thể không đầy đủ."
+    description: "Lấy bài đăng mới nhất từ MỘT tài khoản X/Twitter đã xác định. Dùng khi user hỏi tweet/bài đăng CỦA một người; screenname là handle không có @, ví dụ sama hoặc elonmusk. Không dùng để tìm thảo luận theo chủ đề; trường hợp đó dùng social_search."
     parameters:
       type: object
       properties:
@@ -28,7 +28,7 @@ tools:
       required: [screenname]
 
   - name: social_search
-    description: "Tìm bài đăng X/Twitter theo chủ đề hoặc keyword trên nhiều tài khoản. Dùng search_type=Top khi user nói top/phổ biến/nổi bật; nếu không dùng Latest. Không dùng khi user yêu cầu bài đăng của một account cụ thể; trường hợp đó dùng timeline. Khi không có RapidAPI, tool fallback sang Tavily để tìm trang X công khai; thứ tự Top/Latest khi đó không được đảm bảo và response có fallback_note."
+    description: "Tìm bài đăng X/Twitter theo chủ đề hoặc keyword trên nhiều tài khoản. Dùng search_type=Top khi user nói top/phổ biến/nổi bật; nếu không dùng Latest. Không dùng khi user yêu cầu bài đăng của một account cụ thể; trường hợp đó dùng timeline."
     parameters:
       type: object
       properties:

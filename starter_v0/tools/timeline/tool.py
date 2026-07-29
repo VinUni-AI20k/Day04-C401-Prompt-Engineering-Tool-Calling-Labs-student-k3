@@ -6,7 +6,6 @@ from typing import Any
 import requests
 
 from tools._shared import TIMEOUT, err
-from tools.lookup.tool import web_search
 
 
 def _twitter_get(path: str, params: dict[str, Any]) -> dict[str, Any]:
@@ -44,34 +43,8 @@ def _tweets_from(data: dict[str, Any], limit: int) -> list[dict[str, Any]]:
     return items[: int(limit or 5)]
 
 
-def _timeline_via_tavily(screenname: str, limit: int) -> dict[str, Any]:
-    result = web_search(
-        f"site:x.com/{screenname} OR site:twitter.com/{screenname}",
-        topic="general",
-        timeframe="month",
-        max_results=limit,
-    )
-    if result.get("error"):
-        return {
-            "tool": "get_user_tweets",
-            "screenname": screenname,
-            "items": [],
-            "error": result.get("error"),
-            "message": result.get("message"),
-        }
-    return {
-        "tool": "get_user_tweets",
-        "screenname": screenname,
-        "items": result.get("items") or [],
-        "source_mode": "tavily_x_search_fallback",
-        "fallback_note": "RapidAPI is unavailable; results are public X/Twitter pages found through Tavily and may be incomplete.",
-    }
-
-
 def get_user_tweets(screenname: str = "", limit: int = 5) -> dict[str, Any]:
     try:
-        if not os.getenv("RAPIDAPI_KEY"):
-            return _timeline_via_tavily(screenname, limit)
         data = _twitter_get("/timeline.php", {"screenname": screenname})
         return {"tool": "get_user_tweets", "screenname": screenname, "items": _tweets_from(data, limit)}
     except Exception as exc:
