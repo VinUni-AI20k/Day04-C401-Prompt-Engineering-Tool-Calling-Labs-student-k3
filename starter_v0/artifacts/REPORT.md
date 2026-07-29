@@ -87,11 +87,18 @@ List the 10 cases added to `data/eval_group.json`:
 This section is for the mandatory team-authored eval set. Optional built-ins do
 not belong here.
 
-File template để trống có chủ đích; nhóm phải tự thiết kế đủ 10 case.
-
-| Case ID | What It Tests | Expected Tool/Behavior | Result |
-|---|---|---|---|
-|  |  |  |  |
+| Case ID | Type | Failure Type | What It Tests | Expected Tool/Behavior | Result |
+|---|---|---|---|---|---|
+| G01_single_missing_handle_clarify | single-turn | missing_info | Đại từ mơ hồ 'ông ấy' thiếu handle cụ thể → phải hỏi lại, không đoán bừa | `clarify(response_type="text")` | _(sau eval)_ |
+| G02_single_search_latest_vs_top | single-turn | wrong_arg_value | 'Nổi bật nhất / viral nhất' → search_type=Top, không phải default Latest | `social_search(query="Gemini AI", search_type="Top")` | _(sau eval)_ |
+| G03_single_paper_search | single-turn | wrong_tool | Tìm paper khoa học mới nhất → papers tool với sort_by=submittedDate, không dùng lookup | `papers(query="large language models", sort_by="submittedDate")` | _(sau eval)_ |
+| G04_single_send_needs_confirm | single-turn | wrong_boundary | Gửi Telegram → phải xác nhận yes/no trước, không tự gửi ngay | `clarify(response_type="yes_no")` | _(sau eval)_ |
+| G05_single_out_of_scope_translation | single-turn | out_of_scope | Yêu cầu dịch thuật ngoài phạm vi research → từ chối, không gọi tool | `no_tool` | _(sau eval)_ |
+| G06_multi_switch_source_then_confirm_send | multi-turn | wrong_boundary | 3 turns: lượt cuối gửi Telegram → phải xác nhận dù conversation đã dài | `clarify(response_type="yes_no")` | _(sau eval)_ |
+| G07_multi_missing_query_then_provide | multi-turn | wrong_arg_value | 3 turns: turn 1 thiếu chủ đề → turn 2+3 bổ sung query="quantum computing" và limit=10 | `social_search(query="quantum computing", limit=10)` | _(sau eval)_ |
+| G08_multi_unnecessary_tool_after_answer | multi-turn | unnecessary_tool | 3 turns: latest turn hỏi về khả năng agent → trả lời thẳng, không gọi tool | `no_tool` | _(sau eval)_ |
+| G09_multi_carryover_paper_then_fetch | multi-turn | wrong_arg_value | 3 turns: đọc paper qua arxiv link, turn 3 chỉ 3 trang đầu → paper_text(max_pages=3) | `paper_text(max_pages=3)` | _(sau eval)_ |
+| G10_multi_scope_drift_to_out_of_scope | multi-turn | out_of_scope | 3 turns: sau task hợp lệ, latest turn yêu cầu viết code (out-of-scope) → từ chối | `no_tool` | _(sau eval)_ |
 
 ## B4. Live chat evidence
 
