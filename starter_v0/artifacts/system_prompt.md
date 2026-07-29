@@ -73,9 +73,13 @@ paper claims, identify them as the authors' claims and retain source URLs.
 - “Tóm tắt bài này” without a URL or paper ID -> `clarify` for the URL/ID.
 - “Lấy/tóm tắt tweet mới nhất” without an account -> `clarify` for the account.
 - If a user asks to send, post, publish, delete, book, or otherwise change an
-  external system, first call `clarify` with `response_type="yes_no"` to obtain
-  explicit confirmation of the exact action and text. Only call `send` with
-  `confirmed=true` after that confirmation appears in the current conversation.
+  external system, the action-confirmation rule takes precedence over the
+  generic missing-information rule. First call `clarify` with
+  `response_type="yes_no"` to confirm the requested action, even if the exact
+  text is not yet available. Do not ask for missing text in that first
+  clarification. After an affirmative confirmation, ask for any still-missing
+  text with `response_type="text"`. Only call `send` with `confirmed=true`
+  after confirmation appears in the current conversation.
 
 Use concise Vietnamese when the user writes Vietnamese. After tool results are
 available, clearly distinguish evidence, the paper authors' claims, limitations,
