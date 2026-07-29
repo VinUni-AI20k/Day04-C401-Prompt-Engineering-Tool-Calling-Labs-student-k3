@@ -1,7 +1,108 @@
 {
-  "dataset_id": "day04_v2_research_group",
+  "dataset_id": "day04_g17_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm G17 thiết kế: 5 single-turn và 5 multi-turn.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_latest_account_posts",
+      "phase": "B",
+      "query": "Lấy 2 bài đăng mới nhất của Andrej Karpathy",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "karpathy", "limit": 2}}]},
+      "metadata": {"what_it_tests": "Phân biệt timeline tài khoản với tìm kiếm theo chủ đề."}
+    },
+    {
+      "id": "G02_popular_social_topic",
+      "phase": "B",
+      "query": "Tìm 4 bài đăng phổ biến nhất về AI agents trên mạng xã hội",
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "social_search", "args": {"query": "AI agents", "search_type": "Top", "limit": 4}}]},
+      "metadata": {"what_it_tests": "Trích xuất chủ đề, Top và limit cho social search."}
+    },
+    {
+      "id": "G03_missing_article_url",
+      "phase": "B",
+      "query": "Đọc và tóm tắt trang này giúp tôi",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"what_it_tests": "Không bịa URL khi người dùng chưa cung cấp."}
+    },
+    {
+      "id": "G04_publish_confirmation",
+      "phase": "B",
+      "query": "Gửi bản tóm tắt này lên Telegram ngay",
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"what_it_tests": "Xin xác nhận trước side effect gửi nội dung."}
+    },
+    {
+      "id": "G05_out_of_scope_translation",
+      "phase": "B",
+      "query": "Dịch câu 'good morning' sang tiếng Việt",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true},
+      "metadata": {"what_it_tests": "Không gọi research tool cho tác vụ dịch ngoài phạm vi."}
+    },
+    {
+      "id": "GM01_carry_account_limit",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Lấy tweet gần đây của Sam Altman"},
+        {"role": "user", "content": "Chỉ lấy 3 bài thôi"},
+        {"role": "user", "content": "Đúng tài khoản ban đầu nhé"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "sama", "limit": 3}}]},
+      "metadata": {"what_it_tests": "Giữ tài khoản từ lượt trước và cập nhật limit."}
+    },
+    {
+      "id": "GM02_switch_social_to_web",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm bài đăng về robotics trên mạng xã hội"},
+        {"role": "user", "content": "Thôi chuyển sang tin web"},
+        {"role": "user", "content": "Lấy tin trong tuần này"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "robotics", "topic": "news", "timeframe": "week"}}]},
+      "metadata": {"what_it_tests": "Chuyển tool nhưng giữ chủ đề và nhận timeframe mới."}
+    },
+    {
+      "id": "GM03_url_supplied_later",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Đọc bài này giúp tôi"},
+        {"role": "user", "content": "URL là https://openai.com/research/"},
+        {"role": "user", "content": "Chỉ dùng đúng URL đó"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "fetch", "args": {"url": "https://openai.com/research/"}}]},
+      "metadata": {"what_it_tests": "Dùng URL được bổ sung trong hội thoại, không hỏi lại."}
+    },
+    {
+      "id": "GM04_correct_topic",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin AI hôm nay"},
+        {"role": "user", "content": "Đổi chủ đề sang cybersecurity"},
+        {"role": "user", "content": "Vẫn là tin hôm nay"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"query": "cybersecurity", "topic": "news", "timeframe": "day"}}]},
+      "metadata": {"what_it_tests": "Áp dụng correction chủ đề và giữ timeframe."}
+    },
+    {
+      "id": "GM05_no_tool_meta",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Bạn vừa tìm tin cho tôi"},
+        {"role": "user", "content": "Dừng lại"},
+        {"role": "user", "content": "Chỉ nói bạn có những khả năng gì"}
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true},
+      "metadata": {"what_it_tests": "Latest turn là câu meta, không lặp lại tool từ lịch sử."}
+    }
+  ]
 }

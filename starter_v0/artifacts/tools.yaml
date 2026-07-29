@@ -9,26 +9,26 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hỏi lại khi thiếu dữ liệu bắt buộc; dùng text cho URL/tài khoản bị thiếu và yes_no để xác nhận trước hành động gửi/đăng. Không dùng khi request đã đủ dữ liệu."
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
+        question: {type: string, default: "", description: "Câu hỏi ngắn, nêu rõ dữ liệu còn thiếu hoặc hành động cần xác nhận"}
         response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
         options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lấy bài đăng gần nhất CỦA MỘT TÀI KHOẢN đã xác định. Không dùng để tìm bài theo chủ đề; thiếu tài khoản thì dùng clarify."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
+        screenname: {type: string, default: "", description: "Handle không có ký tự @, ví dụ sama, elonmusk, karpathy"}
         limit: {type: integer, default: 5, description: "Số lượng"}
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Tìm bài đăng mạng xã hội THEO CHỦ ĐỀ hoặc từ khóa. Không dùng để lấy timeline của một tài khoản cụ thể."
     parameters:
       type: object
       properties:
@@ -38,7 +38,7 @@ tools:
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Tìm kiếm trên web; dùng topic=news cho tin tức, timeframe=day cho hôm nay và week cho tuần này. Query chỉ chứa chủ đề, không tự thêm từ 'news'."
     parameters:
       type: object
       properties:
@@ -49,7 +49,7 @@ tools:
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Đọc nội dung từ URL cụ thể do người dùng cung cấp. Nếu chưa có URL, dùng clarify thay vì tự đoán."
     parameters:
       type: object
       properties:
@@ -79,13 +79,31 @@ tools:
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Gửi nội dung ra hệ thống ngoài, có side effect. Chỉ dùng sau khi người dùng đã xác nhận rõ payload; nếu chưa xác nhận phải dùng clarify yes_no."
     parameters:
       type: object
       properties:
         text: {type: string, default: "", description: "Nội dung"}
         confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
       required: [text]
+
+  - name: rank_sources
+    description: "Tool mới của nhóm: xếp hạng danh sách nguồn đã thu thập theo độ tin cậy và độ mới. Không tự tìm kiếm web."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          description: "Các nguồn đã có"
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              url: {type: string}
+              source_type: {type: string, enum: [official, paper, news, social, other]}
+              published_at: {type: string}
+        prefer_recent: {type: boolean, default: true, description: "Ưu tiên nguồn mới hơn khi cùng độ tin cậy"}
+      required: [items]
 
   - name: policy
     description: "Tìm trong tài liệu nội bộ."
