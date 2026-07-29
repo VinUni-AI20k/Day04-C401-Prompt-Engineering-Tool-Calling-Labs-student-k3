@@ -10,6 +10,11 @@ import yaml
 from .clarify.tool import ask_user
 from .papers.tool import arxiv_search
 from .paper_text.tool import get_arxiv_paper_text
+from .get_paper_details.tool import get_paper_details
+from .filter_papers.tool import filter_papers
+from .rank_papers.tool import rank_papers
+from .summarize_paper.tool import summarize_paper
+from .citation_analysis.tool import citation_analysis
 from .timeline.tool import get_user_tweets
 from .fetch.tool import read_url
 from .format.tool import render_digest
@@ -35,6 +40,11 @@ TOOL_FUNCTIONS = {
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,
+    "get_paper_details": get_paper_details,
+    "filter_papers": filter_papers,
+    "rank_papers": rank_papers,
+    "summarize_paper": summarize_paper,
+    "citation_analysis": citation_analysis,
 }
 
 

@@ -116,3 +116,59 @@ tools:
         max_pages: {type: integer, default: 5, description: "Số trang"}
         max_chars: {type: integer, default: 8000, description: "Số ký tự"}
       required: [arxiv_url]
+
+  - name: get_paper_details
+    description: "Lấy metadata và abstract chuẩn hóa của đúng một paper arXiv khi đã có arXiv ID hoặc URL. Chỉ dùng để tra một paper xác định; không dùng để tìm paper theo chủ đề, không tải PDF và không khẳng định paper đã peer-reviewed."
+    parameters:
+      type: object
+      properties:
+        paper_id: {type: string, default: "", description: "arXiv ID (ví dụ 1706.03762) hoặc URL arXiv của paper"}
+      required: [paper_id]
+
+  - name: filter_papers
+    description: "Lọc danh sách paper đã có theo keyword, tác giả, arXiv category và khoảng năm. Dùng sau khi đã tìm/lấy dữ liệu paper; không tìm API, không xếp hạng và giữ nguyên thứ tự input. Tất cả include_keywords phải xuất hiện trong title hoặc abstract; include_authors chỉ cần khớp một tác giả; một exclude keyword/tác giả khớp là loại paper."
+    parameters:
+      type: object
+      properties:
+        papers: {type: array, default: [], description: "Danh sách metadata paper từ tool trước", items: {type: object}}
+        include_keywords: {type: array, default: [], description: "Các keyword bắt buộc", items: {type: string}}
+        exclude_keywords: {type: array, default: [], description: "Các keyword loại trừ", items: {type: string}}
+        include_authors: {type: array, default: [], description: "Giữ paper có ít nhất một tác giả khớp; không phân biệt hoa thường", items: {type: string}}
+        exclude_authors: {type: array, default: [], description: "Loại paper có bất kỳ tác giả khớp; không phân biệt hoa thường", items: {type: string}}
+        categories: {type: array, default: [], description: "arXiv category cần giữ, ví dụ cs.CL", items: {type: string}}
+        year_from: {type: integer, description: "Năm xuất bản sớm nhất"}
+        year_to: {type: integer, description: "Năm xuất bản muộn nhất"}
+        max_results: {type: integer, default: 10, description: "Số paper tối đa trả về, từ 1 đến 50"}
+      required: [papers]
+
+  - name: rank_papers
+    description: "Xếp thứ tự danh sách paper đã có để chọn paper nên đọc trước. Dùng sau khi đã tìm/lọc paper; không tìm API và không đánh giá chất lượng, impact hay peer-review. relevance chấm match query với title/abstract; recency so năm xuất bản tương đối trong danh sách; balanced = 70% relevance + 30% recency."
+    parameters:
+      type: object
+      properties:
+        papers: {type: array, default: [], description: "Danh sách metadata paper từ tool trước", items: {type: object}}
+        query: {type: string, default: "", description: "Chủ đề hoặc mục tiêu dùng để tính relevance"}
+        criteria: {type: string, enum: [relevance, recency, balanced], default: "balanced", description: "Cách ưu tiên xếp hạng"}
+        top_k: {type: integer, default: 5, description: "Số paper trả về, từ 1 đến 20"}
+      required: [papers]
+
+  - name: summarize_paper
+    description: "Tóm tắt một paper theo cấu trúc problem, method, results, limitations từ abstract hoặc text đã được cung cấp. Nếu hỏi chi tiết paper, hãy gọi paper_text trước rồi truyền text vào content. Tool chỉ trích xuất evidence có trong input; không tự xác minh claim, không tự đánh giá chất lượng hay peer-review."
+    parameters:
+      type: object
+      properties:
+        paper: {type: object, default: {}, description: "Metadata paper, nên có title, abstract/summary, arxiv_id và URL"}
+        content: {type: string, default: "", description: "Text đã đọc, ưu tiên output text từ paper_text cho tóm tắt chi tiết"}
+        research_focus: {type: string, default: "", description: "Chủ đề người dùng quan tâm để báo các term khớp"}
+        max_sentences: {type: integer, default: 4, description: "Số key takeaways, từ 1 đến 8"}
+      required: [paper]
+
+  - name: citation_analysis
+    description: "Phân tích cấu trúc citation/reference trong text đã có. Nhận diện citation dạng số như [1, 3] và author-year như (Smith et al., 2024), tìm References/Bibliography, đối chiếu citation số với reference có nhãn, và trích DOI/arXiv ID/URL. Không tìm Internet và không xác minh nguồn có tồn tại, đúng format hoặc hỗ trợ claim."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "Text paper/draft đã được cung cấp"}
+        mode: {type: string, enum: [all, numeric, author_year], default: "all", description: "Loại citation cần phân tích"}
+        max_references: {type: integer, default: 20, description: "Số reference tối đa trích xuất, từ 1 đến 100"}
+      required: [text]
