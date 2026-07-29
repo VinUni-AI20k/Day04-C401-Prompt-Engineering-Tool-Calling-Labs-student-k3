@@ -1,0 +1,16 @@
+{
+  "transcript_id": "v0_openrouter_20260729T124142713535",
+  "version": "v0",
+  "artifact_version": "v0+pbd38c0f4204d+t10f96aa0f23c",
+  "prompt_hash": "bd38c0f4204d3f22b765eb4e2199cd058e1a855e4a4f563bd66ae722b5fe028e",
+  "tools_hash": "10f96aa0f23c305d99b029fd6be23f4259763cf6cdae28a5f63e872e70bff5af",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "D:\\AITHUCCHIEN\\LABS\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\AITHUCCHIEN\\LABS\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T12:41:42",
+  "updated_at": "2026-07-29T12:41:42",
+  "turns": []
+}
