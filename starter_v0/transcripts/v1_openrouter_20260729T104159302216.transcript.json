@@ -1,0 +1,34 @@
+{
+  "transcript_id": "v1_openrouter_20260729T104159302216",
+  "version": "v1",
+  "artifact_version": "v1+p7cedf9fe42f5+t6cdb53d5d7b8",
+  "prompt_hash": "7cedf9fe42f50dd62ce049cdb794213632f97c486c6af9dcdb4042bc3a5accbf",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T10:41:59",
+  "updated_at": "2026-07-29T10:42:01",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T10:41:59",
+      "user": "hi",
+      "status": "answered",
+      "assistant_text": "Xin chào! 👋\n\nTôi là trợ lý nghiên cứu của bạn. Tôi có thể giúp bạn:\n\n- 🔍 **Tra cứu thông tin** trên internet\n- 📰 **Tin tức mới nhất** về các chủ đề bạn quan tâm\n- 🐦 **Tìm kiếm trên mạng xã hội** (Twitter/X)\n- 📄 **Bài báo khoa học** từ arXiv\n- 📋 **Tài liệu nội bộ** của công ty\n\nBạn cần tìm hiểu gì hôm nay?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Xin chào! 👋\n\nTôi là trợ lý nghiên cứu của bạn. Tôi có thể giúp bạn:\n\n- 🔍 **Tra cứu thông tin** trên internet\n- 📰 **Tin tức mới nhất** về các chủ đề bạn quan tâm\n- 🐦 **Tìm kiếm trên mạng xã hội** (Twitter/X)\n- 📄 **Bài báo khoa học** từ arXiv\n- 📋 **Tài liệu nội bộ** của công ty\n\nBạn cần tìm hiểu gì hôm nay?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T10:42:01"
+    }
+  ]
+}

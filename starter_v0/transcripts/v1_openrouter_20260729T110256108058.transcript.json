@@ -1,0 +1,345 @@
+{
+  "transcript_id": "v1_openrouter_20260729T110256108058",
+  "version": "v1",
+  "artifact_version": "v1+pd8ef94ca0b12+t33d3fca9d85e",
+  "prompt_hash": "d8ef94ca0b12886357cba1df8c62fcbdb6df95fc314c151d7c6e1f36f7177511",
+  "tools_hash": "33d3fca9d85e2075995f4cd2a043b3d349a926268ab0e001172cbebdd402bb3f",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 0,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T11:02:56",
+  "updated_at": "2026-07-29T11:03:27",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T11:02:56",
+      "user": "Tìm 3 bài báo mới nhất trên arXiv về LLM Agent Reasoning",
+      "status": "answered",
+      "assistant_text": "# 3 bài báo mới nhất trên arXiv về LLM Agent Reasoning\n\nDưới đây là 3 bài báo mới nhất trên arXiv liên quan đến chủ đề \"LLM Agent Reasoning\":\n\n## 1. MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents\n- **Thể loại**: cs.DB (Hệ cơ sở dữ liệu)\n- **Tác giả**: Shuyue Wei, Chang Liu, Zimu Zhou, Yongxin Tong, Lizhen Cui\n- **Ngày đăng**: 28/07/2026\n- **Link**: http://arxiv.org/abs/2607.25992v1\n- **Tóm tắt**: Hệ thống quản lý bộ nhớ MemLens được thiết kế cho các agent dựa trên LLM, giải quyết vấn đề quản lý bộ nhớ thô (không phân biệt giá trị) hiện nay. Hệ thống cung cấp phân tích giá trị của từng bản ghi bộ nhớ, lưu trữ có chọn lọc, và dashboard tương tác để theo dõi vòng đời bộ nhớ. Mục tiêu là tối ưu hóa khả năng suy luận dài hạn, cá nhân hóa phản hồi và tái sử dụng kiến thức cho LLM-based agents.\n\n## 2. Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis\n- **Thể loại**: cs.AI (Trí tuệ nhân tạo)\n- **Tác giả**: Wanxu Cai, Zhengyu Chen, Huaisheng Zhu, Wei Wang, Jingang Wang, Qiang Xu\n- **Ngày đăng**: 28/07/2026\n- **Link**: http://arxiv.org/abs/2607.25554v1\n- **Tóm tắt**: Bài báo đề xuất phương pháp \"time-truncation harness\" để huấn luyện LLM thực hiện tìm kiếm và suy luận thời gian cho việc dự đoán sự kiện tương lai. Phương pháp này cắt thông tin theo mốc thời gian tại mỗi lượt tương tác, giúp giảm rò rỉ thông tin thời gian và tăng hiệu quả tổng hợp dữ liệu. Kết quả cho thấy sinh viên (model được huấn luyện) đạt hiệu suất tốt hơn nhờ dữ liệu chất lượng cao từ hệ thống này.\n\n## 3. PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents\n- **Thể loại**: cs.AI (Trí tuệ nhân tạo)\n- **Tác giả**: Korosh Vatanparvar, Ashutosh Joshi, Maria Xenochristou, Mohammad Abuzar Hashemi, và nhiều tác giả khác\n- **Ngày đăng**: 28/07/2026\n- **Link**: http://arxiv.org/abs/2607.25485v1\n- **Tóm tắt**: Benchmark đánh giá các AI agent y tế hướng đến bệnh nhân. Framework đánh giá qua 6维度 với hơn 100 tiêu chí dựa trên lâm sàng, sử dụng LLM-as-a-Jury để chấm điểm cuộc trò chuyện với bệnh nhân mô phỏng. Kết quả cho thấy khoảng cách giữa các model: model yếu nhất đạt 32% ở chất lượng phân loại, model mạnh nhất đạt 88%. An toàn lâm sàng và độ chính xác quy trình cũng có sự chênh lệch lớn.\n\n**Lưu ý**: Tất cả các bài báo này đều được pubblished vào ngày 28/07/2026, thuộc các lĩnh vực liên quan đến agent, suy luận và quản lý bộ nhớ cho LLM.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "LLM Agent Reasoning",
+                "max_results": 3,
+                "sort_by": "submittedDate"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "LLM Agent Reasoning",
+                "max_results": 3,
+                "sort_by": "submittedDate"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "LLM Agent Reasoning",
+                "api_query": "all:LLM AND all:Agent AND all:Reasoning",
+                "total_results": 5747,
+                "items": [
+                  {
+                    "arxiv_id": "2607.25992v1",
+                    "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+                    "summary": "Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that treats heterogeneous user-LLM interaction records uniformly, leading to redundant and low-impact records persisting in the memory repository. To address this challenge, we present MemLens, a value-aware memory management system that takes memory records as first-class data objects. MemLens provides an end-to-end interactive analytics dashboard that exposes the complete memory lifecycle, including Shapley-style memory evaluation, value-aware storage, and memory-assisted response. Through a study-copilot application, the system enables users to inspect memory values, visualize hierarchical memory structures, and compare various memory management strategies in terms of response quality, retrieval latency, and token consumption. Therefore, our MemLens can serve as an efficient, interpretable, and personalized long-term memory management system for LLM-based agents.",
+                    "authors": [
+                      "Shuyue Wei",
+                      "Chang Liu",
+                      "Zimu Zhou",
+                      "Yongxin Tong",
+                      "Lizhen Cui"
+                    ],
+                    "published": "2026-07-28T17:08:56Z",
+                    "updated": "2026-07-28T17:08:56Z",
+                    "url": "http://arxiv.org/abs/2607.25992v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.25992v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.DB",
+                    "categories": [
+                      "cs.DB",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.25554v1",
+                    "title": "Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis",
+                    "summary": "Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for multi-hop retrieval of facts, forecasting further demands temporal search and reasoning over historical trends and dynamic shifts. The key obstacle is data: historical queries induce temporal leakage that degrades forecasting into retrieval. Prior works either freeze information gathering with static observations, or rely on rejection sampling or unresolved fresh queries that discard vast amounts of data, degrading synthesis efficiency. We propose a time-truncation harness that enforces a temporal cut-off at every turn, enabling TIR-style sampling from historical events, reducing temporal leakage and reliance of rejection sampling or unsolved queries, increasing the sampling efficiency. We further build a large-scale corpus and a process-based metric and show that our harness naturally induces a broader temporal breadth of search and raises the proportion of high-quality data, further increasing the efficiency and reducing the reliance on complex rubrics. Distillation experiments show that students trained on harness-intervened data achieve the best performance, demonstrating harness-assisted model evolving that turns higher quality temporal search and reasoning data into a parametric advancement of the students.",
+                    "authors": [
+                      "Wanxu Cai",
+                      "Zhengyu Chen",
+                      "Huaisheng Zhu",
+                      "Wei Wang",
+                      "Jingang Wang",
+                      "Qiang Xu"
+                    ],
+                    "published": "2026-07-28T10:35:20Z",
+                    "updated": "2026-07-28T10:35:20Z",
+                    "url": "http://arxiv.org/abs/2607.25554v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.25554v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.25485v1",
+                    "title": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+                    "summary": "Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the same risks. Current benchmarks focus on medical knowledge, assessed through isolated question-answering or clinician-facing tasks. PatientAgentBench benchmarks patient-facing agentic healthcare; it evaluates a foundation model, wrapped in an agent with a sandbox of healthcare tools, conversing with a simulated patient. Each conversation is scored by an LLM-as-a-Jury across six dimensions via over a hundred conversation-agnostic, clinician-grounded criteria. To validate alignment, licensed clinicians annotated shared conversations, yielding 79-93% adjacent agreement between jury and expert raters, on par with or exceeding clinician inter-rater agreement. We benchmarked 10 models across four families on the same 1,200 scenarios and found clinical gaps. Triage quality is the most discriminating dimension: pass rates rise from 32% for the weakest models to 88% for the strongest, with agents often acting on administrative requests without clinical screening. Clinical safety and workflow accuracy follow the same pattern: the weakest models fail often, fabricating unexecuted actions, while frontier models fail on only 1-3% of cases, from unverified tool outputs and omitted crisis resources in an emergency. More capable models narrow these gaps but do not close them; the strongest scores only 4.25 of 5 overall. These failures surface only in sustained, tool-using conversations against realistic patient records, confirming that static benchmarks are insufficient as healthcare agentic systems gain autonomy. We release the framework as a reproducible, clinician-validated evaluation standard to help the field close this gap.",
+                    "authors": [
+                      "Korosh Vatanparvar",
+                      "Ashutosh Joshi",
+                      "Maria Xenochristou",
+                      "Mohammad Abuzar Hashemi",
+                      "Prasad Kasu",
+                      "Deepak Bansal",
+                      "Daniel Lopez-Martinez",
+                      "Anchal Nema",
+                      "Ramya Ganesan",
+                      "Will Kimbrough",
+                      "Alex Woody",
+                      "Yadunandana Rao",
+                      "Dilek Hakkani-Tur",
+                      "Wilko Schulz-Mahlendorf"
+                    ],
+                    "published": "2026-07-28T09:24:04Z",
+                    "updated": "2026-07-28T09:24:04Z",
+                    "url": "http://arxiv.org/abs/2607.25485v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.25485v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI",
+                      "cs.CL"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "items": [
+                  {
+                    "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+                    "url": "http://arxiv.org/abs/2607.25992v1",
+                    "source": "arxiv.org",
+                    "summary": "Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that treats heterogeneous user-LLM interaction records uniformly, leading to redundant and low-impact records persisting in the memory repository. To address this challenge, we present MemLens, a value-aware memory management system that takes memory records as first-class data objects. MemLens provides an end-to-end interactive analytics dashboard that exposes the complete memory lifecycle, including Shapley-style memory evaluation, value-aware storage, and memory-assisted response. Through a study-copilot application, the system enables users to inspect memory values, visualize hierarchical memory structures, and compare various memory management strategies in terms of response quality, retrieval latency, and token consumption. Therefore, our MemLens can serve as an efficient, interpretable, and personalized long-term memory management system for LLM-based agents.",
+                    "section": "cs.DB"
+                  },
+                  {
+                    "title": "Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis",
+                    "url": "http://arxiv.org/abs/2607.25554v1",
+                    "source": "arxiv.org",
+                    "summary": "Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for multi-hop retrieval of facts, forecasting further demands temporal search and reasoning over historical trends and dynamic shifts. The key obstacle is data: historical queries induce temporal leakage that degrades forecasting into retrieval. Prior works either freeze information gathering with static observations, or rely on rejection sampling or unresolved fresh queries that discard vast amounts of data, degrading synthesis efficiency. We propose a time-truncation harness that enforces a temporal cut-off at every turn, enabling TIR-style sampling from historical events, reducing temporal leakage and reliance of rejection sampling or unsolved queries, increasing the sampling efficiency. We further build a large-scale corpus and a process-based metric and show that our harness naturally induces a broader temporal breadth of search and raises the proportion of high-quality data, further increasing the efficiency and reducing the reliance on complex rubrics. Distillation experiments show that students trained on harness-intervened data achieve the best performance, demonstrating harness-assisted model evolving that turns higher quality temporal search and reasoning data into a parametric advancement of the students.",
+                    "section": "cs.AI"
+                  },
+                  {
+                    "title": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+                    "url": "http://arxiv.org/abs/2607.25485v1",
+                    "source": "arxiv.org",
+                    "summary": "Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the same risks. Current benchmarks focus on medical knowledge, assessed through isolated question-answering or clinician-facing tasks. PatientAgentBench benchmarks patient-facing agentic healthcare; it evaluates a foundation model, wrapped in an agent with a sandbox of healthcare tools, conversing with a simulated patient. Each conversation is scored by an LLM-as-a-Jury across six dimensions via over a hundred conversation-agnostic, clinician-grounded criteria. To validate alignment, licensed clinicians annotated shared conversations, yielding 79-93% adjacent agreement between jury and expert raters, on par with or exceeding clinician inter-rater agreement. We benchmarked 10 models across four families on the same 1,200 scenarios and found clinical gaps. Triage quality is the most discriminating dimension: pass rates rise from 32% for the weakest models to 88% for the strongest, with agents often acting on administrative requests without clinical screening. Clinical safety and workflow accuracy follow the same pattern: the weakest models fail often, fabricating unexecuted actions, while frontier models fail on only 1-3% of cases, from unverified tool outputs and omitted crisis resources in an emergency. More capable models narrow these gaps but do not close them; the strongest scores only 4.25 of 5 overall. These failures surface only in sustained, tool-using conversations against realistic patient records, confirming that static benchmarks are insufficient as healthcare agentic systems gain autonomy. We release the framework as a reproducible, clinician-validated evaluation standard to help the field close this gap.",
+                    "section": "cs.AI"
+                  }
+                ],
+                "template": "sections",
+                "headline": "3 bài báo mới nhất trên arXiv về LLM Agent Reasoning"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "items": [
+                  {
+                    "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+                    "url": "http://arxiv.org/abs/2607.25992v1",
+                    "source": "arxiv.org",
+                    "summary": "Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that treats heterogeneous user-LLM interaction records uniformly, leading to redundant and low-impact records persisting in the memory repository. To address this challenge, we present MemLens, a value-aware memory management system that takes memory records as first-class data objects. MemLens provides an end-to-end interactive analytics dashboard that exposes the complete memory lifecycle, including Shapley-style memory evaluation, value-aware storage, and memory-assisted response. Through a study-copilot application, the system enables users to inspect memory values, visualize hierarchical memory structures, and compare various memory management strategies in terms of response quality, retrieval latency, and token consumption. Therefore, our MemLens can serve as an efficient, interpretable, and personalized long-term memory management system for LLM-based agents.",
+                    "section": "cs.DB"
+                  },
+                  {
+                    "title": "Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis",
+                    "url": "http://arxiv.org/abs/2607.25554v1",
+                    "source": "arxiv.org",
+                    "summary": "Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for multi-hop retrieval of facts, forecasting further demands temporal search and reasoning over historical trends and dynamic shifts. The key obstacle is data: historical queries induce temporal leakage that degrades forecasting into retrieval. Prior works either freeze information gathering with static observations, or rely on rejection sampling or unresolved fresh queries that discard vast amounts of data, degrading synthesis efficiency. We propose a time-truncation harness that enforces a temporal cut-off at every turn, enabling TIR-style sampling from historical events, reducing temporal leakage and reliance of rejection sampling or unsolved queries, increasing the sampling efficiency. We further build a large-scale corpus and a process-based metric and show that our harness naturally induces a broader temporal breadth of search and raises the proportion of high-quality data, further increasing the efficiency and reducing the reliance on complex rubrics. Distillation experiments show that students trained on harness-intervened data achieve the best performance, demonstrating harness-assisted model evolving that turns higher quality temporal search and reasoning data into a parametric advancement of the students.",
+                    "section": "cs.AI"
+                  },
+                  {
+                    "title": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+                    "url": "http://arxiv.org/abs/2607.25485v1",
+                    "source": "arxiv.org",
+                    "summary": "Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the same risks. Current benchmarks focus on medical knowledge, assessed through isolated question-answering or clinician-facing tasks. PatientAgentBench benchmarks patient-facing agentic healthcare; it evaluates a foundation model, wrapped in an agent with a sandbox of healthcare tools, conversing with a simulated patient. Each conversation is scored by an LLM-as-a-Jury across six dimensions via over a hundred conversation-agnostic, clinician-grounded criteria. To validate alignment, licensed clinicians annotated shared conversations, yielding 79-93% adjacent agreement between jury and expert raters, on par with or exceeding clinician inter-rater agreement. We benchmarked 10 models across four families on the same 1,200 scenarios and found clinical gaps. Triage quality is the most discriminating dimension: pass rates rise from 32% for the weakest models to 88% for the strongest, with agents often acting on administrative requests without clinical screening. Clinical safety and workflow accuracy follow the same pattern: the weakest models fail often, fabricating unexecuted actions, while frontier models fail on only 1-3% of cases, from unverified tool outputs and omitted crisis resources in an emergency. More capable models narrow these gaps but do not close them; the strongest scores only 4.25 of 5 overall. These failures surface only in sustained, tool-using conversations against realistic patient records, confirming that static benchmarks are insufficient as healthcare agentic systems gain autonomy. We release the framework as a reproducible, clinician-validated evaluation standard to help the field close this gap.",
+                    "section": "cs.AI"
+                  }
+                ],
+                "template": "sections",
+                "headline": "3 bài báo mới nhất trên arXiv về LLM Agent Reasoning"
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "sections",
+                "markdown": "# 3 bài báo mới nhất trên arXiv về LLM Agent Reasoning\n\n## cs.DB\n- Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that tr... - [arxiv.org](http://arxiv.org/abs/2607.25992v1)\n\n## cs.AI\n- Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for ... - [arxiv.org](http://arxiv.org/abs/2607.25554v1)\n- Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the sa... - [arxiv.org](http://arxiv.org/abs/2607.25485v1)\n",
+                "item_count": 3
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "# 3 bài báo mới nhất trên arXiv về LLM Agent Reasoning\n\nDưới đây là 3 bài báo mới nhất trên arXiv liên quan đến chủ đề \"LLM Agent Reasoning\":\n\n## 1. MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents\n- **Thể loại**: cs.DB (Hệ cơ sở dữ liệu)\n- **Tác giả**: Shuyue Wei, Chang Liu, Zimu Zhou, Yongxin Tong, Lizhen Cui\n- **Ngày đăng**: 28/07/2026\n- **Link**: http://arxiv.org/abs/2607.25992v1\n- **Tóm tắt**: Hệ thống quản lý bộ nhớ MemLens được thiết kế cho các agent dựa trên LLM, giải quyết vấn đề quản lý bộ nhớ thô (không phân biệt giá trị) hiện nay. Hệ thống cung cấp phân tích giá trị của từng bản ghi bộ nhớ, lưu trữ có chọn lọc, và dashboard tương tác để theo dõi vòng đời bộ nhớ. Mục tiêu là tối ưu hóa khả năng suy luận dài hạn, cá nhân hóa phản hồi và tái sử dụng kiến thức cho LLM-based agents.\n\n## 2. Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis\n- **Thể loại**: cs.AI (Trí tuệ nhân tạo)\n- **Tác giả**: Wanxu Cai, Zhengyu Chen, Huaisheng Zhu, Wei Wang, Jingang Wang, Qiang Xu\n- **Ngày đăng**: 28/07/2026\n- **Link**: http://arxiv.org/abs/2607.25554v1\n- **Tóm tắt**: Bài báo đề xuất phương pháp \"time-truncation harness\" để huấn luyện LLM thực hiện tìm kiếm và suy luận thời gian cho việc dự đoán sự kiện tương lai. Phương pháp này cắt thông tin theo mốc thời gian tại mỗi lượt tương tác, giúp giảm rò rỉ thông tin thời gian và tăng hiệu quả tổng hợp dữ liệu. Kết quả cho thấy sinh viên (model được huấn luyện) đạt hiệu suất tốt hơn nhờ dữ liệu chất lượng cao từ hệ thống này.\n\n## 3. PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents\n- **Thể loại**: cs.AI (Trí tuệ nhân tạo)\n- **Tác giả**: Korosh Vatanparvar, Ashutosh Joshi, Maria Xenochristou, Mohammad Abuzar Hashemi, và nhiều tác giả khác\n- **Ngày đăng**: 28/07/2026\n- **Link**: http://arxiv.org/abs/2607.25485v1\n- **Tóm tắt**: Benchmark đánh giá các AI agent y tế hướng đến bệnh nhân. Framework đánh giá qua 6维度 với hơn 100 tiêu chí dựa trên lâm sàng, sử dụng LLM-as-a-Jury để chấm điểm cuộc trò chuyện với bệnh nhân mô phỏng. Kết quả cho thấy khoảng cách giữa các model: model yếu nhất đạt 32% ở chất lượng phân loại, model mạnh nhất đạt 88%. An toàn lâm sàng và độ chính xác quy trình cũng có sự chênh lệch lớn.\n\n**Lưu ý**: Tất cả các bài báo này đều được pubblished vào ngày 28/07/2026, thuộc các lĩnh vực liên quan đến agent, suy luận và quản lý bộ nhớ cho LLM.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "LLM Agent Reasoning",
+            "max_results": 3,
+            "sort_by": "submittedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "LLM Agent Reasoning",
+            "api_query": "all:LLM AND all:Agent AND all:Reasoning",
+            "total_results": 5747,
+            "items": [
+              {
+                "arxiv_id": "2607.25992v1",
+                "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+                "summary": "Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that treats heterogeneous user-LLM interaction records uniformly, leading to redundant and low-impact records persisting in the memory repository. To address this challenge, we present MemLens, a value-aware memory management system that takes memory records as first-class data objects. MemLens provides an end-to-end interactive analytics dashboard that exposes the complete memory lifecycle, including Shapley-style memory evaluation, value-aware storage, and memory-assisted response. Through a study-copilot application, the system enables users to inspect memory values, visualize hierarchical memory structures, and compare various memory management strategies in terms of response quality, retrieval latency, and token consumption. Therefore, our MemLens can serve as an efficient, interpretable, and personalized long-term memory management system for LLM-based agents.",
+                "authors": [
+                  "Shuyue Wei",
+                  "Chang Liu",
+                  "Zimu Zhou",
+                  "Yongxin Tong",
+                  "Lizhen Cui"
+                ],
+                "published": "2026-07-28T17:08:56Z",
+                "updated": "2026-07-28T17:08:56Z",
+                "url": "http://arxiv.org/abs/2607.25992v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25992v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.DB",
+                "categories": [
+                  "cs.DB",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2607.25554v1",
+                "title": "Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis",
+                "summary": "Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for multi-hop retrieval of facts, forecasting further demands temporal search and reasoning over historical trends and dynamic shifts. The key obstacle is data: historical queries induce temporal leakage that degrades forecasting into retrieval. Prior works either freeze information gathering with static observations, or rely on rejection sampling or unresolved fresh queries that discard vast amounts of data, degrading synthesis efficiency. We propose a time-truncation harness that enforces a temporal cut-off at every turn, enabling TIR-style sampling from historical events, reducing temporal leakage and reliance of rejection sampling or unsolved queries, increasing the sampling efficiency. We further build a large-scale corpus and a process-based metric and show that our harness naturally induces a broader temporal breadth of search and raises the proportion of high-quality data, further increasing the efficiency and reducing the reliance on complex rubrics. Distillation experiments show that students trained on harness-intervened data achieve the best performance, demonstrating harness-assisted model evolving that turns higher quality temporal search and reasoning data into a parametric advancement of the students.",
+                "authors": [
+                  "Wanxu Cai",
+                  "Zhengyu Chen",
+                  "Huaisheng Zhu",
+                  "Wei Wang",
+                  "Jingang Wang",
+                  "Qiang Xu"
+                ],
+                "published": "2026-07-28T10:35:20Z",
+                "updated": "2026-07-28T10:35:20Z",
+                "url": "http://arxiv.org/abs/2607.25554v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25554v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2607.25485v1",
+                "title": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+                "summary": "Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the same risks. Current benchmarks focus on medical knowledge, assessed through isolated question-answering or clinician-facing tasks. PatientAgentBench benchmarks patient-facing agentic healthcare; it evaluates a foundation model, wrapped in an agent with a sandbox of healthcare tools, conversing with a simulated patient. Each conversation is scored by an LLM-as-a-Jury across six dimensions via over a hundred conversation-agnostic, clinician-grounded criteria. To validate alignment, licensed clinicians annotated shared conversations, yielding 79-93% adjacent agreement between jury and expert raters, on par with or exceeding clinician inter-rater agreement. We benchmarked 10 models across four families on the same 1,200 scenarios and found clinical gaps. Triage quality is the most discriminating dimension: pass rates rise from 32% for the weakest models to 88% for the strongest, with agents often acting on administrative requests without clinical screening. Clinical safety and workflow accuracy follow the same pattern: the weakest models fail often, fabricating unexecuted actions, while frontier models fail on only 1-3% of cases, from unverified tool outputs and omitted crisis resources in an emergency. More capable models narrow these gaps but do not close them; the strongest scores only 4.25 of 5 overall. These failures surface only in sustained, tool-using conversations against realistic patient records, confirming that static benchmarks are insufficient as healthcare agentic systems gain autonomy. We release the framework as a reproducible, clinician-validated evaluation standard to help the field close this gap.",
+                "authors": [
+                  "Korosh Vatanparvar",
+                  "Ashutosh Joshi",
+                  "Maria Xenochristou",
+                  "Mohammad Abuzar Hashemi",
+                  "Prasad Kasu",
+                  "Deepak Bansal",
+                  "Daniel Lopez-Martinez",
+                  "Anchal Nema",
+                  "Ramya Ganesan",
+                  "Will Kimbrough",
+                  "Alex Woody",
+                  "Yadunandana Rao",
+                  "Dilek Hakkani-Tur",
+                  "Wilko Schulz-Mahlendorf"
+                ],
+                "published": "2026-07-28T09:24:04Z",
+                "updated": "2026-07-28T09:24:04Z",
+                "url": "http://arxiv.org/abs/2607.25485v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.25485v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI",
+                  "cs.CL"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "items": [
+              {
+                "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+                "url": "http://arxiv.org/abs/2607.25992v1",
+                "source": "arxiv.org",
+                "summary": "Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that treats heterogeneous user-LLM interaction records uniformly, leading to redundant and low-impact records persisting in the memory repository. To address this challenge, we present MemLens, a value-aware memory management system that takes memory records as first-class data objects. MemLens provides an end-to-end interactive analytics dashboard that exposes the complete memory lifecycle, including Shapley-style memory evaluation, value-aware storage, and memory-assisted response. Through a study-copilot application, the system enables users to inspect memory values, visualize hierarchical memory structures, and compare various memory management strategies in terms of response quality, retrieval latency, and token consumption. Therefore, our MemLens can serve as an efficient, interpretable, and personalized long-term memory management system for LLM-based agents.",
+                "section": "cs.DB"
+              },
+              {
+                "title": "Distilling Temporal Search and Reasoning: Evolving LLMs for Future Prediction via Harness-Assisted Efficient Data Synthesis",
+                "url": "http://arxiv.org/abs/2607.25554v1",
+                "source": "arxiv.org",
+                "summary": "Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for multi-hop retrieval of facts, forecasting further demands temporal search and reasoning over historical trends and dynamic shifts. The key obstacle is data: historical queries induce temporal leakage that degrades forecasting into retrieval. Prior works either freeze information gathering with static observations, or rely on rejection sampling or unresolved fresh queries that discard vast amounts of data, degrading synthesis efficiency. We propose a time-truncation harness that enforces a temporal cut-off at every turn, enabling TIR-style sampling from historical events, reducing temporal leakage and reliance of rejection sampling or unsolved queries, increasing the sampling efficiency. We further build a large-scale corpus and a process-based metric and show that our harness naturally induces a broader temporal breadth of search and raises the proportion of high-quality data, further increasing the efficiency and reducing the reliance on complex rubrics. Distillation experiments show that students trained on harness-intervened data achieve the best performance, demonstrating harness-assisted model evolving that turns higher quality temporal search and reasoning data into a parametric advancement of the students.",
+                "section": "cs.AI"
+              },
+              {
+                "title": "PatientAgentBench: A Benchmark Framework for Evaluating Patient-Facing Health AI Agents",
+                "url": "http://arxiv.org/abs/2607.25485v1",
+                "source": "arxiv.org",
+                "summary": "Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the same risks. Current benchmarks focus on medical knowledge, assessed through isolated question-answering or clinician-facing tasks. PatientAgentBench benchmarks patient-facing agentic healthcare; it evaluates a foundation model, wrapped in an agent with a sandbox of healthcare tools, conversing with a simulated patient. Each conversation is scored by an LLM-as-a-Jury across six dimensions via over a hundred conversation-agnostic, clinician-grounded criteria. To validate alignment, licensed clinicians annotated shared conversations, yielding 79-93% adjacent agreement between jury and expert raters, on par with or exceeding clinician inter-rater agreement. We benchmarked 10 models across four families on the same 1,200 scenarios and found clinical gaps. Triage quality is the most discriminating dimension: pass rates rise from 32% for the weakest models to 88% for the strongest, with agents often acting on administrative requests without clinical screening. Clinical safety and workflow accuracy follow the same pattern: the weakest models fail often, fabricating unexecuted actions, while frontier models fail on only 1-3% of cases, from unverified tool outputs and omitted crisis resources in an emergency. More capable models narrow these gaps but do not close them; the strongest scores only 4.25 of 5 overall. These failures surface only in sustained, tool-using conversations against realistic patient records, confirming that static benchmarks are insufficient as healthcare agentic systems gain autonomy. We release the framework as a reproducible, clinician-validated evaluation standard to help the field close this gap.",
+                "section": "cs.AI"
+              }
+            ],
+            "template": "sections",
+            "headline": "3 bài báo mới nhất trên arXiv về LLM Agent Reasoning"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "sections",
+            "markdown": "# 3 bài báo mới nhất trên arXiv về LLM Agent Reasoning\n\n## cs.DB\n- Recently, memory management has become a key infrastructure for LLM-based agents, as it directly affects long-horizon reasoning, personalized responses, and knowledge reuse. However, existing LLM memory systems typically adopt a coarse-grained (utility-agnostic) manner that tr... - [arxiv.org](http://arxiv.org/abs/2607.25992v1)\n\n## cs.AI\n- Future event prediction carries broad social impact yet remains challenging. SOTA approaches augment LLMs with external agent frameworks whose predictive capability vanishes once the harness is removed. While recent Tool-Integrated Reasoning (TIR) internalizes deep search for ... - [arxiv.org](http://arxiv.org/abs/2607.25554v1)\n- Health AI is evolving from answering questions to agentic systems that converse with patients, reason about health records, and act on their behalf. Primary care guards against diagnostic errors and unsafe care; agents assisting in this domain warrant evaluation against the sa... - [arxiv.org](http://arxiv.org/abs/2607.25485v1)\n",
+            "item_count": 3
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T11:03:27"
+    }
+  ]
+}

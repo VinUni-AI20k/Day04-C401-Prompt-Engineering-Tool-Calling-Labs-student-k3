@@ -1,0 +1,75 @@
+{
+  "transcript_id": "v1_openrouter_20260729T120444857612",
+  "version": "v1",
+  "artifact_version": "v1+p2ef9ef2efc69+t4255bd8d81e0",
+  "prompt_hash": "2ef9ef2efc69b07a373d6505ad30af0a6867bf2fdec262a672b71e619e927fac",
+  "tools_hash": "4255bd8d81e03149f37024bca46e263adffa27b76f9797d11a491a7c89632190",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 0,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T12:04:44",
+  "updated_at": "2026-07-29T12:04:57",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T12:04:44",
+      "user": "Tóm tắt nhưng giữ nguyên số liệu.\n\nQuý II năm 2026 doanh thu đạt 125 tỷ đồng, tăng 18% so với cùng kỳ. Lợi nhuận đạt 32 tỷ đồng.",
+      "status": "answered",
+      "assistant_text": "Dựa trên dữ liệu bạn cung cấp, đây là bản tóm tắt với các số liệu được giữ nguyên:\n\n**Kết quả tài chính Quý II/2026:**\n• **Doanh thu:** 125 tỷ đồng, tăng 18% so với cùng kỳ năm trước\n• **Lợi nhuận:** 32 tỷ đồng\n\nThông tin trên được tóm tắt từ đoạn văn bản bạn đã gửi, giữ nguyên tất cả các con số và tỷ lệ phần trăm.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "summarize_text",
+              "args": {
+                "text": "Quý II năm 2026 doanh thu đạt 125 tỷ đồng, tăng 18% so với cùng kỳ. Lợi nhuận đạt 32 tỷ đồng.",
+                "max_bullets": 3,
+                "language": "vi"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "summarize_text",
+              "args": {
+                "text": "Quý II năm 2026 doanh thu đạt 125 tỷ đồng, tăng 18% so với cùng kỳ. Lợi nhuận đạt 32 tỷ đồng.",
+                "max_bullets": 3,
+                "language": "vi"
+              },
+              "result": {
+                "error": "unknown_tool",
+                "message": "No local implementation for summarize_text"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dựa trên dữ liệu bạn cung cấp, đây là bản tóm tắt với các số liệu được giữ nguyên:\n\n**Kết quả tài chính Quý II/2026:**\n• **Doanh thu:** 125 tỷ đồng, tăng 18% so với cùng kỳ năm trước\n• **Lợi nhuận:** 32 tỷ đồng\n\nThông tin trên được tóm tắt từ đoạn văn bản bạn đã gửi, giữ nguyên tất cả các con số và tỷ lệ phần trăm.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "summarize_text",
+          "args": {
+            "text": "Quý II năm 2026 doanh thu đạt 125 tỷ đồng, tăng 18% so với cùng kỳ. Lợi nhuận đạt 32 tỷ đồng.",
+            "max_bullets": 3,
+            "language": "vi"
+          },
+          "result": {
+            "error": "unknown_tool",
+            "message": "No local implementation for summarize_text"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:04:57"
+    }
+  ]
+}

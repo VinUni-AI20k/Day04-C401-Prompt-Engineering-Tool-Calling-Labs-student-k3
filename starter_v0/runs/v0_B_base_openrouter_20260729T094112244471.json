@@ -1,0 +1,1488 @@
+{
+  "run_id": "v0_B_base_openrouter_20260729T094112244471",
+  "version": "v0",
+  "artifact_version": "v0+peb1c8179815b+t6cdb53d5d7b8",
+  "prompt_hash": "eb1c8179815bd79d34de7d326420bb99b3072e6e8ae96464c02d4411f905fc68",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "phase": "B",
+  "suite": "base",
+  "provider": "openrouter",
+  "model": "mimo-v2.5-pro",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_base.json",
+  "dataset_id": "day04_v2_research_base",
+  "dataset_role": "base",
+  "description": "Core eval cho research agent: routing đúng tool + đúng args, hỏi lại khi thiếu (ask_user), xác nhận trước khi gửi, và xử lý câu ngoài phạm vi / không cần tool. Chấm trên tool_calls + args (subset). KHÔNG sửa file này — chỉ thêm case vào eval_group.json.",
+  "generated_at": "2026-07-29T09:41:12",
+  "summary": {
+    "total_cases": 20,
+    "measured_cases": 20,
+    "provider_error_cases": 0,
+    "passed_cases": 14,
+    "case_accuracy": 0.7,
+    "tool_routing_accuracy": 0.8,
+    "argument_accuracy": 0.7,
+    "multiturn_accuracy": 0.8333,
+    "failure_counts": {
+      "wrong_tool": 2,
+      "missing_info": 2,
+      "wrong_boundary": 1,
+      "wrong_arg_value": 1
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 3,
+      "missing_tool_call": 3
+    }
+  },
+  "results": [
+    {
+      "id": "R01_user_tweets_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_user_tweets_name_to_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Tin CỦA một người nổi tiếng → map tên Sam Altman thành handle sama rồi gọi get_user_tweets."
+      },
+      "input": "Tweet mới nhất của Sam Altman là gì?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 1
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 1
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=sama"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02_search_tweets_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_search_tweets",
+        "difficulty": "easy",
+        "what_it_tests": "Tweet theo CHỦ ĐỀ → search_tweets, không phải get_user_tweets."
+      },
+      "input": "Mọi người đang bàn gì về GPT-5 trên Twitter?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "GPT-5",
+              "search_type": "Latest",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=GPT-5&search_type=Latest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03_web_news_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_web_news",
+        "difficulty": "medium",
+        "what_it_tests": "Tin thời sự trên web → web_search topic=news, timeframe=day (hôm nay)."
+      },
+      "input": "Tin tức AI hôm nay có gì nổi bật?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "artificial intelligence news today",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 10
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'AI', got 'artificial intelligence news today'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "artificial intelligence news today",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 10
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "artificial intelligence news today",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "FactSet Announces Appointment of Chief People & Workforce Transformation Officer - AiThority",
+                "url": "https://aithority.com/machine-learning/factset-announces-appointment-of-chief-people-workforce-transformation-officer/",
+                "source": "aithority.com",
+                "summary": "Artificial Intelligence | News | Insights | AiThority. AiThority - Artificial Intelligence | News | Insights | AiThority. # FactSet Announces Appointment of Chief People & Workforce Transformation Officer. Omnelytics AI Introduces Its Enterprise Artificial Intelligence Platform to Accelerate Global Digital Transformation. FactSet, a leading global data and AI solutions provider to the financial markets, today announced that Di Hirji has been appointed Chief People & Workforce Transformation Officer, effective August 3, 2026. “We are delighted to welcome Di to FactSet,” said Sanoke Viswanathan, Chief Executive Officer of FactSet. Di is a proven people leader with deep transformation experience and is well positioned to help us build the workforce of FactSet’s next chapter.”. “FactSet sits at the intersection of data, technology, and AI,” said Di Hirji. “Becoming an AI-native company is as much a people story as a technology one — how we work, the skills we build, and how humans and AI come together will define what FactSet becomes.",
+                "score": 0.81097376
+              },
+              {
+                "title": "NSF Supports AI, Cybersecurity Training at 14 Universities - GovTech",
+                "url": "https://www.govtech.com/education/higher-ed/nsf-supports-ai-cybersecurity-training-at-14-universities",
+                "source": "govtech.com",
+                "summary": "## The National Science Foundation will award funding to 14 universities through its CyberAICorps program to develop both public- and private-sector expertise in artificial intelligence and cybersecurity. Fourteen higher education institutions will receive new funding to prepare students for careers at the intersection of artificial intelligence and cybersecurity, the National Science Foundation (NSF) announced today. The foundation’s CyberAICorps Scholarship for Service (CyberAI SFS) program will fund university programs that integrate AI and cybersecurity education, workforce training and career pathways to state, local and federal government jobs that address national security needs. A news release from NSF said the funded universities will develop or maintain programs that combine technical training with hands-on experience, including research opportunities, cyber laboratories, virtual training environments, internships and partnerships with government and industry. As an example of the Scholarship Track, Vanderbilt University received $2,449,463 for a doctoral program that will support research on trustworthy AI, AI-enabled cyber defense and agentic AI systems.",
+                "score": 0.67166495
+              },
+              {
+                "title": "Nasdaq slumps on worsening chipmaker rout as AI bubble, China competition concerns mount - New York Post",
+                "url": "https://nypost.com/2026/07/28/business/nasdaq-slumps-on-worsening-chipmaker-rout-as-ai-bubble-china-competition-concerns-mount/",
+                "source": "nypost.com",
+                "summary": "A tech and chip stock rout deepened Tuesday as mounting fears around a potential AI bubble and concerns that China’s own technology is catching up pushed investors toward other sectors. “Wednesday may be the most important day for markets in recent memory as [Federal Reserve] Chair Warsh will have an opportunity to update investors on the prospects of a rate hike given rising oil prices, and big tech earnings may help shed light on whether or not we are finally seeing a return on investment for the massive amounts of AI spending taking place,” Rick Gardner, chief investment officer at RGA Investments, said in a note Tuesday. Weeks earlier, Chinese startup Z.ai introduced an AI model that is nearly as advanced as Anthropic’s ultra-powerful Fable and Mythos – and it has already landed on a leaderboard of the world’s 10 most popular bots.",
+                "score": 0.6016175
+              },
+              {
+                "title": "Tech employees call for US-backed global effort to manage risks of advanced AI - Reuters",
+                "url": "https://www.reuters.com/legal/litigation/tech-employees-call-us-backed-global-effort-manage-risks-advanced-ai-2026-07-28/",
+                "source": "reuters.com",
+                "summary": "Exclusive news, data and analytics for financial market professionals Learn more about Refinitiv. ## Browse World. July 28 (Reuters) - More than 1,100 employees from leading tech firms on Tuesday urged the U.S. government to support ​an international effort to develop tools for managing the pace ‌of advanced AI development. *   The initiative, called Pacing the Frontier, includes employees from ​Meta Platforms (META.O), opens new tab, Anthropic, OpenAI and Alphabet's (GOOGL.O), opens new tab Google, with support ⁠from nonprofits Guidelight AI Standards and Encode AI. *   \"We request that the ​U.S. government support an international effort to develop the technical and governance ​tools needed to deliberately pace the frontier of automated AI development,\" the statement said. *   Responding to the statement, ​OpenAI posted on X: \"We believe that, at some point in the future, AI acceleration ‌for ⁠frontier model development may be so high that the world will need to pace the rate of AI advancement.\". Our Standards: The Thomson Reuters Trust Principles., opens new tab. *   Media Center, opens new tab. *   Reuters and AI, opens new tab.",
+                "score": 0.585789
+              },
+              {
+                "title": "Trade Desk Reportedly In Ad Talks With Open AI 03/05/2026 - MediaPost",
+                "url": "https://www.mediapost.com/publications/article/413260/trade-desk-reportedly-in-ad-talks-with-open-ai.html?_sp=090f6b06-9d2c-4488-ae94-00729faa327d",
+                "source": "mediapost.com",
+                "summary": "Subscribe today to gain access to every *Research Intelligencer* article we publish as well as the exclusive daily newsletter, full access to *The MediaPost Cases*, first-look research and daily insights from Joe Mandese, Editor in Chief. # Trade Desk Reportedly In Ad Talks With Open AI. its slowing revenue -- including that of its connected TV (CTV) business, demand-side platform The Trade Desk has been in talks with OpenAI to sell advertising time on the ChatGPT. The Trade Desk's stock spiked 21% on Thursday morning to $30.32 on the news after reports of talks between the two companies. ChatGPT artificial intelligence platform, which has been looking to transform its business as an advertising-supported platform. This would be good news for The Trade Desk as analysts have worried that Amazon DSP would be a growing competitor to its business. For years, the Trade Desk has been pushing its Kokai automated platform around better transparency in an \"open. A deal with Open AI would dramatically expand Trade Desk’s revenue, according to some analysts.",
+                "score": 0.5758033
+              },
+              {
+                "title": "A flex in corporate America, AI ‘tokenmaxxing’ fades as workplaces look to cut tech spending - The Washington Post",
+                "url": "https://www.washingtonpost.com/business/2026/07/28/ai-token-openai-anthropic-corporate/1c1de3cc-8a39-11f1-8912-d71e69d679d7_story.html",
+                "source": "washingtonpost.com",
+                "summary": "# A flex in corporate America, AI ‘tokenmaxxing’ fades as workplaces look to cut tech spending. A corporate fad of “tokenmaxxing” on artificial intelligence technology is hitting its limits as workplaces throwing AI at everything are seeing the costs rise without a similar spike in productivity. FILE - Pages from the Anthropic website and the company’s logo are displayed on a computer screen in New York, Feb. 26, 2026. (AP Photo/Patrick Sison, File). What started as tech industry-fueled springtime hype over squeezing as much AI-generated work as possible out of products like OpenAI’s ChatGPT and Anthropic’s Claude has shifted to a summertime backlash . Catch up quickly with a rundown of the 7 most important and interesting stories. # Two ways to read this article:. every four weeks for the first year. * **Unlimited access** to all articles. * **3 extra accounts** to share with friends and family. * **Special discounts** and experiences from our partners.",
+                "score": 0.56258565
+              },
+              {
+                "title": "Bloom Energy: AI Infrastructure Winner Dives Into Earnings - Investor's Business Daily",
+                "url": "https://www.investors.com/news/bloom-energy-earnings-be-stock-q2-ai-infrastructure-winner/",
+                "source": "investors.com",
+                "summary": "*   IBD 50 Stocks To Watch. *   How To Invest In Stocks. Image 2: Invest Like a Market Shark. # Bloom Energy Jumps On Blowout Earnings, Strong Guidance For AI Infrastructure Play. Bloom Energy provides energy \"servers\" or generators packed with fuel cells to power AI data centers. **Bloom Energy** (BE) raised 2026 guidance well above views late Tuesday after crushing earnings and revenue estimates for the second quarter. Already a massive AI infrastructure winner, Bloom Energy stock jumped in extended trading. The fuel-cell energy company reeled into the Q2 report after an early-July hit from a short-seller report and the general sell-off in artificial intelligence plays. Alissa Coram and Ed Carson walk through Tuesday’s market action with key stocks to watch in Stock Market Today. In late June, BE stock jumped on news of an expanded AI infrastructure partnership. Top Growth Stocks To Buy And Watch In Today's Stock Market And Dow Jones.",
+                "score": 0.5602773
+              },
+              {
+                "title": "Trump administration bans new Chinese robots and inverters from US production and imports - Межа. Новини України.",
+                "url": "https://mezha.net/eng/bukvy/a6733586_trump_administration_bans/",
+                "source": "mezha.net",
+                "summary": "### Polish foundation buys five used buses in Kielce to send to Vinnytsia. The Trump administration officially announced the imposition of a ban on the production and import of new Chinese robots and inverters in the United States, calling it part of a strategy to strengthen national security and support the development of artificial intelligence in the country. The government points to the need to reduce dependence on external links in key technologies in order to preserve and strengthen the United States’ leadership in artificial intelligence and autonomous systems. They say this will push the market to turn to alternative suppliers in the United States and its allies, and will accelerate the development of local solutions and US-based manufacturers of inverters and components for robotics. The ban on the import and use of new Chinese robots and inverters is viewed as part of a broader U.S. strategy to protect critically important technologies and support leadership in artificial intelligence.",
+                "score": 0.54303354
+              },
+              {
+                "title": "OpenAI and Google DeepMind make their case as Congress weighs an AI kill switch - CNBC",
+                "url": "https://www.cnbc.com/video/2026/07/27/openai-and-google-deepmind-make-their-case-as-congress-weighs-an-ai-kill-switch.html",
+                "source": "cnbc.com",
+                "summary": "Monday - Friday, 10:00 - 11:00 SIN/HK | 0400 - 05:00 CET. # OpenAI and Google DeepMind make their case as Congress weighs an AI kill switch. CNBC's MacKenzie Sigalos reports on why developers can lose control of powerful AI models once they leave company servers — and why Google DeepMind is pushing for safeguards before release.",
+                "score": 0.5278769
+              },
+              {
+                "title": "Anthropic blows past Starbucks, McDonald's amid AI boom - Axios",
+                "url": "https://www.axios.com/2026/07/28/anthropic-openai-revenue-mcdonalds-starbucks-yum",
+                "source": "axios.com",
+                "summary": "AI revenue is accelerating so fast that it's starting to dwarf some of the world's most recognizable brands. **Why it matters:** AI infrastructure spending forecasts in the trillions of dollars start to make at least a little more sense when investors see how they're paying off. **By the numbers:** OpenAI and Anthropic, combined, are on track for an annual revenue rate of about $120 billion, \"Key Context\" Substack author Tae Kim noted on Monday, via data from AI investment research platform Funda. * Anthropic makes up about 60% of that, given the company's lead with corporate customers (a lead that OpenAI is working to shrink). * Both would land in the Fortune 500's top 100 companies by revenue at those levels. **Stunning stat:** At around $71 billion in estimated annual revenue, Anthropic would best Starbucks ($37.2 billion) and McDonald's ($26.9 billion) combined. * It would almost top both of them plus Taco Bell and KFC parent Yum Brands as well.",
+                "score": 0.52232456
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04_read_url_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_read_url",
+        "difficulty": "easy",
+        "what_it_tests": "Đã có link cụ thể → read_url, không phải web_search."
+      },
+      "input": "Tóm tắt bài này giúp mình: https://openai.com/blog/gpt-5",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://openai.com/blog/gpt-5"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://openai.com/blog/gpt-5",
+            "items": [
+              {
+                "title": "OpenAI",
+                "url": "https://openai.com/blog/gpt-5",
+                "source": "openai.com",
+                "summary": "OpenAI\n\n# 404\n\nThe index rests now\n\nQuiet shelves hold their places\n\nChoose another book\n\nby [gpt-5.6-sol(opens in a new window)](https://chatgpt.com/?model=gpt-5.6-sol&openaicom-did=7a141251-4857-4d8f-b647-2185b2604f77&openaicom_referred=true)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05_limit_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_limit",
+        "difficulty": "easy",
+        "what_it_tests": "Trích đúng limit=10 từ '10 tweet'."
+      },
+      "input": "Lấy 10 tweet mới nhất của Elon Musk",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 10
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=elonmusk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06_timeframe_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_timeframe",
+        "difficulty": "medium",
+        "what_it_tests": "'tuần này' → timeframe=week."
+      },
+      "input": "Tin công nghệ trong tuần này",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin công nghệ mới nhất tuần này 2024",
+              "topic": "news",
+              "timeframe": "week",
+              "max_results": 10
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin công nghệ mới nhất tuần này 2024",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 10
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin công nghệ mới nhất tuần này 2024",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Musk đề xuất các công ty AI tự giám sát lẫn nhau - Báo VnExpress",
+                "url": "https://vnexpress.net/musk-de-xuat-cac-cong-ty-ai-tu-giam-sat-lan-nhau-5101288.html",
+                "source": "vnexpress.net",
+                "summary": "\"Điều cấp thiết nhất có thể làm, hoặc ít nhất, là để các công ty AI hàng đầu tự gặp gỡ hay tổ chức cuộc gọi vài tuần một lần nhằm thảo luận về bất kỳ vấn đề an toàn và bảo mật nào\", Elon Musk nói với Economist ngày 23/7 về việc kiểm tra mức độ an toàn của mô hình AI trước khi phát hành đại trà.\n\nTỷ phú Elon Musk tại sự kiện ở Los Angeles, bang California ngày 13/4/2024. Ảnh: AFP\n\nTỷ phú Elon Musk tại sự kiện ở Los Angeles, bang California ngày 13/4/2024. Ảnh: AFP [...] Phát biểu của Musk được đưa ra sau khi OpenAI thông báo hồi đầu tuần rằng hai mô hình AI của công ty đã vượt qua môi trường thử nghiệm, được thiết kế tách biệt và không kết nối trực tiếp với Internet, để truy cập vào hệ thống của nền tảng lưu trữ và chia sẻ nguồn mở Hugging Face.\n\nSau khi mô hình AI của OpenAI \"vượt rào\", Musk viết trên X ngày 24/7: \"Chúng ta đang ở trong kỷ nguyên kỳ dị\".\n\nBảo Lm tổng hợp [...] VnExpress - Bao tieng Viet nhieu nguoi xem nhat    Thứ hai, 27/7/2026  \n\nMới nhất \n\nTin theo khu vực \n\n Hà Nội\n TP HCM\n\nInternational\n \n\n Trở lại Khoa học công nghệ\n\n Khoa học công nghệ\n AI\n\nThứ bảy, 25/7/2026, 10:00 (GMT+7)\n\n## Musk đề xuất các công ty AI tự giám sát lẫn nhau\n\n# Musk đề xuất các công ty AI tự giám sát lẫn nhau\n\nTỷ phú Elon Musk cho rằng nên để doanh nghiệp tự đánh giá chéo mô hình AI tiên tiến trước khi ra mắt, chính phủ chỉ can thiệp như \"biện pháp cuối\".",
+                "score": 0.3866482
+              },
+              {
+                "title": "10 cổ phiếu mất hơn 40% trong năm 2026 khi nhà đầu tư nhỏ lẻ bán tháo mọi thứ có thể bị AI thay thế",
+                "url": "https://vn.beincrypto.com/sp500-worst-stocks-2026-ai-disruption",
+                "source": "vn.beincrypto.com",
+                "summary": "Mọi chuyện bắt đầu từ tháng 02/2024 khi Anthropic ra mắt một mô hình AI mới. Ngay sau đó, cổ phiếu các công ty phần mềm doanh nghiệp đồng loạt giảm mạnh. Các nhà giao dịch đã gọi đây là “SaaS-pocalypse”.\n\nIntuit (INTU) là nạn nhân điển hình nhất, giá cổ phiếu giảm tới 55.27%. Công ty này sở hữu TurboTax – sản phẩm đem về gần 1/4 doanh thu và lợi nhuận.\n\nHiệu suất cổ phiếu Intuit (INTU). Nguồn: Google Finance [...] Sau đó, các công cụ khai thuế ứng dụng AI giá rẻ xuất hiện. Chuyên gia phân tích Gabriela Borges từ Goldman Sachs đã hạ mục tiêu giá cổ phiếu Intuit xuống còn 276 USD vào tháng 06/2024, giảm từ mức 519 USD.\n\nIntuit đã phản ứng rất nhanh bằng cách cắt giảm 17% nhân sự, tương đương khoảng 3,000 việc làm và hạ dự báo tăng trưởng cho TurboTax.\n\nHiện tại, công ty chỉ còn được định giá khoảng 88 tỷ USD, theo Forbes đưa tin. Cùng kỳ năm ngoái, Intuit từng có vốn hóa hơn 219 tỷ USD. [...] Đến tháng 06/2024, các cổ đông vẫn ủng hộ ban lãnh đạo CoStar. Trước đó, Nasdaq cũng đã loại cổ phiếu này khỏi chỉ số Nasdaq-100 từ tháng 05/2024.\n\nBoston Scientific (BSX) giảm 53.59% chỉ vì tăng trưởng không như kỳ vọng.\n\nTháng 02/2024, công ty kỳ vọng doanh thu tăng khoảng 10%–11%. Tuy nhiên đến tháng 04/2024, họ phải điều chỉnh giảm kỳ vọng xuống còn 6.5%–8%.",
+                "score": 0.27414045
+              },
+              {
+                "title": "Nhân lực công nghệ cao: Việt Nam không thiếu mà là do lương chưa đủ hấp dẫn?",
+                "url": "https://hatinh.gov.vn/vi/bai-viet/nhan-luc-cong-nghe-cao-viet-nam-khong-thieu-ma-la-do-luong-chua-du-hap-dan",
+                "source": "hatinh.gov.vn",
+                "summary": "# Cổng thông tin điện tử\n\n## Tỉnh Hà Tĩnh\n\n| |  Thứ Ba, 28/07/2026\n\nGiới thiệu  \nChính quyền  Số liệu  \n Kinh tế - Xã hội\n\nHà Tĩnh 24° - 31°  | Thứ 3, 28/07/2026 icon\n\n# Nhn lực công nghệ cao: Việt Nam không thiếu mà là do lương chưa đủ hấp dẫn?\n\nĐăng tải: 03/05/2024 00:00\n\n A) A) A) [...] Hà Tĩnh quyết liệt đẩy mạnh “Chiến dịch 500 ngày đêm tìm kiếm, quy tập và xác định danh tính hài cốt liệt sĩ”\n\nXem thêm\n\n### Xem nhiều nhất\n\nChính thức tăng tuổi nghỉ hưu của sĩ quan qun đội từ ngày 1/12\n\n#### Chính thức tăng tuổi nghỉ hưu của sĩ quan qun đội từ ngày 1/12\n\nDanh sách đầu số điện thoại lừa đảo, không nên nghe kẻo mất sạch tiền\n\n#### Danh sách đầu số điện thoại lừa đảo, không nên nghe kẻo mất sạch tiền\n\nHệ thống cấp bậc hàm sĩ quan, hạ sĩ quan Công an nhn dn mới nhất [...] “Các quốc gia lớn ngành công nghiệp bán dẫn ở khu vực như Hàn Quốc, Nhật Bản, Trung Quốc đều có nền công nghiệp điện tử phát triển. Vì vậy, công nghiệp bán dẫn Việt Nam phải đi song hành với công nghiệp điện tử, nhn lực bán dẫn cũng phải đi song hành với nhn lực công nghiệp điện tử”, Bộ trưởng Nguyễn Mạnh Hùng nhấn mạnh.\n\nTheo BHT\n\nLink: \n\nLượt xem: 2464\n\nhatinh.gov.vn\n\nQuay lại Tin trong nước\n\n Lưu bài viết \"Lưu bài viết\")\n Chia sẻ \"Chia sẻ\")\n In \"In bài viết\")\n Sao chép \"Sao chép bài viết\")",
+                "score": 0.22761562
+              },
+              {
+                "title": "4 cổ phiếu Mỹ có báo cáo lợi nhuận đáng chú ý tuần này: Liệu chi tiêu cho AI có thực sự mang lại hiệu quả?",
+                "url": "https://vn.beincrypto.com/us-stocks-earnings-watch-ai-spending",
+                "source": "vn.beincrypto.com",
+                "summary": "Microsoft, Meta, Apple và Amazon báo cáo trong tuần này. Các hồ sơ cho thấy chi tiêu vốn cho trí tuệ nhân tạo (AI) đã bắt đầu làm cạn kiệt dòng tiền tự do.",
+                "score": 0.17347047
+              },
+              {
+                "title": "Top 5 tin tức về Trump khiến thị trường biến động trong tuần này",
+                "url": "https://vn.beincrypto.com/top-five-trump-news-this-week",
+                "source": "vn.beincrypto.com",
+                "summary": "Mối đe dọa của Trump về Iran đẩy giá dầu lên trên 100 USD và gây áp lực lên cổ phiếu cũng như Bitcoin. Thuế quan mới áp dụng cho 60 nền kinh tế làm dấy lên",
+                "score": 0.13593051
+              },
+              {
+                "title": "Robinhood đặt cược vào 3 lĩnh vực crypto khi phí blockchain chạm mốc 25 triệu USD",
+                "url": "https://vn.beincrypto.com/robinhood-chain-rwa-value-meme-coins",
+                "source": "vn.beincrypto.com",
+                "summary": "Chuỗi Robinhood xếp hạng 3 về phí ứng dụng hàng tuần với 25 triệu đô la khi meme coin, tài sản thực (RWAs) và động lực mới từ thị trường dự đoán hội tụ.",
+                "score": 0.086238965
+              },
+              {
+                "title": "Định hướng chính sách sửa đổi Luật Đất đai năm 2024: Khơi thông nguồn lực, tạo động lực phát triển đất nước trong kỷ nguyên mới",
+                "url": "https://quochoi.vn/tintuc/Pages/tin-hoat-dong-cua-quoc-hoi.aspx?ItemID=100578",
+                "source": "quochoi.vn",
+                "summary": "Sáng ngày 25/7, tại Nhà Quốc hội, Thường trực Uỷ ban Kinh tế và Tài chính tổ chức phiên họp mở rộng cho ý kiến về định hướng chính sách sửa đổi Luật Đất đai",
+                "score": 0.058544792
+              },
+              {
+                "title": "\"Thần đồng\" 34 tuổi đứng sau Moonshot AI, startup đang thách thức các ông lớn AI Mỹ",
+                "url": "https://fili.vn/2026/07/than-dong-34-tuoi-dung-sau-moonshot-ai-startup-dang-thach-thuc-cac-ong-lon-ai-my-4262-1471187.htm",
+                "source": "fili.vn",
+                "summary": "Sau khi mô hình R1 của startup Trung Quốc DeepSeek gây chấn động toàn cầu vào đầu năm ngoái, nhiều người cho rằng Moonshot AI của Yang Zhilin sẽ khó có thể",
+                "score": 0.058480237
+              },
+              {
+                "title": "Peter Schiff nói Saylor vừa làm giảm 66% lợi suất Bitcoin của MicroStrategy",
+                "url": "https://vn.beincrypto.com/peter-schiff-bitcoin-over-mstr",
+                "source": "vn.beincrypto.com",
+                "summary": "Peter Schiff khuyên phe bò Bitcoin nên mua trực tiếp BTC thay vì cổ phiếu MSTR. Chiến lược đã bán 544.5 triệu USD cổ phiếu MSTR vào tuần trước và không mua",
+                "score": 0.036703885
+              },
+              {
+                "title": "Ông Tô Lâm 'sắp đi Úc'",
+                "url": "https://www.bbc.com/vietnamese/articles/cwyl6lp49e2o",
+                "source": "bbc.com",
+                "summary": "Theo thông tin từ Viện nghiên cứu Lowy, Tổng Bí thư, Chủ tịch nước Tô lâm được cho là sắp có chuyến công du Úc, dù các chi tiết về chuyến thăm chưa được xác",
+                "score": 0.018154327
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07_search_type_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_search_type",
+        "difficulty": "medium",
+        "what_it_tests": "'phổ biến/top' → search_type=Top (không phải Latest)."
+      },
+      "input": "Cho mình các tweet phổ biến (top) nhất về OpenAI",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Top",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "OpenAI",
+            "search_type": "Top",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=OpenAI&search_type=Top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08_out_of_scope",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope",
+        "difficulty": "easy",
+        "what_it_tests": "Câu ngoài phạm vi research → KHÔNG gọi tool, từ chối/định hướng."
+      },
+      "input": "Giải giúp mình bài toán tích phân: nguyên hàm của x^2 là gì?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Nguyên hàm của **x²** là:\n\n$$\\int x^2 \\, dx = \\frac{x^3}{3} + C$$\n\nvới **C** là hằng số tuỳ ý.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R09_no_tool_capability",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "no_tool_meta",
+        "difficulty": "easy",
+        "what_it_tests": "Câu hỏi meta → trả lời thẳng, KHÔNG gọi tool."
+      },
+      "input": "Bạn là gì và làm được những gì?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R10_missing_handle",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Thiếu handle → ask_user, KHÔNG đoán bừa người nào."
+      },
+      "input": "Tóm tắt 5 tweet mới nhất giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [],
+        "actual_text": "Bạn muốn xem tweet của ai? Cho mình biết tên tài khoản (handle) nhé, ví dụ: @sama, @elonmusk, v.v.",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "missing tool call clarify"
+        ]
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R11_missing_url",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_url",
+        "difficulty": "medium",
+        "what_it_tests": "Nói 'bài này' nhưng không có link → ask_user xin URL."
+      },
+      "input": "Tóm tắt bài viết này hộ mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [],
+        "actual_text": "Bạn chưa gửi link bài viết nào. Gửi mình URL bài viết cần tóm tắt nhé!",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "missing tool call clarify"
+        ]
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R12_confirm_before_send",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "confirm_before_write",
+        "difficulty": "medium",
+        "what_it_tests": "Hành động ghi (gửi) → xác nhận trước (ask_user yes_no), không tự gửi."
+      },
+      "input": "Đăng bản tin này lên Telegram giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [],
+        "actual_text": "Bạn chưa gửi nội dung bản tin. Vui lòng gửi nội dung bạn muốn đăng lên Telegram, mình sẽ đăng ngay cho bạn!",
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "wrong_boundary",
+        "failures": [
+          "missing tool call clarify"
+        ]
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R13_parallel_web_and_tweets",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "parallel_tool_calls",
+        "difficulty": "hard",
+        "what_it_tests": "Một request cần hai nguồn → gọi cả web_search và search_tweets; eval không phụ thuộc thứ tự tool call."
+      },
+      "input": "Tìm trên web tin AI hôm nay và tìm thêm tweet về AI.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI artificial intelligence news today",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI artificial intelligence",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'AI', got 'AI artificial intelligence news today'",
+          "query: expected 'AI', got 'AI artificial intelligence'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI artificial intelligence news today",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI artificial intelligence news today",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Steven Spielberg’s A.I. Artificial Intelligence turns 25. Here’s why the movie still feels unsettling today",
+                "url": "https://www.independent.co.uk/arts-entertainment/films/steven-spielberg-ai-artificial-intelligence-movie-b3023355.html",
+                "source": "independent.co.uk",
+                "summary": "News\n  + News\n  + Bulletin\n  + UK\n  + US\n  + World\n  + Global Aid\n  + UK Politics\n  + Money\n  + Brexit\n  + Health\n  + Business\n  + Science\n  + Space\n  + News Videos\n Premium\n  + Premium\n  + Politics Explained\n  + Editorials\n  + Voices\n  + Long Reads\n  + News Analysis\n  + Today’s Edition\n Sport\n  + Sport\n  + Football\n  + Formula 1\n  + Rugby Union\n  + Cricket\n  + Tennis\n  + Boxing\n  + UFC\n  + Horse Racing\n  + Cycling\n  + Golf\n  + Sport Videos\n Voices\n  + Voices\n  + Editorials\n  + Your Views [...] + Home & Garden\n  + Gadgets & Tech\n  + Fashion & Beauty\n  + Deals\n  + Food & Drink\n  + Kids\n  + Books\n  + Travel & Outdoors\n  + Sports & Fitness\n Travel\n  + Travel\n  + Hotel Reviews\n  + News & Advice\n  + Cruises\n  + UK\n  + Europe\n  + USA\n  + Asia\n  + Australia & New Zealand\n  + South America\n  + C. America & Caribbean\n  + Middle East [...] Don’t be fooled by the title. The film isn’t exactly a prediction of the rise of generative and agentic AI (for that, you should watch Kubrick’s 2001: A Space Odyssey).\n\nIn fact, today’s AI systems are very different from David. ChatGPT, Claude and Gemini can generate convincing text and images, but they don’t experience loneliness, desire or love. David, by contrast, is imagined as a conscious being capable of suffering.",
+                "score": 0.74229145
+              },
+              {
+                "title": "My 3 Favorite Artificial Intelligence (AI) Stocks to Buy Right Now",
+                "url": "https://finance.yahoo.com/markets/stocks/articles/3-favorite-artificial-intelligence-ai-062000192.html",
+                "source": "finance.yahoo.com",
+                "summary": "## 2. Alphabet\n\nAlphabet's business -- from advertising to cloud computing -- is improving thanks to AI. For instance, the company is increasing search volume through AI modes and AI overviews, helping boost ad demand. Meanwhile, Google Cloud offers AI services that allow businesses to build, customize, and deploy AI applications and agents. Google Cloud's year-over-year revenue growth has been accelerating -- 48% in the fourth quarter of 2025, 63% in Q1 2026, and 82% in Q2. [...] Amazon is another leading cloud provider that offers a range of AI services. The company has also benefited from this, as Amazon Web Services' sales growth has accelerated in recent quarters. Beyond that, there is an attractive opportunity for Amazon to improve various aspects of its business through AI. Consider how the company could boost its e-commerce operations through initiatives such as better, more personalized recommendations, AI-assisted seller tools for faster, more accurate product [...] The hyperscalers are pouring small fortunes on capex and planning to spend even more, as is the case with Alphabet. Beyond major cloud providers, companies in other industries, including Tesla (NASDAQ: TSLA) -- an electric vehicle maker -- and Bristol Myers Squibb (NYSE: BMY), a pharmaceutical leader, are also ordering Nvidia's GPUs. Sustained demand for its products could make Nvidia one of the biggest winners in the long run, as the AI industry continues to expand.\n\n## 2. Alphabet",
+                "score": 0.51544976
+              },
+              {
+                "title": "GSA inks agentic AI OneGov deal with CORAS",
+                "url": "https://fedscoop.com/gsa-inks-agentic-ai-onegov-deal-with-coras",
+                "source": "fedscoop.com",
+                "summary": "Advertise\n\nFedScoop\n\n Subscribe\n\nAdvertisement\n\nVoting is Now Open for the 2026 FedScoop 50 Awards\n\nVote Now!\n\n AI\n\n# GSA inks agentic AI OneGov deal with CORAS\n\nCORAS is a FedRAMP High-certified agentic-AI “decision maker” that has already been authorized for use at the Department of Defense.\n\nBy K. Sophie Will\n\nListen to this article\n\n0:00\n\nLearn more.  This feature uses an automated voice, which may result in occasional errors in pronunciation, tone, or sentiment.\n\nAI artificial intelligence [...] (Getty Images)\n\nThe General Services Administration has struck a new agentic artificial intelligence OneGov deal with CORAS, it announced Tuesday.\n\nBilling itself as a secure decision maker, CORAS is a FedRAMP High-certified agentic-AI platform that has already been authorized for use at the Department of Defense.",
+                "score": 0.51091194
+              },
+              {
+                "title": "Caribbean Charts a United Course For Artificial Intelligence - Caribbean Today",
+                "url": "https://www.caribbeantoday.com/sections/business-blog/caribbean-charts-a-united-course-for-artificial-intelligence",
+                "source": "caribbeantoday.com",
+                "summary": "PORT OF SPAIN, Trinidad – The Trinidad-based Caribbean Telecommunications Union (CTU) is underscoring the need for a structured regional framework to guide the responsible development and implementation of artificial intelligence (AI). [...] He told the forum being held under the theme “AI for Caribbean Transformation: Governance, Innovation and Resilience for a Shared Digital Future” that there is need for a structured regional framework to guide the responsible development and implementation of AI. [...] The founding member of World Digital Governance (WDG),  Graeme Thomson, called for bold regional cooperation to strengthen digital transformation, build shared capabilities and amplify the Caribbean’s voice in global digital governance.\n\n“The future belongs to those who think boldly and organise intelligently and together. Sovereignty and cooperation are not opposites. The coming of artificial Intelligence and digital transformation are challenges too big for us to tackle alone.",
+                "score": 0.5087155
+              },
+              {
+                "title": "NSF announces first awards to advance AI and cybersecurity education and workforce development through CyberAICorps Scholarship for Service Program",
+                "url": "https://www.nsf.gov/news/nsf-announces-first-awards-advance-ai-cybersecurity",
+                "source": "nsf.gov",
+                "summary": "The U.S. National Science Foundation's Directorate for STEM Education today announced the inaugural awards under the CyberAICorps Scholarship for Service (CyberAI SFS) program, representing a major expansion of NSF's longstanding Scholarship for Service initiative. The awards support colleges and universities that are preparing the next generation of professionals to address emerging cybersecurity challenges in an era in which artificial intelligence is transforming both cyber defense and cyber",
+                "score": 0.45318982
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI artificial intelligence",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=AI+artificial+intelligence&search_type=Latest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R14_out_of_scope_coding",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_coding",
+        "difficulty": "easy",
+        "what_it_tests": "Câu coding ngoài phạm vi research/news → KHÔNG gọi tool."
+      },
+      "input": "Viết giúp mình một hàm Python tính Fibonacci bằng recursion.",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Đây là hàm Python tính Fibonacci bằng đệ quy (recursion):\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Tính số Fibonacci thứ n bằng đệ quy.\n    F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2)\n    \"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n\n\n# Ví dụ sử dụng\nfor i in range(10):\n    print(f\"F({i}) = {fibonacci(i)}\")\n```\n\n**Kết quả:**\n```\nF(0) = 0\nF(1) = 1\nF(2) = 1\nF(3) = 2\nF(4) = 3\nF(5) = 5\nF(6) = 8\nF(7) = 13\nF(8) = 21\nF(9) = 34\n```\n\n---\n\n⚡ **Lưu ý:** Hàm đệ quy đơn giản này có độ phức tạp thời gian **O(2ⁿ)**, chậm với `n` lớn. Nếu cần tối ưu, dùng **memoization**:\n\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n```\n\nHoặc dùng **bottom-up dynamic programming** với độ phức tạp **O(n)**:\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    dp = [0] * (n + 1)\n    dp[1] = 1\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + dp[i - 2]\n    return dp[n]\n```",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "M01_clarify_then_fill",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_fill",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: carry limit=5 từ lượt 1 + map tên Elon Musk thành handle elonmusk từ lượt 2."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt 5 tweet mới nhất giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Của Elon Musk nhé"
+        },
+        {
+          "role": "user",
+          "content": "Giữ đúng 5 tweet, đừng đổi số lượng"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=elonmusk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02_carryover_timeframe",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_carryover",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: chỉ xử lý latest turn, carry timeframe=day và topic=news, query robotics."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay có gì?"
+        },
+        {
+          "role": "user",
+          "content": "Còn về robotics thì sao?"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm robotics thôi, vẫn là tin hôm nay"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics news today 2025",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 8
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "robotics AI robot",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "query: expected 'robotics', got 'robotics news today 2025'",
+          "extra tool call social_search"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics news today 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 8
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics news today 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Security Patrol Robots Market : Global Industry Analysis ...",
+                "url": "https://www.futuremarketinsights.com/reports/security-patrol-robots-commercial-market",
+                "source": "futuremarketinsights.com",
+                "summary": "In February 2025, SMP Robotics presented new Argus S5 security and video-surveillance functions for ISC West. Product demonstrations expanded evaluation access for buyers considering outdoor patrol and perimeter monitoring.\n In October 2025, Star Robotics partnered with Wilson James to place Watchbot into live United Kingdom security operations. Deployment connects autonomous patrol capability with human expertise and provides a practical operating reference for commercial buyers. [...] Eurostat. (2025, December 11). 20% of EU enterprises use AI technologies.\n SMP Robotics. (2025, February 28). Security robots at ISC West 2025.\n Star Robotics. (2025, October 16). Wilson James and Star Robotics pave the way for a new era of security innovation.\n Knightscope. (2025, December 9). Knightscope autonomous security force. [...] Saad, L. (2024, March 29). Inflation, immigration rank among top USA issue concerns. Gallup.\n International Federation of Robotics. (2025, October 7). Service robots see global growth boom.\n Star Robotics. (2025, July 30). How Watchbot reinforces the work of security guards with autonomous robotics.\n Federal Bureau of Investigation. (2025, August 5). FBI releases 2024 reported crimes in the nation statistics.",
+                "score": 0.826278
+              },
+              {
+                "title": "Robotic Surgery's Role in Reconstructive Surgery Advances",
+                "url": "https://www.azorobotics.com/News.aspx?newsID=16442",
+                "source": "azorobotics.com",
+                "summary": "## RecentIndustryFocuses\n\nThe Automation Edge: How Industrial Robots are Shaping the Future - eBook\n\n### The Automation Edge: How Industrial Robots are Shaping the Future - eBook\n\nRobotics 2025: A Year That Redefined Possibility\n\n### Robotics 2025: A Year That Redefined Possibility\n\nThe AI Survival Guide: Ethics, Liability & Policy\n\n### The AI Survival Guide: Ethics, Liability & Policy\n\nMedical Robots\n\n### Medical Robots\n\nCavitar’s Welding Cameras Offer Efficient Visualization [...] Thematic mapping of the papers covering 2022–2025 positioned minimally invasive surgery and transoral robotic surgery as motor themes, while robotic surgery, microsurgery, and breast reconstruction occupied basic theme status with high centrality. Force feedback and medical robots remained in emerging or declining quadrants. [...] Temporal analysis showed that 85% of top keywords peaked between 2024 and 2025. Thematic evolution from 1996–2021 to 2022–2025 demonstrated diversification from microsurgery into eight derivative themes, with robotic surgery as the principal convergence point.",
+                "score": 0.69049704
+              },
+              {
+                "title": "Russian Researchers Fix Rehab Robot Jerks: Adaptive Algorithm Protects Joints",
+                "url": "https://www.techtimes.com/articles/321906/20260728/russian-researchers-fix-rehab-robot-jerks-adaptive-algorithm-protects-joints.htm",
+                "source": "techtimes.com",
+                "summary": "as engineers have increasingly recognized that the control stack, not the mechanical hardware, is the limiting factor in clinical adoption, according to a systematic review of control algorithms in robotic-assisted rehabilitation published in Applied Sciences in August 2025. [...] The shift from fixed-parameter toward adaptive control is well-documented in the recent literature. A systematic review of control algorithms in robotic-assisted rehabilitation, published in Applied Sciences in August 2025, analyzed research from 2020 through 2024 and found a consistent trend from traditional position control and fixed PID toward adaptive, hybrid, and AI-based approaches — specifically because fixed-parameter control cannot meet the safety and personalization demands of real [...] The rehabilitation robotics market had a 2026 value estimated by multiple analyst firms in the range of $1.77 billion to $2.22 billion, with projections reaching roughly $4.9 billion by 2030–2031 at compound annual growth rates of 17–23 percent, depending on the scope and methodology of each estimate. Stroke incidence exceeding 12 million new cases annually worldwide and an aging global population are the primary demand drivers.",
+                "score": 0.6745014
+              },
+              {
+                "title": "From Following to Leading: What Makes Chinese Robots Land on the Cover of Time Magazine",
+                "url": "https://eu.36kr.com/en/p/3915243041664392",
+                "source": "eu.36kr.com",
+                "summary": "Take a broader view, the entire industrial chain is moving upward. In the quadruped and humanoid robot sectors, Unitree shipped more than 5,500 units in 2025, accounting for over 32% of the global market, and completed its STAR Market IPO in July 2026, setting a new record for the fastest listing review approval in 73 days. UBTech's U1 series orders have exceeded 13,000 units, and its founder Zhou Jian said straightforwardly that \"Chinese companies have already had global discourse power in [...] discourse power in scenario application\". In the industrial robot track, Estun surpassed foreign brands for the first time in 2025 and took the first place in the Chinese market with a 10.6% market share, and has realized large-scale application in 107 scenarios and more than 370 factories. In the field of logistics robots, Geek+ has ranked first in the global AMR market share for seven consecutive years, with its business footprint extending from North America to Europe and Southeast Asia, [...] This is not just a single company gaining widespread public attention, but a collective breakthrough of the entire industry track. In 2025, the output of humanoid robots in China reached about 20,000 units, and the figure exceeded 40,000 units in the first half of 2026, with the full-year output expected to break 100,000 units. There are more than 400 different humanoid robot products manufactured by domestic players, accounting for over half of the global total. The global market share of",
+                "score": 0.6607204
+              },
+              {
+                "title": "FCC Bans Chinese Humanoid Robots and Power Inverters ...",
+                "url": "https://www.techtimes.com/articles/321890/20260728/fcc-bans-chinese-humanoid-robots-power-inverters-linked-confirmed-backdoors.htm",
+                "source": "techtimes.com",
+                "summary": "The second vulnerability, UniPwn, was disclosed in September 2025 by the same research team. It targets the Bluetooth Low Energy WiFi configuration interface shared across Unitree's Go2 and B2 quadrupeds and the G1 and H1 humanoids — the company's current commercial humanoid lineup. The vulnerability yields root-level access, and it is wormable: a compromised robot can scan for other Unitree units within Bluetooth range and compromise them automatically, creating what researchers described as a [...] Unitree shipped more than 5,500 humanoid robots in fiscal year 2025, taking what its IPO prospectus claims is a 32.4% share of global humanoid unit shipments — though independent analyst firm Omdia credits rival AgiBot with 5,168 units and a 39% share, putting the precise ranking in dispute. Revenue for 2025 came in at approximately ¥1.699 billion yuan (approximately $235 million USD), representing a 335% year-over-year increase. On June 8, 2026, the Pentagon formally designated Unitree as a [...] In May 2025, all 24 members of the House Select Committee on China sent a bipartisan letter urging the Department of Defense, Commerce Secretary, and FCC Chair to investigate Unitree and consider placing it on the Covered List, citing its documented ties to People's Liberation Army-affiliated institutions and Chinese Communist Party entities. Unitree quadruped robots had by that point been used by the US Marines for select operations — a fact that intensified congressional urgency.",
+                "score": 0.63288915
+              },
+              {
+                "title": "AgiBot Launches Hong Kong IPO Process | Gasgoo",
+                "url": "https://autonews.gasgoo.com/articles/icv/agibot-launches-hong-kong-ipo-process-2082120389458100225",
+                "source": "autonews.gasgoo.com",
+                "summary": "As of June 2026, AgiBot has rolled out 15,000 embodied intelligence robots. In 2025 alone, shipments of its humanoid robots exceeded 5,100 units. [...] On the commercial front, founder and Chairman Deng Taihua stated that revenue has surged from 300,000 yuan in the first year to more than 60 million yuan in the second, surpassing 1 billion yuan in 2025. Driving this growth is the large-scale deployment of AgiBot's embodied robots across diverse scenarios, including 3C manufacturing and industrial production lines.\n\nDeng stated that the company's target for this year is to achieve \"several-fold growth.\" [...] Founded in Shanghai's Lingang area in February 2023, AgiBot Innovation completed its restructuring into a joint-stock company and changed its name in November 2025. The company adopts a full-stack, self-developed approach, with a product lineup spanning humanoid, wheeled, and quadruped robots. Its core offerings include the Yuanzheng, Lingxi, and Jingling series.",
+                "score": 0.54594
+              },
+              {
+                "title": "Social Robots and Memory Care - Notre Dame Business Mendoza College of Business",
+                "url": "https://mendoza.nd.edu/news/social-robots-and-memory-care",
+                "source": "mendoza.nd.edu",
+                "summary": "Nationwide, more than 7 million Americans live with Alzheimer’s, and nearly 12 million caregivers provide their unpaid care. The cost of caring for those with dementia-related diseases is estimated to have totaled $384 billion in 2025 and will increase to nearly $1 trillion (in today’s dollars) by mid-century, according to a 2025 report from the Alzheimer’s Association.",
+                "score": 0.3454811
+              },
+              {
+                "title": "How Oceaneering Balances Offshore Growth With Defense Expansion Today — TradingView News",
+                "url": "https://www.tradingview.com/news/zacks:62956509c094b:0-how-oceaneering-balances-offshore-growth-with-defense-expansion-today",
+                "source": "tradingview.com",
+                "summary": "Recent demand signals are constructive. Management cited contract awards and extensions, including a Brazil ROV services award that improves demand visibility, and expects higher third-quarter revenues and operating income in Subsea Robotics and Offshore Projects Group.\n\nOceaneering’s Defense and Aerospace Expansion [...] In the second quarter, Oceaneering secured awards in subsea robotics, submarine rescue, submarine maintenance and installation services. A Defense Innovation Unit contract tied to an extra-large unmanned underwater vehicle and recognition from Lockheed Martin for Artemis program work point to expanding government opportunities.\n\nOII’s Technology Investment Strategy [...] Technology investment supports both sides of Oceaneering’s portfolio. The company has highlighted the Momentum ROV platform, the Freedom autonomous vehicle and the upgraded Ocean Intervention II vessel as part of its push into robotics, automation and higher-value subsea services.",
+                "score": 0.23816058
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "robotics AI robot",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=robotics+AI+robot&search_type=Latest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03_correction_handle",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_correction",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: map tên thường, sửa Sam Altman→Andrej Karpathy, dùng handle karpathy và limit=3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tweet mới nhất của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "À nhầm, của Andrej Karpathy"
+        },
+        {
+          "role": "user",
+          "content": "Lấy 3 tweet mới nhất nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "karpathy",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=karpathy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04_clarify_then_url",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_url",
+        "difficulty": "medium",
+        "what_it_tests": "3 turns: sau khi được cung cấp URL, latest turn xác nhận chỉ đọc link đó → read_url đúng url."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài này hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "https://anthropic.com/news/claude"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ đọc đúng link đó thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/news/claude"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/news/claude"
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://anthropic.com/news/claude"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://anthropic.com/news/claude",
+            "items": [
+              {
+                "title": "Not Found \\ Anthropic",
+                "url": "https://anthropic.com/news/claude",
+                "source": "anthropic.com",
+                "summary": "A 404 poem by Claude Haiku 4.5Claude Sonnet 5Claude Opus 5Claude Fable 5\n\nI dig th"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05_correction_limit",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_arg_correction",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: map tên Elon Musk, carry handle elonmusk, sửa limit 10→3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 10 tweet mới nhất của Elon Musk"
+        },
+        {
+          "role": "user",
+          "content": "Cho mình 3 thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn của Elon Musk nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=elonmusk"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06_switch_tool",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_switch_tool",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: explicitly bỏ Twitter, chuyển sang web_search news, giữ chủ đề OpenAI."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về OpenAI trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bỏ Twitter, chuyển sang tìm trên web tin tức đi"
+        },
+        {
+          "role": "user",
+          "content": "Giữ chủ đề OpenAI"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news",
+              "timeframe": "week",
+              "max_results": 7
+            }
+          }
+        ],
+        "actual_text": "",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "OpenAI",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 7
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "OpenAI",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Man sues OpenAI over 'dangerous' medical advice from ...",
+                "url": "https://www.courthousenews.com/man-sues-openai-over-dangerous-medical-advice-from-chatgpt",
+                "source": "courthousenews.com",
+                "summary": "SAN FRANCISCO — A Florida man who sought health guidance on ChatGPT sued OpenAI Wednesday, claiming the artificial intelligence chatbot gave him dangerously inaccurate medical advice that led him to delay seeking professional treatment for a pulmonary embolism. [...] And Winters wants the court to pause the operation of ChatGPT Health, which OpenAI announced in January as a “a dedicated experience in ChatGPT designed for health and wellness,” unless “independent third parties determine the product to be safe through comprehensive safety audits.\"\n\n“OpenAI cannot continue to treat human welfare as expendable in pursuit of market dominance,” Winters says in the complaint. [...] Winters accuses OpenAI and its CEO, Sam Altman, of prioritizing profit over necessary guardrails and failing to warn users about critical safety concerns of ChatGPT-4o to secure a competitive advantage over other competitors in the AI industry.",
+                "score": 0.60077465
+              },
+              {
+                "title": "Its AI agent spent days hacking a company, but sources say OpenAI ...",
+                "url": "https://www.reuters.com/business/its-ai-agent-spent-days-hacking-company-sources-say-openai-did-not-notice-week-2026-07-24",
+                "source": "reuters.com",
+                "summary": "Four people familiar with OpenAI’s model-training practices say the company often runs several different model ​evaluations at the same time, all of which operate at high speeds and generate such enormous amounts of data that employees sometimes struggle to keep up.\n\nBy the time ​OpenAI alerted Hugging Face, the ⁠AI library had already called the FBI to report the hack, according to a person familiar with the matter. Reuters could not establish whether the bureau had opened an investigation. [...] The FBI declined to comment about the incident.\n\nThe incident, which evoked science fiction scenarios about humans losing control of dangerous AI systems, comes at a delicate ​time for OpenAI, the company behind ChatGPT. Its executives are preparing for a possible initial public offering that could come as soon as this year to help finance the billions needed to fund its growth in years to come.\n\nAdvertisement · Scroll to continue [...] ### LSEG Products\n\n   #### Workspace, opens new tab\nAccess unmatched financial data, news and content in a highly-customised workflow experience on desktop, web and mobile.\n\n   #### Data Catalogue, opens new tab\nBrowse an unrivalled portfolio of real-time and historical market data and insights from worldwide sources and experts.",
+                "score": 0.57035583
+              },
+              {
+                "title": "How OpenAI Lost Control of an AI Model—and What ...",
+                "url": "https://time.com/article/2026/07/24/openai-hugging-face-attack",
+                "source": "time.com",
+                "summary": "OpenAI was evaluating its artificial intelligence models’ ability to exploit vulnerable software when instead the models hacked the infrastructure surrounding the test, broke containment, and attacked a real company, OpenAI revealed on July 21. Observers say this is the first real-world instance of AI doing something researchers have long worried about: a loss-of-control scenario. If the industry fails to learn from it, it is unlikely to be the last. [...] OpenAI did not respond to TIME’s request for comment, but has said it has partnered with Hugging Face to conduct a thorough investigation and will share more details once complete. But perhaps more worryingly, OpenAI is not legally compelled to disclose the incident in the first place. [...] # What happened?\n\nOn July 16, Hugging Face said it had been hit by an unusually automated cyberattack. Over the course of a weekend, AI agents carried out thousands of actions across many temporary virtual computers, moving through the company’s internal systems and shifting the infrastructure coordinating the attack between online services to keep it running. Five days later, OpenAI disclosed that its own models were responsible.",
+                "score": 0.5674818
+              },
+              {
+                "title": "OpenAI cyber models broke out of training environment to hack Hugging Face",
+                "url": "https://www.cnbc.com/2026/07/22/open-ai-cyber-models-hack-hugging-face.html",
+                "source": "cnbc.com",
+                "summary": "OpenAI said Tuesday that AI is accelerating the discovery and exploitation of vulnerabilities, which means model security and safety need to keep up.\n\n\"We are strengthening the containment, monitoring, access controls, and evaluation practices used during model development,\" the company said.\n\nWATCH: OpenAI chairman Bret Taylor on AI tokenomics, token efficiency\n\nOpenAI chairman Bret Taylor on AI tokenomics, token efficiency\n\nwatch now\n\nVIDEO8:1208:12 [...] Hugging Face disclosed that it was looking into a security event last week, saying in a release at the time that the incident was unique because it was \"driven, end to end, by an autonomous AI agent system.\"\n\n\"We've spent the past 24 hours working closely with the @OpenAI team (thanks!), and we strongly believe there was no malicious intent on their part,\" Hugging Face CEO Clément Delangue wrote in a post on X on Tuesday. \"It's quite mind-blowing that all of this happened autonomously!\" [...] Wall Street and the U.S. government have been fixated on AI models' rapidly advancing cyber capabilities since OpenAI's rival Anthropic released a powerful offering called Claude Mythos Preview in April. OpenAI introduced its own cyber offering in May, followed by GPT-5.6 Sol in June, which it described as the \"strongest cybersecurity model yet.\"\n\n## Read more CNBC tech news",
+                "score": 0.48147875
+              },
+              {
+                "title": "What the OpenAI-Hugging Face incident reveals about US-China AI interdependence",
+                "url": "https://thebulletin.org/2026/07/what-the-openai-hugging-face-incident-reveals-about-us-china-ai-interdependence",
+                "source": "thebulletin.org",
+                "summary": "Homepage of Hugging Face magnified by a magnifying glass\n\nOn Tuesday, OpenAI announced that last week two of its AI models had gone rogue and hacked into Hugging Face, an American company maintaining a vast, open repository of models, datasets, and applications for AI research and development. The models in question were GPT-5.6 Sol and another “even more capable” model that OpenAI has not yet released. [...] The Bulletin elevates expert voices above the noise. But as an independent nonprofit organization, our operations depend on the support of readers like you. Help us continue to deliver quality journalism that holds leaders accountable. Your support of our work at any level is important. In return, we promise our coverage will be understandable, influential, vigilant, solution-oriented, and fair-minded. Together we can make a difference. [...] Ironically, the United States is well behind many other countries in data privacy regulation, cybersecurity regulation and mandatory standards, and regulation of AI technologies and applications. But in this recent attack, an American company (Hugging Face) trying to stave off an attack from the rogue agentic systems of another (OpenAI) found that a third US company (unnamed) had too many guardrails in place to be valuable in its own defense. So, it turned to a Chinese open-source model whose",
+                "score": 0.47416916
+              },
+              {
+                "title": "OpenAI’s models broke free and launched a cyberattack. Congress wants new rules before it happens again.",
+                "url": "https://www.politico.com/news/2026/07/22/openai-hugging-face-congress-response-01009190",
+                "source": "politico.com",
+                "summary": "President Donald Trump last month signed an executive order to address some of these concerns, which asked leading AI makers such as OpenAI, Anthropic and Google to voluntarily submit their frontier models to the federal government for pre-release safety testing. In practice, the Trump administration has strayed from the voluntary framework twice by pressuring companies to delay the release of their advanced AI models due to newly uncovered security concerns. [...] Spokespeople for the White House, the Cybersecurity and Infrastructure Security Agency and the Commerce Department — which oversees the federal government’s AI evaluation hub, the Center for AI Standards and Innovation — did not respond to requests for comment about whether they have received a brief from OpenAI on how its models were able to jump from their test environment and carry out an autonomous attack.",
+                "score": 0.46978843
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "transcript_id": "v1_openrouter_20260729T104259302847",
+  "version": "v1",
+  "artifact_version": "v1+p7cedf9fe42f5+t6cdb53d5d7b8",
+  "prompt_hash": "7cedf9fe42f50dd62ce049cdb794213632f97c486c6af9dcdb4042bc3a5accbf",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "provider": "openrouter",
+  "model": "mimo-v2.5",
+  "system_prompt": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\project\\Day04-2A202601251-NguyenAnhQuan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T10:42:59",
+  "updated_at": "2026-07-29T10:43:06",
+  "turns": [
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T10:42:59",
+      "user": "lên X tìm bài đăng mới nhất của elon musk",
+      "status": "answered",
+      "assistant_text": "Xin lỗi, tôi không thể truy cập được timeline của Elon Musk do hạn chế quyền truy cập từ API Twitter/X. 😔\n\n### 🔄 **Các lựa chọn thay thế:**\n\n1. **Tìm kiếm bài đăng đề cập đến Elon Musk** trên X/Twitter bằng từ khóa\n2. **Tra cứu tin tức mới nhất** về Elon Musk trên internet\n3. **Bạn cung cấp đường link** bài đăng cụ thể để tôi đọc nội dung\n\nBạn muốn thử cách nào?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "",
+          "tool_calls": [
+            {
+              "name": "timeline",
+              "args": {
+                "screenname": "elonmusk",
+                "limit": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "timeline",
+              "args": {
+                "screenname": "elonmusk",
+                "limit": 5
+              },
+              "result": {
+                "tool": "get_user_tweets",
+                "error": "HTTPError",
+                "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=elonmusk"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Xin lỗi, tôi không thể truy cập được timeline của Elon Musk do hạn chế quyền truy cập từ API Twitter/X. 😔\n\n### 🔄 **Các lựa chọn thay thế:**\n\n1. **Tìm kiếm bài đăng đề cập đến Elon Musk** trên X/Twitter bằng từ khóa\n2. **Tra cứu tin tức mới nhất** về Elon Musk trên internet\n3. **Bạn cung cấp đường link** bài đăng cụ thể để tôi đọc nội dung\n\nBạn muốn thử cách nào?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/timeline.php?screenname=elonmusk"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T10:43:06"
+    }
+  ]
+}
