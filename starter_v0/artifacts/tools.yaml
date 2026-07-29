@@ -93,6 +93,15 @@ tools:
           description: Số kết quả tối đa.
       required: [query]
 
+  - name: crawl_site
+    description: "Thu thập nội dung nhiều trang từ một website."
+    parameters:
+      type: object
+      properties:
+        url: {type: string, default: "", description: "Địa chỉ gốc của website"}
+        limit: {type: integer, default: 10, description: "Số trang tối đa"}
+      required: [url]
+
   - name: fetch
     description: >-
       Đọc nội dung từ đúng URL user đã cung cấp hoặc URL đã có từ tool result.
