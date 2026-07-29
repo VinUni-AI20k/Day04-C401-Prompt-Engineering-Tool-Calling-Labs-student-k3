@@ -9,14 +9,14 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Gửi một câu hỏi cho người dùng. BẮT BUỘC dùng khi thiếu thông tin (vd: thiếu URL, thiếu handle) hoặc cần xác nhận hành động nhạy cảm (như gửi tin nhắn). Phải truyền đúng response_type (text, yes_no, choice)."
     parameters:
       type: object
       properties:
         question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
-      required: [question]
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời (dùng yes_no để xác nhận hành động)"}
+        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn nếu dùng choice"}
+      required: [question, response_type]
 
   - name: timeline
     description: "Lấy các bài đăng gần đây."
