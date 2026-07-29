@@ -172,7 +172,39 @@ with st.sidebar:
     st.caption("UI/UX & Deployment Dashboard")
 
     st.markdown('<div class="sidebar-section">📌 Phiên bản & Configuration</div>', unsafe_allow_html=True)
-    version_input = st.text_input("Version Label", value="v1", help="Nhập nhãn phiên bản, ví dụ: v0, v1, v2, role3_group")
+    
+    # Load available versions from version_log.csv
+    default_version_options = ["v1", "v0", "v2"]
+    version_options: list[str] = []
+    version_log_path = ARTIFACTS_DIR / "version_log.csv"
+    if version_log_path.exists():
+        try:
+            import csv
+            with version_log_path.open("r", encoding="utf-8") as f:
+                reader = csv.DictReader(f)
+                for row in reader:
+                    v_name = row.get("version", "").strip()
+                    if v_name and v_name not in version_options:
+                        version_options.append(v_name)
+        except Exception:
+            pass
+            
+    for opt in default_version_options:
+        if opt not in version_options:
+            version_options.append(opt)
+            
+    version_options.append("➕ Nhập tùy chỉnh...")
+
+    selected_ver_opt = st.selectbox(
+        "Chọn Version Label",
+        options=version_options,
+        index=0,
+        help="Chọn mốc thử nghiệm (Version Label) được ghi nhận trong version_log.csv hoặc nhập tùy chỉnh.",
+    )
+    if selected_ver_opt == "➕ Nhập tùy chỉnh...":
+        version_input = st.text_input("Nhập Version Label tùy chỉnh", value="v1_custom")
+    else:
+        version_input = selected_ver_opt
     
     prompt_file = st.text_input("System Prompt Path", value="artifacts/system_prompt.md")
     tools_file = st.text_input("Tools YAML Path", value="artifacts/tools.yaml")
