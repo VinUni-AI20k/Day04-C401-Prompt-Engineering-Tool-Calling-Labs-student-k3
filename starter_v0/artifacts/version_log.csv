@@ -1,1 +1,2 @@
 version,author,changed_artifact,artifact_version,prompt_hash,tools_hash,reason,hypothesis,metric_name,metric_before,metric_after,run_file
+v0,team,baseline,v0+pf0c107a9d7a1+t011c271ef0bb,f0c107a9d7a1,011c271ef0bb,Baseline chưa tối ưu,Đo hành vi gốc trước khi sửa prompt/tool declaration,case_accuracy,,0.7,runs/v0_B_base_openrouter_20260729T102554081052.json
