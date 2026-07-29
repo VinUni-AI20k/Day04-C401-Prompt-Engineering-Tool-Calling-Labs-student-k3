@@ -6,7 +6,7 @@
 
 ## Team
 
-- Team: _(điền tên nhóm)_
+- Team: A6
 - Members:
   - Trần Văn Hiếu — 2A202602030 — Prompt & Routing Engineer
   - Phạm Quốc Tuấn — 2A202601983 — UI / Infra
@@ -30,9 +30,9 @@ của model.
 
 **Link dùng thử (truy cập được trong showdown):**
 
-> URL: _(dán link trycloudflare.com sau khi chạy `cloudflared tunnel --url http://localhost:8501`)_
+> URL: `http://localhost:8501` (demo trực tiếp trên máy trình chiếu)
 >
-> Fallback: `http://localhost:8501` trên máy trình chiếu.
+> Sidebar có dropdown **Artifact** để chạy lại cùng scenario trên snapshot v0–v5.
 
 ## A2. Tool agent có
 
@@ -93,10 +93,13 @@ Fill from `artifacts/version_log.csv` and `runs/*.json`.
 
 | Version | Prompt/tool change | Hypothesis | Metric name | Before | After | Run File |
 |---|---|---|---|---:|---:|---|
-| v0 | baseline |  |  |  |  |  |
-| v1 |  |  |  |  |  |  |
-| v2 |  |  |  |  |  |  |
-| v3 |  |  |  |  |  |  |
+| v0 | baseline, chưa sửa gì | Đo hành vi gốc trước khi sửa prompt/tool declaration | case_accuracy | — | 0.65 | `runs/v0_B_base_openrouter_20260729T102353553300.json` |
+| v1 | `system_prompt.md`: xóa chỉ thị "đoán account/URL thay vì hỏi" (dòng 3), yêu cầu bắt buộc gọi `clarify` khi thiếu handle/URL | R10/R11 fail vì agent đoán bừa account/URL do prompt ra lệnh trực tiếp; xóa chỉ thị đó sẽ fix mà không ảnh hưởng case đang PASS | case_accuracy | 0.65 | 0.85 | `runs/v1_B_base_openrouter_20260729T103640097800.json` |
+| v2 | `system_prompt.md`: cấm né tool để tránh gọi `clarify` + bắt buộc truyền tường minh mọi arg của `clarify` (kể cả `response_type`) | v1 vẫn fail R10 (né sang `social_search`) và R11 (thiếu `response_type`); chỉ thị rõ hơn sẽ fix nốt | case_accuracy | 0.85 | 0.9 | `runs/v2_B_base_openrouter_20260729T104056532261.json` |
+| v3 | `system_prompt.md`: cho phép agent tự resolve handle khi tên người được nêu rõ, chỉ bắt `clarify` khi thật sự không xác định được ai | v2 quá tay, gây regression R01 (hỏi lại cả khi user đã nêu tên thật "Sam Altman"); phân biệt rõ 2 case sẽ fix mà không mở lại R10/R11 | case_accuracy | 0.9 | 0.95 | `runs/v3_B_base_openrouter_20260729T104215700955.json` |
+| v3 (re-run) | `tools.yaml`: merge declaration tool `cite` (Role 2) — không đổi `system_prompt.md` | Sanity check: `tools_hash` đổi sau khi thêm `cite`, cần xác nhận case_accuracy còn giữ được trước khi FREEZE cho Role 3 chạy group suite | case_accuracy | 0.95 | 0.9 | `runs/v3_B_base_openrouter_20260729T110307489196.json` |
+
+**Ghi chú:** dòng "v3 (re-run)" phát hiện regression nhẹ ở `R13_parallel_web_and_tweets` (thiếu arg `topic: news`) sau khi thêm tool `cite` vào `tools.yaml` — nghi do model bị phân tán khi có thêm option, nhưng chưa đủ bằng chứng kết luận chắc (có thể là dao động ngẫu nhiên của LLM). Cần theo dõi thêm ở vòng eval tiếp theo. `artifact_version` cuối cùng đã FREEZE cho Role 3: `v3+p4fcd6ed14d93+t432e6f169e82`.
 
 ## B2. Failure analysis
 

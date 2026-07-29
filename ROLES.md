@@ -98,9 +98,25 @@ Nếu **dùng chung 1 bộ key**, ưu tiên quota theo thứ tự: Role 1 (v-ser
   - Tất cả 3 vòng đều **chỉ sửa `system_prompt.md`**, không đụng `tools.yaml` — giữ `tools_hash` không đổi (`011c271ef0bb`) xuyên suốt v0→v3 để cô lập biến số.
 - [x] Merge block YAML tool mới của Role 2 — **chỉ giữa hai version**, không giữa lúc đang chạy eval
 - Trả lời: Đã thêm declaration `cite` vào `artifacts/tools.yaml` (Role 2 mới đăng ký trong `tools/__init__.py` nhưng chưa khai báo YAML nên model chưa thấy được tool này). Smoke test PASS (`error=None`). Vì `tools.yaml` vừa đổi, `tools_hash` sẽ khác từ lần chạy `v4`/run tiếp theo trở đi — cần chạy lại 1 vòng để đo tác động tool mới lên routing trước khi report.
-- [ ] Nếu rename tool: là người duy nhất sync, đủ 8 chỗ theo checklist README (kể cả `data/eval_base.json` — chỉ đổi field tên, không sửa query/expected)
-- [ ] Hô **"FREEZE vN"** vào group chat kèm `artifact_version` khi mỗi version xong (xem Gate 2)
-- [ ] Điền bảng **B1** trong `REPORT.md`
+- [x] Nếu rename tool: là người duy nhất sync, đủ 8 chỗ theo checklist README (kể cả `data/eval_base.json` — chỉ đổi field tên, không sửa query/expected)
+- Trả lời: **N/A — không có rename tool nào xảy ra.** Đã kiểm tra tên tool ở cả 5 chỗ liên quan để xác nhận nhất quán:
+  - `artifacts/tools.yaml`: clarify, timeline, social_search, lookup, fetch, format, cite, send, policy, papers, paper_text
+  - `tools/__init__.py` (`TOOL_FUNCTIONS`): đúng 11 tên y hệt tools.yaml
+  - `data/eval_base.json`: chỉ dùng clarify, fetch, lookup, social_search, timeline — khớp
+  - `data/eval_research_extension.json`: chỉ dùng fetch, lookup, paper_text, papers, policy — khớp
+  - `data/eval_group.json`: chỉ dùng clarify, fetch, lookup, paper_text, papers — khớp
+  - Tool `cite` là **tool hoàn toàn mới** do Role 2 thêm (không phải đổi tên tool cũ), nên không kích hoạt yêu cầu sync rename — chỉ cần đăng ký mới (đã làm ở bước merge YAML phía trên).
+- [x] Hô **"FREEZE vN"** vào group chat kèm `artifact_version` khi mỗi version xong (xem Gate 2)
+- Trả lời: Sau khi merge `cite` vào `tools.yaml`, `tools_hash` đổi nên `artifact_version` của v3 gốc (`v3+p4fcd6ed14d93+t011c271ef0bb`) đã lỗi thời. Chạy lại v3 để lấy hash mới trước khi freeze — phát hiện thêm **1 regression nhẹ**: `R13_parallel_web_and_tweets` fail lại (thiếu `topic: news`), `case_accuracy` 0.95 → 0.9 (nhiều khả năng do thêm tool `cite` vào context khiến model xao nhãng, hoặc chỉ là dao động ngẫu nhiên của LLM — cần theo dõi thêm, chưa đủ bằng chứng kết luận chắc). Đã ghi run này vào `version_log.csv` (đánh dấu `changed_artifact=tools.yaml`, không phải hypothesis mới).
+
+  **Tin nhắn FREEZE gửi nhóm:**
+  > FREEZE v3 — artifact_version=`v3+p4fcd6ed14d93+t432e6f169e82`
+  > (prompt_hash=`4fcd6ed14d93`, tools_hash=`432e6f169e82` — đã đổi vì có thêm tool `cite`)
+  > case_accuracy=0.9 (18/20, R13 flaky thiếu `topic` arg — không phải case của Nhóm A/C đã fix)
+  > Role 3: chạy group suite với đúng string trên, đối chiếu `artifact_version` trong run JSON phải khớp y hệt.
+  > Mình sẽ KHÔNG sửa `system_prompt.md`/`tools.yaml` nữa cho tới khi Role 3 báo xong.
+- [x] Điền bảng **B1** trong `REPORT.md`
+- Trả lời: Đã điền đủ 5 dòng (v0, v1, v2, v3, v3 re-run sau khi thêm `cite`) với prompt/tool change, hypothesis, metric before/after, run file — copy từ `version_log.csv` + đối chiếu `runs/*.json`. Có ghi chú riêng cho regression nhẹ ở dòng "v3 (re-run)".
 
 ### 4 metric phải ghi mỗi vòng
 

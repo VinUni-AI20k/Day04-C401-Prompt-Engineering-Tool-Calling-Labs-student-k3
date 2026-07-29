@@ -14,8 +14,8 @@ Folder này lưu snapshot đã đối chiếu hash với `version_log.csv`.
 | Version | `system_prompt.md` | `tools.yaml` |
 |---|---|---|
 | v0 | ✅ `f0c107a9d7a1` | ✅ `011c271ef0bb` |
-| v1 | ❌ **mất** (`894e2209cbb3`) | ✅ `011c271ef0bb` |
-| v2 | ❌ **mất** (`9ccb2c6215e7`) | ✅ `011c271ef0bb` |
+| v1 | ✅ `894e2209cbb3` | ✅ `011c271ef0bb` |
+| v2 | ✅ `9ccb2c6215e7` | ✅ `011c271ef0bb` |
 | v3 | ✅ `4fcd6ed14d93` | ✅ `011c271ef0bb` |
 | v4 | ✅ `4fcd6ed14d93` | ✅ `ba2fb8d9b1c1` |
 | v5 | ✅ `4fcd6ed14d93` | ✅ `432e6f169e82` |
@@ -23,19 +23,25 @@ Folder này lưu snapshot đã đối chiếu hash với `version_log.csv`.
 Mọi file trong folder này đã được verify: `sha256(file)[:12]` khớp đúng hash
 tương ứng trong `version_log.csv`.
 
-## Vì sao v1 và v2 mất
+## v1 và v2 đã khôi phục được
 
-Role 1 sửa `system_prompt.md` tại chỗ ba lần (v1 → v2 → v3) nhưng chỉ commit
-**một lần sau khi chạy xong cả chuỗi**. Git chỉ giữ được bản đầu (starter) và
-bản cuối (v3). Hai bản trung gian không nằm trong bất kỳ commit nào.
+Ban đầu hai bản này mất: Role 1 sửa `system_prompt.md` tại chỗ ba lần nhưng chỉ
+commit một lần sau cả chuỗi, nên git chỉ giữ bản đầu và bản cuối.
 
-Run JSON của v1/v2 vẫn là bằng chứng hợp lệ — hash `894e2209cbb3` và
-`9ccb2c6215e7` được tính từ file thật lúc chạy, chứng minh mỗi vòng dùng một
-prompt khác nhau. Chỉ không chiếu lại được nội dung.
+Sau đó Role 1 khôi phục toàn văn v1/v2 vào `artifacts/PROMPT_HISTORY.md`, và
+text đó đã được **verify bằng hash**: `sha256(v1)[:12] = 894e2209cbb3` và
+`sha256(v2)[:12] = 9ccb2c6215e7`, khớp đúng `prompt_hash` trong
+`version_log.csv`. Đây là khôi phục có bằng chứng, không phải tái tạo mơ hồ.
 
-**Không tái tạo rồi coi như bản gốc.** Text viết lại sẽ không hash-match, và
-người chấm so hash là phát hiện ngay. Nếu cần tái tạo, đặt tên
-`system_prompt.v1.RECONSTRUCTED.md` và nói rõ trong report.
+## Lưu ý: có hai dòng v3
+
+`version_log.csv` có hai run nhãn v3 với `tools_hash` khác nhau:
+
+- `011c271ef0bb` — trước khi merge `cite`, `case_accuracy = 0.95`
+- `432e6f169e82` — sau khi merge `cite`, `case_accuracy = 0.90`
+
+`tools.v3.yaml` giữ bản **gốc** (`011c271ef0bb`) để reproduce đúng run 0.95.
+Cấu hình của run thứ hai giống hệt v5 nên đã được lưu ở `tools.v5.yaml`.
 
 ## Quy trình từ v6 trở đi
 
