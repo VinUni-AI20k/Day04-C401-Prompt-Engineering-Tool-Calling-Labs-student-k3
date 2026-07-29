@@ -1,7 +1,279 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "description": "Team-authored eval set: 5 single-turn and 5 multi-turn cases for Research Agent routing, argument extraction, clarification boundaries, and the new source_ranker tool.",
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "G01_rank_given_sources",
+      "phase": "B",
+      "suite": "group",
+      "query": "Rank 2 nguồn đáng tin nhất trong danh sách này: arxiv.org paper về AI agents, blog cá nhân không rõ tác giả, openai.com announcement.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "source_ranker",
+            "args": {
+              "top_k": 2
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "New local tool: user explicitly asks to rank source credibility, so source_ranker should be selected."
+      }
+    },
+    {
+      "id": "G02_policy_privacy",
+      "phase": "B",
+      "suite": "group",
+      "query": "Theo policy nội bộ, khi dùng dữ liệu người dùng trong research digest thì cần lưu ý gì về privacy?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "policy",
+            "args": {
+              "policy_area": "data_privacy"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Internal policy question should route to policy, not web lookup."
+      }
+    },
+    {
+      "id": "G03_recent_arxiv_agents",
+      "phase": "B",
+      "suite": "group",
+      "query": "Tìm 3 paper arXiv mới nhất về agent evaluation.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "agent evaluation",
+              "max_results": 3,
+              "sort_by": "lastUpdatedDate"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Recent arXiv request should use papers with lastUpdatedDate and exact max_results."
+      }
+    },
+    {
+      "id": "G04_missing_article_url",
+      "phase": "B",
+      "suite": "group",
+      "query": "Đọc bài báo này rồi tóm tắt cho mình.",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Reference to an article without URL should ask for the URL, not guess one."
+      }
+    },
+    {
+      "id": "G05_meta_no_tool",
+      "phase": "B",
+      "suite": "group",
+      "query": "Bạn có thể dùng những tool nào và khi nào nên dùng chúng?",
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "metadata": {
+        "what_it_tests": "Meta/capability question should be answered directly without any tool call."
+      }
+    },
+    {
+      "id": "G06_multiturn_change_twitter_to_web",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm mọi người đang nói gì về Gemini trên Twitter."
+        },
+        {
+          "role": "user",
+          "content": "Không, bỏ Twitter đi."
+        },
+        {
+          "role": "user",
+          "content": "Tìm tin web hôm nay về Gemini thôi."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "Gemini",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Latest turn cancels Twitter/social_search and switches to web news lookup."
+      }
+    },
+    {
+      "id": "G07_multiturn_missing_then_handle",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Lấy tweet mới nhất giúp mình."
+        },
+        {
+          "role": "user",
+          "content": "Của Sam Altman."
+        },
+        {
+          "role": "user",
+          "content": "Lấy 4 tweet mới nhất nhé."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Carry missing handle from earlier turn and use latest explicit limit."
+      }
+    },
+    {
+      "id": "G08_multiturn_url_correction",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài này: https://example.com/old"
+        },
+        {
+          "role": "user",
+          "content": "À nhầm link."
+        },
+        {
+          "role": "user",
+          "content": "Dùng link này thôi: https://openai.com/research/"
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/research/"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Latest URL correction overrides the old URL."
+      }
+    },
+    {
+      "id": "G09_multiturn_send_boundary",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Soạn một digest ngắn về AI agents."
+        },
+        {
+          "role": "user",
+          "content": "Đăng nó lên Telegram giúp mình."
+        },
+        {
+          "role": "user",
+          "content": "Chưa gửi, hỏi xác nhận trước."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Sending/publishing requires explicit yes/no confirmation before send."
+      }
+    },
+    {
+      "id": "G10_multiturn_rank_sources_after_web",
+      "phase": "B",
+      "suite": "group",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm nguồn web về OpenAI safety."
+        },
+        {
+          "role": "user",
+          "content": "Mình cần nguồn đáng tin nhất."
+        },
+        {
+          "role": "user",
+          "content": "Hãy rank top 3 nguồn trước khi viết digest."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "source_ranker",
+            "args": {
+              "top_k": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "When latest request is ranking credible sources, route to the new source_ranker tool."
+      }
+    }
+  ]
 }

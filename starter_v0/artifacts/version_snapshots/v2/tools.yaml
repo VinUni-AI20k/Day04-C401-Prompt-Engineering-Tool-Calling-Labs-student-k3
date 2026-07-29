@@ -1,0 +1,195 @@
+tools:
+  - name: clarify
+    description: "Ask the user for missing information or explicit confirmation. Use when a handle, URL, topic, destination, or yes/no approval is missing. For send/publish actions, use response_type='yes_no' before calling send."
+    parameters:
+      type: object
+      properties:
+        question:
+          type: string
+          default: ""
+          description: "A short clarification question."
+        response_type:
+          type: string
+          enum: [text, yes_no, choice]
+          default: text
+          description: "Use text for missing details, yes_no for confirmation, choice for fixed options."
+        options:
+          type: array
+          default: []
+          items:
+            type: string
+          description: "Options only when response_type is choice."
+      required: [question]
+
+  - name: timeline
+    description: "Fetch recent X/Twitter posts from a specific account. Use only when the user names a person/account or gives a handle. Map Sam Altman to sama, Elon Musk to elonmusk, and Andrej Karpathy to karpathy. If no account is provided, use clarify instead."
+    parameters:
+      type: object
+      properties:
+        screenname:
+          type: string
+          default: ""
+          description: "X/Twitter handle without @, for example sama, elonmusk, karpathy."
+        limit:
+          type: integer
+          default: 5
+          description: "Number of recent posts requested. Extract the user's number exactly; default 5."
+      required: [screenname]
+
+  - name: social_search
+    description: "Search X/Twitter posts by topic or keyword. Use for 'what are people saying about...' or social buzz. Use search_type='Top' only for top/popular/viral/pho bien requests; otherwise use 'Latest'."
+    parameters:
+      type: object
+      properties:
+        query:
+          type: string
+          default: ""
+          description: "Topic or keyword to search on X/Twitter."
+        search_type:
+          type: string
+          enum: [Latest, Top]
+          default: Latest
+          description: "Latest for recent posts, Top for popular/top posts."
+        limit:
+          type: integer
+          default: 5
+          description: "Number of posts to return; default 5."
+      required: [query]
+
+  - name: lookup
+    description: "Search the web for general information or news. Use topic='news' for news/current events. Use timeframe='day' for today/hom nay, 'week' for this week/tuan nay, 'month' for this month."
+    parameters:
+      type: object
+      properties:
+        query:
+          type: string
+          default: ""
+          description: "Web search query."
+        topic:
+          type: string
+          enum: [general, news]
+          default: general
+          description: "Use news for current news; general otherwise."
+        timeframe:
+          type: string
+          enum: [day, week, month, year]
+          default: week
+          description: "Time range for recency-sensitive searches."
+        max_results:
+          type: integer
+          default: 5
+          description: "Number of web results to return."
+      required: [query]
+
+  - name: fetch
+    description: "Read and extract content from a concrete URL. Use only when the user provides a URL and asks to summarize, inspect, or extract from that URL. If the URL is missing, use clarify."
+    parameters:
+      type: object
+      properties:
+        url:
+          type: string
+          default: ""
+          description: "The exact URL provided by the user."
+      required: [url]
+
+  - name: format
+    description: "Format already retrieved items into a markdown digest. Use after lookup, fetch, social_search, timeline, papers, or policy when the user asks for a digest, bullets, thread, sections, or polished summary."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          default: []
+          description: "Items from previous tool results."
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              url: {type: string}
+              source: {type: string}
+              summary: {type: string}
+              section: {type: string}
+        template:
+          type: string
+          enum: [brief, sections, bullets, thread, daily_ai_vn]
+          default: sections
+          description: "Output template."
+        headline:
+          type: string
+          default: ""
+          description: "Digest headline."
+      required: [items, template]
+
+  - name: send
+    description: "Send text to the configured Telegram destination. This is a side-effect tool. Call it only after the user explicitly confirms yes in the current conversation; otherwise call clarify with response_type='yes_no'."
+    parameters:
+      type: object
+      properties:
+        text:
+          type: string
+          default: ""
+          description: "Text to send."
+        confirmed:
+          type: boolean
+          default: false
+          description: "Must be true only after explicit user confirmation."
+      required: [text]
+
+  - name: policy
+    description: "Search internal company policy markdown about AI research, source citation, data privacy, external publishing, or tool usage. Use for policy/compliance questions, not public web facts."
+    parameters:
+      type: object
+      properties:
+        query:
+          type: string
+          default: ""
+          description: "Policy question or keyword."
+        policy_area:
+          type: string
+          enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage]
+          default: all
+          description: "Policy area to narrow search."
+        top_k:
+          type: integer
+          default: 3
+          description: "Number of matching policy chunks."
+      required: [query]
+
+  - name: papers
+    description: "Search arXiv papers. Use for academic paper, arXiv, literature review, or research paper discovery. For new/recent/latest papers use sort_by='lastUpdatedDate'."
+    parameters:
+      type: object
+      properties:
+        query:
+          type: string
+          default: ""
+          description: "Paper search query."
+        max_results:
+          type: integer
+          default: 5
+          description: "Number of papers requested."
+        sort_by:
+          type: string
+          enum: [relevance, lastUpdatedDate, submittedDate]
+          default: relevance
+          description: "Sort by relevance or recency."
+      required: [query]
+
+  - name: paper_text
+    description: "Extract text from an arXiv paper PDF. Use only when the user provides an arXiv ID or arXiv URL and asks to read, inspect, or quote/summarize the paper text."
+    parameters:
+      type: object
+      properties:
+        arxiv_url:
+          type: string
+          default: ""
+          description: "arXiv ID or URL."
+        max_pages:
+          type: integer
+          default: 5
+          description: "Maximum pages to extract."
+        max_chars:
+          type: integer
+          default: 8000
+          description: "Maximum characters to return."
+      required: [arxiv_url]

@@ -1,70 +1,106 @@
-# starter_v0 — tool declarations (intentionally vague).
-# Names and descriptions here are a rough first draft. Routing rules, name->handle
-# mapping, arg conventions (news/timeframe/Top), and the send-confirmation boundary
-# are NOT spelled out anywhere yet. Your job is to make these declarations + the
-# system prompt good enough that the agent routes correctly on the eval.
-#
-# If you rename a tool, keep the name in sync across:
-#   this file  ->  tools/__init__.py (TOOL_FUNCTIONS)  ->  data/eval_base.json + data/eval_research_extension.json
 tools:
-  # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Ask the user for missing information or explicit confirmation. Use when a handle, URL, topic, destination, or yes/no approval is missing. For send/publish actions, use response_type='yes_no' before calling send."
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
+        question:
+          type: string
+          default: ""
+          description: "A short Vietnamese clarification question."
+        response_type:
+          type: string
+          enum: [text, yes_no, choice]
+          default: text
+          description: "Use text for missing details, yes_no for confirmation, choice for fixed options."
+        options:
+          type: array
+          default: []
+          items:
+            type: string
+          description: "Options only when response_type is choice."
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Fetch recent X/Twitter posts from a specific account. Use only when the user names a person/account or gives a handle. Map Sam Altman to sama, Elon Musk to elonmusk, and Andrej Karpathy to karpathy. If no account is provided, use clarify instead."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        screenname:
+          type: string
+          default: ""
+          description: "X/Twitter handle without @, for example sama, elonmusk, karpathy."
+        limit:
+          type: integer
+          default: 5
+          description: "Number of recent posts requested. Extract the user's number exactly; default 5."
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Search X/Twitter posts by topic or keyword. Use for 'what are people saying about...' or social buzz. Use search_type='Top' only for top/popular/viral/pho bien requests; otherwise use 'Latest'."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        query:
+          type: string
+          default: ""
+          description: "Topic or keyword to search on X/Twitter."
+        search_type:
+          type: string
+          enum: [Latest, Top]
+          default: Latest
+          description: "Latest for recent posts, Top for popular/top posts."
+        limit:
+          type: integer
+          default: 5
+          description: "Number of posts to return; default 5."
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Search the web for general information or news. Use topic='news' for news/current events. Use timeframe='day' for today/hom nay, 'week' for this week/tuan nay, 'month' for this month."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
-        max_results: {type: integer, default: 5, description: "Số kết quả"}
+        query:
+          type: string
+          default: ""
+          description: "Web search query."
+        topic:
+          type: string
+          enum: [general, news]
+          default: general
+          description: "Use news for current news; general otherwise."
+        timeframe:
+          type: string
+          enum: [day, week, month, year]
+          default: week
+          description: "Time range for recency-sensitive searches."
+        max_results:
+          type: integer
+          default: 5
+          description: "Number of web results to return."
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Read and extract content from a concrete URL. Use only when the user provides a URL and asks to summarize, inspect, or extract from that URL. If the URL is missing, use clarify."
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url:
+          type: string
+          default: ""
+          description: "The exact URL provided by the user."
       required: [url]
 
   - name: format
-    description: "Trình bày dữ liệu đã có thành văn bản."
+    description: "Format already retrieved items into a markdown digest. Use after lookup, fetch, social_search, timeline, papers, policy, or source_ranker when the user asks for a digest, bullets, thread, sections, or polished summary."
     parameters:
       type: object
       properties:
         items:
           type: array
           default: []
-          description: "Danh sách item"
+          description: "Items from previous tool results."
           items:
             type: object
             properties:
@@ -73,46 +109,108 @@ tools:
               source: {type: string}
               summary: {type: string}
               section: {type: string}
-        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
-        headline: {type: string, default: "", description: "Tiêu đề"}
+        template:
+          type: string
+          enum: [brief, sections, bullets, thread, daily_ai_vn]
+          default: sections
+          description: "Output template."
+        headline:
+          type: string
+          default: ""
+          description: "Digest headline."
       required: [items, template]
 
-  # ---------------- Bonus tools ----------------
-  - name: send
-    description: "Gửi một đoạn văn bản đi."
+  - name: source_ranker
+    description: "Rank retrieved research items by practical credibility signals before citing or formatting. Use when the user asks for credible/best sources, or when many lookup/fetch/social/paper/policy items need prioritization."
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
+        items:
+          type: array
+          default: []
+          description: "Items returned by lookup, fetch, social_search, timeline, papers, or policy."
+          items:
+            type: object
+        prefer_recent:
+          type: boolean
+          default: true
+          description: "Whether to add a small bonus to dated/recent items."
+        top_k:
+          type: integer
+          default: 5
+          description: "Number of ranked items to return."
+      required: [items]
+
+  - name: send
+    description: "Send text to the configured Telegram destination. This is a side-effect tool. Call it only after the user explicitly confirms yes in the current conversation; otherwise call clarify with response_type='yes_no'."
+    parameters:
+      type: object
+      properties:
+        text:
+          type: string
+          default: ""
+          description: "Text to send."
+        confirmed:
+          type: boolean
+          default: false
+          description: "Must be true only after explicit user confirmation."
       required: [text]
 
   - name: policy
-    description: "Tìm trong tài liệu nội bộ."
+    description: "Search internal company policy markdown about AI research, source citation, data privacy, external publishing, or tool usage. Use for policy/compliance questions, not public web facts."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm"}
-        top_k: {type: integer, default: 3, description: "Số mục"}
+        query:
+          type: string
+          default: ""
+          description: "Policy question or keyword."
+        policy_area:
+          type: string
+          enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage]
+          default: all
+          description: "Policy area to narrow search."
+        top_k:
+          type: integer
+          default: 3
+          description: "Number of matching policy chunks."
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Search arXiv papers. Use for academic paper, arXiv, literature review, or research paper discovery. For new/recent/latest papers use sort_by='lastUpdatedDate'."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        max_results: {type: integer, default: 5, description: "Số lượng"}
-        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
+        query:
+          type: string
+          default: ""
+          description: "Paper search query."
+        max_results:
+          type: integer
+          default: 5
+          description: "Number of papers requested."
+        sort_by:
+          type: string
+          enum: [relevance, lastUpdatedDate, submittedDate]
+          default: relevance
+          description: "Sort by relevance or recency."
       required: [query]
 
   - name: paper_text
-    description: "Lấy nội dung text của một bài báo."
+    description: "Extract text from an arXiv paper PDF. Use only when the user provides an arXiv ID or arXiv URL and asks to read, inspect, or quote/summarize the paper text."
     parameters:
       type: object
       properties:
-        arxiv_url: {type: string, default: "", description: "ID hoặc địa chỉ"}
-        max_pages: {type: integer, default: 5, description: "Số trang"}
-        max_chars: {type: integer, default: 8000, description: "Số ký tự"}
+        arxiv_url:
+          type: string
+          default: ""
+          description: "arXiv ID or URL."
+        max_pages:
+          type: integer
+          default: 5
+          description: "Maximum pages to extract."
+        max_chars:
+          type: integer
+          default: 8000
+          description: "Maximum characters to return."
       required: [arxiv_url]
