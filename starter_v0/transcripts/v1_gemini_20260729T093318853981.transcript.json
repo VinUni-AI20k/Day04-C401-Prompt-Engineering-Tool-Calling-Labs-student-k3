@@ -1,0 +1,178 @@
+{
+  "transcript_id": "v1_gemini_20260729T093318853981",
+  "version": "v1",
+  "artifact_version": "v1+paac212f43d03+tce71726d8bed",
+  "prompt_hash": "aac212f43d0390f033c0520fd2dcfb8a067cfeffee120d97a36b82a28cd84f4f",
+  "tools_hash": "ce71726d8beddb293aea3302edc31989d13ec3685992947c90a6896bcc210111",
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "system_prompt": "D:\\VIN_AITC\\LAB\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\VIN_AITC\\LAB\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T09:33:18",
+  "updated_at": "2026-07-29T09:33:38",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T09:33:18",
+      "user": "tìm cho tôi 2 bài báo về LLM automatic heuristic design",
+      "status": "started",
+      "assistant_text": null,
+      "rounds": [],
+      "tool_events": [],
+      "ended_at": "2026-07-29T09:33:18"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T09:33:28",
+      "user": "tìm cho tôi 2 bài báo về LLM automatic heuristic design",
+      "status": "answered",
+      "assistant_text": "Dưới đây là 2 bài báo về thiết kế heuristic tự động sử dụng LLM:\n\n1. 📌 **Tên paper:** [MeLA: A Metacognitive LLM-Driven Architecture for Automatic Heuristic Design](http://arxiv.org/abs/2507.20541v4)\n   - 🔬 **Phương pháp:** Bài báo giới thiệu MeLA, một kiến trúc điều khiển bởi LLM với khả năng tự nhận thức, nhằm phát triển thiết kế heuristic tự động. MeLA tiến hóa các prompt hướng dẫn LLM trong việc tạo ra các heuristic, sử dụng một khung metacognitive để phân tích phản hồi hiệu suất và tối ưu hóa chiến lược sinh.\n   - 📊 **Kết quả:** MeLA cho thấy hiệu quả vượt trội trong việc tạo ra các heuristic mạnh mẽ và hiệu quả hơn so với các phương pháp hiện tại, thông qua các thử nghiệm trên các bài toán benchmark và thực tế.\n   - ✅ **Đáng đọc không:** Bài báo này rất đáng đọc vì nó mở ra một hướng đi mới trong việc sử dụng khoa học nhận thức để cải thiện kiến trúc AI.\n\n2. 📌 **Tên paper:** [HiFo-Prompt: Prompting with Hindsight and Foresight for LLM-based Automatic Heuristic Design](http://arxiv.org/abs/2508.13333v2)\n   - 🔬 **Phương pháp:** Bài báo giới thiệu HiFo-Prompt, một khung hướng dẫn LLM với hai chiến lược prompting: Foresight và Hindsight. Foresight điều chỉnh tìm kiếm dựa trên động lực của quần thể, trong khi Hindsight rút ra các heuristic thành công từ các thế hệ trước để tạo ra các nguyên tắc thiết kế có thể tái sử dụng.\n   - 📊 **Kết quả:** HiFo-Prompt cho thấy hiệu suất vượt trội so với các phương pháp AHD dựa trên LLM hiện tại, tạo ra các heuristic chất lượng cao hơn và đạt được tốc độ hội tụ nhanh hơn.\n   - ✅ **Đáng đọc không:** Bài báo này cũng rất đáng đọc vì nó cung cấp những cải tiến quan trọng trong việc thiết kế heuristic tự động.\n\nBạn có thể tìm thấy các bài báo này trên arXiv qua các liên kết đã cung cấp.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "LLM automatic heuristic design",
+                "max_results": 2
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "LLM automatic heuristic design",
+                "max_results": 2
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "LLM automatic heuristic design",
+                "api_query": "all:LLM AND all:automatic AND all:heuristic AND all:design",
+                "total_results": 87,
+                "items": [
+                  {
+                    "arxiv_id": "2507.20541v4",
+                    "title": "MeLA: A Metacognitive LLM-Driven Architecture for Automatic Heuristic Design",
+                    "summary": "This paper introduces MeLA, a Metacognitive LLM-Driven Architecture that presents a new paradigm for Automatic Heuristic Design (AHD). Traditional evolutionary methods operate directly on heuristic code; in contrast, MeLA evolves the instructional prompts used to guide a Large Language Model (LLM) in generating these heuristics. This process of \"prompt evolution\" is driven by a novel metacognitive framework where the system analyzes performance feedback to systematically refine its generative strategy. MeLA's architecture integrates a problem analyzer to construct an initial strategic prompt, an error diagnosis system to repair faulty code, and a metacognitive search engine that iteratively optimizes the prompt based on heuristic effectiveness. In comprehensive experiments across both benchmark and real-world problems, MeLA consistently generates more effective and robust heuristics, significantly outperforming state-of-the-art methods. Ultimately, this research demonstrates the profound potential of using cognitive science as a blueprint for AI architecture, revealing that by enabling an LLM to metacognitively regulate its problem-solving process, we unlock a more robust and interpretable path to AHD.",
+                    "authors": [
+                      "Zishang Qiu",
+                      "Xinan Chen",
+                      "Long Chen",
+                      "Ruibin Bai"
+                    ],
+                    "published": "2025-07-28T05:56:40Z",
+                    "updated": "2025-09-05T08:42:04Z",
+                    "url": "http://arxiv.org/abs/2507.20541v4",
+                    "pdf_url": "https://arxiv.org/pdf/2507.20541v4",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2508.13333v2",
+                    "title": "HiFo-Prompt: Prompting with Hindsight and Foresight for LLM-based Automatic Heuristic Design",
+                    "summary": "LLM-based Automatic Heuristic Design (AHD) within Evolutionary Computation (EC) frameworks has shown promising results. However, its effectiveness is hindered by the use of static operators and the lack of knowledge accumulation mechanisms. We introduce HiFo-Prompt, a framework that guides LLMs with two synergistic prompting strategies: Foresight and Hindsight. Foresight-based prompts adaptively steer the search based on population dynamics, managing the exploration-exploitation trade-off. In addition, hindsight-based prompts mimic human expertise by distilling successful heuristics from past generations into fundamental, reusable design principles. This dual mechanism transforms transient discoveries into a persistent knowledge base, enabling the LLM to learn from its own experience. Empirical results demonstrate that HiFo-Prompt significantly outperforms state-of-the-art LLM-based AHD methods, generating higher-quality heuristics while achieving substantially faster convergence and superior query efficiency. Our code is available at https://github.com/Challenger-XJTU/HiFo-Prompt.",
+                    "authors": [
+                      "Chentong Chen",
+                      "Mengyuan Zhong",
+                      "Ye Fan",
+                      "Jialong Shi",
+                      "Jianyong Sun"
+                    ],
+                    "published": "2025-08-18T19:42:55Z",
+                    "updated": "2026-02-08T05:29:42Z",
+                    "url": "http://arxiv.org/abs/2508.13333v2",
+                    "pdf_url": "https://arxiv.org/pdf/2508.13333v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI",
+                      "cs.NE",
+                      "math.OC"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là 2 bài báo về thiết kế heuristic tự động sử dụng LLM:\n\n1. 📌 **Tên paper:** [MeLA: A Metacognitive LLM-Driven Architecture for Automatic Heuristic Design](http://arxiv.org/abs/2507.20541v4)\n   - 🔬 **Phương pháp:** Bài báo giới thiệu MeLA, một kiến trúc điều khiển bởi LLM với khả năng tự nhận thức, nhằm phát triển thiết kế heuristic tự động. MeLA tiến hóa các prompt hướng dẫn LLM trong việc tạo ra các heuristic, sử dụng một khung metacognitive để phân tích phản hồi hiệu suất và tối ưu hóa chiến lược sinh.\n   - 📊 **Kết quả:** MeLA cho thấy hiệu quả vượt trội trong việc tạo ra các heuristic mạnh mẽ và hiệu quả hơn so với các phương pháp hiện tại, thông qua các thử nghiệm trên các bài toán benchmark và thực tế.\n   - ✅ **Đáng đọc không:** Bài báo này rất đáng đọc vì nó mở ra một hướng đi mới trong việc sử dụng khoa học nhận thức để cải thiện kiến trúc AI.\n\n2. 📌 **Tên paper:** [HiFo-Prompt: Prompting with Hindsight and Foresight for LLM-based Automatic Heuristic Design](http://arxiv.org/abs/2508.13333v2)\n   - 🔬 **Phương pháp:** Bài báo giới thiệu HiFo-Prompt, một khung hướng dẫn LLM với hai chiến lược prompting: Foresight và Hindsight. Foresight điều chỉnh tìm kiếm dựa trên động lực của quần thể, trong khi Hindsight rút ra các heuristic thành công từ các thế hệ trước để tạo ra các nguyên tắc thiết kế có thể tái sử dụng.\n   - 📊 **Kết quả:** HiFo-Prompt cho thấy hiệu suất vượt trội so với các phương pháp AHD dựa trên LLM hiện tại, tạo ra các heuristic chất lượng cao hơn và đạt được tốc độ hội tụ nhanh hơn.\n   - ✅ **Đáng đọc không:** Bài báo này cũng rất đáng đọc vì nó cung cấp những cải tiến quan trọng trong việc thiết kế heuristic tự động.\n\nBạn có thể tìm thấy các bài báo này trên arXiv qua các liên kết đã cung cấp.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "LLM automatic heuristic design",
+            "max_results": 2
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "LLM automatic heuristic design",
+            "api_query": "all:LLM AND all:automatic AND all:heuristic AND all:design",
+            "total_results": 87,
+            "items": [
+              {
+                "arxiv_id": "2507.20541v4",
+                "title": "MeLA: A Metacognitive LLM-Driven Architecture for Automatic Heuristic Design",
+                "summary": "This paper introduces MeLA, a Metacognitive LLM-Driven Architecture that presents a new paradigm for Automatic Heuristic Design (AHD). Traditional evolutionary methods operate directly on heuristic code; in contrast, MeLA evolves the instructional prompts used to guide a Large Language Model (LLM) in generating these heuristics. This process of \"prompt evolution\" is driven by a novel metacognitive framework where the system analyzes performance feedback to systematically refine its generative strategy. MeLA's architecture integrates a problem analyzer to construct an initial strategic prompt, an error diagnosis system to repair faulty code, and a metacognitive search engine that iteratively optimizes the prompt based on heuristic effectiveness. In comprehensive experiments across both benchmark and real-world problems, MeLA consistently generates more effective and robust heuristics, significantly outperforming state-of-the-art methods. Ultimately, this research demonstrates the profound potential of using cognitive science as a blueprint for AI architecture, revealing that by enabling an LLM to metacognitively regulate its problem-solving process, we unlock a more robust and interpretable path to AHD.",
+                "authors": [
+                  "Zishang Qiu",
+                  "Xinan Chen",
+                  "Long Chen",
+                  "Ruibin Bai"
+                ],
+                "published": "2025-07-28T05:56:40Z",
+                "updated": "2025-09-05T08:42:04Z",
+                "url": "http://arxiv.org/abs/2507.20541v4",
+                "pdf_url": "https://arxiv.org/pdf/2507.20541v4",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2508.13333v2",
+                "title": "HiFo-Prompt: Prompting with Hindsight and Foresight for LLM-based Automatic Heuristic Design",
+                "summary": "LLM-based Automatic Heuristic Design (AHD) within Evolutionary Computation (EC) frameworks has shown promising results. However, its effectiveness is hindered by the use of static operators and the lack of knowledge accumulation mechanisms. We introduce HiFo-Prompt, a framework that guides LLMs with two synergistic prompting strategies: Foresight and Hindsight. Foresight-based prompts adaptively steer the search based on population dynamics, managing the exploration-exploitation trade-off. In addition, hindsight-based prompts mimic human expertise by distilling successful heuristics from past generations into fundamental, reusable design principles. This dual mechanism transforms transient discoveries into a persistent knowledge base, enabling the LLM to learn from its own experience. Empirical results demonstrate that HiFo-Prompt significantly outperforms state-of-the-art LLM-based AHD methods, generating higher-quality heuristics while achieving substantially faster convergence and superior query efficiency. Our code is available at https://github.com/Challenger-XJTU/HiFo-Prompt.",
+                "authors": [
+                  "Chentong Chen",
+                  "Mengyuan Zhong",
+                  "Ye Fan",
+                  "Jialong Shi",
+                  "Jianyong Sun"
+                ],
+                "published": "2025-08-18T19:42:55Z",
+                "updated": "2026-02-08T05:29:42Z",
+                "url": "http://arxiv.org/abs/2508.13333v2",
+                "pdf_url": "https://arxiv.org/pdf/2508.13333v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI",
+                  "cs.NE",
+                  "math.OC"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T09:33:38"
+    }
+  ]
+}

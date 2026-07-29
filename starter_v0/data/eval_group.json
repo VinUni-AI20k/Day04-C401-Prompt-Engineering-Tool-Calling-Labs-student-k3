@@ -2,6 +2,270 @@
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
   "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "G01_papers_search_limit",
+      "phase": "B",
+      "query": "Find 3 arXiv papers about monocular depth estimation.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "monocular depth estimation",
+              "max_results": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Paper discovery request should use papers and preserve the requested result limit."
+      }
+    },
+    {
+      "id": "G02_papers_recent_sort",
+      "phase": "B",
+      "query": "Tìm 5 paper mới nhất trên arXiv về AI agent evaluation.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "AI agent evaluation",
+              "max_results": 5,
+              "sort_by": "submittedDate"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Vietnamese paper-search request should route to papers and map 'mới nhất' to submittedDate."
+      }
+    },
+    {
+      "id": "G03_read_arxiv_text",
+      "phase": "B",
+      "query": "Read arXiv 1706.03762 and extract the first 2 pages.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "paper_text",
+            "args": {
+              "arxiv_url": "1706.03762",
+              "max_pages": 2
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "A specific arXiv ID plus read/extract intent should use paper_text, not fetch or papers."
+      }
+    },
+    {
+      "id": "G04_check_citations",
+      "phase": "B",
+      "query": "How many citations does arXiv 1706.03762 have, and is it worth reading?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "paper_citations",
+            "args": {
+              "arxiv_id": "1706.03762"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Citation or impact question for a known arXiv paper should use paper_citations."
+      }
+    },
+    {
+      "id": "G05_missing_paper_topic",
+      "phase": "B",
+      "query": "Find papers for my project, but I have not chosen a topic yet.",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "When the paper topic is missing, the agent should ask for the topic instead of guessing."
+      }
+    },
+    {
+      "id": "G06_multiturn_refine_topic_limit",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Find papers about depth estimation."
+        },
+        {
+          "role": "user",
+          "content": "Actually focus on transformer-based methods."
+        },
+        {
+          "role": "user",
+          "content": "Give me 4 papers only."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "transformer-based depth estimation",
+              "max_results": 4
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn paper search should carry the original topic, apply the refinement, and use the final limit."
+      }
+    },
+    {
+      "id": "G07_multiturn_read_known_arxiv",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "I found arXiv paper 1706.03762."
+        },
+        {
+          "role": "user",
+          "content": "Please read that paper."
+        },
+        {
+          "role": "user",
+          "content": "Only extract the first 3 pages."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "paper_text",
+            "args": {
+              "arxiv_url": "1706.03762",
+              "max_pages": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn paper reading should carry the arXiv ID and apply the final page limit."
+      }
+    },
+    {
+      "id": "G08_multiturn_correct_arxiv_id",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Check citation impact for arXiv 2312.10997."
+        },
+        {
+          "role": "user",
+          "content": "Sorry, wrong ID."
+        },
+        {
+          "role": "user",
+          "content": "Use 1706.03762 instead and tell me if it is worth reading."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "paper_citations",
+            "args": {
+              "arxiv_id": "1706.03762"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn correction should replace the old arXiv ID before calling paper_citations."
+      }
+    },
+    {
+      "id": "G09_multiturn_switch_to_arxiv",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Search web news about AI agents."
+        },
+        {
+          "role": "user",
+          "content": "Actually I need research papers, not news."
+        },
+        {
+          "role": "user",
+          "content": "Use arXiv and return 5 results."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "AI agents",
+              "max_results": 5
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn tool switch should stop using web lookup and use papers for the latest request."
+      }
+    },
+    {
+      "id": "G10_multiturn_no_tool_meta",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Find papers about RAG evaluation."
+        },
+        {
+          "role": "user",
+          "content": "Stop, do not search yet."
+        },
+        {
+          "role": "user",
+          "content": "Just tell me what a Research Paper Scout can help with."
+        }
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "metadata": {
+        "what_it_tests": "Latest turn is a meta/capability question, so the agent should answer without tools."
+      }
+    }
+  ]
 }

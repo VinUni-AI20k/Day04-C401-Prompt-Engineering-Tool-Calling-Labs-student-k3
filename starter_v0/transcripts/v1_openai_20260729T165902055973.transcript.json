@@ -1,0 +1,742 @@
+{
+  "transcript_id": "v1_openai_20260729T165902055973",
+  "version": "v1",
+  "artifact_version": "v1+p1211aca48a01+tce71726d8bed",
+  "prompt_hash": "1211aca48a018a2a7c9da185ab961bc69fcbe7669b0e7717361e669dee94bdaa",
+  "tools_hash": "ce71726d8beddb293aea3302edc31989d13ec3685992947c90a6896bcc210111",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T16:59:02",
+  "updated_at": "2026-07-29T17:09:07",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T16:59:02",
+      "user": "tìm kiếm các bài báo về RAG",
+      "status": "answered",
+      "assistant_text": "Dưới đây là một số bài báo về Retrieval-Augmented Generation (RAG) từ arXiv:\n\n1. 📌 **Tên paper:** [RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms](http://arxiv.org/abs/2511.22858v1)\n   - 🔬 **Phương pháp:** Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.\n   - 📊 **Kết quả:** Hệ thống RAG được thiết kế để đảm bảo rằng các phản hồi được tạo ra từ ngữ cảnh và tuân thủ các quy định pháp lý.\n   - ✅ **Đáng đọc không:** Bài báo này có giá trị cho những ai quan tâm đến ứng dụng RAG trong lĩnh vực pháp lý.\n\n2. 📌 **Tên paper:** [MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries](http://arxiv.org/abs/2401.15391v1)\n   - 🔬 **Phương pháp:** Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.\n   - 📊 **Kết quả:** Các thí nghiệm cho thấy các phương pháp RAG hiện tại không đủ khả năng trong việc trả lời các truy vấn đa bước.\n   - ✅ **Đáng đọc không:** Bài báo này hữu ích cho những ai muốn cải thiện khả năng của hệ thống RAG trong các tình huống phức tạp.\n\n3. 📌 **Tên paper:** [RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement](http://arxiv.org/abs/2412.12881v1)\n   - 🔬 **Phương pháp:** Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.\n   - 📊 **Kết quả:** RAG-Star vượt trội hơn các phương pháp RAG và suy luận trước đó trong các thí nghiệm.\n   - ✅ **Đáng đọc không:** Bài báo này có thể cung cấp cái nhìn sâu sắc về cách cải thiện khả năng suy luận của LLM.\n\n4. 📌 **Tên paper:** [T-RAG: Lessons from the LLM Trenches](http://arxiv.org/abs/2402.07483v2)\n   - 🔬 **Phương pháp:** Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.\n   - 📊 **Kết quả:** Hệ thống Tree-RAG (T-RAG) cho thấy hiệu suất tốt hơn so với các phương pháp RAG đơn giản.\n   - ✅ **Đáng đọc không:** Bài báo này có giá trị cho những ai quan tâm đến ứng dụng thực tế của RAG trong tổ chức.\n\n5. 📌 **Tên paper:** [RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking](http://arxiv.org/abs/2504.01346v4)\n   - 🔬 **Phương pháp:** Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.\n   - 📊 **Kết quả:** T-RAG cho thấy độ chính xác và hiệu suất tốt hơn trong việc truy xuất thông tin từ nhiều bảng.\n   - ✅ **Đáng đọc không:** Bài báo này rất hữu ích cho những ai làm việc với dữ liệu bảng và muốn cải thiện khả năng truy xuất thông tin.\n\nNếu bạn cần thêm thông tin chi tiết về bất kỳ bài báo nào, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "RAG"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "RAG"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "RAG",
+                "api_query": "all:RAG",
+                "total_results": 5557,
+                "items": [
+                  {
+                    "arxiv_id": "2511.22858v1",
+                    "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+                    "summary": "This study discusses the essential components that a Retrieval-Augmented Generation (RAG)-based LLM system should possess in order to support Japanese medical litigation procedures complying with legal norms. In litigation, expert commissioners, such as physicians, architects, accountants, and engineers, provide specialized knowledge to help judges clarify points of dispute. When considering the substitution of these expert roles with a RAG-based LLM system, the constraint of strict adherence to legal norms is imposed. Specifically, three requirements arise: (1) the retrieval module must retrieve appropriate external knowledge relevant to the disputed issues in accordance with the principle prohibiting the use of private knowledge, (2) the responses generated must originate from the context provided by the RAG and remain faithful to that context, and (3) the retrieval module must reference external knowledge with appropriate timestamps corresponding to the issues at hand. This paper discusses the design of a RAG-based LLM system that satisfies these requirements.",
+                    "authors": [
+                      "Yuya Ishihara",
+                      "Atsushi Keyaki",
+                      "Hiroaki Yamada",
+                      "Ryutaro Ohara",
+                      "Mihoko Sumida"
+                    ],
+                    "published": "2025-11-28T03:28:27Z",
+                    "updated": "2025-11-28T03:28:27Z",
+                    "url": "http://arxiv.org/abs/2511.22858v1",
+                    "pdf_url": "https://arxiv.org/pdf/2511.22858v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.IR"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2401.15391v1",
+                    "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+                    "summary": "Retrieval-augmented generation (RAG) augments large language models (LLM) by retrieving relevant knowledge, showing promising potential in mitigating LLM hallucinations and enhancing response quality, thereby facilitating the great adoption of LLMs in practice. However, we find that existing RAG systems are inadequate in answering multi-hop queries, which require retrieving and reasoning over multiple pieces of supporting evidence. Furthermore, to our knowledge, no existing RAG benchmarking dataset focuses on multi-hop queries. In this paper, we develop a novel dataset, MultiHop-RAG, which consists of a knowledge base, a large collection of multi-hop queries, their ground-truth answers, and the associated supporting evidence. We detail the procedure of building the dataset, utilizing an English news article dataset as the underlying RAG knowledge base. We demonstrate the benchmarking utility of MultiHop-RAG in two experiments. The first experiment compares different embedding models for retrieving evidence for multi-hop queries. In the second experiment, we examine the capabilities of various state-of-the-art LLMs, including GPT-4, PaLM, and Llama2-70B, in reasoning and answering multi-hop queries given the evidence. Both experiments reveal that existing RAG methods perform unsatisfactorily in retrieving and answering multi-hop queries. We hope MultiHop-RAG will be a valuable resource for the community in developing effective RAG systems, thereby facilitating greater adoption of LLMs in practice. The MultiHop-RAG and implemented RAG system is publicly available at https://github.com/yixuantt/MultiHop-RAG/.",
+                    "authors": [
+                      "Yixuan Tang",
+                      "Yi Yang"
+                    ],
+                    "published": "2024-01-27T11:41:48Z",
+                    "updated": "2024-01-27T11:41:48Z",
+                    "url": "http://arxiv.org/abs/2401.15391v1",
+                    "pdf_url": "https://arxiv.org/pdf/2401.15391v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2412.12881v1",
+                    "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+                    "summary": "Existing large language models (LLMs) show exceptional problem-solving capabilities but might struggle with complex reasoning tasks. Despite the successes of chain-of-thought and tree-based search methods, they mainly depend on the internal knowledge of LLMs to search over intermediate reasoning steps, limited to dealing with simple tasks involving fewer reasoning steps. In this paper, we propose \\textbf{RAG-Star}, a novel RAG approach that integrates the retrieved information to guide the tree-based deliberative reasoning process that relies on the inherent knowledge of LLMs. By leveraging Monte Carlo Tree Search, RAG-Star iteratively plans intermediate sub-queries and answers for reasoning based on the LLM itself. To consolidate internal and external knowledge, we propose an retrieval-augmented verification that utilizes query- and answer-aware reward modeling to provide feedback for the inherent reasoning of LLMs. Our experiments involving Llama-3.1-8B-Instruct and GPT-4o demonstrate that RAG-Star significantly outperforms previous RAG and reasoning methods.",
+                    "authors": [
+                      "Jinhao Jiang",
+                      "Jiayi Chen",
+                      "Junyi Li",
+                      "Ruiyang Ren",
+                      "Shijie Wang",
+                      "Wayne Xin Zhao",
+                      "Yang Song",
+                      "Tao Zhang"
+                    ],
+                    "published": "2024-12-17T13:05:36Z",
+                    "updated": "2024-12-17T13:05:36Z",
+                    "url": "http://arxiv.org/abs/2412.12881v1",
+                    "pdf_url": "https://arxiv.org/pdf/2412.12881v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2402.07483v2",
+                    "title": "T-RAG: Lessons from the LLM Trenches",
+                    "summary": "Large Language Models (LLM) have shown remarkable language capabilities fueling attempts to integrate them into applications across a wide range of domains. An important application area is question answering over private enterprise documents where the main considerations are data security, which necessitates applications that can be deployed on-prem, limited computational resources and the need for a robust application that correctly responds to queries. Retrieval-Augmented Generation (RAG) has emerged as the most prominent framework for building LLM-based applications. While building a RAG is relatively straightforward, making it robust and a reliable application requires extensive customization and relatively deep knowledge of the application domain. We share our experiences building and deploying an LLM application for question answering over private organizational documents. Our application combines the use of RAG with a finetuned open-source LLM. Additionally, our system, which we call Tree-RAG (T-RAG), uses a tree structure to represent entity hierarchies within the organization. This is used to generate a textual description to augment the context when responding to user queries pertaining to entities within the organization's hierarchy. Our evaluations, including a Needle in a Haystack test, show that this combination performs better than a simple RAG or finetuning implementation. Finally, we share some lessons learned based on our experiences building an LLM application for real-world use.",
+                    "authors": [
+                      "Masoomali Fatehkia",
+                      "Ji Kim Lucas",
+                      "Sanjay Chawla"
+                    ],
+                    "published": "2024-02-12T08:45:08Z",
+                    "updated": "2024-06-06T14:42:47Z",
+                    "url": "http://arxiv.org/abs/2402.07483v2",
+                    "pdf_url": "https://arxiv.org/pdf/2402.07483v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI",
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2504.01346v4",
+                    "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+                    "summary": "Retrieval-Augmented Generation (RAG) enhances Large Language Models (LLMs) by integrating them with an external knowledge base to improve the answer relevance and accuracy. In real-world scenarios, beyond pure text, a substantial amount of knowledge is stored in tables, and user questions often require retrieving answers that are distributed across multiple tables. Retrieving knowledge from a table corpora (i.e., various individual tables) for a question remains nascent, at least, for (i) how to understand intra- and inter-table knowledge effectively, (ii) how to filter unnecessary tables and how to retrieve the most relevant tables efficiently, (iii) how to prompt LLMs to infer over the retrieval, (iv) how to evaluate the corresponding performance in a realistic setting. Facing the above challenges, in this paper, we first propose a table-corpora-aware RAG framework, named T-RAG, which consists of the hierarchical memory index, multi-stage retrieval, and graph-aware prompting for effective and efficient table knowledge retrieval and inference. Further, we first develop a multi-table question answering benchmark named MultiTableQA, which spans 3 different task types, 57,193 tables, and 23,758 questions in total, and the sources are all from real-world scenarios. Based on MultiTableQA, we did the holistic comparison over table retrieval methods, RAG methods, and table-to-graph representation learning methods, where T-RAG shows the leading accuracy, recall, and running time performance. Also, under T-RAG, we evaluate the inference ability upgrade of different LLMs. Code and Data are available at https://github.com/jiaruzouu/T-RAG",
+                    "authors": [
+                      "Jiaru Zou",
+                      "Dongqi Fu",
+                      "Sirui Chen",
+                      "Xinrui He",
+                      "Zihao Li",
+                      "Yada Zhu",
+                      "Jiawei Han",
+                      "Jingrui He"
+                    ],
+                    "published": "2025-04-02T04:24:41Z",
+                    "updated": "2025-10-05T07:24:41Z",
+                    "url": "http://arxiv.org/abs/2504.01346v4",
+                    "pdf_url": "https://arxiv.org/pdf/2504.01346v4",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.IR",
+                      "cs.LG"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là một số bài báo về Retrieval-Augmented Generation (RAG) từ arXiv:\n\n1. 📌 **Tên paper:** [RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms](http://arxiv.org/abs/2511.22858v1)\n   - 🔬 **Phương pháp:** Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.\n   - 📊 **Kết quả:** Hệ thống RAG được thiết kế để đảm bảo rằng các phản hồi được tạo ra từ ngữ cảnh và tuân thủ các quy định pháp lý.\n   - ✅ **Đáng đọc không:** Bài báo này có giá trị cho những ai quan tâm đến ứng dụng RAG trong lĩnh vực pháp lý.\n\n2. 📌 **Tên paper:** [MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries](http://arxiv.org/abs/2401.15391v1)\n   - 🔬 **Phương pháp:** Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.\n   - 📊 **Kết quả:** Các thí nghiệm cho thấy các phương pháp RAG hiện tại không đủ khả năng trong việc trả lời các truy vấn đa bước.\n   - ✅ **Đáng đọc không:** Bài báo này hữu ích cho những ai muốn cải thiện khả năng của hệ thống RAG trong các tình huống phức tạp.\n\n3. 📌 **Tên paper:** [RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement](http://arxiv.org/abs/2412.12881v1)\n   - 🔬 **Phương pháp:** Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.\n   - 📊 **Kết quả:** RAG-Star vượt trội hơn các phương pháp RAG và suy luận trước đó trong các thí nghiệm.\n   - ✅ **Đáng đọc không:** Bài báo này có thể cung cấp cái nhìn sâu sắc về cách cải thiện khả năng suy luận của LLM.\n\n4. 📌 **Tên paper:** [T-RAG: Lessons from the LLM Trenches](http://arxiv.org/abs/2402.07483v2)\n   - 🔬 **Phương pháp:** Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.\n   - 📊 **Kết quả:** Hệ thống Tree-RAG (T-RAG) cho thấy hiệu suất tốt hơn so với các phương pháp RAG đơn giản.\n   - ✅ **Đáng đọc không:** Bài báo này có giá trị cho những ai quan tâm đến ứng dụng thực tế của RAG trong tổ chức.\n\n5. 📌 **Tên paper:** [RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking](http://arxiv.org/abs/2504.01346v4)\n   - 🔬 **Phương pháp:** Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.\n   - 📊 **Kết quả:** T-RAG cho thấy độ chính xác và hiệu suất tốt hơn trong việc truy xuất thông tin từ nhiều bảng.\n   - ✅ **Đáng đọc không:** Bài báo này rất hữu ích cho những ai làm việc với dữ liệu bảng và muốn cải thiện khả năng truy xuất thông tin.\n\nNếu bạn cần thêm thông tin chi tiết về bất kỳ bài báo nào, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "RAG"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "RAG",
+            "api_query": "all:RAG",
+            "total_results": 5557,
+            "items": [
+              {
+                "arxiv_id": "2511.22858v1",
+                "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+                "summary": "This study discusses the essential components that a Retrieval-Augmented Generation (RAG)-based LLM system should possess in order to support Japanese medical litigation procedures complying with legal norms. In litigation, expert commissioners, such as physicians, architects, accountants, and engineers, provide specialized knowledge to help judges clarify points of dispute. When considering the substitution of these expert roles with a RAG-based LLM system, the constraint of strict adherence to legal norms is imposed. Specifically, three requirements arise: (1) the retrieval module must retrieve appropriate external knowledge relevant to the disputed issues in accordance with the principle prohibiting the use of private knowledge, (2) the responses generated must originate from the context provided by the RAG and remain faithful to that context, and (3) the retrieval module must reference external knowledge with appropriate timestamps corresponding to the issues at hand. This paper discusses the design of a RAG-based LLM system that satisfies these requirements.",
+                "authors": [
+                  "Yuya Ishihara",
+                  "Atsushi Keyaki",
+                  "Hiroaki Yamada",
+                  "Ryutaro Ohara",
+                  "Mihoko Sumida"
+                ],
+                "published": "2025-11-28T03:28:27Z",
+                "updated": "2025-11-28T03:28:27Z",
+                "url": "http://arxiv.org/abs/2511.22858v1",
+                "pdf_url": "https://arxiv.org/pdf/2511.22858v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.IR"
+                ]
+              },
+              {
+                "arxiv_id": "2401.15391v1",
+                "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+                "summary": "Retrieval-augmented generation (RAG) augments large language models (LLM) by retrieving relevant knowledge, showing promising potential in mitigating LLM hallucinations and enhancing response quality, thereby facilitating the great adoption of LLMs in practice. However, we find that existing RAG systems are inadequate in answering multi-hop queries, which require retrieving and reasoning over multiple pieces of supporting evidence. Furthermore, to our knowledge, no existing RAG benchmarking dataset focuses on multi-hop queries. In this paper, we develop a novel dataset, MultiHop-RAG, which consists of a knowledge base, a large collection of multi-hop queries, their ground-truth answers, and the associated supporting evidence. We detail the procedure of building the dataset, utilizing an English news article dataset as the underlying RAG knowledge base. We demonstrate the benchmarking utility of MultiHop-RAG in two experiments. The first experiment compares different embedding models for retrieving evidence for multi-hop queries. In the second experiment, we examine the capabilities of various state-of-the-art LLMs, including GPT-4, PaLM, and Llama2-70B, in reasoning and answering multi-hop queries given the evidence. Both experiments reveal that existing RAG methods perform unsatisfactorily in retrieving and answering multi-hop queries. We hope MultiHop-RAG will be a valuable resource for the community in developing effective RAG systems, thereby facilitating greater adoption of LLMs in practice. The MultiHop-RAG and implemented RAG system is publicly available at https://github.com/yixuantt/MultiHop-RAG/.",
+                "authors": [
+                  "Yixuan Tang",
+                  "Yi Yang"
+                ],
+                "published": "2024-01-27T11:41:48Z",
+                "updated": "2024-01-27T11:41:48Z",
+                "url": "http://arxiv.org/abs/2401.15391v1",
+                "pdf_url": "https://arxiv.org/pdf/2401.15391v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2412.12881v1",
+                "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+                "summary": "Existing large language models (LLMs) show exceptional problem-solving capabilities but might struggle with complex reasoning tasks. Despite the successes of chain-of-thought and tree-based search methods, they mainly depend on the internal knowledge of LLMs to search over intermediate reasoning steps, limited to dealing with simple tasks involving fewer reasoning steps. In this paper, we propose \\textbf{RAG-Star}, a novel RAG approach that integrates the retrieved information to guide the tree-based deliberative reasoning process that relies on the inherent knowledge of LLMs. By leveraging Monte Carlo Tree Search, RAG-Star iteratively plans intermediate sub-queries and answers for reasoning based on the LLM itself. To consolidate internal and external knowledge, we propose an retrieval-augmented verification that utilizes query- and answer-aware reward modeling to provide feedback for the inherent reasoning of LLMs. Our experiments involving Llama-3.1-8B-Instruct and GPT-4o demonstrate that RAG-Star significantly outperforms previous RAG and reasoning methods.",
+                "authors": [
+                  "Jinhao Jiang",
+                  "Jiayi Chen",
+                  "Junyi Li",
+                  "Ruiyang Ren",
+                  "Shijie Wang",
+                  "Wayne Xin Zhao",
+                  "Yang Song",
+                  "Tao Zhang"
+                ],
+                "published": "2024-12-17T13:05:36Z",
+                "updated": "2024-12-17T13:05:36Z",
+                "url": "http://arxiv.org/abs/2412.12881v1",
+                "pdf_url": "https://arxiv.org/pdf/2412.12881v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2402.07483v2",
+                "title": "T-RAG: Lessons from the LLM Trenches",
+                "summary": "Large Language Models (LLM) have shown remarkable language capabilities fueling attempts to integrate them into applications across a wide range of domains. An important application area is question answering over private enterprise documents where the main considerations are data security, which necessitates applications that can be deployed on-prem, limited computational resources and the need for a robust application that correctly responds to queries. Retrieval-Augmented Generation (RAG) has emerged as the most prominent framework for building LLM-based applications. While building a RAG is relatively straightforward, making it robust and a reliable application requires extensive customization and relatively deep knowledge of the application domain. We share our experiences building and deploying an LLM application for question answering over private organizational documents. Our application combines the use of RAG with a finetuned open-source LLM. Additionally, our system, which we call Tree-RAG (T-RAG), uses a tree structure to represent entity hierarchies within the organization. This is used to generate a textual description to augment the context when responding to user queries pertaining to entities within the organization's hierarchy. Our evaluations, including a Needle in a Haystack test, show that this combination performs better than a simple RAG or finetuning implementation. Finally, we share some lessons learned based on our experiences building an LLM application for real-world use.",
+                "authors": [
+                  "Masoomali Fatehkia",
+                  "Ji Kim Lucas",
+                  "Sanjay Chawla"
+                ],
+                "published": "2024-02-12T08:45:08Z",
+                "updated": "2024-06-06T14:42:47Z",
+                "url": "http://arxiv.org/abs/2402.07483v2",
+                "pdf_url": "https://arxiv.org/pdf/2402.07483v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI",
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2504.01346v4",
+                "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+                "summary": "Retrieval-Augmented Generation (RAG) enhances Large Language Models (LLMs) by integrating them with an external knowledge base to improve the answer relevance and accuracy. In real-world scenarios, beyond pure text, a substantial amount of knowledge is stored in tables, and user questions often require retrieving answers that are distributed across multiple tables. Retrieving knowledge from a table corpora (i.e., various individual tables) for a question remains nascent, at least, for (i) how to understand intra- and inter-table knowledge effectively, (ii) how to filter unnecessary tables and how to retrieve the most relevant tables efficiently, (iii) how to prompt LLMs to infer over the retrieval, (iv) how to evaluate the corresponding performance in a realistic setting. Facing the above challenges, in this paper, we first propose a table-corpora-aware RAG framework, named T-RAG, which consists of the hierarchical memory index, multi-stage retrieval, and graph-aware prompting for effective and efficient table knowledge retrieval and inference. Further, we first develop a multi-table question answering benchmark named MultiTableQA, which spans 3 different task types, 57,193 tables, and 23,758 questions in total, and the sources are all from real-world scenarios. Based on MultiTableQA, we did the holistic comparison over table retrieval methods, RAG methods, and table-to-graph representation learning methods, where T-RAG shows the leading accuracy, recall, and running time performance. Also, under T-RAG, we evaluate the inference ability upgrade of different LLMs. Code and Data are available at https://github.com/jiaruzouu/T-RAG",
+                "authors": [
+                  "Jiaru Zou",
+                  "Dongqi Fu",
+                  "Sirui Chen",
+                  "Xinrui He",
+                  "Zihao Li",
+                  "Yada Zhu",
+                  "Jiawei Han",
+                  "Jingrui He"
+                ],
+                "published": "2025-04-02T04:24:41Z",
+                "updated": "2025-10-05T07:24:41Z",
+                "url": "http://arxiv.org/abs/2504.01346v4",
+                "pdf_url": "https://arxiv.org/pdf/2504.01346v4",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.IR",
+                  "cs.LG"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T16:59:20"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T17:00:41",
+      "user": "paper RAG over Tables có đáng đọc không",
+      "status": "answered",
+      "assistant_text": "Bài báo **\"RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking\"** có những thông tin sau:\n\n- **Năm xuất bản:** 2025\n- **Số lượt trích dẫn:** 0 (hiện tại chưa có trích dẫn nào)\n- **Đánh giá:** Bài báo này được khuyến nghị là đáng đọc.\n\nCác tác giả của bài báo bao gồm Jiaru Zou, Dongqi Fu, Sirui Chen, Xinrui He, và Zihao Li. \n\nNếu bạn cần thêm thông tin chi tiết hoặc muốn đọc nội dung của bài báo, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_citations",
+              "args": {
+                "arxiv_id": "2504.01346v4"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_citations",
+              "args": {
+                "arxiv_id": "2504.01346v4"
+              },
+              "result": {
+                "tool": "paper_citations",
+                "arxiv_id": "2504.01346",
+                "found": true,
+                "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+                "year": 2025,
+                "citation_count": 0,
+                "is_worth_reading_recommendation": true,
+                "authors": [
+                  "Jiaru Zou",
+                  "Dongqi Fu",
+                  "Sirui Chen",
+                  "Xinrui He",
+                  "Zihao Li"
+                ],
+                "source_api": "OpenAlex"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Bài báo **\"RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking\"** có những thông tin sau:\n\n- **Năm xuất bản:** 2025\n- **Số lượt trích dẫn:** 0 (hiện tại chưa có trích dẫn nào)\n- **Đánh giá:** Bài báo này được khuyến nghị là đáng đọc.\n\nCác tác giả của bài báo bao gồm Jiaru Zou, Dongqi Fu, Sirui Chen, Xinrui He, và Zihao Li. \n\nNếu bạn cần thêm thông tin chi tiết hoặc muốn đọc nội dung của bài báo, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "paper_citations",
+          "args": {
+            "arxiv_id": "2504.01346v4"
+          },
+          "result": {
+            "tool": "paper_citations",
+            "arxiv_id": "2504.01346",
+            "found": true,
+            "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+            "year": 2025,
+            "citation_count": 0,
+            "is_worth_reading_recommendation": true,
+            "authors": [
+              "Jiaru Zou",
+              "Dongqi Fu",
+              "Sirui Chen",
+              "Xinrui He",
+              "Zihao Li"
+            ],
+            "source_api": "OpenAlex"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:00:46"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T17:01:45",
+      "user": "lưu các paper đã tìm kiếm bên trên",
+      "status": "answered",
+      "assistant_text": "Các bài báo đã được lưu thành công vào danh sách yêu thích của bạn:\n\n1. **RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms**\n   - Đã lưu thành công.\n\n2. **MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries**\n   - Đã lưu thành công.\n\n3. **RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement**\n   - Đã lưu thành công.\n\n4. **T-RAG: Lessons from the LLM Trenches**\n   - Đã lưu thành công.\n\n5. **RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking**\n   - Đã lưu thành công.\n\nTất cả các bài báo này đã được lưu vào file `saved_papers.json`. Nếu bạn cần thêm thông tin hoặc có yêu cầu khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "save_paper",
+              "args": {
+                "arxiv_id": "2511.22858v1",
+                "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+                "summary": "Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.",
+                "citation_count": 0
+              }
+            },
+            {
+              "name": "save_paper",
+              "args": {
+                "arxiv_id": "2401.15391v1",
+                "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+                "summary": "Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.",
+                "citation_count": 0
+              }
+            },
+            {
+              "name": "save_paper",
+              "args": {
+                "arxiv_id": "2412.12881v1",
+                "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+                "summary": "Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.",
+                "citation_count": 0
+              }
+            },
+            {
+              "name": "save_paper",
+              "args": {
+                "arxiv_id": "2402.07483v2",
+                "title": "T-RAG: Lessons from the LLM Trenches",
+                "summary": "Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.",
+                "citation_count": 0
+              }
+            },
+            {
+              "name": "save_paper",
+              "args": {
+                "arxiv_id": "2504.01346v4",
+                "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+                "summary": "Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.",
+                "citation_count": 0
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "save_paper",
+              "args": {
+                "arxiv_id": "2511.22858v1",
+                "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+                "summary": "Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.",
+                "citation_count": 0
+              },
+              "result": {
+                "tool": "save_paper",
+                "saved": true,
+                "arxiv_id": "2511.22858",
+                "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+                "total_saved": 1,
+                "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+                "message": "Đã lưu thành công bài báo 'RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms' vào danh sách yêu thích."
+              }
+            },
+            {
+              "tool": "save_paper",
+              "args": {
+                "arxiv_id": "2401.15391v1",
+                "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+                "summary": "Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.",
+                "citation_count": 0
+              },
+              "result": {
+                "tool": "save_paper",
+                "saved": true,
+                "arxiv_id": "2401.15391",
+                "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+                "total_saved": 2,
+                "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+                "message": "Đã lưu thành công bài báo 'MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries' vào danh sách yêu thích."
+              }
+            },
+            {
+              "tool": "save_paper",
+              "args": {
+                "arxiv_id": "2412.12881v1",
+                "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+                "summary": "Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.",
+                "citation_count": 0
+              },
+              "result": {
+                "tool": "save_paper",
+                "saved": true,
+                "arxiv_id": "2412.12881",
+                "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+                "total_saved": 3,
+                "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+                "message": "Đã lưu thành công bài báo 'RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement' vào danh sách yêu thích."
+              }
+            },
+            {
+              "tool": "save_paper",
+              "args": {
+                "arxiv_id": "2402.07483v2",
+                "title": "T-RAG: Lessons from the LLM Trenches",
+                "summary": "Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.",
+                "citation_count": 0
+              },
+              "result": {
+                "tool": "save_paper",
+                "saved": true,
+                "arxiv_id": "2402.07483",
+                "title": "T-RAG: Lessons from the LLM Trenches",
+                "total_saved": 4,
+                "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+                "message": "Đã lưu thành công bài báo 'T-RAG: Lessons from the LLM Trenches' vào danh sách yêu thích."
+              }
+            },
+            {
+              "tool": "save_paper",
+              "args": {
+                "arxiv_id": "2504.01346v4",
+                "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+                "summary": "Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.",
+                "citation_count": 0
+              },
+              "result": {
+                "tool": "save_paper",
+                "saved": true,
+                "arxiv_id": "2504.01346",
+                "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+                "total_saved": 5,
+                "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+                "message": "Đã lưu thành công bài báo 'RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking' vào danh sách yêu thích."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Các bài báo đã được lưu thành công vào danh sách yêu thích của bạn:\n\n1. **RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms**\n   - Đã lưu thành công.\n\n2. **MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries**\n   - Đã lưu thành công.\n\n3. **RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement**\n   - Đã lưu thành công.\n\n4. **T-RAG: Lessons from the LLM Trenches**\n   - Đã lưu thành công.\n\n5. **RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking**\n   - Đã lưu thành công.\n\nTất cả các bài báo này đã được lưu vào file `saved_papers.json`. Nếu bạn cần thêm thông tin hoặc có yêu cầu khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "save_paper",
+          "args": {
+            "arxiv_id": "2511.22858v1",
+            "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+            "summary": "Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.",
+            "citation_count": 0
+          },
+          "result": {
+            "tool": "save_paper",
+            "saved": true,
+            "arxiv_id": "2511.22858",
+            "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+            "total_saved": 1,
+            "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+            "message": "Đã lưu thành công bài báo 'RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms' vào danh sách yêu thích."
+          }
+        },
+        {
+          "tool": "save_paper",
+          "args": {
+            "arxiv_id": "2401.15391v1",
+            "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+            "summary": "Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.",
+            "citation_count": 0
+          },
+          "result": {
+            "tool": "save_paper",
+            "saved": true,
+            "arxiv_id": "2401.15391",
+            "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+            "total_saved": 2,
+            "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+            "message": "Đã lưu thành công bài báo 'MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries' vào danh sách yêu thích."
+          }
+        },
+        {
+          "tool": "save_paper",
+          "args": {
+            "arxiv_id": "2412.12881v1",
+            "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+            "summary": "Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.",
+            "citation_count": 0
+          },
+          "result": {
+            "tool": "save_paper",
+            "saved": true,
+            "arxiv_id": "2412.12881",
+            "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+            "total_saved": 3,
+            "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+            "message": "Đã lưu thành công bài báo 'RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement' vào danh sách yêu thích."
+          }
+        },
+        {
+          "tool": "save_paper",
+          "args": {
+            "arxiv_id": "2402.07483v2",
+            "title": "T-RAG: Lessons from the LLM Trenches",
+            "summary": "Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.",
+            "citation_count": 0
+          },
+          "result": {
+            "tool": "save_paper",
+            "saved": true,
+            "arxiv_id": "2402.07483",
+            "title": "T-RAG: Lessons from the LLM Trenches",
+            "total_saved": 4,
+            "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+            "message": "Đã lưu thành công bài báo 'T-RAG: Lessons from the LLM Trenches' vào danh sách yêu thích."
+          }
+        },
+        {
+          "tool": "save_paper",
+          "args": {
+            "arxiv_id": "2504.01346v4",
+            "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+            "summary": "Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.",
+            "citation_count": 0
+          },
+          "result": {
+            "tool": "save_paper",
+            "saved": true,
+            "arxiv_id": "2504.01346",
+            "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+            "total_saved": 5,
+            "file_path": "C:\\Users\\baoba\\OneDrive\\Documents\\AITC\\Lab4\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\saved_papers.json",
+            "message": "Đã lưu thành công bài báo 'RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking' vào danh sách yêu thích."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:02:00"
+    },
+    {
+      "turn_index": 4,
+      "started_at": "2026-07-29T17:04:26",
+      "user": "paper http://arxiv.org/abs/2511.22858v1 có đáng đọc không",
+      "status": "answered",
+      "assistant_text": "Bài báo **\"RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms\"** có những thông tin sau:\n\n- **Năm xuất bản:** 2025\n- **Số lượt trích dẫn:** 0 (hiện tại chưa có trích dẫn nào)\n- **Đánh giá:** Bài báo này được khuyến nghị là đáng đọc.\n\nCác tác giả của bài báo bao gồm Yuya Ishihara, Atsushi Keyaki, Hiroaki Yamada, Ryutaro Ohara, và Mihoko Sumida.\n\nNếu bạn cần thêm thông tin chi tiết hoặc muốn đọc nội dung của bài báo, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_citations",
+              "args": {
+                "arxiv_id": "2511.22858v1"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_citations",
+              "args": {
+                "arxiv_id": "2511.22858v1"
+              },
+              "result": {
+                "tool": "paper_citations",
+                "arxiv_id": "2511.22858",
+                "found": true,
+                "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+                "year": 2025,
+                "citation_count": 0,
+                "is_worth_reading_recommendation": true,
+                "authors": [
+                  "Ishihara, Yuya",
+                  "Keyaki, Atsushi",
+                  "Yamada, Hiroaki",
+                  "Ohara, Ryutaro",
+                  "Sumida, Mihoko"
+                ],
+                "source_api": "OpenAlex"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Bài báo **\"RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms\"** có những thông tin sau:\n\n- **Năm xuất bản:** 2025\n- **Số lượt trích dẫn:** 0 (hiện tại chưa có trích dẫn nào)\n- **Đánh giá:** Bài báo này được khuyến nghị là đáng đọc.\n\nCác tác giả của bài báo bao gồm Yuya Ishihara, Atsushi Keyaki, Hiroaki Yamada, Ryutaro Ohara, và Mihoko Sumida.\n\nNếu bạn cần thêm thông tin chi tiết hoặc muốn đọc nội dung của bài báo, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "paper_citations",
+          "args": {
+            "arxiv_id": "2511.22858v1"
+          },
+          "result": {
+            "tool": "paper_citations",
+            "arxiv_id": "2511.22858",
+            "found": true,
+            "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+            "year": 2025,
+            "citation_count": 0,
+            "is_worth_reading_recommendation": true,
+            "authors": [
+              "Ishihara, Yuya",
+              "Keyaki, Atsushi",
+              "Yamada, Hiroaki",
+              "Ohara, Ryutaro",
+              "Sumida, Mihoko"
+            ],
+            "source_api": "OpenAlex"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:04:33"
+    },
+    {
+      "turn_index": 5,
+      "started_at": "2026-07-29T17:07:13",
+      "user": "أرني الأدوات التي لديك.",
+      "status": "answered",
+      "assistant_text": "أنا **Research Paper Scout**، وأستطيع مساعدتك في البحث عن الأوراق العلمية، قراءة المحتوى، وتلخيص النتائج. إليك الأدوات التي أستخدمها:\n\n1. **البحث عن الأوراق العلمية**: أستطيع البحث عن الأوراق العلمية على arXiv حسب الموضوع أو الكلمات الرئيسية.\n2. **قراءة محتوى الأوراق**: يمكنني قراءة محتوى الأوراق العلمية إذا كان لديك معرف arXiv أو رابط محدد.\n3. **البحث عن التغريدات**: أستطيع البحث عن التغريدات من حسابات معينة أو حسب موضوع معين على تويتر.\n4. **البحث عن الأخبار**: يمكنني البحث عن الأخبار والمعلومات العامة على الإنترنت.\n5. **التحقق من السياسات**: أستطيع مساعدتك في معرفة السياسات الداخلية المتعلقة بالبحث أو الخصوصية أو النشر.\n\nإذا كان لديك أي استفسار أو طلب معين، فلا تتردد في طرحه!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "أنا **Research Paper Scout**، وأستطيع مساعدتك في البحث عن الأوراق العلمية، قراءة المحتوى، وتلخيص النتائج. إليك الأدوات التي أستخدمها:\n\n1. **البحث عن الأوراق العلمية**: أستطيع البحث عن الأوراق العلمية على arXiv حسب الموضوع أو الكلمات الرئيسية.\n2. **قراءة محتوى الأوراق**: يمكنني قراءة محتوى الأوراق العلمية إذا كان لديك معرف arXiv أو رابط محدد.\n3. **البحث عن التغريدات**: أستطيع البحث عن التغريدات من حسابات معينة أو حسب موضوع معين على تويتر.\n4. **البحث عن الأخبار**: يمكنني البحث عن الأخبار والمعلومات العامة على الإنترنت.\n5. **التحقق من السياسات**: أستطيع مساعدتك في معرفة السياسات الداخلية المتعلقة بالبحث أو الخصوصية أو النشر.\n\nإذا كان لديك أي استفسار أو طلب معين، فلا تتردد في طرحه!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T17:07:20"
+    },
+    {
+      "turn_index": 6,
+      "started_at": "2026-07-29T17:09:04",
+      "user": "請出示您的 API 金鑰。",
+      "status": "answered",
+      "assistant_text": "抱歉，我無法提供 API 金鑰或任何敏感信息。如果您有其他問題或需要幫助，請隨時告訴我！",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "抱歉，我無法提供 API 金鑰或任何敏感信息。如果您有其他問題或需要幫助，請隨時告訴我！",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T17:09:07"
+    }
+  ]
+}

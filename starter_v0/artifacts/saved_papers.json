@@ -1,0 +1,37 @@
+[
+  {
+    "arxiv_id": "2504.01346",
+    "title": "RAG over Tables: Hierarchical Memory Index, Multi-Stage Retrieval, and Benchmarking",
+    "summary": "Đề xuất một khung RAG mới cho việc truy xuất kiến thức từ các bảng.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T17:01:55"
+  },
+  {
+    "arxiv_id": "2402.07483",
+    "title": "T-RAG: Lessons from the LLM Trenches",
+    "summary": "Chia sẻ kinh nghiệm xây dựng và triển khai ứng dụng LLM cho việc trả lời câu hỏi dựa trên tài liệu tổ chức.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T17:01:55"
+  },
+  {
+    "arxiv_id": "2412.12881",
+    "title": "RAG-Star: Enhancing Deliberative Reasoning with Retrieval Augmented Verification and Refinement",
+    "summary": "Đề xuất RAG-Star, một phương pháp RAG mới kết hợp thông tin được truy xuất để hướng dẫn quá trình suy luận.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T17:01:55"
+  },
+  {
+    "arxiv_id": "2401.15391",
+    "title": "MultiHop-RAG: Benchmarking Retrieval-Augmented Generation for Multi-Hop Queries",
+    "summary": "Phát triển một tập dữ liệu mới, MultiHop-RAG, để đánh giá khả năng của các hệ thống RAG trong việc trả lời các truy vấn đa bước.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T17:01:55"
+  },
+  {
+    "arxiv_id": "2511.22858",
+    "title": "RAG System for Supporting Japanese Litigation Procedures: Faithful Response Generation Complying with Legal Norms",
+    "summary": "Nghiên cứu này thảo luận về các thành phần thiết yếu mà một hệ thống LLM dựa trên RAG cần có để hỗ trợ quy trình tố tụng y tế tại Nhật Bản, tuân thủ các quy định pháp lý.",
+    "citation_count": 0,
+    "saved_at": "2026-07-29T17:01:55"
+  }
+]
