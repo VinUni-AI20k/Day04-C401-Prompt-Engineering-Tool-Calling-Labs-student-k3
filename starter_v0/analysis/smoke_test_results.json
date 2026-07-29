@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "tool": "lookup",
+      "status": "PASS",
+      "preview": "{\"tool\": \"web_search\", \"query\": \"AI news today\", \"topic\": \"news\", \"timeframe\": \"week\", \"items\": [{\"title\": \"AI News |..."
+    },
+    {
+      "tool": "fetch",
+      "status": "PASS",
+      "preview": "{\"tool\": \"read_url\", \"url\": \"https://example.com\", \"items\": [{\"title\": \"Example Domain\", \"url\": \"https://example.com\"..."
+    },
+    {
+      "tool": "timeline",
+      "status": "PASS",
+      "preview": "{\"tool\": \"get_user_tweets\", \"screenname\": \"sama\", \"items\": [{\"title\": \"Could not fetch timeline for @sama\", \"summary\"..."
+    },
+    {
+      "tool": "social_search",
+      "status": "PASS",
+      "preview": "{\"tool\": \"search_tweets\", \"query\": \"GPT-5\", \"search_type\": \"Latest\", \"items\": [{\"title\": \"No tweet results found for ..."
+    },
+    {
+      "tool": "clarify",
+      "status": "PASS",
+      "preview": "{\"tool\": \"ask_user\", \"question\": \"Which account do you mean?\", \"response_type\": \"text\", \"options\": [], \"awaiting_user..."
+    },
+    {
+      "tool": "format",
+      "status": "PASS",
+      "preview": "{\"tool\": \"render_digest\", \"template\": \"brief\", \"markdown\": \"**Smoke Test**\\n\\n- A test item for smoke testing. - [exa..."
+    },
+    {
+      "tool": "translate",
+      "status": "PASS",
+      "preview": "{\"tool\": \"translate_text\", \"source_lang\": \"auto\", \"target_lang\": \"en\", \"original\": \"Xin ch\\u00e0o th\\u1ebf gi\\u1edbi\"..."
+    },
+    {
+      "tool": "send",
+      "status": "PASS",
+      "preview": "{\"tool\": \"send_telegram\", \"status\": \"needs_confirmation\", \"message\": \"Only send after the user explicitly confirms.\"}"
+    },
+    {
+      "tool": "policy",
+      "status": "PASS",
+      "preview": "{\"tool\": \"search_company_policy\", \"query\": \"AI research\", \"policy_area\": \"all\", \"results\": [{\"doc_id\": \"ai-research-p..."
+    },
+    {
+      "tool": "papers",
+      "status": "PASS",
+      "preview": "{\"tool\": \"arxiv_search\", \"query\": \"transformer architecture\", \"api_query\": \"all:transformer AND all:architecture\", \"t..."
+    },
+    {
+      "tool": "paper_text",
+      "status": "PASS",
+      "preview": "{\"tool\": \"get_arxiv_paper_text\", \"arxiv_id\": \"2401.00001\", \"url\": \"https://arxiv.org/abs/2401.00001\", \"pdf_url\": \"htt..."
+    }
+  ],
+  "summary": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0
+  }
+}

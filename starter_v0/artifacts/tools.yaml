@@ -77,6 +77,16 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  - name: translate
+    description: "Dịch một đoạn văn bản sang ngôn ngữ khác. Dùng khi user yêu cầu dịch nội dung, chuyển ngữ bài viết, hoặc cần hiểu nội dung bằng ngôn ngữ khác. KHÔNG dùng khi user chỉ hỏi nghĩa một từ đơn lẻ hoặc giải thích ngữ pháp."
+    parameters:
+      type: object
+      properties:
+        text: {type: string, default: "", description: "Đoạn văn bản cần dịch"}
+        target_lang: {type: string, default: "en", description: "Mã ngôn ngữ đích (vi, en, ja, ko, zh-cn, fr, de...)"}
+        source_lang: {type: string, default: "auto", description: "Mã ngôn ngữ nguồn, mặc định auto-detect"}
+      required: [text]
+
   # ---------------- Bonus tools ----------------
   - name: send
     description: "Gửi một đoạn văn bản đi."
