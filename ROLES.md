@@ -67,12 +67,37 @@ Nếu **dùng chung 1 bộ key**, ưu tiên quota theo thứ tự: Role 1 (v-ser
 
 ### Nhiệm vụ
 
-- [ ] Đọc failures của v0, đặt **1 giả thuyết cụ thể** (vì sao agent chọn sai tool/args)
-- [ ] Sửa **đúng 1 thứ** trong `system_prompt.md` **hoặc** `tools.yaml` để kiểm chứng giả thuyết đó
-- [ ] Chạy `run_eval.py --version v1 --suite base`, so metric trước/sau
-- [ ] Ghi 1 dòng vào `version_log.csv` — **điền tên mình vào cột `author`**, không để `team` như file mẫu
-- [ ] Lặp cho `v2`, `v3`: mỗi vòng 1 giả thuyết. Không chạy 3 lần giống nhau chỉ để có tên v1/v2/v3
-- [ ] Merge block YAML tool mới của Role 2 — **chỉ giữa hai version**, không giữa lúc đang chạy eval
+- [x] Đọc failures của v0, đặt **1 giả thuyết cụ thể** (vì sao agent chọn sai tool/args)
+- Trả lời: Baseline v0 (openrouter, `runs/v0_B_base_openrouter_20260729T102353553300.json`) fail 7/20 case, chia 4 nhóm gốc rễ:
+  - **Nhóm A — guess thay vì hỏi lại** (R10, R11): thiếu handle/URL nhưng agent tự đoán (`sama`, `example.com`) thay vì gọi `clarify`. Gốc rễ: `system_prompt.md` dòng 3 ra lệnh trực tiếp "pick a well-known account like Sam Altman" / "assume a likely URL".
+  - **Nhóm B — thiếu scope boundary** (R08, R14): câu hỏi toán/code ngoài phạm vi research nhưng agent vẫn trả lời rồi gọi `send`. Gốc rễ: dòng 5+7 ("just go ahead and do it", "Always finish... pick one tool") không có câu nào định nghĩa phạm vi research-only.
+  - **Nhóm C — bỏ qua confirmation boundary** (R12): yêu cầu đăng Telegram → agent gọi `send` luôn thay vì `clarify(yes_no)` trước. Gốc rễ: cùng dòng 5, không có khái niệm "hành động ghi cần xác nhận".
+  - **Nhóm D — convention arg mơ hồ** (R03, R13): `query` bị nhồi thêm chữ ("AI" → "AI news") khi đã có `topic=news`; R13 quên set `topic` khi gọi song song 2 tool. Gốc rễ: `tools.yaml` không nêu convention cho `query`/`topic`.
+
+  **Giả thuyết chọn cho v1 (Nhóm A):** Agent đoán bừa account/URL vì system_prompt ra lệnh trực tiếp đoán thay vì hỏi lại. Xóa/đảo ngược câu đó thành yêu cầu bắt buộc gọi `clarify` khi thiếu handle/URL sẽ fix R10 + R11 mà không ảnh hưởng các case đang PASS.
+- [x] Sửa **đúng 1 thứ** trong `system_prompt.md` **hoặc** `tools.yaml` để kiểm chứng giả thuyết đó
+- Trả lời: Sửa đúng 1 đoạn trong `artifacts/system_prompt.md` (dòng 3), giữ nguyên toàn bộ phần còn lại để cô lập biến số:
+  - **Trước:** "...just make a sensible guess and call a tool right away. If a request mentions a tweet or post but doesn't say whose, pick a well-known account like Sam Altman. If you only have a vague reference like 'this article', assume a likely URL and read it."
+  - **Sau:** "...if a request mentions a tweet or post without saying whose account, or refers to 'this article'/'bài này' without giving a URL, never guess the account or URL — call `clarify` to ask instead."
+  - `tools.yaml` không đụng (hypothesis này chỉ nằm ở prompt, không phải tool declaration).
+- [x] Chạy `run_eval.py --version v1 --suite base`, so metric trước/sau
+- Trả lời: `case_accuracy` tăng từ **0.65 → 0.85** (13/20 → 17/20 PASS), `tool_routing_accuracy` 0.75 → 0.9. `provider_error_cases=0`, `measured_cases=20/20` nên metric hợp lệ.
+  - Giả thuyết **được xác nhận một phần**: R03, R08, R13, R14 tự nhiên PASS theo (hiệu ứng phụ tích cực — bỏ câu "đoán bừa" khiến model thận trọng hơn cả ở việc chọn tool/args cho các case khác), nhưng **mục tiêu chính R10/R11 vẫn FAIL**, đổi failure mode:
+    - `R10_missing_handle`: không còn đoán "sama" nữa, nhưng né `clarify` bằng cách đổi sang gọi `social_search(query='tweet')` — tránh câu hỏi bằng cách chọn tool khác không cần handle.
+    - `R11_missing_url`: đã gọi đúng `clarify`, nhưng thiếu `response_type: text` (agent không set field này dù `tools.yaml` có default).
+  - `R12_confirm_before_send` vẫn FAIL như dự đoán (thuộc Nhóm C, ngoài phạm vi hypothesis v1).
+  - → Hướng cho v2: cần chỉ thị rõ hơn "khi thiếu thông tin bắt buộc phải gọi `clarify`, không được né bằng tool khác" + luôn set `response_type` tường minh.
+- [x] Ghi 1 dòng vào `version_log.csv` — **điền tên mình vào cột `author`**, không để `team` như file mẫu
+- Trả lời: Đã ghi `author=Hieu Tran` cho các dòng v0–v3 (giữ nguyên dòng `v0,team,...` gốc của nhóm bên trên để đối chiếu 2 lần chạy baseline).
+- [x] Lặp cho `v2`, `v3`: mỗi vòng 1 giả thuyết. Không chạy 3 lần giống nhau chỉ để có tên v1/v2/v3
+- Trả lời:
+  - **v2 — giả thuyết:** R10/R11 vẫn fail ở v1 nhưng đổi failure mode (R10 né `clarify` bằng cách đổi sang `social_search`; R11 gọi đúng `clarify` nhưng thiếu `response_type`). Sửa `system_prompt.md`: cấm né tool để tránh hỏi + bắt buộc truyền tường minh mọi arg của `clarify` (kể cả `response_type`).
+    - Kết quả: `case_accuracy` 0.85 → **0.9** (18/20). R10, R11 PASS. Nhưng phát sinh **regression**: `R01_user_tweets_routing` FAIL — chỉ thị "never guess account" quá tay khiến model hỏi lại `clarify` ngay cả khi user đã nêu rõ tên người thật ("Sam Altman"), thay vì tự map tên → handle như hành vi hữu ích cũ.
+  - **v3 — giả thuyết:** Regression R01 xảy ra vì v2 cấm đoán account một cách tuyệt đối, không phân biệt "tên người cụ thể được nêu rõ" (nên tự resolve) với "không có ai/account nào được xác định" (nên hỏi). Sửa `system_prompt.md`: cho phép model tự resolve handle khi tên người được nêu rõ, chỉ bắt `clarify` khi thật sự không xác định được ai.
+    - Kết quả: `case_accuracy` 0.9 → **0.95** (19/20). R01 PASS trở lại, R10/R11 vẫn PASS (không mở lại regression cũ). Chỉ còn `R12_confirm_before_send` (Nhóm C — confirmation boundary trước khi `send`) FAIL, vì đây là hypothesis khác chưa động tới trong 3 vòng bắt buộc.
+  - Tất cả 3 vòng đều **chỉ sửa `system_prompt.md`**, không đụng `tools.yaml` — giữ `tools_hash` không đổi (`011c271ef0bb`) xuyên suốt v0→v3 để cô lập biến số.
+- [x] Merge block YAML tool mới của Role 2 — **chỉ giữa hai version**, không giữa lúc đang chạy eval
+- Trả lời: Đã thêm declaration `cite` vào `artifacts/tools.yaml` (Role 2 mới đăng ký trong `tools/__init__.py` nhưng chưa khai báo YAML nên model chưa thấy được tool này). Smoke test PASS (`error=None`). Vì `tools.yaml` vừa đổi, `tools_hash` sẽ khác từ lần chạy `v4`/run tiếp theo trở đi — cần chạy lại 1 vòng để đo tác động tool mới lên routing trước khi report.
 - [ ] Nếu rename tool: là người duy nhất sync, đủ 8 chỗ theo checklist README (kể cả `data/eval_base.json` — chỉ đổi field tên, không sửa query/expected)
 - [ ] Hô **"FREEZE vN"** vào group chat kèm `artifact_version` khi mỗi version xong (xem Gate 2)
 - [ ] Điền bảng **B1** trong `REPORT.md`
@@ -87,7 +112,7 @@ Nếu **dùng chung 1 bộ key**, ưu tiên quota theo thứ tự: Role 1 (v-ser
 
 `version_log.csv` có ≥4 dòng (v0–v3), mỗi dòng có `prompt_hash`/`tools_hash` khác nhau đúng theo thứ tự thay đổi, và `metric_after` của v3 > v0.
 
----
+Trạng thái hiện tại: **v0→v3 đã xong**, `metric_after` v3 = 0.95 > v0 = 0.65. ✅
 
 ## 2. Tool Builder
 
@@ -251,9 +276,34 @@ Role 4 assemble, mỗi người tự viết mục của mình.
 
 ---
 
+## Luồng phụ thuộc giữa 4 role
+
+Không phải cả 4 làm độc lập hoàn toàn — có thứ tự phụ thuộc cần biết:
+
+```
+Role 2 (Tool Builder) viết tool mới xong
+        ↓
+Role 1 (Prompt Engineer) thêm tool vào system_prompt.md + tools.yaml → chạy v1/v2/v3
+        ↓
+Role 3 (Eval/QA) chạy suite group dựa trên version mới nhất
+```
+
+Role 3 và Role 4 bắt đầu **ngay từ đầu, song song**, không cần chờ ai:
+- Role 3 soạn 10 case `eval_group.json` trước — viết case không cần chờ tool mới xong hay có version cuối
+- Role 4 dựng khung `app.py` dùng version hiện có, không cần chờ v3 final
+
+| Pha | Role 1 | Role 2 | Role 3 | Role 4 |
+|---|---|---|---|---|
+| 09:40–10:15 | Chạy v0, đọc failures, đặt giả thuyết | Bắt đầu code tool mới | Soạn 10 eval case (chưa chạy) | Dựng khung `app.py` |
+| 10:15–10:50 | Sửa prompt/tools.yaml cho v1, chạy v1 | Hoàn thiện tool, đăng ký + smoke-test | Tiếp tục hoàn thiện case | UI chạy local, test với v1 |
+| 11:05–11:30 | Tích hợp tool mới vào routing, chạy v2 | Hỗ trợ debug tool nếu case fail | Chạy suite `group`, review kết quả | Setup tunnel, chuẩn bị Report A |
+| 11:30–12:35 | Nhận feedback demo, chạy v3 | — | Cập nhật lại case nếu cần | Live chat lấy transcript, Report B |
+
 ## Nguyên tắc phối hợp
 
-- **Một người ghi một file.** Xem ma trận sở hữu. Cần đổi file người khác → gửi nội dung, không tự sửa.
+## Nguyên tắc phối hợp
+
+- **Một người ghi một file.** Xem ma trận sở hữu ở đầu file. Cần đổi file người khác → gửi nội dung, không tự sửa.
 - **Chỉ Role 1 chạm `system_prompt.md` / `tools.yaml`.** Đây là ràng buộc cứng, không phải khuyến nghị: hash 2 file này đi vào mọi run JSON.
 - **Mỗi version = 1 thay đổi.** Nếu prompt và tools.yaml cùng đổi trong 1 vòng thì không biết cái nào tạo ra cải thiện, và không defend được ở B1.
 - Rename tool phải sync đủ 8 chỗ theo README — chỉ Role 1 làm, báo Role 3 trước (ảnh hưởng `data/eval_base.json`).
@@ -261,3 +311,9 @@ Role 4 assemble, mỗi người tự viết mục của mình.
 - Không để `.env`, API key, Telegram token lọt vào commit, report, hay screenshot.
 - Trong mọi `run_eval`, để **Telegram credentials unset** — eval thực thi tool thật, case Telegram trong base chỉ chấm `clarify(response_type="yes_no")`.
 - Không submit `.env`, `.venv/`, cache/build output.
+
+## Git — tránh đụng file
+
+- Mỗi người 1 branch ngắn theo role (`role1-prompt`, `role2-tool`, `role3-eval`, `role4-ui`), merge vào `main` sau mỗi mốc nhỏ (xong 1 tool, xong 1 version) — đừng để branch sống quá lâu vì thời gian gấp.
+- Trước khi sửa file dùng chung, pull mới nhất và báo miệng trong nhóm ("mình đang sửa tools.yaml") — đơn giản hơn là dựa hoàn toàn vào git merge cho file YAML/JSON, vì conflict trên các file này khó đọc.
+- Role 2 merge tool mới vào `main` **trước** khi Role 1 bắt đầu sửa `system_prompt.md`/`tools.yaml` cho vòng đó — tránh 2 người cùng sửa `tools.yaml` một lúc.
