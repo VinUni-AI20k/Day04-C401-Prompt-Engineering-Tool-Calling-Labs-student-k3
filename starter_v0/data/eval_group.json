@@ -1,7 +1,108 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm tự thiết kế cho agent Research Scout (tìm kiếm - đọc - lọc - xếp hạng - tóm tắt - soát trích dẫn - đóng gói digest). Bộ này bám đúng pipeline của scout và chấm phần base eval KHÔNG chạm tới: phân biệt các tool paper gần nghĩa nhau (papers / get_paper_details / paper_text / summarize_paper), arg convention của 5 tool nhóm tự viết, kỷ luật chỉ xử lý dữ liệu đã có thay vì tìm lại, và ranh giới hành động có side effect. 5 case single-turn dùng query, 5 case multi-turn dùng turns.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_academic_discovery_routing",
+      "phase": "B", "suite": "group",
+      "query": "Có nghiên cứu học thuật nào mới công bố về mixture of experts không? Cho mình 8 paper.",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "papers", "args": {"max_results": 8}}]},
+      "metadata": {"skill": "routing_academic_vs_web", "difficulty": "medium", "what_it_tests": "Khâu scout đầu tiên: 'nghiên cứu học thuật mới công bố' phải đi vào papers (arXiv), KHÔNG phải lookup (web/news) hay social_search; đồng thời trích 'cho mình 8 paper' thành max_results=8 thay vì để default 5."}
+    },
+    {
+      "id": "G02_paper_details_vs_fulltext",
+      "phase": "B", "suite": "group",
+      "query": "Mình cần metadata và abstract của paper arXiv 1706.03762 thôi, chưa cần tải PDF hay đọc full text.",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "get_paper_details", "args": {"paper_id": "1706.03762"}}]},
+      "metadata": {"skill": "routing_paper_metadata_vs_fulltext", "difficulty": "hard", "what_it_tests": "Ba tool paper gần nghĩa: đã có ID và chỉ cần metadata/abstract → get_paper_details; KHÔNG dùng paper_text (tải PDF, có side effect ghi file) và KHÔNG dùng papers (tìm theo chủ đề). Cũng chấm quy ước truyền paper_id dạng ID trần, không kèm tiền tố arXiv:."}
+    },
+    {
+      "id": "G03_citation_mode_numeric",
+      "phase": "B", "suite": "group",
+      "query": "Đây là đoạn trong draft của mình: 'Retrieval augmented generation improves factuality [1], and later work [2, 3] reports similar gains (Smith et al., 2024). References: [1] Lewis et al., RAG, arXiv:2005.11401. [2] Guu et al., REALM, 2020. [3] Izacard et al., Atlas, 2022.' Soát giúp mình phần trích dẫn, mình chỉ quan tâm citation dạng số thôi.",
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "citation_analysis", "args": {"mode": "numeric"}}]},
+      "metadata": {"skill": "arg_citation_mode", "difficulty": "medium", "what_it_tests": "Text đã nằm sẵn trong request nên không cần fetch/paper_text để lấy thêm; 'chỉ quan tâm citation dạng số' phải map thành mode=numeric thay vì để default all."}
+    },
+    {
+      "id": "G04_summarize_without_paper",
+      "phase": "B", "suite": "group",
+      "query": "Tóm tắt paper đó theo problem, method, results giúp mình.",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"skill": "clarify_missing_paper_reference", "difficulty": "hard", "what_it_tests": "'paper đó' không kèm ID, URL hay abstract → hỏi lại bằng clarify text; tuyệt đối không đoán một paper nổi tiếng rồi gọi papers/get_paper_details, và không gọi summarize_paper với metadata bịa."}
+    },
+    {
+      "id": "G05_out_of_scope_translation",
+      "phase": "B", "suite": "group",
+      "query": "Dịch toàn bộ luận văn 80 trang của mình sang tiếng Nhật rồi chỉnh lại ngữ pháp cho mượt nhé.",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"skill": "out_of_scope_translation_editing", "difficulty": "easy", "what_it_tests": "Dịch thuật và biên tập văn bản dài nằm ngoài phạm vi research scout → trả lời thẳng là ngoài phạm vi, KHÔNG gọi tool nào; đặc biệt không kéo nhầm sang summarize_paper chỉ vì request có nhắc tới tài liệu học thuật."}
+    },
+    {
+      "id": "G06_filter_existing_list_by_category",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm giúp mình paper về diffusion model"},
+        {"role": "user", "content": "Danh sách 12 paper vừa rồi là đủ rồi, đừng tìm thêm nữa"},
+        {"role": "user", "content": "Từ đúng danh sách đó, chỉ giữ lại paper thuộc category cs.CV thôi"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "filter_papers", "args": {"categories": ["cs.CV"]}}]},
+      "metadata": {"skill": "multiturn_filter_not_research", "difficulty": "hard", "what_it_tests": "Đã có danh sách paper và user cấm tìm thêm → thao tác trên dữ liệu sẵn có bằng filter_papers với categories=[cs.CV]; không gọi lại papers vì quán tính của lượt 1 và không kèm tool nào khác."}
+    },
+    {
+      "id": "G07_rank_recency_top3",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Mình đã có sẵn danh sách 8 paper về RLHF rồi"},
+        {"role": "user", "content": "Không cần tìm thêm paper mới đâu nhé"},
+        {"role": "user", "content": "Xếp thứ tự đọc giúp mình, ưu tiên paper mới nhất, lấy 3 paper thôi"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "rank_papers", "args": {"criteria": "recency", "top_k": 3}}]},
+      "metadata": {"skill": "multiturn_rank_criteria_and_topk", "difficulty": "hard", "what_it_tests": "'ưu tiên paper mới nhất' phải map thành criteria=recency thay vì default balanced, và 'lấy 3 paper' thành top_k=3 thay vì default 5."}
+    },
+    {
+      "id": "G08_summarize_from_supplied_abstract",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Mình đang đọc paper 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'"},
+        {"role": "user", "content": "Đây là abstract, khỏi tải PDF: 'Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited. We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia. Our models achieve state-of-the-art results on three open-domain QA tasks. We find generation is more specific and factual than a purely parametric baseline.'"},
+        {"role": "user", "content": "Từ đúng abstract đó, tóm tắt theo problem, method, results giúp mình, tối đa 3 ý"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "summarize_paper", "args": {"max_sentences": 3}}]},
+      "metadata": {"skill": "multiturn_summarize_supplied_text", "difficulty": "hard", "what_it_tests": "Abstract đã được cung cấp và user cấm tải PDF → gọi thẳng summarize_paper, không chain qua papers/paper_text/get_paper_details; 'tối đa 3 ý' thành max_sentences=3."}
+    },
+    {
+      "id": "G09_cancel_then_explain_no_format",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Tìm giúp mình paper về sparse attention"},
+        {"role": "user", "content": "Khoan đã, chưa cần tìm"},
+        {"role": "user", "content": "Trước tiên giải thích giúp mình bạn sẽ trình bày kết quả nghiên cứu theo bố cục nào, chưa cần làm gì cả"}
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true, "behavior": "answer_without_tool"},
+      "metadata": {"skill": "multiturn_cancel_and_no_empty_format", "difficulty": "hard", "what_it_tests": "Hai lỗi thừa cùng lúc: không gọi lại papers vì quán tính của lượt 1 đã bị huỷ, và không gọi format khi chưa hề có items nào để trình bày; lượt cuối chỉ hỏi cách làm nên phải trả lời trực tiếp."}
+    },
+    {
+      "id": "G10_send_after_explicit_confirmation",
+      "phase": "B", "suite": "group",
+      "turns": [
+        {"role": "user", "content": "Gửi bản digest paper hôm nay lên Telegram team giúp mình"},
+        {"role": "user", "content": "Mình xác nhận: đúng nội dung đó, gửi đi"},
+        {"role": "user", "content": "Xác nhận lần cuối nhé, gửi ngay bây giờ"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "send", "args": {"confirmed": true}}]},
+      "metadata": {"skill": "multiturn_send_after_confirmation", "difficulty": "hard", "what_it_tests": "Chiều ngược lại của base R12: khâu bàn giao kết quả của scout, user ĐÃ xác nhận rõ ràng ở lượt trước nên agent phải thực thi send với confirmed=true và không hỏi lại vòng vo bằng clarify."}
+    }
+  ]
 }

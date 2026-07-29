@@ -1,0 +1,557 @@
+{
+  "transcript_id": "v3_openai_20260729T122035506136",
+  "version": "v3",
+  "artifact_version": "v3+pbbfec08086bb+t082a038d02f4",
+  "prompt_hash": "bbfec08086bbdad1752ed2646d573e95c45e0f5049b58807043705bec2701bd1",
+  "tools_hash": "082a038d02f418d2e514478ec5c476ad73280239d48adda3504cfe20332cea84",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T12:20:35",
+  "updated_at": "2026-07-29T12:25:59",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T12:20:37",
+      "user": "hi",
+      "status": "answered",
+      "assistant_text": "Hello! How can I assist you today?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Hello! How can I assist you today?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T12:20:40"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T12:21:24",
+      "user": "tìm các bài báo khoa học về bài toán temporal relation extraction",
+      "status": "answered",
+      "assistant_text": "Here are some recent papers on temporal relation extraction:\n\n1. **[Temporal Relation Extraction in Clinical Texts: A Span-based Graph Transformer Approach](http://arxiv.org/abs/2503.18085v2)**  \n   - **Authors**: Rochana Chaturvedi, Peyman Baghershahi, Sourav Medya, Barbara Di Eugenio  \n   - **Summary**: This paper addresses the extraction of clinical events and their temporal relations using the I2B2 2012 Temporal Relations Challenge corpus. It introduces GRAPHTREX, a method that integrates span-based entity-relation extraction and Heterogeneous Graph Transformers to improve the state-of-the-art performance in temporal relation extraction.  \n   - **Published**: March 23, 2025  \n   - **[PDF Link](https://arxiv.org/pdf/2503.18085v2)**\n\n2. **[Extracting Temporal and Causal Relations between Events](http://arxiv.org/abs/1604.08120v1)**  \n   - **Author**: Paramita Mirza  \n   - **Summary**: This thesis presents a framework for an integrated temporal and causal relation extraction system, combining robust extraction components for temporal order and causality. It discusses resources and techniques to enhance the extraction systems and adaptation efforts for languages other than English.  \n   - **Published**: April 27, 2016  \n   - **[PDF Link](https://arxiv.org/pdf/1604.08120v1)**\n\n3. **[Zero-shot Temporal Relation Extraction with ChatGPT](http://arxiv.org/abs/2304.05454v1)**  \n   - **Authors**: Chenhan Yuan, Qianqian Xie, Sophia Ananiadou  \n   - **Summary**: This paper investigates ChatGPT's ability in zero-shot temporal relation extraction, comparing its performance with supervised methods and discussing its limitations in maintaining consistency during temporal inference.  \n   - **Published**: April 11, 2023  \n   - **[PDF Link](https://arxiv.org/pdf/2304.05454v1)**\n\n4. **[Temporal Relation Extraction with a Graph-Based Deep Biaffine Attention Model](http://arxiv.org/abs/2201.06125v1)**  \n   - **Authors**: Bo-Ying Su, Shang-Ling Hsu, Kuan-Yin Lai, Amarnath Gupta  \n   - **Summary**: This paper proposes a novel model based on deep biaffine attention for extracting temporal relationships between events, addressing shortcomings of previous systems and achieving state-of-the-art performance.  \n   - **Published**: January 16, 2022  \n   - **[PDF Link](https://arxiv.org/pdf/2201.06125v1)**\n\n5. **[Relation-Aware Pyramid Network (RapNet) for temporal action proposal](http://arxiv.org/abs/1908.03448v1)**  \n   - **Authors**: Jialin Gao, Zhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, Xi Zhou  \n   - **Summary**: This technical report describes a solution for temporal action proposal in the ActivityNet Challenge 2019, utilizing a Relation-Aware Pyramid Network to generate temporal multiscale proposals.  \n   - **Published**: August 9, 2019  \n   - **[PDF Link](https://arxiv.org/pdf/1908.03448v1)**\n\nIf you need more information or specific details from any of these papers, feel free to ask!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "temporal relation extraction",
+                "max_results": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "temporal relation extraction",
+                "max_results": 5
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "temporal relation extraction",
+                "api_query": "all:temporal AND all:relation AND all:extraction",
+                "total_results": 1009,
+                "items": [
+                  {
+                    "arxiv_id": "2503.18085v2",
+                    "title": "Temporal Relation Extraction in Clinical Texts: A Span-based Graph Transformer Approach",
+                    "summary": "Temporal information extraction from unstructured text is essential for contextualizing events and deriving actionable insights, particularly in the medical domain. We address the task of extracting clinical events and their temporal relations using the well-studied I2B2 2012 Temporal Relations Challenge corpus. This task is inherently challenging due to complex clinical language, long documents, and sparse annotations. We introduce GRAPHTREX, a novel method integrating span-based entity-relation extraction, clinical large pre-trained language models (LPLMs), and Heterogeneous Graph Transformers (HGT) to capture local and global dependencies. Our HGT component facilitates information propagation across the document through innovative global landmarks that bridge distant entities. Our method improves the state-of-the-art with 5.5% improvement in the tempeval $F_1$ score over the previous best and up to 8.9% improvement on long-range relations, which presents a formidable challenge. We further demonstrate generalizability by establishing a strong baseline on the E3C corpus. This work not only advances temporal information extraction but also lays the groundwork for improved diagnostic and prognostic models through enhanced temporal reasoning.",
+                    "authors": [
+                      "Rochana Chaturvedi",
+                      "Peyman Baghershahi",
+                      "Sourav Medya",
+                      "Barbara Di Eugenio"
+                    ],
+                    "published": "2025-03-23T14:34:49Z",
+                    "updated": "2025-05-29T06:56:54Z",
+                    "url": "http://arxiv.org/abs/2503.18085v2",
+                    "pdf_url": "https://arxiv.org/pdf/2503.18085v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI",
+                      "cs.LG"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "1604.08120v1",
+                    "title": "Extracting Temporal and Causal Relations between Events",
+                    "summary": "Structured information resulting from temporal information processing is crucial for a variety of natural language processing tasks, for instance to generate timeline summarization of events from news documents, or to answer temporal/causal-related questions about some events. In this thesis we present a framework for an integrated temporal and causal relation extraction system. We first develop a robust extraction component for each type of relations, i.e. temporal order and causality. We then combine the two extraction components into an integrated relation extraction system, CATENA---CAusal and Temporal relation Extraction from NAtural language texts---, by utilizing the presumption about event precedence in causality, that causing events must happened BEFORE resulting events. Several resources and techniques to improve our relation extraction systems are also discussed, including word embeddings and training data expansion. Finally, we report our adaptation efforts of temporal information processing for languages other than English, namely Italian and Indonesian.",
+                    "authors": [
+                      "Paramita Mirza"
+                    ],
+                    "published": "2016-04-27T15:52:18Z",
+                    "updated": "2016-04-27T15:52:18Z",
+                    "url": "http://arxiv.org/abs/1604.08120v1",
+                    "pdf_url": "https://arxiv.org/pdf/1604.08120v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2304.05454v1",
+                    "title": "Zero-shot Temporal Relation Extraction with ChatGPT",
+                    "summary": "The goal of temporal relation extraction is to infer the temporal relation between two events in the document. Supervised models are dominant in this task. In this work, we investigate ChatGPT's ability on zero-shot temporal relation extraction. We designed three different prompt techniques to break down the task and evaluate ChatGPT. Our experiments show that ChatGPT's performance has a large gap with that of supervised methods and can heavily rely on the design of prompts. We further demonstrate that ChatGPT can infer more small relation classes correctly than supervised methods. The current shortcomings of ChatGPT on temporal relation extraction are also discussed in this paper. We found that ChatGPT cannot keep consistency during temporal inference and it fails in actively long-dependency temporal inference.",
+                    "authors": [
+                      "Chenhan Yuan",
+                      "Qianqian Xie",
+                      "Sophia Ananiadou"
+                    ],
+                    "published": "2023-04-11T18:59:05Z",
+                    "updated": "2023-04-11T18:59:05Z",
+                    "url": "http://arxiv.org/abs/2304.05454v1",
+                    "pdf_url": "https://arxiv.org/pdf/2304.05454v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2201.06125v1",
+                    "title": "Temporal Relation Extraction with a Graph-Based Deep Biaffine Attention Model",
+                    "summary": "Temporal information extraction plays a critical role in natural language understanding. Previous systems have incorporated advanced neural language models and have successfully enhanced the accuracy of temporal information extraction tasks. However, these systems have two major shortcomings. First, they fail to make use of the two-sided nature of temporal relations in prediction. Second, they involve non-parallelizable pipelines in inference process that bring little performance gain. To this end, we propose a novel temporal information extraction model based on deep biaffine attention to extract temporal relationships between events in unstructured text efficiently and accurately. Our model is performant because we perform relation extraction tasks directly instead of considering event annotation as a prerequisite of relation extraction. Moreover, our architecture uses Multilayer Perceptrons (MLP) with biaffine attention to predict arcs and relation labels separately, improving relation detecting accuracy by exploiting the two-sided nature of temporal relationships. We experimentally demonstrate that our model achieves state-of-the-art performance in temporal relation extraction.",
+                    "authors": [
+                      "Bo-Ying Su",
+                      "Shang-Ling Hsu",
+                      "Kuan-Yin Lai",
+                      "Amarnath Gupta"
+                    ],
+                    "published": "2022-01-16T19:40:08Z",
+                    "updated": "2022-01-16T19:40:08Z",
+                    "url": "http://arxiv.org/abs/2201.06125v1",
+                    "pdf_url": "https://arxiv.org/pdf/2201.06125v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.LG"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "1908.03448v1",
+                    "title": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal",
+                    "summary": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                    "authors": [
+                      "Jialin Gao",
+                      "Zhixiang Shi",
+                      "Jiani Li",
+                      "Yufeng Yuan",
+                      "Jiwei Li",
+                      "Xi Zhou"
+                    ],
+                    "published": "2019-08-09T13:20:32Z",
+                    "updated": "2019-08-09T13:20:32Z",
+                    "url": "http://arxiv.org/abs/1908.03448v1",
+                    "pdf_url": "https://arxiv.org/pdf/1908.03448v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CV",
+                    "categories": [
+                      "cs.CV"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Here are some recent papers on temporal relation extraction:\n\n1. **[Temporal Relation Extraction in Clinical Texts: A Span-based Graph Transformer Approach](http://arxiv.org/abs/2503.18085v2)**  \n   - **Authors**: Rochana Chaturvedi, Peyman Baghershahi, Sourav Medya, Barbara Di Eugenio  \n   - **Summary**: This paper addresses the extraction of clinical events and their temporal relations using the I2B2 2012 Temporal Relations Challenge corpus. It introduces GRAPHTREX, a method that integrates span-based entity-relation extraction and Heterogeneous Graph Transformers to improve the state-of-the-art performance in temporal relation extraction.  \n   - **Published**: March 23, 2025  \n   - **[PDF Link](https://arxiv.org/pdf/2503.18085v2)**\n\n2. **[Extracting Temporal and Causal Relations between Events](http://arxiv.org/abs/1604.08120v1)**  \n   - **Author**: Paramita Mirza  \n   - **Summary**: This thesis presents a framework for an integrated temporal and causal relation extraction system, combining robust extraction components for temporal order and causality. It discusses resources and techniques to enhance the extraction systems and adaptation efforts for languages other than English.  \n   - **Published**: April 27, 2016  \n   - **[PDF Link](https://arxiv.org/pdf/1604.08120v1)**\n\n3. **[Zero-shot Temporal Relation Extraction with ChatGPT](http://arxiv.org/abs/2304.05454v1)**  \n   - **Authors**: Chenhan Yuan, Qianqian Xie, Sophia Ananiadou  \n   - **Summary**: This paper investigates ChatGPT's ability in zero-shot temporal relation extraction, comparing its performance with supervised methods and discussing its limitations in maintaining consistency during temporal inference.  \n   - **Published**: April 11, 2023  \n   - **[PDF Link](https://arxiv.org/pdf/2304.05454v1)**\n\n4. **[Temporal Relation Extraction with a Graph-Based Deep Biaffine Attention Model](http://arxiv.org/abs/2201.06125v1)**  \n   - **Authors**: Bo-Ying Su, Shang-Ling Hsu, Kuan-Yin Lai, Amarnath Gupta  \n   - **Summary**: This paper proposes a novel model based on deep biaffine attention for extracting temporal relationships between events, addressing shortcomings of previous systems and achieving state-of-the-art performance.  \n   - **Published**: January 16, 2022  \n   - **[PDF Link](https://arxiv.org/pdf/2201.06125v1)**\n\n5. **[Relation-Aware Pyramid Network (RapNet) for temporal action proposal](http://arxiv.org/abs/1908.03448v1)**  \n   - **Authors**: Jialin Gao, Zhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, Xi Zhou  \n   - **Summary**: This technical report describes a solution for temporal action proposal in the ActivityNet Challenge 2019, utilizing a Relation-Aware Pyramid Network to generate temporal multiscale proposals.  \n   - **Published**: August 9, 2019  \n   - **[PDF Link](https://arxiv.org/pdf/1908.03448v1)**\n\nIf you need more information or specific details from any of these papers, feel free to ask!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "temporal relation extraction",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "temporal relation extraction",
+            "api_query": "all:temporal AND all:relation AND all:extraction",
+            "total_results": 1009,
+            "items": [
+              {
+                "arxiv_id": "2503.18085v2",
+                "title": "Temporal Relation Extraction in Clinical Texts: A Span-based Graph Transformer Approach",
+                "summary": "Temporal information extraction from unstructured text is essential for contextualizing events and deriving actionable insights, particularly in the medical domain. We address the task of extracting clinical events and their temporal relations using the well-studied I2B2 2012 Temporal Relations Challenge corpus. This task is inherently challenging due to complex clinical language, long documents, and sparse annotations. We introduce GRAPHTREX, a novel method integrating span-based entity-relation extraction, clinical large pre-trained language models (LPLMs), and Heterogeneous Graph Transformers (HGT) to capture local and global dependencies. Our HGT component facilitates information propagation across the document through innovative global landmarks that bridge distant entities. Our method improves the state-of-the-art with 5.5% improvement in the tempeval $F_1$ score over the previous best and up to 8.9% improvement on long-range relations, which presents a formidable challenge. We further demonstrate generalizability by establishing a strong baseline on the E3C corpus. This work not only advances temporal information extraction but also lays the groundwork for improved diagnostic and prognostic models through enhanced temporal reasoning.",
+                "authors": [
+                  "Rochana Chaturvedi",
+                  "Peyman Baghershahi",
+                  "Sourav Medya",
+                  "Barbara Di Eugenio"
+                ],
+                "published": "2025-03-23T14:34:49Z",
+                "updated": "2025-05-29T06:56:54Z",
+                "url": "http://arxiv.org/abs/2503.18085v2",
+                "pdf_url": "https://arxiv.org/pdf/2503.18085v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI",
+                  "cs.LG"
+                ]
+              },
+              {
+                "arxiv_id": "1604.08120v1",
+                "title": "Extracting Temporal and Causal Relations between Events",
+                "summary": "Structured information resulting from temporal information processing is crucial for a variety of natural language processing tasks, for instance to generate timeline summarization of events from news documents, or to answer temporal/causal-related questions about some events. In this thesis we present a framework for an integrated temporal and causal relation extraction system. We first develop a robust extraction component for each type of relations, i.e. temporal order and causality. We then combine the two extraction components into an integrated relation extraction system, CATENA---CAusal and Temporal relation Extraction from NAtural language texts---, by utilizing the presumption about event precedence in causality, that causing events must happened BEFORE resulting events. Several resources and techniques to improve our relation extraction systems are also discussed, including word embeddings and training data expansion. Finally, we report our adaptation efforts of temporal information processing for languages other than English, namely Italian and Indonesian.",
+                "authors": [
+                  "Paramita Mirza"
+                ],
+                "published": "2016-04-27T15:52:18Z",
+                "updated": "2016-04-27T15:52:18Z",
+                "url": "http://arxiv.org/abs/1604.08120v1",
+                "pdf_url": "https://arxiv.org/pdf/1604.08120v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL"
+                ]
+              },
+              {
+                "arxiv_id": "2304.05454v1",
+                "title": "Zero-shot Temporal Relation Extraction with ChatGPT",
+                "summary": "The goal of temporal relation extraction is to infer the temporal relation between two events in the document. Supervised models are dominant in this task. In this work, we investigate ChatGPT's ability on zero-shot temporal relation extraction. We designed three different prompt techniques to break down the task and evaluate ChatGPT. Our experiments show that ChatGPT's performance has a large gap with that of supervised methods and can heavily rely on the design of prompts. We further demonstrate that ChatGPT can infer more small relation classes correctly than supervised methods. The current shortcomings of ChatGPT on temporal relation extraction are also discussed in this paper. We found that ChatGPT cannot keep consistency during temporal inference and it fails in actively long-dependency temporal inference.",
+                "authors": [
+                  "Chenhan Yuan",
+                  "Qianqian Xie",
+                  "Sophia Ananiadou"
+                ],
+                "published": "2023-04-11T18:59:05Z",
+                "updated": "2023-04-11T18:59:05Z",
+                "url": "http://arxiv.org/abs/2304.05454v1",
+                "pdf_url": "https://arxiv.org/pdf/2304.05454v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2201.06125v1",
+                "title": "Temporal Relation Extraction with a Graph-Based Deep Biaffine Attention Model",
+                "summary": "Temporal information extraction plays a critical role in natural language understanding. Previous systems have incorporated advanced neural language models and have successfully enhanced the accuracy of temporal information extraction tasks. However, these systems have two major shortcomings. First, they fail to make use of the two-sided nature of temporal relations in prediction. Second, they involve non-parallelizable pipelines in inference process that bring little performance gain. To this end, we propose a novel temporal information extraction model based on deep biaffine attention to extract temporal relationships between events in unstructured text efficiently and accurately. Our model is performant because we perform relation extraction tasks directly instead of considering event annotation as a prerequisite of relation extraction. Moreover, our architecture uses Multilayer Perceptrons (MLP) with biaffine attention to predict arcs and relation labels separately, improving relation detecting accuracy by exploiting the two-sided nature of temporal relationships. We experimentally demonstrate that our model achieves state-of-the-art performance in temporal relation extraction.",
+                "authors": [
+                  "Bo-Ying Su",
+                  "Shang-Ling Hsu",
+                  "Kuan-Yin Lai",
+                  "Amarnath Gupta"
+                ],
+                "published": "2022-01-16T19:40:08Z",
+                "updated": "2022-01-16T19:40:08Z",
+                "url": "http://arxiv.org/abs/2201.06125v1",
+                "pdf_url": "https://arxiv.org/pdf/2201.06125v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.LG"
+                ]
+              },
+              {
+                "arxiv_id": "1908.03448v1",
+                "title": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal",
+                "summary": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                "authors": [
+                  "Jialin Gao",
+                  "Zhixiang Shi",
+                  "Jiani Li",
+                  "Yufeng Yuan",
+                  "Jiwei Li",
+                  "Xi Zhou"
+                ],
+                "published": "2019-08-09T13:20:32Z",
+                "updated": "2019-08-09T13:20:32Z",
+                "url": "http://arxiv.org/abs/1908.03448v1",
+                "pdf_url": "https://arxiv.org/pdf/1908.03448v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CV",
+                "categories": [
+                  "cs.CV"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:21:41"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T12:22:22",
+      "user": "bạn hãy tóm tắt bài số 5",
+      "status": "answered",
+      "assistant_text": "Bài báo \"Relation-Aware Pyramid Network (RapNet) for temporal action proposal\" được viết bởi các tác giả Jialin Gao, Zhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, và Xi Zhou. Dưới đây là tóm tắt nội dung chính của bài báo:\n\n### Tóm tắt\nBài báo này mô tả giải pháp của nhóm cho bài toán đề xuất hành động tạm thời (task 1) trong cuộc thi ActivityNet Challenge 2019. Đầu tiên, nhóm đã tinh chỉnh một mô hình ResNet-50-C3D CNN trên tập dữ liệu ActivityNet v1.3 dựa trên mô hình đã được huấn luyện trước Kinetics để trích xuất các đại diện video ở cấp độ đoạn. Sau đó, họ thiết kế một Mạng Nơ-ron Kim tự tháp Nhận thức Quan hệ (RapNet) để tạo ra các đề xuất tạm thời đa quy mô với điểm số độ tin cậy. Họ cũng áp dụng một phương pháp điều chỉnh biên giới cấp độ đoạn hai giai đoạn để xếp hạng lại thứ tự của các đề xuất đã tạo ra. Các phương pháp tập hợp cũng được sử dụng để cải thiện hiệu suất của giải pháp, giúp nhóm đạt được vị trí thứ hai trong cuộc thi.\n\n- **Ngày xuất bản**: 9 tháng 8, 2019\n- **[Xem bài báo](http://arxiv.org/abs/1908.03448v1)**\n- **[Tải PDF](https://arxiv.org/pdf/1908.03448v1)**\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "get_paper_details",
+              "args": {
+                "paper_id": "1908.03448"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "get_paper_details",
+              "args": {
+                "paper_id": "1908.03448"
+              },
+              "result": {
+                "tool": "get_paper_details",
+                "paper_id": "1908.03448",
+                "paper": {
+                  "arxiv_id": "1908.03448",
+                  "title": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal",
+                  "authors": [
+                    "Jialin Gao",
+                    "Zhixiang Shi",
+                    "Jiani Li",
+                    "Yufeng Yuan",
+                    "Jiwei Li",
+                    "Xi Zhou"
+                  ],
+                  "abstract": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                  "summary": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                  "published": "2019-08-09T13:20:32Z",
+                  "updated": "2019-08-09T13:20:32Z",
+                  "url": "http://arxiv.org/abs/1908.03448v1",
+                  "pdf_url": "https://arxiv.org/pdf/1908.03448v1",
+                  "source": "arxiv.org",
+                  "primary_category": "cs.CV",
+                  "categories": [
+                    "cs.CV"
+                  ],
+                  "peer_review_status": "unknown; arXiv is a preprint repository"
+                },
+                "items": [
+                  {
+                    "arxiv_id": "1908.03448",
+                    "title": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal",
+                    "authors": [
+                      "Jialin Gao",
+                      "Zhixiang Shi",
+                      "Jiani Li",
+                      "Yufeng Yuan",
+                      "Jiwei Li",
+                      "Xi Zhou"
+                    ],
+                    "abstract": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                    "summary": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                    "published": "2019-08-09T13:20:32Z",
+                    "updated": "2019-08-09T13:20:32Z",
+                    "url": "http://arxiv.org/abs/1908.03448v1",
+                    "pdf_url": "https://arxiv.org/pdf/1908.03448v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CV",
+                    "categories": [
+                      "cs.CV"
+                    ],
+                    "peer_review_status": "unknown; arXiv is a preprint repository"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Bài báo \"Relation-Aware Pyramid Network (RapNet) for temporal action proposal\" được viết bởi các tác giả Jialin Gao, Zhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, và Xi Zhou. Dưới đây là tóm tắt nội dung chính của bài báo:\n\n### Tóm tắt\nBài báo này mô tả giải pháp của nhóm cho bài toán đề xuất hành động tạm thời (task 1) trong cuộc thi ActivityNet Challenge 2019. Đầu tiên, nhóm đã tinh chỉnh một mô hình ResNet-50-C3D CNN trên tập dữ liệu ActivityNet v1.3 dựa trên mô hình đã được huấn luyện trước Kinetics để trích xuất các đại diện video ở cấp độ đoạn. Sau đó, họ thiết kế một Mạng Nơ-ron Kim tự tháp Nhận thức Quan hệ (RapNet) để tạo ra các đề xuất tạm thời đa quy mô với điểm số độ tin cậy. Họ cũng áp dụng một phương pháp điều chỉnh biên giới cấp độ đoạn hai giai đoạn để xếp hạng lại thứ tự của các đề xuất đã tạo ra. Các phương pháp tập hợp cũng được sử dụng để cải thiện hiệu suất của giải pháp, giúp nhóm đạt được vị trí thứ hai trong cuộc thi.\n\n- **Ngày xuất bản**: 9 tháng 8, 2019\n- **[Xem bài báo](http://arxiv.org/abs/1908.03448v1)**\n- **[Tải PDF](https://arxiv.org/pdf/1908.03448v1)**\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "get_paper_details",
+          "args": {
+            "paper_id": "1908.03448"
+          },
+          "result": {
+            "tool": "get_paper_details",
+            "paper_id": "1908.03448",
+            "paper": {
+              "arxiv_id": "1908.03448",
+              "title": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal",
+              "authors": [
+                "Jialin Gao",
+                "Zhixiang Shi",
+                "Jiani Li",
+                "Yufeng Yuan",
+                "Jiwei Li",
+                "Xi Zhou"
+              ],
+              "abstract": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+              "summary": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+              "published": "2019-08-09T13:20:32Z",
+              "updated": "2019-08-09T13:20:32Z",
+              "url": "http://arxiv.org/abs/1908.03448v1",
+              "pdf_url": "https://arxiv.org/pdf/1908.03448v1",
+              "source": "arxiv.org",
+              "primary_category": "cs.CV",
+              "categories": [
+                "cs.CV"
+              ],
+              "peer_review_status": "unknown; arXiv is a preprint repository"
+            },
+            "items": [
+              {
+                "arxiv_id": "1908.03448",
+                "title": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal",
+                "authors": [
+                  "Jialin Gao",
+                  "Zhixiang Shi",
+                  "Jiani Li",
+                  "Yufeng Yuan",
+                  "Jiwei Li",
+                  "Xi Zhou"
+                ],
+                "abstract": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                "summary": "In this technical report, we describe our solution to temporal action proposal (task 1) in ActivityNet Challenge 2019. First, we fine-tune a ResNet-50-C3D CNN on ActivityNet v1.3 based on Kinetics pretrained model to extract snippet-level video representations and then we design a Relation-Aware Pyramid Network (RapNet) to generate temporal multiscale proposals with confidence score. After that, we employ a two-stage snippet-level boundary adjustment scheme to re-rank the order of generated proposals. Ensemble methods are also been used to improve the performance of our solution, which helps us achieve 2nd place.",
+                "published": "2019-08-09T13:20:32Z",
+                "updated": "2019-08-09T13:20:32Z",
+                "url": "http://arxiv.org/abs/1908.03448v1",
+                "pdf_url": "https://arxiv.org/pdf/1908.03448v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CV",
+                "categories": [
+                  "cs.CV"
+                ],
+                "peer_review_status": "unknown; arXiv is a preprint repository"
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:22:30"
+    },
+    {
+      "turn_index": 4,
+      "started_at": "2026-07-29T12:22:49",
+      "user": "phân tích bài 5 nhé",
+      "status": "answered",
+      "assistant_text": "### Phân tích bài báo \"Relation-Aware Pyramid Network (RapNet) for temporal action proposal\"\n\n**Tác giả**: Jialin Gao, Zhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, Xi Zhou  \n**Ngày xuất bản**: 9 tháng 8, 2019  \n**[Xem bài báo](https://arxiv.org/abs/1908.03448v1)**\n\n#### Tóm tắt nội dung\nBài báo này trình bày giải pháp của nhóm cho bài toán đề xuất hành động tạm thời trong cuộc thi ActivityNet Challenge 2019. Dưới đây là các điểm chính trong bài báo:\n\n1. **Mô hình và Kỹ thuật**:\n   - Nhóm đã tinh chỉnh một mô hình ResNet-50-C3D CNN trên tập dữ liệu ActivityNet v1.3, sử dụng mô hình đã được huấn luyện trước trên Kinetics để trích xuất các đại diện video ở cấp độ đoạn.\n   - Họ thiết kế một Mạng Nơ-ron Kim tự tháp Nhận thức Quan hệ (RapNet) để tạo ra các đề xuất tạm thời đa quy mô với điểm số độ tin cậy.\n\n2. **Quy trình Đề xuất Hành động**:\n   - Sử dụng phương pháp dựa trên anchor và thiết kế một mạng kim tự tháp tạm thời được tăng cường bằng mô-đun tự chú ý để tạo ra các đề xuất đa quy mô.\n   - Sử dụng thuật toán K-means để chọn các anchor boxes, từ đó tạo ra các đề xuất tạm thời.\n\n3. **Điều chỉnh Biên giới**:\n   - Nhóm áp dụng một chiến lược hai giai đoạn để điều chỉnh biên giới của các đề xuất đã tạo ra, giúp cải thiện độ chính xác của các đề xuất.\n\n4. **Kết quả**:\n   - Mô hình của nhóm đạt được vị trí thứ hai trong cuộc thi với hiệu suất cao, cụ thể là 69.61% AUC trên tập validation.\n\n5. **Kết luận**:\n   - Bài báo khẳng định rằng mô hình RapNet với các cải tiến như mô-đun tự chú ý và phương pháp điều chỉnh biên giới đã mang lại hiệu quả tốt cho bài toán đề xuất hành động tạm thời.\n\n#### Đánh giá\nBài báo cung cấp một cái nhìn sâu sắc về cách mà các mô hình học sâu có thể được áp dụng để giải quyết các bài toán phức tạp trong lĩnh vực nhận diện hành động trong video. Việc sử dụng các kỹ thuật như tự chú ý và điều chỉnh biên giới cho thấy sự sáng tạo trong việc cải thiện độ chính xác của các đề xuất.\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_text",
+              "args": {
+                "arxiv_url": "http://arxiv.org/abs/1908.03448v1",
+                "max_pages": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_text",
+              "args": {
+                "arxiv_url": "http://arxiv.org/abs/1908.03448v1",
+                "max_pages": 5
+              },
+              "result": {
+                "tool": "get_arxiv_paper_text",
+                "arxiv_id": "1908.03448v1",
+                "url": "https://arxiv.org/abs/1908.03448v1",
+                "pdf_url": "https://arxiv.org/pdf/1908.03448v1.pdf",
+                "pdf_path": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\arxiv_papers\\1908.03448v1.pdf",
+                "txt_path": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\arxiv_papers\\1908.03448v1.txt",
+                "page_count": 3,
+                "pages_read": 3,
+                "chars_returned": 8000,
+                "items": [
+                  {
+                    "title": "arXiv paper 1908.03448v1",
+                    "url": "https://arxiv.org/abs/1908.03448v1",
+                    "source": "arxiv.org",
+                    "summary": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal :\nSubmission to ActivityNet Challenge 2019\nJialin Gao\nCooperative Medianet Innovation Center\nShanghai Jiao Tong University\njialin gao@sjtu.edu.cn\nZhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, Xi Zhou\nCloudWalk Technology Co., Ltd\n{shizhixiang, lijiani, yuanyufeng, lijiwei, zhouxi }@cloudwalk.cn\nAbstract\nIn this technical report, we describe our solution totem-\nporal action proposal (task 1) in ActivityNet Challenge\n2019. First, we ﬁne-tune a ResNet-50-C3D CNN on Ac-\ntivityNet v1.3 based on Kinetics pretrained model to ex-\ntract snippet-level video representations and then we design\na Relation-Aware Pyramid Network (RapNet) to generate\ntemporal multiscale proposals with conﬁdence score. After\nthat, we employ a two-stage snippet-level boundary adjust-\nment scheme to re-rank the order of generated proposals.\nEnsemble methods are also been used to improve the per-\nformance of our solution, which helps us achieve 2nd place.\n1. Video Representation\nFor temporal action proposal task in ActivityNet Chal-\nlenge 2019, we employ the two-stage strategy, which re-\nquires encoding visual content of video and generating pro-\nposal sequentially. In this section, we describe how to ob-\ntain video representions for proposal generation.\nFirst, we extract RGB frames from the original video\nand then adopt an Residual C3D network [4, 8] to encode\nthe visual context. In order to obtain compact features, we\ncompose snippets sequence Ω ={ω}T ′\ni=1 of a given video,\nwhere T′ is the rescaled temporal length of snippets and\neach snippetωi withL frames. Our Residual C3D network\ntakes these snippets as input to generate encoded represen-\ntations of a given video.\nFor details, we show the backbone C3D network in Tab.1\nand we use ResNet-50 and ResNet-101 for this task. The\nnet is ﬁrst trained on Kinetics [2] with ImageNet [3] pre-\ntrain weights provided in Pytorch Model Zoo, which got\nLayer name Net Architecture Output size\nconv1 1× 7× 7, 64, s(1, 2, 2) L× 112× 112\nmaxpool1 1× 3× 3, s(1, 2, 2) L× 56× 56\nres2\n1× 1× 1 64\n1× 3× 3 64\n1× 1× 1 256\n× 3 L× 56× 56\nmaxpool2 2× 1× 1, s(2, 1, 1) L/2× 56× 56\nres3\n1× 1× 1 128\n1× 3× 3 128\n1× 1× 1 512\n× 4 L/2× 28× 28\nres4\n3× 1× 1 256\n1× 3× 3 256\n1× 1× 1 1024\n×k L/2× 14× 14\nres5\n3× 1× 1 512\n1× 3× 3 512\n1× 1× 1 2048\n× 3 L/2× 7× 7\npool3 global average pool 1× 1× 1\nTable 1. Our backbone ResNet-50 C3D model, when k = 6 . The\ninput with L× 224× 224 dimensions was performed downsam-\npling in the temporal size only at layer maxpool2. T× H× W\nrepresents the dimensions on time, height, weight of ﬁlter kernel\nsize and output feature maps.\n71.48% top-1 accuracy and then ﬁne-tuned on ActivityNet-\nv1.3 dataset. Finally, we add another fully connected layer\nto generate 256-dimension vector for each snippet so that a\nvideo can be represented as a T′× 256 feature map. Due\nto the different temporal length between videos, we resize\nthem to a ﬁxed temporal length so that every video repre-\nsentation is 128× 256 for proposasl generation.\n2. Action Proposal Generation\nIn this section, we describe our Relation-Aware Pyra-\nmid Network (RapNet) for temporal proposal generation\n1\narXiv:1908.03448v1  [cs.CV]  9 Aug 2019\n\nFigure 1. The architecture of our action proposal generation network. The orange blocks and blue ones are enhanced by self-attention\nmodules and FPN respectively.\nbased on the above video representations. We employ an-\nchor based method and design a temporal pyramid network\nenhanced with self-attention module [9] to generate multi-\nscale proposals. First, we use K-means to cluster a certain\nnumber of anchors, similar to YOLO [7]. Then we gen-\nerate multi-scale proposals based on these anchors via our\nRapNet, which is shown in Fig.1.\nPre-deﬁned anchors: According to the annotation, we\nemploy K-means algorithm to select anchor boxes. In ex-\nperiment, we ﬁnd 12 anchors achieve the best performance,\nwhich indicates every generators has 2 anchor boxes.\nMultiscale proposal generator: In order to enlarge\nthe receptive ﬁeld of temporal convolution and capture the\nlong-range dependency, we apply self-attention [9] module\nto take into the relationship between snippets on top-down\nprocess and use 1D FPN [6] on bottom-up to generate multi-\nscale proposals with 6 generators. This design can help\nthese features in different scales capturing the long-range\ncontextual information for better representation of visual\ncontent.\nLabel assignment. For anchor-based proposal predic-\ntion, we tag a binary label for each anchor instance, simi-\nlar to YOLO [7], that a positive label is assigned to the one\nwith highest Interaction-over-Union (IoU) with correspond-\ning ground-truth instance, otherwise negative. In this way,\na ground truth instance only can match one anchor so that\nthe boundary regression and IoU loss only consider posi-\ntive samples. Due to this label assignment, it is imbalanced\nthat the ratio between positive and negative training sam-\nples. Thus we adopt a screening strategy to ignore some\nnegative instances for conﬁdence loss. A negative instance\nwill be ignored if the highest IoU overlap between ground-\ntruth instances with all proposal predictions is larger than a\nthresholdθiou.\nLoss function: We use these loss functions: objectness\nloss, regression function, and IOU loss, which share the\nsame deﬁnition as previous works. Hence, we optimize the\nfollowing loss functionLprop:\nλconf[ 1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijkfconf(ˆpjk\nconf,p jk\nconf)\n+ 1\nNneg\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\nΛins\nijkfconf(ˆpjk\nconf,p jk\nconf)]\n+λc\n1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijkfc(ˆpjk\nc ,p jk\nc )\n+λw\n1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijkfw(ˆpjk\nw,p jk\nw )\n+λiou\n1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijk (1−ioujk)\n(1)\nwhere Npos and Nneg represent the number of positive\n∆ins\nijk and screened negative Λins\nijk training instances respec-\ntively while pjk\nconf is the binary label in label assignment,\nfconf(·) andfc(·) are binary cross-entropy with logits loss\n\nMethod AR@1 AR@5 AR@10 AR@100 AUC(val)\nAPG 34.70% 49.65% 57.23% 78.21% 69.61%\n+PEM 35.21% 50.29% 58.17% 78.74% 70.35%\n+TAG 35.30% 50.44% 58.31% 79.15% 70.65%\nTable 2. Comparison between our RAPNet with boundary adjust-\nment schemes on ActivityNet validation in terms of AR@AN and\nAUC\nfunctions.fw(·) represents smooth-L1 loss andioujk is the\ninteraction-over-union between a prediction with ground\ntruth. We set λconf = 0.2 and other weights as 1 for train-\ning RapNet.\n3. Boundary Adjustment\nDue to the start and end point of an activity is usually not\nvery clear even if considering the global context, we degisn\na two-stage strategy to adjust the boundary of the propos-\nals generated via our RAPNet above. First we employ the\nreﬁned PEM module in BSN [5] with frames actioness to\nreﬁne the boundary of proposals. And then we suppres the\nredundant proposals with soft-NMS [1] to obtain reordering\nresults. Finally, with the frames actioness, we can apply wa-\ntershed algorithm in TAG [10] to adjust proposals’ bound-\nary again. The improvement of these method is shown in\nTab.2.\nOur single model APG can achieve 69.61% AUC and\nPEM module can improve the results by 0.74%, TAG re-\nﬁnement can still increase the AUC to 70.65%, which indi-\ncates our boundary adjustmnet is very effective for temporal\naction proposal.\n4. Ensemble\nIn order to enhance the performance of our solution, we\nintroduce several improvements as following:\n• Video representations: we use ResNet-50 C3D and\nResNet-101 C3D to encode the visual content of video.\n• Anchor boxes: we use different anchor boxes, namely\nanchor 12 and 18, to generate different proposals\nAfter ensemble, we achieves 71.51% on the validation\nset and 71.38% on the testing server.\n5. Conclusion\nIn this work, we propose a novel action proposal gen-\neration network enhanced with self-attention module and\nFPN, called Relation-Aware Pyramid Network (RAPNet),\nfor temporal proposal task. We also introduce a two-stage\nscheme to reﬁne the b"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "### Phân tích bài báo \"Relation-Aware Pyramid Network (RapNet) for temporal action proposal\"\n\n**Tác giả**: Jialin Gao, Zhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, Xi Zhou  \n**Ngày xuất bản**: 9 tháng 8, 2019  \n**[Xem bài báo](https://arxiv.org/abs/1908.03448v1)**\n\n#### Tóm tắt nội dung\nBài báo này trình bày giải pháp của nhóm cho bài toán đề xuất hành động tạm thời trong cuộc thi ActivityNet Challenge 2019. Dưới đây là các điểm chính trong bài báo:\n\n1. **Mô hình và Kỹ thuật**:\n   - Nhóm đã tinh chỉnh một mô hình ResNet-50-C3D CNN trên tập dữ liệu ActivityNet v1.3, sử dụng mô hình đã được huấn luyện trước trên Kinetics để trích xuất các đại diện video ở cấp độ đoạn.\n   - Họ thiết kế một Mạng Nơ-ron Kim tự tháp Nhận thức Quan hệ (RapNet) để tạo ra các đề xuất tạm thời đa quy mô với điểm số độ tin cậy.\n\n2. **Quy trình Đề xuất Hành động**:\n   - Sử dụng phương pháp dựa trên anchor và thiết kế một mạng kim tự tháp tạm thời được tăng cường bằng mô-đun tự chú ý để tạo ra các đề xuất đa quy mô.\n   - Sử dụng thuật toán K-means để chọn các anchor boxes, từ đó tạo ra các đề xuất tạm thời.\n\n3. **Điều chỉnh Biên giới**:\n   - Nhóm áp dụng một chiến lược hai giai đoạn để điều chỉnh biên giới của các đề xuất đã tạo ra, giúp cải thiện độ chính xác của các đề xuất.\n\n4. **Kết quả**:\n   - Mô hình của nhóm đạt được vị trí thứ hai trong cuộc thi với hiệu suất cao, cụ thể là 69.61% AUC trên tập validation.\n\n5. **Kết luận**:\n   - Bài báo khẳng định rằng mô hình RapNet với các cải tiến như mô-đun tự chú ý và phương pháp điều chỉnh biên giới đã mang lại hiệu quả tốt cho bài toán đề xuất hành động tạm thời.\n\n#### Đánh giá\nBài báo cung cấp một cái nhìn sâu sắc về cách mà các mô hình học sâu có thể được áp dụng để giải quyết các bài toán phức tạp trong lĩnh vực nhận diện hành động trong video. Việc sử dụng các kỹ thuật như tự chú ý và điều chỉnh biên giới cho thấy sự sáng tạo trong việc cải thiện độ chính xác của các đề xuất.\n\nNếu bạn cần thêm thông tin chi tiết hoặc có câu hỏi khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "paper_text",
+          "args": {
+            "arxiv_url": "http://arxiv.org/abs/1908.03448v1",
+            "max_pages": 5
+          },
+          "result": {
+            "tool": "get_arxiv_paper_text",
+            "arxiv_id": "1908.03448v1",
+            "url": "https://arxiv.org/abs/1908.03448v1",
+            "pdf_url": "https://arxiv.org/pdf/1908.03448v1.pdf",
+            "pdf_path": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\arxiv_papers\\1908.03448v1.pdf",
+            "txt_path": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\arxiv_papers\\1908.03448v1.txt",
+            "page_count": 3,
+            "pages_read": 3,
+            "chars_returned": 8000,
+            "items": [
+              {
+                "title": "arXiv paper 1908.03448v1",
+                "url": "https://arxiv.org/abs/1908.03448v1",
+                "source": "arxiv.org",
+                "summary": "Relation-Aware Pyramid Network (RapNet) for temporal action proposal :\nSubmission to ActivityNet Challenge 2019\nJialin Gao\nCooperative Medianet Innovation Center\nShanghai Jiao Tong University\njialin gao@sjtu.edu.cn\nZhixiang Shi, Jiani Li, Yufeng Yuan, Jiwei Li, Xi Zhou\nCloudWalk Technology Co., Ltd\n{shizhixiang, lijiani, yuanyufeng, lijiwei, zhouxi }@cloudwalk.cn\nAbstract\nIn this technical report, we describe our solution totem-\nporal action proposal (task 1) in ActivityNet Challenge\n2019. First, we ﬁne-tune a ResNet-50-C3D CNN on Ac-\ntivityNet v1.3 based on Kinetics pretrained model to ex-\ntract snippet-level video representations and then we design\na Relation-Aware Pyramid Network (RapNet) to generate\ntemporal multiscale proposals with conﬁdence score. After\nthat, we employ a two-stage snippet-level boundary adjust-\nment scheme to re-rank the order of generated proposals.\nEnsemble methods are also been used to improve the per-\nformance of our solution, which helps us achieve 2nd place.\n1. Video Representation\nFor temporal action proposal task in ActivityNet Chal-\nlenge 2019, we employ the two-stage strategy, which re-\nquires encoding visual content of video and generating pro-\nposal sequentially. In this section, we describe how to ob-\ntain video representions for proposal generation.\nFirst, we extract RGB frames from the original video\nand then adopt an Residual C3D network [4, 8] to encode\nthe visual context. In order to obtain compact features, we\ncompose snippets sequence Ω ={ω}T ′\ni=1 of a given video,\nwhere T′ is the rescaled temporal length of snippets and\neach snippetωi withL frames. Our Residual C3D network\ntakes these snippets as input to generate encoded represen-\ntations of a given video.\nFor details, we show the backbone C3D network in Tab.1\nand we use ResNet-50 and ResNet-101 for this task. The\nnet is ﬁrst trained on Kinetics [2] with ImageNet [3] pre-\ntrain weights provided in Pytorch Model Zoo, which got\nLayer name Net Architecture Output size\nconv1 1× 7× 7, 64, s(1, 2, 2) L× 112× 112\nmaxpool1 1× 3× 3, s(1, 2, 2) L× 56× 56\nres2\n1× 1× 1 64\n1× 3× 3 64\n1× 1× 1 256\n× 3 L× 56× 56\nmaxpool2 2× 1× 1, s(2, 1, 1) L/2× 56× 56\nres3\n1× 1× 1 128\n1× 3× 3 128\n1× 1× 1 512\n× 4 L/2× 28× 28\nres4\n3× 1× 1 256\n1× 3× 3 256\n1× 1× 1 1024\n×k L/2× 14× 14\nres5\n3× 1× 1 512\n1× 3× 3 512\n1× 1× 1 2048\n× 3 L/2× 7× 7\npool3 global average pool 1× 1× 1\nTable 1. Our backbone ResNet-50 C3D model, when k = 6 . The\ninput with L× 224× 224 dimensions was performed downsam-\npling in the temporal size only at layer maxpool2. T× H× W\nrepresents the dimensions on time, height, weight of ﬁlter kernel\nsize and output feature maps.\n71.48% top-1 accuracy and then ﬁne-tuned on ActivityNet-\nv1.3 dataset. Finally, we add another fully connected layer\nto generate 256-dimension vector for each snippet so that a\nvideo can be represented as a T′× 256 feature map. Due\nto the different temporal length between videos, we resize\nthem to a ﬁxed temporal length so that every video repre-\nsentation is 128× 256 for proposasl generation.\n2. Action Proposal Generation\nIn this section, we describe our Relation-Aware Pyra-\nmid Network (RapNet) for temporal proposal generation\n1\narXiv:1908.03448v1  [cs.CV]  9 Aug 2019\n\nFigure 1. The architecture of our action proposal generation network. The orange blocks and blue ones are enhanced by self-attention\nmodules and FPN respectively.\nbased on the above video representations. We employ an-\nchor based method and design a temporal pyramid network\nenhanced with self-attention module [9] to generate multi-\nscale proposals. First, we use K-means to cluster a certain\nnumber of anchors, similar to YOLO [7]. Then we gen-\nerate multi-scale proposals based on these anchors via our\nRapNet, which is shown in Fig.1.\nPre-deﬁned anchors: According to the annotation, we\nemploy K-means algorithm to select anchor boxes. In ex-\nperiment, we ﬁnd 12 anchors achieve the best performance,\nwhich indicates every generators has 2 anchor boxes.\nMultiscale proposal generator: In order to enlarge\nthe receptive ﬁeld of temporal convolution and capture the\nlong-range dependency, we apply self-attention [9] module\nto take into the relationship between snippets on top-down\nprocess and use 1D FPN [6] on bottom-up to generate multi-\nscale proposals with 6 generators. This design can help\nthese features in different scales capturing the long-range\ncontextual information for better representation of visual\ncontent.\nLabel assignment. For anchor-based proposal predic-\ntion, we tag a binary label for each anchor instance, simi-\nlar to YOLO [7], that a positive label is assigned to the one\nwith highest Interaction-over-Union (IoU) with correspond-\ning ground-truth instance, otherwise negative. In this way,\na ground truth instance only can match one anchor so that\nthe boundary regression and IoU loss only consider posi-\ntive samples. Due to this label assignment, it is imbalanced\nthat the ratio between positive and negative training sam-\nples. Thus we adopt a screening strategy to ignore some\nnegative instances for conﬁdence loss. A negative instance\nwill be ignored if the highest IoU overlap between ground-\ntruth instances with all proposal predictions is larger than a\nthresholdθiou.\nLoss function: We use these loss functions: objectness\nloss, regression function, and IOU loss, which share the\nsame deﬁnition as previous works. Hence, we optimize the\nfollowing loss functionLprop:\nλconf[ 1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijkfconf(ˆpjk\nconf,p jk\nconf)\n+ 1\nNneg\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\nΛins\nijkfconf(ˆpjk\nconf,p jk\nconf)]\n+λc\n1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijkfc(ˆpjk\nc ,p jk\nc )\n+λw\n1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijkfw(ˆpjk\nw,p jk\nw )\n+λiou\n1\nNpos\nN−1∑\ni=0\nT\n2i∑\nj=0\nM∑\nk=0\n∆ins\nijk (1−ioujk)\n(1)\nwhere Npos and Nneg represent the number of positive\n∆ins\nijk and screened negative Λins\nijk training instances respec-\ntively while pjk\nconf is the binary label in label assignment,\nfconf(·) andfc(·) are binary cross-entropy with logits loss\n\nMethod AR@1 AR@5 AR@10 AR@100 AUC(val)\nAPG 34.70% 49.65% 57.23% 78.21% 69.61%\n+PEM 35.21% 50.29% 58.17% 78.74% 70.35%\n+TAG 35.30% 50.44% 58.31% 79.15% 70.65%\nTable 2. Comparison between our RAPNet with boundary adjust-\nment schemes on ActivityNet validation in terms of AR@AN and\nAUC\nfunctions.fw(·) represents smooth-L1 loss andioujk is the\ninteraction-over-union between a prediction with ground\ntruth. We set λconf = 0.2 and other weights as 1 for train-\ning RapNet.\n3. Boundary Adjustment\nDue to the start and end point of an activity is usually not\nvery clear even if considering the global context, we degisn\na two-stage strategy to adjust the boundary of the propos-\nals generated via our RAPNet above. First we employ the\nreﬁned PEM module in BSN [5] with frames actioness to\nreﬁne the boundary of proposals. And then we suppres the\nredundant proposals with soft-NMS [1] to obtain reordering\nresults. Finally, with the frames actioness, we can apply wa-\ntershed algorithm in TAG [10] to adjust proposals’ bound-\nary again. The improvement of these method is shown in\nTab.2.\nOur single model APG can achieve 69.61% AUC and\nPEM module can improve the results by 0.74%, TAG re-\nﬁnement can still increase the AUC to 70.65%, which indi-\ncates our boundary adjustmnet is very effective for temporal\naction proposal.\n4. Ensemble\nIn order to enhance the performance of our solution, we\nintroduce several improvements as following:\n• Video representations: we use ResNet-50 C3D and\nResNet-101 C3D to encode the visual content of video.\n• Anchor boxes: we use different anchor boxes, namely\nanchor 12 and 18, to generate different proposals\nAfter ensemble, we achieves 71.51% on the validation\nset and 71.38% on the testing server.\n5. Conclusion\nIn this work, we propose a novel action proposal gen-\neration network enhanced with self-attention module and\nFPN, called Relation-Aware Pyramid Network (RAPNet),\nfor temporal proposal task. We also introduce a two-stage\nscheme to reﬁne the b"
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T12:23:02"
+    },
+    {
+      "turn_index": 5,
+      "started_at": "2026-07-29T12:25:46",
+      "user": "python chat.py --provider openai --version v4",
+      "status": "answered",
+      "assistant_text": "Yêu cầu của bạn có vẻ như liên quan đến việc chạy một tập lệnh Python để sử dụng API OpenAI. Tuy nhiên, tôi không thể thực hiện các lệnh hoặc chạy mã trực tiếp. Nếu bạn cần trợ giúp về cách sử dụng OpenAI API hoặc viết mã Python, tôi có thể cung cấp hướng dẫn hoặc ví dụ. Bạn cần gì cụ thể?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Yêu cầu của bạn có vẻ như liên quan đến việc chạy một tập lệnh Python để sử dụng API OpenAI. Tuy nhiên, tôi không thể thực hiện các lệnh hoặc chạy mã trực tiếp. Nếu bạn cần trợ giúp về cách sử dụng OpenAI API hoặc viết mã Python, tôi có thể cung cấp hướng dẫn hoặc ví dụ. Bạn cần gì cụ thể?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T12:25:49"
+    }
+  ]
+}

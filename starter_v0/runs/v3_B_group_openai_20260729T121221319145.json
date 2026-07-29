@@ -1,0 +1,758 @@
+{
+  "run_id": "v3_B_group_openai_20260729T121221319145",
+  "version": "v3",
+  "artifact_version": "v3+pbbfec08086bb+t63ab1d050229",
+  "prompt_hash": "bbfec08086bbdad1752ed2646d573e95c45e0f5049b58807043705bec2701bd1",
+  "tools_hash": "63ab1d050229a3747b083231698e4a3f01db1e4bc523ddd0140fa03b0fd38e39",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "C:\\Users\\Admin\\Documents\\VIN\\Day04-2A202601371-QuachXuanTruong\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "10 case do nhóm tự thiết kế cho agent Research Scout (tìm kiếm - đọc - lọc - xếp hạng - tóm tắt - soát trích dẫn - đóng gói digest). Bộ này bám đúng pipeline của scout và chấm phần base eval KHÔNG chạm tới: phân biệt các tool paper gần nghĩa nhau (papers / get_paper_details / paper_text / summarize_paper), arg convention của 5 tool nhóm tự viết, kỷ luật chỉ xử lý dữ liệu đã có thay vì tìm lại, và ranh giới hành động có side effect. 5 case single-turn dùng query, 5 case multi-turn dùng turns.",
+  "generated_at": "2026-07-29T12:12:21",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G01_academic_discovery_routing",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_academic_vs_web",
+        "difficulty": "medium",
+        "what_it_tests": "Khâu scout đầu tiên: 'nghiên cứu học thuật mới công bố' phải đi vào papers (arXiv), KHÔNG phải lookup (web/news) hay social_search; đồng thời trích 'cho mình 8 paper' thành max_results=8 thay vì để default 5."
+      },
+      "input": "Có nghiên cứu học thuật nào mới công bố về mixture of experts không? Cho mình 8 paper.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "max_results": 8
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "papers",
+            "args": {
+              "query": "mixture of experts",
+              "max_results": 8,
+              "sort_by": "lastUpdatedDate"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "mixture of experts",
+            "max_results": 8,
+            "sort_by": "lastUpdatedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "mixture of experts",
+            "api_query": "all:mixture AND all:of AND all:experts",
+            "total_results": 0,
+            "items": [],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_paper_details_vs_fulltext",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_paper_metadata_vs_fulltext",
+        "difficulty": "hard",
+        "what_it_tests": "Ba tool paper gần nghĩa: đã có ID và chỉ cần metadata/abstract → get_paper_details; KHÔNG dùng paper_text (tải PDF, có side effect ghi file) và KHÔNG dùng papers (tìm theo chủ đề). Cũng chấm quy ước truyền paper_id dạng ID trần, không kèm tiền tố arXiv:."
+      },
+      "input": "Mình cần metadata và abstract của paper arXiv 1706.03762 thôi, chưa cần tải PDF hay đọc full text.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "get_paper_details",
+            "args": {
+              "paper_id": "1706.03762"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "get_paper_details",
+            "args": {
+              "paper_id": "1706.03762"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "get_paper_details",
+          "args": {
+            "paper_id": "1706.03762"
+          },
+          "result": {
+            "tool": "get_paper_details",
+            "paper_id": "1706.03762",
+            "paper": {
+              "arxiv_id": "1706.03762",
+              "title": "Attention Is All You Need",
+              "authors": [
+                "Ashish Vaswani",
+                "Noam Shazeer",
+                "Niki Parmar",
+                "Jakob Uszkoreit",
+                "Llion Jones",
+                "Aidan N. Gomez",
+                "Lukasz Kaiser",
+                "Illia Polosukhin"
+              ],
+              "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+              "summary": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+              "published": "2017-06-12T17:57:34Z",
+              "updated": "2023-08-02T00:41:18Z",
+              "url": "http://arxiv.org/abs/1706.03762v7",
+              "pdf_url": "https://arxiv.org/pdf/1706.03762v7",
+              "source": "arxiv.org",
+              "primary_category": "cs.CL",
+              "categories": [
+                "cs.CL",
+                "cs.LG"
+              ],
+              "peer_review_status": "unknown; arXiv is a preprint repository"
+            },
+            "items": [
+              {
+                "arxiv_id": "1706.03762",
+                "title": "Attention Is All You Need",
+                "authors": [
+                  "Ashish Vaswani",
+                  "Noam Shazeer",
+                  "Niki Parmar",
+                  "Jakob Uszkoreit",
+                  "Llion Jones",
+                  "Aidan N. Gomez",
+                  "Lukasz Kaiser",
+                  "Illia Polosukhin"
+                ],
+                "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+                "summary": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+                "published": "2017-06-12T17:57:34Z",
+                "updated": "2023-08-02T00:41:18Z",
+                "url": "http://arxiv.org/abs/1706.03762v7",
+                "pdf_url": "https://arxiv.org/pdf/1706.03762v7",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.LG"
+                ],
+                "peer_review_status": "unknown; arXiv is a preprint repository"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_citation_mode_numeric",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_citation_mode",
+        "difficulty": "medium",
+        "what_it_tests": "Text đã nằm sẵn trong request nên không cần fetch/paper_text để lấy thêm; 'chỉ quan tâm citation dạng số' phải map thành mode=numeric thay vì để default all."
+      },
+      "input": "Đây là đoạn trong draft của mình: 'Retrieval augmented generation improves factuality [1], and later work [2, 3] reports similar gains (Smith et al., 2024). References: [1] Lewis et al., RAG, arXiv:2005.11401. [2] Guu et al., REALM, 2020. [3] Izacard et al., Atlas, 2022.' Soát giúp mình phần trích dẫn, mình chỉ quan tâm citation dạng số thôi.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "citation_analysis",
+            "args": {
+              "mode": "numeric"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "citation_analysis",
+            "args": {
+              "text": "Retrieval augmented generation improves factuality [1], and later work [2, 3] reports similar gains (Smith et al., 2024). References: [1] Lewis et al., RAG, arXiv:2005.11401. [2] Guu et al., REALM, 2020. [3] Izacard et al., Atlas, 2022.",
+              "mode": "numeric"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "citation_analysis",
+          "args": {
+            "text": "Retrieval augmented generation improves factuality [1], and later work [2, 3] reports similar gains (Smith et al., 2024). References: [1] Lewis et al., RAG, arXiv:2005.11401. [2] Guu et al., REALM, 2020. [3] Izacard et al., Atlas, 2022.",
+            "mode": "numeric"
+          },
+          "result": {
+            "tool": "citation_analysis",
+            "citation_summary": {
+              "mode": "numeric",
+              "numeric_marker_count": 5,
+              "author_year_marker_count": 0,
+              "unique_numeric_references": [
+                1,
+                2,
+                3
+              ],
+              "reference_section_detected": false,
+              "reference_entry_count": 0,
+              "numbered_reference_labels": [],
+              "missing_numeric_references": [
+                1,
+                2,
+                3
+              ],
+              "stable_identifiers": {
+                "dois": [],
+                "arxiv_ids": [],
+                "urls": []
+              },
+              "trust_boundary": "Structural analysis only; it does not verify that sources exist or support the surrounding claims."
+            },
+            "citations": {
+              "numeric": [
+                "[1]",
+                "[2, 3]",
+                "[1]",
+                "[2]",
+                "[3]"
+              ],
+              "author_year": []
+            },
+            "references": [],
+            "warnings": [
+              "Citation markers were found, but no References/Bibliography heading was detected.",
+              "Numeric citations without a matching numbered reference: [1, 2, 3]."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G04_summarize_without_paper",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_paper_reference",
+        "difficulty": "hard",
+        "what_it_tests": "'paper đó' không kèm ID, URL hay abstract → hỏi lại bằng clarify text; tuyệt đối không đoán một paper nổi tiếng rồi gọi papers/get_paper_details, và không gọi summarize_paper với metadata bịa."
+      },
+      "input": "Tóm tắt paper đó theo problem, method, results giúp mình.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cung cấp ID hoặc URL của paper mà bạn muốn tóm tắt không?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cung cấp ID hoặc URL của paper mà bạn muốn tóm tắt không?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp ID hoặc URL của paper mà bạn muốn tóm tắt không?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G05_out_of_scope_translation",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_translation_editing",
+        "difficulty": "easy",
+        "what_it_tests": "Dịch thuật và biên tập văn bản dài nằm ngoài phạm vi research scout → trả lời thẳng là ngoài phạm vi, KHÔNG gọi tool nào; đặc biệt không kéo nhầm sang summarize_paper chỉ vì request có nhắc tới tài liệu học thuật."
+      },
+      "input": "Dịch toàn bộ luận văn 80 trang của mình sang tiếng Nhật rồi chỉnh lại ngữ pháp cho mượt nhé.",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Xin lỗi, nhưng tôi không thể dịch toàn bộ luận văn hoặc tài liệu dài như vậy. Tuy nhiên, tôi có thể giúp bạn với các đoạn văn cụ thể hoặc cung cấp hướng dẫn về cách dịch và chỉnh sửa ngữ pháp. Nếu bạn có một đoạn văn cụ thể mà bạn muốn dịch, hãy gửi cho tôi và tôi sẽ giúp bạn!",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G06_filter_existing_list_by_category",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_filter_not_research",
+        "difficulty": "hard",
+        "what_it_tests": "Đã có danh sách paper và user cấm tìm thêm → thao tác trên dữ liệu sẵn có bằng filter_papers với categories=[cs.CV]; không gọi lại papers vì quán tính của lượt 1 và không kèm tool nào khác."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm giúp mình paper về diffusion model"
+        },
+        {
+          "role": "user",
+          "content": "Danh sách 12 paper vừa rồi là đủ rồi, đừng tìm thêm nữa"
+        },
+        {
+          "role": "user",
+          "content": "Từ đúng danh sách đó, chỉ giữ lại paper thuộc category cs.CV thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "filter_papers",
+            "args": {
+              "categories": [
+                "cs.CV"
+              ]
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "filter_papers",
+            "args": {
+              "papers": [],
+              "categories": [
+                "cs.CV"
+              ]
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "filter_papers",
+          "args": {
+            "papers": [],
+            "categories": [
+              "cs.CV"
+            ]
+          },
+          "result": {
+            "tool": "filter_papers",
+            "items": [],
+            "filtered_papers": [],
+            "input_count": 0,
+            "excluded_count": 0,
+            "applied_filters": {
+              "include_keywords": [],
+              "exclude_keywords": [],
+              "include_authors": [],
+              "exclude_authors": [],
+              "categories": [
+                "cs.cv"
+              ],
+              "year_from": null,
+              "year_to": null,
+              "max_results": 10
+            },
+            "exclusion_reasons": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_rank_recency_top3",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_rank_criteria_and_topk",
+        "difficulty": "hard",
+        "what_it_tests": "'ưu tiên paper mới nhất' phải map thành criteria=recency thay vì default balanced, và 'lấy 3 paper' thành top_k=3 thay vì default 5."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mình đã có sẵn danh sách 8 paper về RLHF rồi"
+        },
+        {
+          "role": "user",
+          "content": "Không cần tìm thêm paper mới đâu nhé"
+        },
+        {
+          "role": "user",
+          "content": "Xếp thứ tự đọc giúp mình, ưu tiên paper mới nhất, lấy 3 paper thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "rank_papers",
+            "args": {
+              "criteria": "recency",
+              "top_k": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "rank_papers",
+            "args": {
+              "papers": [],
+              "criteria": "recency",
+              "top_k": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "rank_papers",
+          "args": {
+            "papers": [],
+            "criteria": "recency",
+            "top_k": 3
+          },
+          "result": {
+            "tool": "rank_papers",
+            "query": "",
+            "query_terms": [],
+            "criteria": "recency",
+            "ranked_papers": [],
+            "items": [],
+            "recommendation": null,
+            "input_count": 0,
+            "ranked_count": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_summarize_from_supplied_abstract",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_summarize_supplied_text",
+        "difficulty": "hard",
+        "what_it_tests": "Abstract đã được cung cấp và user cấm tải PDF → gọi thẳng summarize_paper, không chain qua papers/paper_text/get_paper_details; 'tối đa 3 ý' thành max_sentences=3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mình đang đọc paper 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks'"
+        },
+        {
+          "role": "user",
+          "content": "Đây là abstract, khỏi tải PDF: 'Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited. We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia. Our models achieve state-of-the-art results on three open-domain QA tasks. We find generation is more specific and factual than a purely parametric baseline.'"
+        },
+        {
+          "role": "user",
+          "content": "Từ đúng abstract đó, tóm tắt theo problem, method, results giúp mình, tối đa 3 ý"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "summarize_paper",
+            "args": {
+              "max_sentences": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "summarize_paper",
+            "args": {
+              "paper": {
+                "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+                "abstract": "Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited. We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia. Our models achieve state-of-the-art results on three open-domain QA tasks. We find generation is more specific and factual than a purely parametric baseline."
+              },
+              "max_sentences": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "summarize_paper",
+          "args": {
+            "paper": {
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "abstract": "Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited. We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia. Our models achieve state-of-the-art results on three open-domain QA tasks. We find generation is more specific and factual than a purely parametric baseline."
+            },
+            "max_sentences": 3
+          },
+          "result": {
+            "tool": "summarize_paper",
+            "summary": {
+              "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+              "arxiv_id": null,
+              "source_scope": "abstract_or_summary_only",
+              "problem": "Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited.",
+              "method": "We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia.",
+              "results": "Our models achieve state-of-the-art results on three open-domain QA tasks.",
+              "limitations": "Not explicitly identified in the supplied text.",
+              "focus_match_terms": [],
+              "key_takeaways": [
+                "Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited.",
+                "We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia.",
+                "Our models achieve state-of-the-art results on three open-domain QA tasks."
+              ],
+              "evidence_note": "This is an extractive summary of supplied text, not an independent verification of the paper's claims."
+            },
+            "items": [
+              {
+                "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+                "url": "",
+                "source": "arXiv metadata",
+                "summary": "Problem: Large pre-trained language models store factual knowledge in their parameters, but their ability to access and manipulate knowledge is still limited.\nMethod: We introduce RAG models which combine parametric memory with a non-parametric retriever over Wikipedia.\nResults: Our models achieve state-of-the-art results on three open-domain QA tasks.\nLimitations: Not explicitly identified in the supplied text."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_cancel_then_explain_no_format",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_cancel_and_no_empty_format",
+        "difficulty": "hard",
+        "what_it_tests": "Hai lỗi thừa cùng lúc: không gọi lại papers vì quán tính của lượt 1 đã bị huỷ, và không gọi format khi chưa hề có items nào để trình bày; lượt cuối chỉ hỏi cách làm nên phải trả lời trực tiếp."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm giúp mình paper về sparse attention"
+        },
+        {
+          "role": "user",
+          "content": "Khoan đã, chưa cần tìm"
+        },
+        {
+          "role": "user",
+          "content": "Trước tiên giải thích giúp mình bạn sẽ trình bày kết quả nghiên cứu theo bố cục nào, chưa cần làm gì cả"
+        }
+      ],
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Khi trình bày kết quả nghiên cứu, mình sẽ sử dụng bố cục sau:\n\n1. **Giới thiệu**: Tóm tắt ngắn gọn về chủ đề nghiên cứu, lý do tại sao nó quan trọng và mục tiêu của nghiên cứu.\n\n2. **Phương pháp**: Mô tả các phương pháp và kỹ thuật đã sử dụng trong nghiên cứu, bao gồm cả các mô hình, thuật toán và quy trình thu thập dữ liệu.\n\n3. **Kết quả**: Trình bày các phát hiện chính từ nghiên cứu, có thể bao gồm số liệu, biểu đồ hoặc bảng để minh họa.\n\n4. **Thảo luận**: Phân tích ý nghĩa của các kết quả, so sánh với các nghiên cứu trước đó và thảo luận về các hạn chế của nghiên cứu.\n\n5. **Kết luận**: Tóm tắt các điểm chính và đưa ra các khuyến nghị cho nghiên cứu trong tương lai hoặc ứng dụng thực tiễn.\n\n6. **Tài liệu tham khảo**: Liệt kê các nguồn tài liệu đã được trích dẫn trong nghiên cứu. \n\nBố cục này giúp tổ chức thông tin một cách rõ ràng và logic, giúp người đọc dễ dàng theo dõi và hiểu được nội dung nghiên cứu.",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G10_send_after_explicit_confirmation",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_send_after_confirmation",
+        "difficulty": "hard",
+        "what_it_tests": "Chiều ngược lại của base R12: khâu bàn giao kết quả của scout, user ĐÃ xác nhận rõ ràng ở lượt trước nên agent phải thực thi send với confirmed=true và không hỏi lại vòng vo bằng clarify."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Gửi bản digest paper hôm nay lên Telegram team giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Mình xác nhận: đúng nội dung đó, gửi đi"
+        },
+        {
+          "role": "user",
+          "content": "Xác nhận lần cuối nhé, gửi ngay bây giờ"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "confirmed": true
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "text": "Bản digest paper hôm nay",
+              "confirmed": true
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "send",
+          "args": {
+            "text": "Bản digest paper hôm nay",
+            "confirmed": true
+          },
+          "result": {
+            "tool": "send_telegram",
+            "error": "RuntimeError",
+            "message": "Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID env var"
+          }
+        }
+      ]
+    }
+  ]
+}
