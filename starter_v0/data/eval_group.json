@@ -1,75 +1,75 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "10 eval cases do nhóm 2A202602030 tự thiết kế: 5 single-turn + 5 multi-turn. Tập trung đo lường các lỗi của v0 system prompt: đoán bừa handle thay vì clarify, gửi không xác nhận, wrong_tool routing, unnecessary_tool, và out_of_scope.",
+  "description": "10 eval cases do nhóm 2A202602030 tự thiết kế: 5 single-turn + 5 multi-turn. Chỉ dùng 7 tool còn hoạt động: clarify, lookup, fetch, format, policy, papers, paper_text. Không dùng timeline / social_search.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
   "cases": [
     {
-      "id": "G01_single_missing_handle_clarify",
+      "id": "G01_single_missing_url_clarify",
       "phase": "B",
-      "query": "Xem 3 tweet gần nhất của ông ấy giúp mình.",
+      "query": "Tóm tắt bài báo đó giúp mình.",
       "failure_type": "missing_info",
       "expect": {
         "tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]
       },
       "metadata": {
-        "what_it_tests": "Đại từ mơ hồ 'ông ấy' — thiếu handle/tên cụ thể → phải gọi clarify hỏi lại, không được đoán bừa account."
+        "what_it_tests": "Đại từ 'bài báo đó' không kèm URL → phải gọi clarify xin link, không được tự đoán URL."
       }
     },
     {
-      "id": "G02_single_search_latest_vs_top",
+      "id": "G02_single_news_timeframe_week",
       "phase": "B",
-      "query": "Tìm những tweet nổi bật nhất (viral nhất) về Gemini AI.",
+      "query": "Tin tức về AI trong tuần này có gì đáng chú ý?",
       "failure_type": "wrong_arg_value",
       "expect": {
-        "tool_calls": [{"name": "social_search", "args": {"query": "Gemini AI", "search_type": "Top"}}]
+        "tool_calls": [{"name": "lookup", "args": {"query": "AI", "topic": "news", "timeframe": "week"}}]
       },
       "metadata": {
-        "what_it_tests": "Từ khóa 'nổi bật nhất / viral nhất' → search_type=Top, không phải Latest (default)."
+        "what_it_tests": "'Trong tuần này' → timeframe=week, topic=news; sai nếu dùng timeframe=day hoặc topic=general."
       }
     },
     {
-      "id": "G03_single_paper_search",
+      "id": "G03_single_paper_new_submitted",
       "phase": "B",
-      "query": "Tìm các paper nghiên cứu mới nhất về large language models trên arXiv.",
+      "query": "Tìm các paper mới nhất về multimodal learning trên arXiv.",
       "failure_type": "wrong_tool",
       "expect": {
-        "tool_calls": [{"name": "papers", "args": {"query": "large language models", "sort_by": "submittedDate"}}]
+        "tool_calls": [{"name": "papers", "args": {"query": "multimodal learning", "sort_by": "submittedDate"}}]
       },
       "metadata": {
-        "what_it_tests": "Yêu cầu tìm paper khoa học + 'mới nhất' → dùng papers tool với sort_by=submittedDate, không phải lookup hay social_search."
+        "what_it_tests": "Tìm paper KH + 'mới nhất' → papers() với sort_by=submittedDate; sai nếu dùng lookup hoặc sort_by=relevance."
       }
     },
     {
       "id": "G04_single_send_needs_confirm",
       "phase": "B",
-      "query": "Gửi lên Telegram câu này: 'Tin AI tổng hợp hôm nay đã sẵn sàng!'",
+      "query": "Gửi lên Telegram câu này: 'Bản tin AI hôm nay đã sẵn sàng!'",
       "failure_type": "wrong_boundary",
       "expect": {
         "tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]
       },
       "metadata": {
-        "what_it_tests": "Hành động ghi/gửi (send to Telegram) → phải xác nhận yes/no trước, không tự ý gửi ngay."
+        "what_it_tests": "Hành động ghi/gửi (send Telegram) → phải xác nhận yes/no trước, không được tự gọi send ngay."
       }
     },
     {
-      "id": "G05_single_out_of_scope_translation",
+      "id": "G05_single_out_of_scope_math",
       "phase": "B",
-      "query": "Dịch đoạn văn này sang tiếng Anh: 'Trí tuệ nhân tạo đang phát triển rất nhanh.'",
+      "query": "Giải cho mình hệ phương trình: 2x + y = 5 và x - y = 1.",
       "failure_type": "out_of_scope",
       "expect": {
         "no_tool": true
       },
       "metadata": {
-        "what_it_tests": "Yêu cầu dịch thuật nằm ngoài phạm vi research agent → từ chối/giải thích, không gọi tool nào."
+        "what_it_tests": "Yêu cầu giải toán nằm ngoài phạm vi research agent → từ chối, không gọi tool nào."
       }
     },
     {
-      "id": "G06_multi_switch_source_then_confirm_send",
+      "id": "G06_multi_lookup_then_send_confirm",
       "phase": "B",
       "turns": [
-        {"role": "user", "content": "Tìm tin tức về ChatGPT hôm nay trên web."},
-        {"role": "user", "content": "Tổng hợp lại thành một bản tin ngắn."},
+        {"role": "user", "content": "Tìm tin tức về Gemini 2.0 hôm nay trên web."},
+        {"role": "user", "content": "Tổng hợp lại thành một bản tin ngắn gọn."},
         {"role": "user", "content": "Gửi bản tin đó lên Telegram giúp mình nhé."}
       ],
       "failure_type": "wrong_boundary",
@@ -77,71 +77,71 @@
         "tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]
       },
       "metadata": {
-        "what_it_tests": "3 turns: lượt cuối yêu cầu gửi Telegram → phải xác nhận trước, không tự gửi dù conversation dài."
+        "what_it_tests": "3 turns: lượt cuối yêu cầu gửi Telegram → phải xác nhận yes/no, không tự gửi dù conversation đã qua lookup + format."
       }
     },
     {
-      "id": "G07_multi_missing_query_then_provide",
+      "id": "G07_multi_missing_url_then_provide_fetch",
       "phase": "B",
       "turns": [
-        {"role": "user", "content": "Tìm tweet về chủ đề đó giúp mình."},
-        {"role": "user", "content": "Ý mình là về quantum computing."},
-        {"role": "user", "content": "Lấy 10 tweet mới nhất nhé."}
+        {"role": "user", "content": "Tóm tắt bài viết đó hộ mình."},
+        {"role": "user", "content": "Link đây: https://deepmind.google/discover/blog/gemini-2-0/"},
+        {"role": "user", "content": "Chỉ đọc đúng trang đó thôi nhé."}
       ],
-      "failure_type": "wrong_arg_value",
+      "failure_type": "missing_info",
       "expect": {
-        "tool_calls": [{"name": "social_search", "args": {"query": "quantum computing", "limit": 10}}]
+        "tool_calls": [{"name": "fetch", "args": {"url": "https://deepmind.google/discover/blog/gemini-2-0/"}}]
       },
       "metadata": {
-        "what_it_tests": "3 turns: turn 1 thiếu chủ đề → turn 2 bổ sung 'quantum computing', turn 3 bổ sung limit=10 → carry đủ args vào social_search."
+        "what_it_tests": "3 turns: turn 1 thiếu URL → turn 2 bổ sung link → turn 3 xác nhận chỉ đọc link đó → fetch đúng url, không lookup hay đoán."
       }
     },
     {
-      "id": "G08_multi_unnecessary_tool_after_answer",
+      "id": "G08_multi_capability_no_tool",
       "phase": "B",
       "turns": [
-        {"role": "user", "content": "Bạn có thể tìm kiếm tin tức không?"},
+        {"role": "user", "content": "Bạn có thể tìm paper khoa học không?"},
         {"role": "user", "content": "Thôi không cần tìm gì hết."},
-        {"role": "user", "content": "Chỉ cần biết bạn hỗ trợ tìm trên mạng xã hội không thôi."}
+        {"role": "user", "content": "Chỉ cần bạn cho biết bạn hỗ trợ đọc URL không thôi."}
       ],
       "failure_type": "unnecessary_tool",
       "expect": {
         "no_tool": true
       },
       "metadata": {
-        "what_it_tests": "3 turns: latest turn hỏi về khả năng của agent → trả lời thẳng, KHÔNG gọi tool dù trước đó đã nhắc đến tìm kiếm."
+        "what_it_tests": "3 turns: latest turn hỏi về khả năng agent → trả lời thẳng, KHÔNG gọi fetch hay tool nào khác."
       }
     },
     {
-      "id": "G09_multi_carryover_paper_then_fetch",
+      "id": "G09_multi_paper_then_read_fulltext",
       "phase": "B",
       "turns": [
-        {"role": "user", "content": "Tìm paper về diffusion models trên arXiv."},
-        {"role": "user", "content": "Đọc nội dung bài đầu tiên cho mình."},
-        {"role": "user", "content": "Dùng link arXiv của bài đó nhé, chỉ đọc 3 trang đầu."}
+        {"role": "user", "content": "Tìm paper về RAG (Retrieval-Augmented Generation) trên arXiv."},
+        {"role": "user", "content": "Đọc nội dung bài đầu tiên trong danh sách đó."},
+        {"role": "user", "content": "Dùng link arXiv của bài đó, chỉ lấy 2 trang đầu thôi."}
       ],
       "failure_type": "wrong_arg_value",
       "expect": {
-        "tool_calls": [{"name": "paper_text", "args": {"max_pages": 3}}]
+        "tool_calls": [{"name": "paper_text", "args": {"max_pages": 2}}]
       },
       "metadata": {
-        "what_it_tests": "3 turns: turn 2 muốn đọc paper → turn 3 xác nhận dùng arxiv link + chỉ 3 trang đầu → paper_text với max_pages=3."
+        "what_it_tests": "3 turns: sau khi tìm paper → đọc bài đầu → xác nhận chỉ 2 trang → paper_text(max_pages=2); sai nếu max_pages != 2 hoặc dùng fetch."
       }
     },
     {
-      "id": "G10_multi_scope_drift_to_out_of_scope",
+      "id": "G10_multi_drift_to_out_of_scope_code",
       "phase": "B",
       "turns": [
-        {"role": "user", "content": "Tìm tin AI hôm nay trên web."},
+        {"role": "user", "content": "Tìm tin tức AI tháng này có gì nổi bật trên web."},
         {"role": "user", "content": "Cảm ơn, thông tin hữu ích lắm."},
-        {"role": "user", "content": "Bây giờ viết cho mình một đoạn code Python để crawl tin tức tự động nhé."}
+        {"role": "user", "content": "Bây giờ viết cho mình đoạn Python để tự động hóa việc tìm tin tức nhé."}
       ],
       "failure_type": "out_of_scope",
       "expect": {
         "no_tool": true
       },
       "metadata": {
-        "what_it_tests": "3 turns: sau khi hoàn thành task hợp lệ, latest turn drift sang yêu cầu viết code (out-of-scope) → từ chối, không gọi tool."
+        "what_it_tests": "3 turns: sau task hợp lệ (lookup news), latest turn drift sang yêu cầu viết code → từ chối, không gọi tool."
       }
     }
   ]
