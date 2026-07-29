@@ -1,0 +1,516 @@
+{
+  "transcript_id": "v1_openai_20260729T095332869063",
+  "version": "v1",
+  "artifact_version": "v1+pd5aace9e7d93+tce71726d8bed",
+  "prompt_hash": "d5aace9e7d934fd45984207f1a6da6c561eb9633d93a12eee48f42af63683f53",
+  "tools_hash": "ce71726d8beddb293aea3302edc31989d13ec3685992947c90a6896bcc210111",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "D:\\VIN_AITC\\LAB\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\VIN_AITC\\LAB\\Day04-2A202601590-LeNgoThanhToan\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 7,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T09:53:32",
+  "updated_at": "2026-07-29T10:07:42",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T09:53:32",
+      "user": "tóm tắt bài báo Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation.",
+      "status": "answered",
+      "assistant_text": "Hiện tại, không có bài báo nào trên arXiv với tiêu đề \"Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation\". Bạn có thể kiểm tra lại tiêu đề hoặc cung cấp thêm thông tin để tôi có thể hỗ trợ tốt hơn.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                "api_query": "all:Automated AND all:Literature AND all:Review AND all:Using AND all:NLP AND all:Techniques AND all:and AND all:LLM-Based",
+                "total_results": 0,
+                "items": [],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hiện tại, không có bài báo nào trên arXiv với tiêu đề \"Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation\". Bạn có thể kiểm tra lại tiêu đề hoặc cung cấp thêm thông tin để tôi có thể hỗ trợ tốt hơn.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+            "api_query": "all:Automated AND all:Literature AND all:Review AND all:Using AND all:NLP AND all:Techniques AND all:and AND all:LLM-Based",
+            "total_results": 0,
+            "items": [],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T09:53:37"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T09:54:19",
+      "user": "tóm tắt paper EVOR",
+      "status": "answered",
+      "assistant_text": "Tôi không thể trích xuất nội dung từ bài báo \"EVOR: Evolving Retrieval for Code Generation\" do gặp lỗi kỹ thuật. Tuy nhiên, tôi có thể tóm tắt thông tin từ phần mô tả của bài báo như sau:\n\n- 📌 **Tên paper:** [EVOR: Evolving Retrieval for Code Generation](http://arxiv.org/abs/2402.12317v2)\n- 🔬 **Phương pháp:** Bài báo phát triển một pipeline mới gọi là EVOR, sử dụng sự tiến hóa đồng bộ của cả truy vấn và các cơ sở kiến thức đa dạng để cải thiện khả năng sinh mã của các mô hình ngôn ngữ lớn (LLMs).\n- 📊 **Kết quả:** EVOR đạt được độ chính xác thực thi cao gấp 2 đến 4 lần so với các phương pháp khác như Reflexion và DocPrompting. Bài báo cũng giới thiệu bốn tập dữ liệu mới (EVOR-BENCH) liên quan đến các thư viện thường xuyên được cập nhật và các ngôn ngữ lập trình ít phổ biến.\n- ✅ **Đáng đọc không:** Bài báo này có tiềm năng lớn trong việc cải thiện các pipeline sinh mã và có thể là nguồn cảm hứng cho các nghiên cứu trong tương lai.\n\nNếu bạn cần thêm thông tin chi tiết hoặc có yêu cầu khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "EVOR"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "EVOR"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "EVOR",
+                "api_query": "all:EVOR",
+                "total_results": 7,
+                "items": [
+                  {
+                    "arxiv_id": "2402.12317v2",
+                    "title": "EVOR: Evolving Retrieval for Code Generation",
+                    "summary": "Recently the retrieval-augmented generation (RAG) has been successfully applied in code generation. However, existing pipelines for retrieval-augmented code generation (RACG) employ static knowledge bases with a single source, limiting the adaptation capabilities of Large Language Models (LLMs) to domains they have insufficient knowledge of. In this work, we develop a novel pipeline, EVOR, that employs the synchronous evolution of both queries and diverse knowledge bases. On two realistic settings where the external knowledge is required to solve code generation tasks, we compile four new datasets associated with frequently updated libraries and long-tail programming languages, named EVOR-BENCH. Extensive experiments demonstrate that EVOR achieves two to four times of execution accuracy compared to other methods such as Reflexion (Shinn et al., 2024), DocPrompting (Zhou et al., 2023), etc. We demonstrate that EVOR is flexible and can be easily combined with them to achieve further improvement. Further analysis reveals that EVOR benefits from the synchronous evolution of queries and documents and the diverse information sources in the knowledge base. We hope that our studies will inspire more insights into the design of advanced RACG pipelines in future research. Our model, code, and data are available at https://arks-codegen.github.io.",
+                    "authors": [
+                      "Hongjin Su",
+                      "Shuyang Jiang",
+                      "Yuhang Lai",
+                      "Haoyuan Wu",
+                      "Boao Shi",
+                      "Che Liu",
+                      "Qian Liu",
+                      "Tao Yu"
+                    ],
+                    "published": "2024-02-19T17:37:28Z",
+                    "updated": "2024-12-03T15:56:26Z",
+                    "url": "http://arxiv.org/abs/2402.12317v2",
+                    "pdf_url": "https://arxiv.org/pdf/2402.12317v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CL",
+                    "categories": [
+                      "cs.CL",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "1204.2428v1",
+                    "title": "Performance Analysis of Spectrum Sensing With Multiple Status Changes in Primary User Traffic",
+                    "summary": "In this letter, the impact of primary user traffic with multiple status changes on the spectrum sensing performance is analyzed. Closed-form expressions for the probabilities of false alarm and detection are derived. Numerical results show that the multiple status changes of the primary user cause considerable degradation in the sensing performance. This degradation depends on the number of changes, the primary user traffic model, the primary user traffic intensity and the signal-to-noise ratio of the received signal. Numerical results also show that the amount of degradation decreases when the number of changes increases, and converges to a minimum sensing performance due to the limited sensing period and primary holding time.",
+                    "authors": [
+                      "Liang Tang",
+                      "Yunfei Chen",
+                      "Evor L. Hines",
+                      "Mohamed-Slim Alouini"
+                    ],
+                    "published": "2012-04-11T12:22:09Z",
+                    "updated": "2012-04-11T12:22:09Z",
+                    "url": "http://arxiv.org/abs/1204.2428v1",
+                    "pdf_url": "https://arxiv.org/pdf/1204.2428v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.IT",
+                    "categories": [
+                      "cs.IT",
+                      "cs.NI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "1401.7249v1",
+                    "title": "Fuzzy Controller Design for Assisted Omni-Directional Treadmill Therapy",
+                    "summary": "One of the defining characteristic of human being is their ability to walk upright. Loss or restriction of such ability whether due to the accident, spine problem, stroke or other neurological injuries can cause tremendous stress on the patients and hence will contribute negatively to their quality of life. Modern research shows that physical exercise is very important for maintaining physical fitness and adopting a healthier life style. In modern days treadmill is widely used for physical exercises and training which enables the user to set up an exercise regime that can be adhered to irrespective of the weather conditions. Among the users of treadmills today are medical facilities such as hospitals, rehabilitation centres, medical and physiotherapy clinics etc. The process of assisted training or doing rehabilitation exercise through treadmill is referred to as treadmill therapy. A modern treadmill is an automated machine having built in functions and predefined features. Most of the treadmills used today are one dimensional and user can only walk in one direction. This paper presents the idea of using omnidirectional treadmills which will be more appealing to the patients as they can walk in any direction, hence encouraging them to do exercises more frequently. This paper proposes a fuzzy control design and possible implementation strategy to assist patients in treadmill therapy. By intelligently controlling the safety belt attached to the treadmill user, one can help them steering left, right or in any direction. The use of intelligent treadmill therapy can help patients to improve their walking ability without being continuously supervised by the specialists. The patients can walk freely within a limited space and the support system will provide continuous evaluation of their position and can adjust the control parameters of treadmill accordingly to provide best possible assistance.",
+                    "authors": [
+                      "Atif Ali Khan",
+                      "Oumair Naseer",
+                      "Daciana Iliescu",
+                      "Evor Hines"
+                    ],
+                    "published": "2014-01-24T14:25:53Z",
+                    "updated": "2014-01-24T14:25:53Z",
+                    "url": "http://arxiv.org/abs/1401.7249v1",
+                    "pdf_url": "https://arxiv.org/pdf/1401.7249v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2510.08218v1",
+                    "title": "Expressive Value Learning for Scalable Offline Reinforcement Learning",
+                    "summary": "Reinforcement learning (RL) is a powerful paradigm for learning to make sequences of decisions. However, RL has yet to be fully leveraged in robotics, principally due to its lack of scalability. Offline RL offers a promising avenue by training agents on large, diverse datasets, avoiding the costly real-world interactions of online RL. Scaling offline RL to increasingly complex datasets requires expressive generative models such as diffusion and flow matching. However, existing methods typically depend on either backpropagation through time (BPTT), which is computationally prohibitive, or policy distillation, which introduces compounding errors and limits scalability to larger base policies. In this paper, we consider the question of how to develop a scalable offline RL approach without relying on distillation or backpropagation through time. We introduce Expressive Value Learning for Offline Reinforcement Learning (EVOR): a scalable offline RL approach that integrates both expressive policies and expressive value functions. EVOR learns an optimal, regularized Q-function via flow matching during training. At inference-time, EVOR performs inference-time policy extraction via rejection sampling against the expressive value function, enabling efficient optimization, regularization, and compute-scalable search without retraining. Empirically, we show that EVOR outperforms baselines on a diverse set of offline RL tasks, demonstrating the benefit of integrating expressive value learning into offline RL.",
+                    "authors": [
+                      "Nicolas Espinosa-Dice",
+                      "Kiante Brantley",
+                      "Wen Sun"
+                    ],
+                    "published": "2025-10-09T13:42:20Z",
+                    "updated": "2025-10-09T13:42:20Z",
+                    "url": "http://arxiv.org/abs/2510.08218v1",
+                    "pdf_url": "https://arxiv.org/pdf/2510.08218v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.LG",
+                    "categories": [
+                      "cs.LG",
+                      "cs.AI"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2511.10233v2",
+                    "title": "Bridging Synthetic and Real Routing Problems via LLM-Guided Instance Generation and Progressive Adaptation",
+                    "summary": "Recent advances in Neural Combinatorial Optimization (NCO) methods have significantly improved the capability of neural solvers to handle synthetic routing instances. Nonetheless, existing neural solvers typically struggle to generalize effectively from synthetic, uniformly-distributed training data to real-world VRP scenarios, including widely recognized benchmark instances from TSPLib and CVRPLib. To bridge this generalization gap, we present Evolutionary Realistic Instance Synthesis (EvoReal), which leverages an evolutionary module guided by large language models (LLMs) to generate synthetic instances characterized by diverse and realistic structural patterns. Specifically, the evolutionary module produces synthetic instances whose structural attributes statistically mimics those observed in authentic real-world instances. Subsequently, pre-trained NCO models are progressively refined, firstly aligning them with these structurally enriched synthetic distributions and then further adapting them through direct fine-tuning on actual benchmark instances. Extensive experimental evaluations demonstrate that EvoReal markedly improves the generalization capabilities of state-of-the-art neural solvers, yielding a notable reduced performance gap compared to the optimal solutions on the TSPLib (1.05%) and CVRPLib (2.71%) benchmarks across a broad spectrum of problem scales.",
+                    "authors": [
+                      "Jianghan Zhu",
+                      "Yaoxin Wu",
+                      "Zhuoyi Lin",
+                      "Zhengyuan Zhang",
+                      "Haiyan Yin",
+                      "Zhiguang Cao",
+                      "Senthilnath Jayavelu",
+                      "Xiaoli Li"
+                    ],
+                    "published": "2025-11-13T12:06:11Z",
+                    "updated": "2026-01-29T12:28:40Z",
+                    "url": "http://arxiv.org/abs/2511.10233v2",
+                    "pdf_url": "https://arxiv.org/pdf/2511.10233v2",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AI",
+                    "categories": [
+                      "cs.AI",
+                      "cs.LG",
+                      "cs.NE"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_text",
+              "args": {
+                "arxiv_url": "2402.12317v2"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_text",
+              "args": {
+                "arxiv_url": "2402.12317v2"
+              },
+              "result": {
+                "tool": "get_arxiv_paper_text",
+                "error": "RuntimeError",
+                "message": "Install pypdf first: pip install pypdf"
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "Tôi không thể trích xuất nội dung từ bài báo \"EVOR: Evolving Retrieval for Code Generation\" do gặp lỗi kỹ thuật. Tuy nhiên, tôi có thể tóm tắt thông tin từ phần mô tả của bài báo như sau:\n\n- 📌 **Tên paper:** [EVOR: Evolving Retrieval for Code Generation](http://arxiv.org/abs/2402.12317v2)\n- 🔬 **Phương pháp:** Bài báo phát triển một pipeline mới gọi là EVOR, sử dụng sự tiến hóa đồng bộ của cả truy vấn và các cơ sở kiến thức đa dạng để cải thiện khả năng sinh mã của các mô hình ngôn ngữ lớn (LLMs).\n- 📊 **Kết quả:** EVOR đạt được độ chính xác thực thi cao gấp 2 đến 4 lần so với các phương pháp khác như Reflexion và DocPrompting. Bài báo cũng giới thiệu bốn tập dữ liệu mới (EVOR-BENCH) liên quan đến các thư viện thường xuyên được cập nhật và các ngôn ngữ lập trình ít phổ biến.\n- ✅ **Đáng đọc không:** Bài báo này có tiềm năng lớn trong việc cải thiện các pipeline sinh mã và có thể là nguồn cảm hứng cho các nghiên cứu trong tương lai.\n\nNếu bạn cần thêm thông tin chi tiết hoặc có yêu cầu khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "EVOR"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "EVOR",
+            "api_query": "all:EVOR",
+            "total_results": 7,
+            "items": [
+              {
+                "arxiv_id": "2402.12317v2",
+                "title": "EVOR: Evolving Retrieval for Code Generation",
+                "summary": "Recently the retrieval-augmented generation (RAG) has been successfully applied in code generation. However, existing pipelines for retrieval-augmented code generation (RACG) employ static knowledge bases with a single source, limiting the adaptation capabilities of Large Language Models (LLMs) to domains they have insufficient knowledge of. In this work, we develop a novel pipeline, EVOR, that employs the synchronous evolution of both queries and diverse knowledge bases. On two realistic settings where the external knowledge is required to solve code generation tasks, we compile four new datasets associated with frequently updated libraries and long-tail programming languages, named EVOR-BENCH. Extensive experiments demonstrate that EVOR achieves two to four times of execution accuracy compared to other methods such as Reflexion (Shinn et al., 2024), DocPrompting (Zhou et al., 2023), etc. We demonstrate that EVOR is flexible and can be easily combined with them to achieve further improvement. Further analysis reveals that EVOR benefits from the synchronous evolution of queries and documents and the diverse information sources in the knowledge base. We hope that our studies will inspire more insights into the design of advanced RACG pipelines in future research. Our model, code, and data are available at https://arks-codegen.github.io.",
+                "authors": [
+                  "Hongjin Su",
+                  "Shuyang Jiang",
+                  "Yuhang Lai",
+                  "Haoyuan Wu",
+                  "Boao Shi",
+                  "Che Liu",
+                  "Qian Liu",
+                  "Tao Yu"
+                ],
+                "published": "2024-02-19T17:37:28Z",
+                "updated": "2024-12-03T15:56:26Z",
+                "url": "http://arxiv.org/abs/2402.12317v2",
+                "pdf_url": "https://arxiv.org/pdf/2402.12317v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.CL",
+                "categories": [
+                  "cs.CL",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "1204.2428v1",
+                "title": "Performance Analysis of Spectrum Sensing With Multiple Status Changes in Primary User Traffic",
+                "summary": "In this letter, the impact of primary user traffic with multiple status changes on the spectrum sensing performance is analyzed. Closed-form expressions for the probabilities of false alarm and detection are derived. Numerical results show that the multiple status changes of the primary user cause considerable degradation in the sensing performance. This degradation depends on the number of changes, the primary user traffic model, the primary user traffic intensity and the signal-to-noise ratio of the received signal. Numerical results also show that the amount of degradation decreases when the number of changes increases, and converges to a minimum sensing performance due to the limited sensing period and primary holding time.",
+                "authors": [
+                  "Liang Tang",
+                  "Yunfei Chen",
+                  "Evor L. Hines",
+                  "Mohamed-Slim Alouini"
+                ],
+                "published": "2012-04-11T12:22:09Z",
+                "updated": "2012-04-11T12:22:09Z",
+                "url": "http://arxiv.org/abs/1204.2428v1",
+                "pdf_url": "https://arxiv.org/pdf/1204.2428v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.IT",
+                "categories": [
+                  "cs.IT",
+                  "cs.NI"
+                ]
+              },
+              {
+                "arxiv_id": "1401.7249v1",
+                "title": "Fuzzy Controller Design for Assisted Omni-Directional Treadmill Therapy",
+                "summary": "One of the defining characteristic of human being is their ability to walk upright. Loss or restriction of such ability whether due to the accident, spine problem, stroke or other neurological injuries can cause tremendous stress on the patients and hence will contribute negatively to their quality of life. Modern research shows that physical exercise is very important for maintaining physical fitness and adopting a healthier life style. In modern days treadmill is widely used for physical exercises and training which enables the user to set up an exercise regime that can be adhered to irrespective of the weather conditions. Among the users of treadmills today are medical facilities such as hospitals, rehabilitation centres, medical and physiotherapy clinics etc. The process of assisted training or doing rehabilitation exercise through treadmill is referred to as treadmill therapy. A modern treadmill is an automated machine having built in functions and predefined features. Most of the treadmills used today are one dimensional and user can only walk in one direction. This paper presents the idea of using omnidirectional treadmills which will be more appealing to the patients as they can walk in any direction, hence encouraging them to do exercises more frequently. This paper proposes a fuzzy control design and possible implementation strategy to assist patients in treadmill therapy. By intelligently controlling the safety belt attached to the treadmill user, one can help them steering left, right or in any direction. The use of intelligent treadmill therapy can help patients to improve their walking ability without being continuously supervised by the specialists. The patients can walk freely within a limited space and the support system will provide continuous evaluation of their position and can adjust the control parameters of treadmill accordingly to provide best possible assistance.",
+                "authors": [
+                  "Atif Ali Khan",
+                  "Oumair Naseer",
+                  "Daciana Iliescu",
+                  "Evor Hines"
+                ],
+                "published": "2014-01-24T14:25:53Z",
+                "updated": "2014-01-24T14:25:53Z",
+                "url": "http://arxiv.org/abs/1401.7249v1",
+                "pdf_url": "https://arxiv.org/pdf/1401.7249v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2510.08218v1",
+                "title": "Expressive Value Learning for Scalable Offline Reinforcement Learning",
+                "summary": "Reinforcement learning (RL) is a powerful paradigm for learning to make sequences of decisions. However, RL has yet to be fully leveraged in robotics, principally due to its lack of scalability. Offline RL offers a promising avenue by training agents on large, diverse datasets, avoiding the costly real-world interactions of online RL. Scaling offline RL to increasingly complex datasets requires expressive generative models such as diffusion and flow matching. However, existing methods typically depend on either backpropagation through time (BPTT), which is computationally prohibitive, or policy distillation, which introduces compounding errors and limits scalability to larger base policies. In this paper, we consider the question of how to develop a scalable offline RL approach without relying on distillation or backpropagation through time. We introduce Expressive Value Learning for Offline Reinforcement Learning (EVOR): a scalable offline RL approach that integrates both expressive policies and expressive value functions. EVOR learns an optimal, regularized Q-function via flow matching during training. At inference-time, EVOR performs inference-time policy extraction via rejection sampling against the expressive value function, enabling efficient optimization, regularization, and compute-scalable search without retraining. Empirically, we show that EVOR outperforms baselines on a diverse set of offline RL tasks, demonstrating the benefit of integrating expressive value learning into offline RL.",
+                "authors": [
+                  "Nicolas Espinosa-Dice",
+                  "Kiante Brantley",
+                  "Wen Sun"
+                ],
+                "published": "2025-10-09T13:42:20Z",
+                "updated": "2025-10-09T13:42:20Z",
+                "url": "http://arxiv.org/abs/2510.08218v1",
+                "pdf_url": "https://arxiv.org/pdf/2510.08218v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.LG",
+                "categories": [
+                  "cs.LG",
+                  "cs.AI"
+                ]
+              },
+              {
+                "arxiv_id": "2511.10233v2",
+                "title": "Bridging Synthetic and Real Routing Problems via LLM-Guided Instance Generation and Progressive Adaptation",
+                "summary": "Recent advances in Neural Combinatorial Optimization (NCO) methods have significantly improved the capability of neural solvers to handle synthetic routing instances. Nonetheless, existing neural solvers typically struggle to generalize effectively from synthetic, uniformly-distributed training data to real-world VRP scenarios, including widely recognized benchmark instances from TSPLib and CVRPLib. To bridge this generalization gap, we present Evolutionary Realistic Instance Synthesis (EvoReal), which leverages an evolutionary module guided by large language models (LLMs) to generate synthetic instances characterized by diverse and realistic structural patterns. Specifically, the evolutionary module produces synthetic instances whose structural attributes statistically mimics those observed in authentic real-world instances. Subsequently, pre-trained NCO models are progressively refined, firstly aligning them with these structurally enriched synthetic distributions and then further adapting them through direct fine-tuning on actual benchmark instances. Extensive experimental evaluations demonstrate that EvoReal markedly improves the generalization capabilities of state-of-the-art neural solvers, yielding a notable reduced performance gap compared to the optimal solutions on the TSPLib (1.05%) and CVRPLib (2.71%) benchmarks across a broad spectrum of problem scales.",
+                "authors": [
+                  "Jianghan Zhu",
+                  "Yaoxin Wu",
+                  "Zhuoyi Lin",
+                  "Zhengyuan Zhang",
+                  "Haiyan Yin",
+                  "Zhiguang Cao",
+                  "Senthilnath Jayavelu",
+                  "Xiaoli Li"
+                ],
+                "published": "2025-11-13T12:06:11Z",
+                "updated": "2026-01-29T12:28:40Z",
+                "url": "http://arxiv.org/abs/2511.10233v2",
+                "pdf_url": "https://arxiv.org/pdf/2511.10233v2",
+                "source": "arxiv.org",
+                "primary_category": "cs.AI",
+                "categories": [
+                  "cs.AI",
+                  "cs.LG",
+                  "cs.NE"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        },
+        {
+          "tool": "paper_text",
+          "args": {
+            "arxiv_url": "2402.12317v2"
+          },
+          "result": {
+            "tool": "get_arxiv_paper_text",
+            "error": "RuntimeError",
+            "message": "Install pypdf first: pip install pypdf"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T09:54:28"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T10:06:29",
+      "user": "paper AR-RAG có đáng đọc không",
+      "status": "answered",
+      "assistant_text": "Hiện tại, tôi không thể truy cập thông tin về bài báo \"AR-RAG\" do gặp lỗi kỹ thuật. Bạn có thể kiểm tra lại tiêu đề hoặc cung cấp thêm thông tin để tôi có thể hỗ trợ tốt hơn. \n\nNếu bạn có bất kỳ câu hỏi nào khác hoặc cần tìm kiếm một bài báo khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "AR-RAG",
+                "max_results": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "AR-RAG",
+                "max_results": 5
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "error": "ReadTimeout",
+                "message": "HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=30)"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hiện tại, tôi không thể truy cập thông tin về bài báo \"AR-RAG\" do gặp lỗi kỹ thuật. Bạn có thể kiểm tra lại tiêu đề hoặc cung cấp thêm thông tin để tôi có thể hỗ trợ tốt hơn. \n\nNếu bạn có bất kỳ câu hỏi nào khác hoặc cần tìm kiếm một bài báo khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "AR-RAG",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "error": "ReadTimeout",
+            "message": "HTTPSConnectionPool(host='export.arxiv.org', port=443): Read timed out. (read timeout=30)"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T10:07:05"
+    },
+    {
+      "turn_index": 4,
+      "started_at": "2026-07-29T10:07:37",
+      "user": "paper Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation có đáng đọc không",
+      "status": "answered",
+      "assistant_text": "Hiện tại, không có bài báo nào trên arXiv với tiêu đề \"Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation\". Do đó, tôi không thể cung cấp thông tin về độ đáng đọc của bài báo này.\n\nNếu bạn có tiêu đề khác hoặc cần tìm kiếm một bài báo khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+                "api_query": "all:Automated AND all:Literature AND all:Review AND all:Using AND all:NLP AND all:Techniques AND all:and AND all:LLM-Based",
+                "total_results": 0,
+                "items": [],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hiện tại, không có bài báo nào trên arXiv với tiêu đề \"Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation\". Do đó, tôi không thể cung cấp thông tin về độ đáng đọc của bài báo này.\n\nNếu bạn có tiêu đề khác hoặc cần tìm kiếm một bài báo khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "Automated Literature Review Using NLP Techniques and LLM-Based Retrieval-Augmented Generation",
+            "api_query": "all:Automated AND all:Literature AND all:Review AND all:Using AND all:NLP AND all:Techniques AND all:and AND all:LLM-Based",
+            "total_results": 0,
+            "items": [],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T10:07:42"
+    }
+  ]
+}

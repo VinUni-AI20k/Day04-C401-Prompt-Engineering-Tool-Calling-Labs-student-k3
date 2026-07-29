@@ -4,13 +4,22 @@
 > - **PHẦN A — Giới thiệu agent**: Ngắn gọn để team khác hiểu nhanh agent có tool gì, làm được gì, thử bằng câu hỏi nào. Dùng làm tài liệu khi demo.
 > - **PHẦN B — Chi tiết / Bằng chứng**: Bảng đầy đủ (v0–v3, failure, eval, chat) dựa trên log thật.
 
-## Team
+## Team & Phân chia công việc
 
-- **Team**: Day 04 Research Agent Team
-- **Members**: Role 1 (System Prompt Engineer), Role 2 (Tool & Eval Engineer), Role 3 (Eval & Retest Engineer), Role 4 (UI/UX & Deployment Engineer)
+- **Team Name**: Day 04 Research Agent Team
 - **Provider/model**: Gemini (`gemini-2.5-flash` / `gemini-3.5-flash`) & OpenRouter
 
+### Phân công nhiệm vụ chi tiết
+
+| Role & Thành viên | MSSV | Nhiệm vụ chính | File phụ trách |
+|---|---|---|---|
+| 🏛️ **Role 1: Agent & Prompt Architect**<br>*(Trưởng nhóm / Tối ưu Agent)*<br>**Nguyễn Ngọc Gia Bảo** | `2A202601234` | Quản lý vòng lặp tối ưu Agent qua các phiên bản (v0 → v1 → v2 → v3). Tinh chỉnh `artifacts/system_prompt.md` và mô tả schema trong `artifacts/tools.yaml`. Đảm bảo Agent chọn đúng tool, đúng arguments và tuân thủ ranh giới hỏi lại người dùng (confirmation boundary). Ghi lại chi tiết giả thuyết và kết quả thử nghiệm vào `artifacts/version_log.csv`. | `system_prompt.md`<br>`tools.yaml`<br>`version_log.csv` |
+| 🛠️ **Role 2: Tool Engineer**<br>*(Phát triển Tool & Integration)*<br>**Nguyễn Tuấn Thành** | `2A202601967` | Viết ít nhất 1 tool mới bắt buộc (bao gồm logic code Python + file `TOOL.md` + khai báo trong `tools/__init__.py`). (Option) Viết thêm >3 tool mới lấy điểm Bonus. Đảm bảo các tool chạy ổn định, xử lý ngoại lệ (try-catch), trả về JSON format chuẩn cho Agent đọc. | Thư mục `tools/`<br>(`tools/<tool_name>/TOOL.md`, `__init__.py`, v.v.) |
+| 📊 **Role 3: Eval & QA Engineer**<br>*(Đánh giá & Dữ liệu)*<br>**Lê Ngô Thanh Toàn** | `2A202601590` | Biên soạn 10 eval test cases tự viết vào `data/eval_group.json` (gồm 5 single-turn + 5 multi-turn). Chạy script `run_eval.py` sau mỗi lần Role 1 & Role 2 cập nhật code/prompt. Phân tích file log JSON phát hiện lỗi: Agent gọi sai tool, sai tham số, hỏi thừa/thiếu, rồi phản hồi cho Role 1 & 2 sửa. | `eval_group.json`<br>`run_eval.py` |
+| 💻 **Role 4: UI/UX & Deployment Engineer**<br>*(Giao diện & Báo cáo)*<br>**Trần Quí Đôn** | `2A202601052` | Xây dựng file `app.py` (Streamlit UI): tái sử dụng vòng lặp `run_model_tool_loop` từ `chat.py`. Thiết kế UI hiển thị rõ: Nội dung Chat + Tool Trace (tên tool, args, status, result) + Chọn Version. Set up public URL bằng Cloudflare Tunnel (`cloudflared tunnel --url http://localhost:8501`) hoặc Render/Vercel. Tổng hợp và hoàn thiện `REPORT.md`. | `app.py`<br>`REPORT.md` |
+
 ---
+
 
 # PHẦN A — Giới thiệu agent
 
