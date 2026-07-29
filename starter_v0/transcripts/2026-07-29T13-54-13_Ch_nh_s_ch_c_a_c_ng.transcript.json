@@ -1,0 +1,34 @@
+{
+  "session_id": "2026-07-29T13-54-13",
+  "provider": "openai",
+  "version": "v3",
+  "artifact_version": "v3+pe5965ad1c3d7+tefce4ca7c62e",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Chỉnh sách của công ty là gì?"
+    },
+    {
+      "role": "user",
+      "content": "Chính sách của công ty là gì?"
+    },
+    {
+      "role": "assistant",
+      "content": "Bạn có thể cho tôi biết rõ hơn về lĩnh vực chính sách mà bạn muốn tìm hiểu không? Ví dụ như chính sách về quyền riêng tư, xuất bản bên ngoài, hay sử dụng công cụ?"
+    }
+  ],
+  "last_loop_result": {
+    "status": "answered",
+    "assistant_text": "Bạn có thể cho tôi biết rõ hơn về lĩnh vực chính sách mà bạn muốn tìm hiểu không? Ví dụ như chính sách về quyền riêng tư, xuất bản bên ngoài, hay sử dụng công cụ?",
+    "rounds": [
+      {
+        "round": 1,
+        "assistant_text": "Bạn có thể cho tôi biết rõ hơn về lĩnh vực chính sách mà bạn muốn tìm hiểu không? Ví dụ như chính sách về quyền riêng tư, xuất bản bên ngoài, hay sử dụng công cụ?",
+        "tool_calls": [],
+        "tool_results": []
+      }
+    ],
+    "tool_events": []
+  },
+  "updated_at": "2026-07-29T13:54:57"
+}
