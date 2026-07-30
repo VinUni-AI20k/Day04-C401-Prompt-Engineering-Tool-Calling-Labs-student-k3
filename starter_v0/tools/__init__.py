@@ -8,8 +8,12 @@ import yaml
 # Folder names are intentionally vague to match the tool names students see.
 # The imported function names are the underlying implementations (unchanged).
 from .clarify.tool import ask_user
+from .book_appointment.tool import book_appointment
+from .check_slots.tool import check_slots
+from .list_doctors.tool import list_doctors
 from .papers.tool import arxiv_search
 from .paper_text.tool import get_arxiv_paper_text
+from .suggest_specialty.tool import suggest_specialty
 from .timeline.tool import get_user_tweets
 from .fetch.tool import read_url
 from .format.tool import render_digest
@@ -35,6 +39,10 @@ TOOL_FUNCTIONS = {
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,
+    "suggest_specialty": suggest_specialty,
+    "list_doctors": list_doctors,
+    "check_slots": check_slots,
+    "book_appointment": book_appointment,
 }
 
 

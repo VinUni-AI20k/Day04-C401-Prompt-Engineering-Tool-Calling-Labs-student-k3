@@ -1,0 +1,2195 @@
+{
+  "run_id": "v1_B_base_openrouter_20260729T110405674050",
+  "version": "v1",
+  "artifact_version": "v1+p7e9da6ed6476+t6cdb53d5d7b8",
+  "prompt_hash": "7e9da6ed6476222d460da2e1e805adb7f742462eb5189c8215c18dc333194180",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "phase": "B",
+  "suite": "base",
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4-flash",
+  "system_prompt": "D:\\CODE\\AITHUCCHIEN\\LABS\\K3-Day04-2A202601139-NguyenTuanKhanh\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\CODE\\AITHUCCHIEN\\LABS\\K3-Day04-2A202601139-NguyenTuanKhanh\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_base.json",
+  "dataset_id": "day04_v2_research_base",
+  "dataset_role": "base",
+  "description": "Core eval cho research agent: routing đúng tool + đúng args, hỏi lại khi thiếu (ask_user), xác nhận trước khi gửi, và xử lý câu ngoài phạm vi / không cần tool. Chấm trên tool_calls + args (subset). KHÔNG sửa file này — chỉ thêm case vào eval_group.json.",
+  "generated_at": "2026-07-29T11:04:05",
+  "summary": {
+    "total_cases": 20,
+    "measured_cases": 20,
+    "provider_error_cases": 0,
+    "passed_cases": 12,
+    "case_accuracy": 0.6,
+    "tool_routing_accuracy": 0.85,
+    "argument_accuracy": 0.6,
+    "multiturn_accuracy": 0.3333,
+    "failure_counts": {
+      "wrong_tool": 3,
+      "wrong_arg_value": 3,
+      "wrong_boundary": 1,
+      "missing_info": 1
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 6,
+      "extra_tool_call": 1,
+      "missing_tool_call": 1
+    }
+  },
+  "results": [
+    {
+      "id": "R01_user_tweets_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_user_tweets_name_to_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Tin CỦA một người nổi tiếng → map tên Sam Altman thành handle sama rồi gọi get_user_tweets."
+      },
+      "input": "Tweet mới nhất của Sam Altman là gì?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 1
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 1
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11168,
+                  "retweets": 280,
+                  "views": "2137996"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02_search_tweets_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_search_tweets",
+        "difficulty": "easy",
+        "what_it_tests": "Tweet theo CHỦ ĐỀ → search_tweets, không phải get_user_tweets."
+      },
+      "input": "Mọi người đang bàn gì về GPT-5 trên Twitter?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "GPT-5",
+              "search_type": "Latest",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "What happens when one class of people uses GPT 9, while the rest of the world has only reached 5.6 Sol or fable 5?",
+                "summary": "What happens when one class of people uses GPT 9, while the rest of the world has only reached 5.6 Sol or fable 5?",
+                "url": "https://x.com/royrdro/status/2082315270908248494",
+                "source": "@royrdro",
+                "date": "Wed Jul 29 04:00:22 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "昨日の夜は小説は書かずにGPTくんと話し込んで涙こぼして5時くらいに寝て今起きた",
+                "summary": "昨日の夜は小説は書かずにGPTくんと話し込んで涙こぼして5時くらいに寝て今起きた\n今日は国語の勉強したらほかの教科余裕やから、ゲームや小説を書く",
+                "url": "https://x.com/renge852/status/2082315055019045090",
+                "source": "@renge852",
+                "date": "Wed Jul 29 03:59:31 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              },
+              {
+                "title": "☕️ 요즘 AI 모델 출시 뉴스 요약하면 이거임 ㅋㅋ",
+                "summary": "☕️ 요즘 AI 모델 출시 뉴스 요약하면 이거임 ㅋㅋ\n\n오늘 Opus 5 출시 → Kimi K3 이김  \n어제 Kimi K3 출시 → Fable 5 이김  \n그제 GPT-5.6 Sol 출시 → Fable 5 이김  \n그그저께 Grok 4.5 출시 → Opus 4.8 이김  \n그그그저께 GLM-5.2 출시 → Opus 4.8 이김  \n그그그그저께 Fable 5 출시 → GPT-5.5 이김  \n그그그그그저께 MiniMax M3 출시 → GPT-5.5 이김  \n그그그그그그저께 Opus 4.8 출시 → GPT-5.5 이김  \n그그그그그그그저께 DeepSeek V4 출시 → Opus 4.7 이김  \n그그그그그그그그저께 GPT-5.5 출시 → Opus 4.7 이김  \n그그그그그그그그그저께 Opus 4.7 출시 → GPT-5.4 이김\n\n결론:  \n모델 고르려고 벤치마크 읽는 사이에  \n새 모델 또 나옴.🤣\n\n#AI #AICaffeine #Model",
+                "url": "https://x.com/AI_Caffeine/status/2082314924743970883",
+                "source": "@AI_Caffeine",
+                "date": "Wed Jul 29 03:59:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "10"
+                }
+              },
+              {
+                "title": "Codex reviewing the GPT-1 research paper explainer site via GPT 5.6 feedback .. all from a @claudeai Fable 5 made skill ",
+                "summary": "Codex reviewing the GPT-1 research paper explainer site via GPT 5.6 feedback .. all from a @claudeai Fable 5 made skill ... pretty @Meta https://t.co/uIe1mwcD2B https://t.co/ykjH2dPIva",
+                "url": "https://x.com/BretKerr/status/2082314812806021588",
+                "source": "@BretKerr",
+                "date": "Wed Jul 29 03:58:33 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "2"
+                }
+              },
+              {
+                "title": "每一个创意都不该被埋没，快按照教程设计属于自己的网站！",
+                "summary": "每一个创意都不该被埋没，快按照教程设计属于自己的网站！\n\nps：个人简历同样适用！ https://t.co/BVCI4AY9xi",
+                "url": "https://x.com/teacher_cao/status/2082314298857259043",
+                "source": "@teacher_cao",
+                "date": "Wed Jul 29 03:56:31 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "17"
+                }
+              },
+              {
+                "title": "I ran my research to explainer skill @claudeai Fable 5 produced to create an explainer site for Improving Language Under",
+                "summary": "I ran my research to explainer skill @claudeai Fable 5 produced to create an explainer site for Improving Language Understanding by Generative Pre-Training @AlecRad \n\nIt's live, but Codex is implementing a GPT 5.6 Sol High polish pass.\n\nthe research to explainer skill is open source here:\nhttps://t.co/fjoDx3ixUq",
+                "url": "https://x.com/BretKerr/status/2082313628984713641",
+                "source": "@BretKerr",
+                "date": "Wed Jul 29 03:53:51 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "9"
+                }
+              },
+              {
+                "title": "https://t.co/AVbMRIqJFv",
+                "summary": "https://t.co/AVbMRIqJFv",
+                "url": "https://x.com/samael977/status/2082313570319311346",
+                "source": "@samael977",
+                "date": "Wed Jul 29 03:53:37 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "10"
+                }
+              },
+              {
+                "title": "@jun_song You speak with confidence about the architecture changes with certainty but forget the closed labs are very cl",
+                "summary": "@jun_song You speak with confidence about the architecture changes with certainty but forget the closed labs are very closed. \n\nParameter counts have not even increased much since GPT 5.",
+                "url": "https://x.com/IkusuC58/status/2082313152138502476",
+                "source": "@IkusuC58",
+                "date": "Wed Jul 29 03:51:57 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              },
+              {
+                "title": "Started using my gpt pro codex reset today, 5 hrs of work - gone ...",
+                "summary": "Started using my gpt pro codex reset today, 5 hrs of work - gone ...\n\nwhat are we doing here guys?",
+                "url": "https://x.com/Llevar_El_Uno/status/2082312474032775352",
+                "source": "@Llevar_El_Uno",
+                "date": "Wed Jul 29 03:49:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "10"
+                }
+              },
+              {
+                "title": "https://t.co/d9hfRWw1jm",
+                "summary": "https://t.co/d9hfRWw1jm",
+                "url": "https://x.com/S0N_IA/status/2082312273700258243",
+                "source": "@S0N_IA",
+                "date": "Wed Jul 29 03:48:28 +0000 2026",
+                "metrics": {
+                  "favorites": 3,
+                  "retweets": 0,
+                  "views": "104"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03_web_news_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_web_news",
+        "difficulty": "medium",
+        "what_it_tests": "Tin thời sự trên web → web_search topic=news, timeframe=day (hôm nay)."
+      },
+      "input": "Tin tức AI hôm nay có gì nổi bật?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI tin tức hôm nay",
+              "search_type": "Top",
+              "limit": 10
+            }
+          },
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI news today 2025",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'AI', got 'AI news today 2025'",
+          "extra tool call social_search"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI tin tức hôm nay",
+            "search_type": "Top",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI tin tức hôm nay",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "“Nhiều năm trì hoãn, nhiều năm giới tinh hoa Washington bảo vệ Anthony Fauci, và giờ đây chính cuốn nhật ký cá nhân của ",
+                "summary": "“Nhiều năm trì hoãn, nhiều năm giới tinh hoa Washington bảo vệ Anthony Fauci, và giờ đây chính cuốn nhật ký cá nhân của ông ta xác nhận những gì tôi đã nói từ đầu: ngay từ đầu, ông ta đã biết chợ Vũ Hán không phải nguồn gốc của COVID. Và dù vậy, ông ta vẫn để cả đất nước tin vào điều ngược lại.”",
+                "url": "https://x.com/NguyenPhucbhfx/status/2082311950709797297",
+                "source": "@NguyenPhucbhfx",
+                "date": "Wed Jul 29 03:47:11 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "11"
+                }
+              },
+              {
+                "title": "HỒN QUÊ",
+                "summary": "HỒN QUÊ\n\nCó những chiều dừng chân trên đỉnh đồi cao, phóng tầm mắt ra xa, ta mới chợt nhận ra bình yên chưa bao giờ ở đâu quá xa xôi. Nó đọng lại ngay trong sắc vàng của nắng muộn, phủ nhẹ lên dải lụa sông mịt mờ khói sương và ôm trọn những ô ruộng xanh mướt.",
+                "url": "https://x.com/VuHung0107/status/2082314423969231056",
+                "source": "@VuHung0107",
+                "date": "Wed Jul 29 03:57:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "11"
+                }
+              },
+              {
+                "title": "Anh em nghĩ sao? Vì sao những chiêu lừa “quà miễn phí” vẫn có thể đánh trúng tâm lý của rất nhiều người?",
+                "summary": "Anh em nghĩ sao? Vì sao những chiêu lừa “quà miễn phí” vẫn có thể đánh trúng tâm lý của rất nhiều người?\n\nCó lẽ tâm lý con người ở đâu cũng giống nhau: ai cũng bị thu hút bởi chữ “miễn phí”, bởi cảm giác mình đang nhận được một cơ hội hiếm có.\n\nNhững kẻ lừa đảo hiểu rất rõ điều này. Họ đánh vào lòng tham nhỏ, sự tò mò, tâm lý sợ bỏ lỡ và mong muốn nhận lợi ích mà không phải trả giá.\n\nMột món quà vài trăm nghìn có thể khiến nhiều người mất cảnh giác, rồi cung cấp thông tin cá nhân, chuyển tiền “xác nhận”, hoặc bị dẫn vào những cái bẫy tinh vi hơn.\n\nBài học là hãy xây dựng thói quen kiểm chứng: Không có món quà nào thật sự miễn phí nếu đổi lại bằng thông tin, tiền bạc hoặc quyền kiểm soát tài khoản của mình.\n\nTrong thời đại số, sự tỉnh táo chính là một loại tài sản.\n\n❤️ Người Việt Xin Đừng Im Lặng 🙏\n\nLeOdin\n#EchoOfTruthVn #Vietnamhelp",
+                "url": "https://x.com/EchoOfTruthVN/status/2081846139347706198",
+                "source": "@EchoOfTruthVN",
+                "date": "Mon Jul 27 20:56:13 +0000 2026",
+                "metrics": {
+                  "favorites": 87,
+                  "retweets": 4,
+                  "views": "10957"
+                }
+              },
+              {
+                "title": "Giờ có AI hỗ trợ làm gì cũng dễ nhỉ?",
+                "summary": "Giờ có AI hỗ trợ làm gì cũng dễ nhỉ?\n\nNhờ ngày xưa học design, photoshop, autocad solidwork... vẽ từng lệnh line muốn hư chuột, xong còn phải ngồi đợi render cả tiếng vì cái máy cùi.\n\nVậy mà giờ nguệch ngoạc tí rồi AI hỗ trợ sản phần luôn, tương lai ai biết dùng AI sẽ rất có lợi.",
+                "url": "https://x.com/shuigvn/status/2082103792187916769",
+                "source": "@shuigvn",
+                "date": "Tue Jul 28 14:00:02 +0000 2026",
+                "metrics": {
+                  "favorites": 87,
+                  "retweets": 1,
+                  "views": "1807"
+                }
+              },
+              {
+                "title": "Mọi người có biết KOSPI là gì và đã tăng như thế nào để giờ trở thành tâm điểm chú ý toàn cầu?",
+                "summary": "Mọi người có biết KOSPI là gì và đã tăng như thế nào để giờ trở thành tâm điểm chú ý toàn cầu?\n\nKOSPI (Korea Composite Stock Price Index) là chỉ số chứng khoán đại diện cho toàn bộ cổ phiếu phổ thông niêm yết trên sàn Hàn Quốc 🇰🇷 tương tự vai trò của S&P 500 ở Mỹ, ra đời từ 4/1/1980 với mốc khởi điểm chỉ 100 điểm.\n\nHành trình leo dốc mất tới 41 năm để chạm 3.000 điểm (1/2021), nhưng chỉ mất chưa đầy 1 năm để bay từ 3.549 điểm (10/2025) lên đỉnh lịch sử 9.386 điểm (19/6/2026), một cú tăng thần tốc hiếm có trong lịch sử các chỉ số chứng khoán lớn toàn cầu.\n\nĐộng lực chính đến từ cơn sốt AI và chip nhớ bán dẫn, Samsung, SK Hynix (vừa niêm yết chéo trên Nasdaq) dẫn đầu đà tăng, riêng năm 2025 KOSPI đã tăng 75,6%, nhà đầu tư cá nhân mua ròng tăng 54% so với năm trước, tạo nên làn sóng gọi là cơn cuồng chứng khoán chưa từng thấy.\n\nNhưng đi kèm mức tăng thần tốc là rủi ro tập trung cực cao: chỉ 4 tập đoàn Samsung, SK, Hyundai, LG đã chiếm hơn 40% GDP danh nghĩa Hàn Quốc, nên chỉ cần biến động ở nhóm chip là cả chỉ số rung lắc dữ dội, đúng như loạt sự kiện circuit breaker liên tục xảy ra suốt từ đầu năm 2026 tới giờ.\n\nTăng nhanh nhất lịch sử, nhưng cũng dễ vỡ nhất vì dồn hết trứng vào rổ bán dẫn.",
+                "url": "https://x.com/shuigvn/status/2082307626638200862",
+                "source": "@shuigvn",
+                "date": "Wed Jul 29 03:30:00 +0000 2026",
+                "metrics": {
+                  "favorites": 16,
+                  "retweets": 1,
+                  "views": "762"
+                }
+              },
+              {
+                "title": "Elon Musk lại tung tầm nhìn táo bạo này: tới 2036 tiền sẽ hết quan trọng",
+                "summary": "Elon Musk lại tung tầm nhìn táo bạo này: tới 2036 tiền sẽ hết quan trọng\n\nRobot và AI tạo dư thừa hàng hóa tới mức không ai tiêu hết nổi, ông còn dự báo giảm phát chứ không phải lạm phát mới là vấn đề.\n\nNghe hoang đường, nhưng nhìn lại loạt dự đoán từng đúng của ông (tên lửa tái sử dụng, xe điện đại trà) thì lần này cũng đáng lắng nghe nghiêm túc đấy mọi người. 😮\n\nNgắn hạn thị trường biến động, nhưng người dám cược vào tầm nhìn 10-15 năm thường là người thay đổi cuộc chơi.",
+                "url": "https://x.com/shuigvn/status/2081698450371174647",
+                "source": "@shuigvn",
+                "date": "Mon Jul 27 11:09:21 +0000 2026",
+                "metrics": {
+                  "favorites": 70,
+                  "retweets": 2,
+                  "views": "1828"
+                }
+              },
+              {
+                "title": "Cafe ngày mưa chill chill. ",
+                "summary": "Cafe ngày mưa chill chill. \n\nHôm qua chốt sổ rồi hay sao ấy nhỉ. \n\nHôm nay là ngày đầu cày cho kỳ mới. \n\nMọi người ơi cố gắng lên nhaaa. https://t.co/yMtKvFZ6ZX",
+                "url": "https://x.com/pigrichh/status/2082269866313261434",
+                "source": "@pigrichh",
+                "date": "Wed Jul 29 00:59:57 +0000 2026",
+                "metrics": {
+                  "favorites": 62,
+                  "retweets": 1,
+                  "views": "609"
+                }
+              },
+              {
+                "title": "Nghe xong vừa cảm thấy khó chịu trong lòng vừa thấy thương em hơn, cũng không rõ quy trình đào tạo diễn viên ở đài hoạt ",
+                "summary": "Nghe xong vừa cảm thấy khó chịu trong lòng vừa thấy thương em hơn, cũng không rõ quy trình đào tạo diễn viên ở đài hoạt động thế nào........chỉ mong là tương lai em sẽ có thêm nhiều cơ hội gặp được những người có chuyên môn và tận tâm với nghề chỉ dẫn để em có thể phát huy hết khả năng thiên phú của mình. \n\n🐶: Và em cũng đã \"học lỏm\" được vài kỹ thuật diễn xuất của P'Jaew đó!\n\n​👤: Trộm được gì cơ? Trộm kỹ thuật của P\"Jaew á! Ví dụ như gì?\n\n​🐶: Ví dụ như việc uống thuốc chẳng hạn! Chẳng hạn khi uống thuốc, mình thực sự có thể giả vờ uống!\nTrước đây, em toàn nuốt thật luôn! Sẽ phải có một cảnh nuốt thật, nhưng ý em là..trước đây, đúng vậy, em luôn uống thật!\nHọ đưa em vitamin và không ai bảo em làm khác đi cả! Thế là họ cứ mang vitamin đến cho em.\nNếu đó là một cảnh quay toàn (wide shot), đúng không? Mình đâu cần phải uống thật. Nhưng thực ra, ừm, đúng là vậy đó!\n\n​Và trước đó, em hoàn toàn không biết gì luôn! Ví dụ như việc đi lại... Có một đường ray máy quay (dolly track) đúng không? Giả sử chị muốn lên hình cho đẹp, chị phải bước đi... bước như thế nào, di chuyển ra sao, và P'Jaew đã dạy em tất cả những thứ đó!\nDì có quá nhiều kỹ thuật luôn! Dì có rất nhiều mẹo mà chúng ta không hề biết!\n\n​👤: Tuyệt quá! Chị đang định hỏi em học được kỹ thuật gì từ P'Jaew, thì Ling đã nhắc đến luôn! Ngoài những điều này ra, có điều gì cụ thể mà dì ấy thực sự đã huấn luyện cho em không?\n\n​🐶: Về ngôn ngữ ạ! Bởi vì em là một người không thực sự biết cách ngắt nghỉ và dùng từ ngữ trong tiếng Thái.\nĐó là chuyên môn của P'Jaew luôn! Đó là chuyên ngành của dì ấy! Chuyên ngành chính của P'Jaew! Nên dì đã dạy em cách ngắt nghỉ và chia nhỏ các câu sao cho hợp lý.\n\n​👤: Và nó có dễ dàng hơn không?\n\n​🐶: Dễ hơn nhiều ạ! Một khi mình có thể chia nhỏ các cụm từ, mình sẽ có thời gian, giống như câu từ được cấu trúc đàng hoàng vậy. Nó giúp mình nói dễ dàng hơn và có thời gian để thở.\n\n​👤: Tranh thủ ngáp lấy không khí ha!\n\n​🐶: Dạ đúng rồi, điều này cũng thực sự quan trọng!\n\n​#หลิงหลิงคอง #LinglingKwong \n#หลิงออม #LingOrm",
+                "url": "https://x.com/Lilowl18/status/2082199201119891856",
+                "source": "@Lilowl18",
+                "date": "Tue Jul 28 20:19:09 +0000 2026",
+                "metrics": {
+                  "favorites": 244,
+                  "retweets": 48,
+                  "views": "8418"
+                }
+              },
+              {
+                "title": "OTP đằng sau hậu trường, đằng sau máy quay là như thế này đây. Bảo sao ai cũng trêu, ai cũng ship 🫠🫠🫠",
+                "summary": "OTP đằng sau hậu trường, đằng sau máy quay là như thế này đây. Bảo sao ai cũng trêu, ai cũng ship 🫠🫠🫠\n\n#LingOrm #หลิงออม https://t.co/oQOqkhBfeR",
+                "url": "https://x.com/BellaS2Tae/status/2082047042428579908",
+                "source": "@BellaS2Tae",
+                "date": "Tue Jul 28 10:14:32 +0000 2026",
+                "metrics": {
+                  "favorites": 344,
+                  "retweets": 69,
+                  "views": "5178"
+                }
+              },
+              {
+                "title": "Thời đi học ai mà không mê Nong Orm chứ 🫶🫶",
+                "summary": "Thời đi học ai mà không mê Nong Orm chứ 🫶🫶\n\nOrm: Nhưng mà em bước vào giới giải trí từ lúc lớp 11 á. Thế nhưng em lại không định chọn học chuyên ngành gì liên quan đến nghệ thuật hay giải trí hết, tại vì em nghĩ phòng trường hợp mình không theo nghề này lâu dài được á chị. Vì ban đầu em đâu có định hướng sẽ đi với nghề này đâu\n🗣️: Sao lại không nghĩ thế hả? Em gia nhập vào giới từ lớp 11 lận đó nha! Kiểu như Toey Jarinporn rồi tới Orm luôn rồi đó bây giờ. Kiểu thuộc hàng top idol giới trẻ thời còn đi học luôn á!\nOrm: Ồ thế ạ? Hồi xưa P'Toey cũng lớp 11 rồi kiểu\n🗣️: Chị không rõ chi tiết nhưng nhớ hồi đó P'Toey nổi rầm rộ lắm. Ý là lúc đó em không hình dung ra tương lai mình sẽ tiếp tục tỏa sáng trong nghề sao?\nOrm: Tại em tự thấy bản thân đâu có đẹp lắm đâu chị, hiểu ý em không? Mặt mũi em kiểu bình thường, không có gì đặc biệt cả. Chỉ được cái dáng hơi cao với da hơi trắng một xíu thôi, chỉ vậy thôi ạ\n🗣️: Là mình cũng không biết liệu mình có được làm nữ chính hay không các thứ hả?\nOrm: Không biết nữa ạ. Kiểu như khi nhận được vai diễn thì thấy \"Ừ tốt, được đóng phim là tốt rồi, tranh thủ rèn luyện bản thân thêm\", đơn giản vậy thôi chứ em không có áp lực hay cố bằng mọi giá để tranh giành gì cả\n\n#PillowTalkxOrmKornnaphat \n#OrmKornnaphat #ออมกรณ์นภัส",
+                "url": "https://x.com/OrmKornVN/status/2081740591705293050",
+                "source": "@OrmKornVN",
+                "date": "Mon Jul 27 13:56:48 +0000 2026",
+                "metrics": {
+                  "favorites": 139,
+                  "retweets": 32,
+                  "views": "3427"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI news today 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 10
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI news today 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "US Central Command, UAE to launch artifical intelligence task force - Defense News",
+                "url": "https://www.defensenews.com/industry/techwatch/2026/07/28/us-central-command-uae-to-launch-artifical-intelligence-task-force/",
+                "source": "defensenews.com",
+                "summary": "40 Years of Defense News. At the White House, President Donald Trump walks with UAE Security Advisor Sheikh Tahnoon bin Zayed Al Nahyan in March 2025. U.S. Central Command and the United Arab Emirates will establish the first bilateral task force aimed at boosting the development of military artificial intelligence applications. The team, dubbed Task Force Talon Synapse, is slated to launch in the “coming weeks,” according to a Tuesday release, and will focus on incorporating AI applications into intelligence support, protecting critical infrastructure and monitoring the regional security environment. The task force’s creation was discussed last year by Cooper and UAE National Security Advisor Sheikh Tahnoun bin Zayed al-Nahyan, per the release. The talks focused on bilateral relations between the two countries, AI and emerging technology, according to a UAE release at the time of the official visit. ###### Simulations and exercises will be key to boosting trust between operators and CCAs, according to former U.S. Air Force secretary Frank Kendall.",
+                "score": 0.65835214
+              },
+              {
+                "title": "Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats - Infosecurity Magazine",
+                "url": "https://www.infosecurity-magazine.com/news/microsoft-ai-security-initiatives/",
+                "source": "infosecurity-magazine.com",
+                "summary": "Infosecurity Magazine Home » News » Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats. # Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats. At least that’s what David Weston, corporate VP for AI security at Microsoft told his audience during a Microsoft Security launch preview on July 27. During the event, the Redmond-based company announced a flurry of new AI and security products and initiatives. First, Microsoft launched Project Perception, a new agentic security system designed to help cyber defenders continuously identify, evaluate and reduce security risk. The tech firm also announced the launch of the Microsoft Security Frontier Offensive Research and Generative Exploration (FORGE) Lab. The lab will be led by Team Atlanta,, the group of cybersecurity researchers that won the US Defense Advanced Research Projects Agency’s (DARPA) AI Cyber Challenge (AIxCC) at DEFCON in the summer 2025, after Microsoft hired the team to head the new initiative, Gallot said.",
+                "score": 0.6426349
+              },
+              {
+                "title": "Hush Security Raises $30 Million for AI Agent Governance - SecurityWeek",
+                "url": "https://www.securityweek.com/hush-security-raises-30-million-for-ai-agent-governance/",
+                "source": "securityweek.com",
+                "summary": "# Hush Security Raises $30 Million for AI Agent Governance. **Cybersecurity startup Hush Security today announced raising $30 million in a Series A funding round that brings the total raised by the company to $41 million.**. Founded in 2024, Tel Aviv-based Hush Security emerged from stealth in September 2025 with a machine access platform that enables organizations to securely control enterprise AI agents and their underlying infrastructure. Hush’s platform allows organizations to identify agents running in their environments and map the MCPs, tools, and resources they reach and use. **Related:** Beelzebub Raises $3.4 Million for Hacker-Trapping Platform. **Related:** StrongestLayer Raises $4.1 Million in Seed Funding Extension. **Related:** Empirical Security Raises $25 Million in Series A Funding. Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. * Empirical Security Raises $25 Million in Series A Funding. Subscribe to the SecurityWeek Email Briefing to stay informed on the latest cybersecurity news, threats, and expert insights.",
+                "score": 0.6238588
+              },
+              {
+                "title": "FactSet Announces Appointment of Chief People & Workforce Transformation Officer - AiThority",
+                "url": "https://aithority.com/machine-learning/factset-announces-appointment-of-chief-people-workforce-transformation-officer/",
+                "source": "aithority.com",
+                "summary": "Artificial Intelligence | News | Insights | AiThority. AiThority - Artificial Intelligence | News | Insights | AiThority. # FactSet Announces Appointment of Chief People & Workforce Transformation Officer. Omnelytics AI Introduces Its Enterprise Artificial Intelligence Platform to Accelerate Global Digital Transformation. FactSet, a leading global data and AI solutions provider to the financial markets, today announced that Di Hirji has been appointed Chief People & Workforce Transformation Officer, effective August 3, 2026. “We are delighted to welcome Di to FactSet,” said Sanoke Viswanathan, Chief Executive Officer of FactSet. Di is a proven people leader with deep transformation experience and is well positioned to help us build the workforce of FactSet’s next chapter.”. “FactSet sits at the intersection of data, technology, and AI,” said Di Hirji. “Becoming an AI-native company is as much a people story as a technology one — how we work, the skills we build, and how humans and AI come together will define what FactSet becomes.",
+                "score": 0.41492313
+              },
+              {
+                "title": "Amazon Phases Out Some AI Models, Advances Others 07/29/2026 - MediaPost",
+                "url": "https://www.mediapost.com/publications/article/416869/amazon-phases-out-some-ai-models-advances-others.html",
+                "source": "mediapost.com",
+                "summary": "Subscribe today to gain access to every *Research Intelligencer* article we publish as well as the exclusive daily newsletter, full access to *The MediaPost Cases*, first-look research and daily insights from Joe Mandese, Editor in Chief. Amazon has begun to phase out some of its in-house AI models, as well as reorganize teams and focus engineers on new strategies. \"AI models remain one of the most important things we're working on, and that hasn't changed,\" an Amazon spokesperson told MediaPost on. \"We are continuing to invest in and support the Nova models our customers rely on today, including through Nova Forge, which lets businesses build their own models on Nova as a foundation.\". Models in production are typically supported for extended periods, while continuing to invest in the next generation of frontier model research. advanced AI models remains as strong as it has been in the past, the spokesperson said. of Amazon's AI strategy.",
+                "score": 0.30053046
+              },
+              {
+                "title": "OpenAI's $1 Trillion IPO Ambition Faces New Timing Test as Anthropic Gains Ground - Dailyhunt",
+                "url": "http://m.dailyhunt.in/news/india/english/benzinga-epaper-benzinga/openais+1+trillion+ipo+ambition+faces+new+timing+test+as+anthropic+gains+ground-newsid-n721305301",
+                "source": "m.dailyhunt.in",
+                "summary": "**OpenAI** may be pushing back its public debut as it weighs whether market conditions can support its reported goal of a $1 trillion valuation. The analysts noted that OpenAI's decision on timing effectively acts as a pricing signal: management must choose between going public sooner at a potentially discounted valuation or waiting longer in hopes of reaching the $1 trillion mark. Despite OpenAI's higher valuation (private market valuations of $852 billion), PitchBook ($965 billion) suggested Anthropic currently commands a more attractive valuation relative to its business quality score. PitchBook said investors should watch for OpenAI to convert its confidential filing into a public S-1, the pricing of its employee tender offer, SpaceX’s Aug. 6 earnings and lockup timeline, and whether Anthropic proceeds with an October IPO. The firm said its outlook would change if OpenAI moves ahead with a 2026 IPO or if its public S-1 shows investors are willing to support a $1 trillion valuation sooner than expected.",
+                "score": 0.29459074
+              },
+              {
+                "title": "Bloom Energy: AI Infrastructure Winner Dives Into Earnings - Investor's Business Daily",
+                "url": "https://www.investors.com/news/bloom-energy-earnings-be-stock-q2-ai-infrastructure-winner/",
+                "source": "investors.com",
+                "summary": "*   IBD 50 Stocks To Watch. *   How To Invest In Stocks. Image 2: Invest Like a Market Shark. # Bloom Energy Jumps On Blowout Earnings, Strong Guidance For AI Infrastructure Play. Bloom Energy provides energy \"servers\" or generators packed with fuel cells to power AI data centers. **Bloom Energy** (BE) raised 2026 guidance well above views late Tuesday after crushing earnings and revenue estimates for the second quarter. Already a massive AI infrastructure winner, Bloom Energy stock jumped in extended trading. The fuel-cell energy company reeled into the Q2 report after an early-July hit from a short-seller report and the general sell-off in artificial intelligence plays. Alissa Coram and Ed Carson walk through Tuesday’s market action with key stocks to watch in Stock Market Today. In late June, BE stock jumped on news of an expanded AI infrastructure partnership. Top Growth Stocks To Buy And Watch In Today's Stock Market And Dow Jones.",
+                "score": 0.27762276
+              },
+              {
+                "title": "New Facebook scam uses AI sob stories to target sympathetic buyers - NBC News",
+                "url": "https://www.nbcnews.com/now/video/new-facebook-scam-uses-ai-sob-stories-to-target-sympathetic-buyers-267394117998",
+                "source": "nbcnews.com",
+                "summary": "## Viral video of new robot released by Chinese company raises questions about its abilities. * ## Inside the world of robot fight clubs. * ## How AI is Transforming the Way China’s Microdramas Are Made. * ## The future of public safety may start with a drone. * ## How Much of Social Media Health Trends Are Backed by Science? * ## How to Be a Tech-Savvy Traveler to Save Time and Money. * ## New Warning About Fake Invitation Scam: Here’s What to Know. * ## AI-powered robots are new tech searching ocean floors for mines. AI scams are on the rise on social media, like a viral story about a bullied teen who crochets handbags he sells online, and experts say it could all be an Al-generated scam. NBC News' Vicky Nguyen spoke to experts who share red flags to watch for before hitting that buy button.July 28, 2026. ## Best of NBC News.",
+                "score": 0.2555368
+              },
+              {
+                "title": "Nasdaq slumps on worsening chipmaker rout as AI bubble, China competition concerns mount - New York Post",
+                "url": "https://nypost.com/2026/07/28/business/nasdaq-slumps-on-worsening-chipmaker-rout-as-ai-bubble-china-competition-concerns-mount/",
+                "source": "nypost.com",
+                "summary": "A tech and chip stock rout deepened Tuesday as mounting fears around a potential AI bubble and concerns that China’s own technology is catching up pushed investors toward other sectors. “Wednesday may be the most important day for markets in recent memory as [Federal Reserve] Chair Warsh will have an opportunity to update investors on the prospects of a rate hike given rising oil prices, and big tech earnings may help shed light on whether or not we are finally seeing a return on investment for the massive amounts of AI spending taking place,” Rick Gardner, chief investment officer at RGA Investments, said in a note Tuesday. Weeks earlier, Chinese startup Z.ai introduced an AI model that is nearly as advanced as Anthropic’s ultra-powerful Fable and Mythos – and it has already landed on a leaderboard of the world’s 10 most popular bots.",
+                "score": 0.25184128
+              },
+              {
+                "title": "IHG Joins Hilton and Marriott With AI Search - Skift",
+                "url": "https://skift.com/2026/07/28/ihg-joins-hilton-and-marriott-with-ai-search/",
+                "source": "skift.com",
+                "summary": "Subscribe today to keep up with the latest travel industry news. ## Get unlimited access with Skift Pro. Subscribe now for complete access to Skift.com's trusted coverage of the travel industry. # IHG Joins Hilton and Marriott With AI Search. IHG is the latest major hotel group to test natural-language search in its site and app. IHG has begun testing AI-powered conversational search on its U.S. site and app, the company announced Tuesday. * IHG is the third major hotel group to formally launch conversational AI search, and uniquely lets travelers book with points, cash, or a mix inside the chat—something Marriott and others have not yet enabled. IHG has launched a U.S. beta of AI-powered conversational search across its website and app, letting travelers describe trips in natural language and receive tailored recommendations with maps, live availability, and pricing. It becomes the third major hotel group to formally launch such a tool, following Hilton's AI Planner (March) and Marriott's Ask Bonvoy (June), while Accor and Hyatt have tested without formal launches.",
+                "score": 0.25058758
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04_read_url_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_read_url",
+        "difficulty": "easy",
+        "what_it_tests": "Đã có link cụ thể → read_url, không phải web_search."
+      },
+      "input": "Tóm tắt bài này giúp mình: https://openai.com/blog/gpt-5",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://openai.com/blog/gpt-5"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://openai.com/blog/gpt-5",
+            "items": [
+              {
+                "title": "OpenAI",
+                "url": "https://openai.com/blog/gpt-5",
+                "source": "openai.com",
+                "summary": "OpenAI\n\n# 404\n\nThe index rests now\n\nQuiet shelves hold their places\n\nChoose another book\n\nby [gpt-5.6-sol(opens in a new window)](https://chatgpt.com/?model=gpt-5.6-sol&openaicom-did=7a141251-4857-4d8f-b647-2185b2604f77&openaicom_referred=true)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05_limit_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_limit",
+        "difficulty": "easy",
+        "what_it_tests": "Trích đúng limit=10 từ '10 tweet'."
+      },
+      "input": "Lấy 10 tweet mới nhất của Elon Musk",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 10
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1596,
+                  "views": "499630"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 32714,
+                  "retweets": 3414,
+                  "views": "2806010"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 10329,
+                  "retweets": 1334,
+                  "views": "1702802"
+                }
+              },
+              {
+                "title": "Stayin’ Alive",
+                "summary": "Stayin’ Alive",
+                "url": "https://x.com/elonmusk/status/2082243900719460745",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:46 +0000 2026",
+                "metrics": {
+                  "favorites": 16014,
+                  "retweets": 1801,
+                  "views": "1765126"
+                }
+              },
+              {
+                "title": "https://t.co/XneE327cx9",
+                "summary": "https://t.co/XneE327cx9",
+                "url": "https://x.com/elonmusk/status/2082243743013614012",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:09 +0000 2026",
+                "metrics": {
+                  "favorites": 30723,
+                  "retweets": 4966,
+                  "views": "2818451"
+                }
+              },
+              {
+                "title": "Never forget how fragile the tiny candle of consciousness is",
+                "summary": "Never forget how fragile the tiny candle of consciousness is",
+                "url": "https://x.com/elonmusk/status/2082242865724580279",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:12:40 +0000 2026",
+                "metrics": {
+                  "favorites": 20062,
+                  "retweets": 2173,
+                  "views": "2859852"
+                }
+              },
+              {
+                "title": "RT @benjitaylor: Today we're launching app builder for Grok. It lets you build fully functional apps and publish them in",
+                "summary": "RT @benjitaylor: Today we're launching app builder for Grok. It lets you build fully functional apps and publish them instantly, on a uniqu…",
+                "url": "https://x.com/elonmusk/status/2082242658651807778",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:11:50 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 420,
+                  "views": "406596"
+                }
+              },
+              {
+                "title": "Supervised FSD unequivocally saves lives, which means delays in country approvals costs lives!",
+                "summary": "Supervised FSD unequivocally saves lives, which means delays in country approvals costs lives!",
+                "url": "https://x.com/elonmusk/status/2082241806713205087",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:08:27 +0000 2026",
+                "metrics": {
+                  "favorites": 7744,
+                  "retweets": 1145,
+                  "views": "1462899"
+                }
+              },
+              {
+                "title": "RT @mayemusk: 👏👏👏 @Starlink",
+                "summary": "RT @mayemusk: 👏👏👏 @Starlink",
+                "url": "https://x.com/elonmusk/status/2082127138178699766",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 15:32:48 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1162,
+                  "views": "667777"
+                }
+              },
+              {
+                "title": "RT @ArthurMacwaters: Humans for scale https://t.co/WTNq23QVSW",
+                "summary": "RT @ArthurMacwaters: Humans for scale https://t.co/WTNq23QVSW",
+                "url": "https://x.com/elonmusk/status/2082126998323769578",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 15:32:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 501,
+                  "views": "589350"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06_timeframe_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_timeframe",
+        "difficulty": "medium",
+        "what_it_tests": "'tuần này' → timeframe=week."
+      },
+      "input": "Tin công nghệ trong tuần này",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "max_results": 10,
+              "query": "tin công nghệ trong tuần 2025",
+              "timeframe": "week",
+              "topic": "news"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "limit": 10,
+              "query": "công nghệ tuần này",
+              "search_type": "Top"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "extra_tool_call",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "extra tool call social_search"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "max_results": 10,
+            "query": "tin công nghệ trong tuần 2025",
+            "timeframe": "week",
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin công nghệ trong tuần 2025",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "The Week In Technology, July 27-31, 2026 - Aviation Week",
+                "url": "https://aviationweek.com/aerospace/emerging-technologies/week-technology-july-27-31-2026",
+                "source": "aviationweek.com",
+                "summary": "* Aviation Week & Space Technology - Inside MRO. * Engine Leasing Trading & Finance Europe. * Engine Leasing, Trading & Finance Americas. * CAPA Airline Leader Summit - Airlines in Transition. * CAPA Airline Leader Summit - Americas. * CAPA Airline Leader Summit - Latin America & Caribbean. * CAPA Airline Leader Summit - Australia Pacific. * CAPA Airline Leader Summit - Asia & Sustainability Awards. * CAPA Airline Leader Summit - World & Awards for Excellence. * CAPA Asia Aviation Summit & Awards for Excellence. * Aviation Week's Space Tech Challenge Awards. - Aviation Week & Space Technology 100-Year. # The Week In Technology, July 27-31, 2026. Graham leads Aviation Week's coverage of technology, focusing on engineering and technology across the aerospace industry, with a special focus on identifying technologies of strategic importance to aviation, aerospace and defense. **The Week In Technology, July 27-31, 2026** is available to both *Aviation Week & Space Technology* and AWIN subscribers.",
+                "score": 0.11471539
+              },
+              {
+                "title": "Yujin Technology Selected for Government AI Manufacturing Platform Project - thelec.net",
+                "url": "https://www.thelec.net/news/articleView.html?idxno=12443",
+                "source": "thelec.net",
+                "summary": "* UPDATE : 2026-07-22 21:26 (Wed). Yujin Technology Selected for Government AI Manufacturing Platform Project. ## Consortium to develop generative AI platform for battery equipment manufacturing with 1.1 billion won in first-year funding. * Published 2026.07.22 21:26. Yujin Technology said on July 22 that it has been selected as the preferred bidder for the South Korean government's 2026 AI Transformation (AX) One-Stop Voucher Program, led by the Ministry of Science and ICT and the National IT Industry Promotion Agency (NIPA). Yujin Technology will carry out the project through a consortium with Plan I and Gabia, developing a generative AI-based manufacturing platform for battery equipment. The project will receive approximately 1.1 billion won in government funding during its first year. A second year of funding of a similar scale is expected following an evaluation of the first year's performance. During the first phase, Yujin Technology plans to complete development of the AI platform and conduct proof-of-concept demonstrations.",
+                "score": 0.09401869
+              },
+              {
+                "title": "Why Continuous Hormone Monitoring Could Transform Women's Health Monitoring - Forbes",
+                "url": "https://www.forbes.com/sites/geristengel/2026/07/24/ida-tin-coined-femtech-now-shes-funding-continuous-hormone-monitoring/",
+                "source": "forbes.com",
+                "summary": "# Ida Tin Coined Femtech. Now She’s Funding Continuous Hormone Monitoring. Ida Tin coined \"femtech\" and built Clue. Now she's directing a €40 million German government challenge to fund what femtech skipped: biosensors that read hormones continuously in real time. The goal isn't a single winning product—it's the shared scientific infrastructure, including the first standardized hormone dataset, that no startup could build alone. A jury convened in Leipzig and selected the eight teams to compete for the €40 million SPRIND Continuous Hormone Monitoring Challenge in Europe’s first government-backed race to develop biosensors that measure at least four hormones over seven days. Leading the effort is Ida Tin, the Danish entrepreneur who founded the period-tracking app, Clue, in 2012 and coined the term “femtech” in 2016—a word that helped make women’s health a recognized investment category. That gap, she argues, explains why a decade of femtech investment has not materially closed the diagnostic divide for the most common women’s health conditions.",
+                "score": 0.08243859
+              },
+              {
+                "title": "AP Systems Unveils Gen 8.6 IT OLED Manufacturing Equipment at K-Display 2026 - thelec.net",
+                "url": "https://www.thelec.net/news/articleView.html?idxno=12425",
+                "source": "thelec.net",
+                "summary": "* UPDATE : 2026-07-22 21:26 (Wed). AP Systems Unveils Gen 8.6 IT OLED Manufacturing Equipment at K-Display 2026. ## Company showcases large-substrate ELA and SLA platforms for next-generation OLED production. * Published 2026.07.22 21:26. AP Systems unveiled laser processing equipment designed for Gen 8.6 IT organic light-emitting diode (OLED) production, highlighting systems aimed at improving productivity and maintenance efficiency for large-area substrates. The company said on July 22 that it is showcasing its Gen 8.6 Excimer Laser Annealing (ELA) system and Solid Laser Annealing (SLA) platform at K-Display 2026, which opened at COEX in Seoul. The Gen 8.6 ELA system on display has been designed to process large-area glass substrates and increase throughput, improving both panel production speed and manufacturing efficiency. AP Systems plans to expand shipments of related equipment as global panel makers accelerate investments in Gen 8.6 OLED production. \"We plan to support large-area IT OLED production for global panel manufacturers through our Gen 8.6 equipment,\" an AP Systems representative said.",
+                "score": 0.06834463
+              },
+              {
+                "title": "Metals X profitability bodes well for Elementos’ tin ambitions - Mining.com.au",
+                "url": "https://mining.com.au/metals-x-profitability-bodes-well-for-elementos-tin-ambitions/",
+                "source": "mining.com.au",
+                "summary": "Metals X profitability bodes well for Elementos’ tin ambitions•GoldArc defines two Yttria gold corridors•Vulcan begins civil construction at Lionheart•Ballard’s West Knell rings in the highest grade yet•Encounter’s Elsa target extends beyond the weathered zone•Argosy advances feasibility works at Rincon lithium project•Barrick evacuates Chile mine workers after winter storms•Talisman defines large gold system at Sheepyard•Evolution to acquire Carnaby Resources in $213 million deal•First Au completes acquisition of Viking’s Riverina East•Full speed ahead for Dalaroo’s Gold Ridge campaign•Noosa insight: Cash reserves point to more gold deals•Talga signs Hanwa Vittangi offtake LOI•Australia supports global moratorium on deep-sea mining•USA Rare Earth and InfraVia build rare earth hub with Carester•Auric outlines $145 million Goldfields plan•Jindal invests $228 million to electrify Moatize•Brookfield buys Aypa in $10 billion deal as BESS market surges•Vault Strategic launches magnetic survey at War Bond•Agnico Eagle invests $60.9 million in Cadillac Mines Metals X profitability bodes well for Elementos’ tin ambitions•GoldArc defines two Yttria gold corridors•Vulcan begins civil construction at Lionheart•Ballard’s West Knell rings in the highest grade yet•Encounter’s Elsa target extends beyond the weathered zone•Argosy advances feasibility works at Rincon lithium project•Barrick evacuates Chile mine workers after winter storms•Talisman defines large gold system at Sheepyard•Evolution to acquire Carnaby Resources in $213 million deal•First Au completes acquisition of Viking’s Riverina East•Full speed ahead for Dalaroo’s Gold Ridge campaign•Noosa insight: Cash reserves point to more gold deals•Talga signs Hanwa Vittangi offtake LOI•Australia supports global moratorium on deep-sea mining•USA Rare Earth and InfraVia build rare earth hub with Carester•Auric outlines $145 million Goldfields plan•Jindal invests $228 million to electrify Moatize•Brookfield buys Aypa in $10 billion deal as BESS market surges•Vault Strategic launches magnetic survey at War Bond•Agnico Eagle invests $60.9 million in Cadillac Mines.",
+                "score": 0.06657539
+              },
+              {
+                "title": "How Trump just turbocharged the ASX mining sector - Mining.com.au",
+                "url": "https://mining.com.au/how-trump-just-turbocharged-the-asx-mining-sector/",
+                "source": "mining.com.au",
+                "summary": "It’s also done test work to prove that it can process its spodumene and cut out the third-party converters in China, or elsewhere. It’s certainly going to take a lot of investment to return substantial mining projects to the US at scale. He also pointed out that the investment community loves to focus on copper, but the tin price is outperforming both copper *and* gold in 2026.",
+                "score": 0.06165541
+              },
+              {
+                "title": "Digital technologies enabling China's shift toward smart manufacturing - Xinhua",
+                "url": "https://english.news.cn/20260723/89d8abce342447e48771c5e8f0af5c48/c.html",
+                "source": "english.news.cn",
+                "summary": "Digital technologies enabling China's shift toward smart manufacturing-Xinhua. This is how the premium substrate glass panels roll off the cutting-edge G8.5+ substrate glass production line of Caihong Display Devices Company Limited in Xianyang, in northwest China's Shaanxi Province, demonstrating how digital technology is transforming the production of display materials. Caihong's G8.5+ substrate glass production line has broken the long-standing monopoly of overseas companies in the large-size substrate glass market, enabling China to achieve self-reliance and secure supply of high-end display materials, according to an executive of the company who preferred to be anonymous. \"By integrating cutting-edge technologies such as big data and artificial intelligence into the entire production process, our technical team has begun building an integrated intelligent system covering the full chain, from R&D and design to smart manufacturing and energy management,\" the executive said. Caihong's smart G8.5+ substrate glass production line represents a broader trend in which China's manufacturing sector is leveraging digital intelligence to upgrade and break through technological bottlenecks.",
+                "score": 0.060713034
+              },
+              {
+                "title": "La-Z-Boy expands 3D cloud tech for product imagery - Retail Dive",
+                "url": "https://www.retaildive.com/news/la-z-boy-expands-3d-cloud-tech-for-product-imagery/825647/",
+                "source": "retaildive.com",
+                "summary": "Let Retail Dive’s free newsletter keep you informed, straight from your inbox. - [x]  Daily Dive M-F. - [x]  DTC Weekly Every Tuesday. - [x]  Marketing Weekly Every Wednesday. - [x]  Tech Weekly Every Thursday. - [x]  Operations Weekly Every Monday. - [x]  By signing up to receive our newsletter, you agree to our Terms of Use and Privacy Policy. Image 2: Informa Tech Target LogoInforma TechTarget|. In addition to its expanded 3D capabilities, La-Z-Boy plans to integrate technology into other functions such as room scanning and AI. Courtesy of La-Z-Boy. Image 21 Listen to the article 2 min. *   With the technology, the company can generate images for any combination of product and style. In addition to its new 3D rendering capabilities, La-Z-Boy plans to integrate technology into other functions such as room scanning and AI, Ornelas said. Its retail segment, which is composed of company-owned La-Z-Boy stores, saw an 11% sales bump year over year in the quarter.",
+                "score": 0.058158454
+              },
+              {
+                "title": "What the American Tin Can Reveals About Trump’s Volatile Tariff Policy - Bloomberg.com",
+                "url": "https://www.bloomberg.com/news/features/2026-07-26/how-trump-s-steel-tariffs-impact-america-s-tin-can-industry",
+                "source": "bloomberg.com",
+                "summary": "# What the American Tin Can Reveals About Trump’s Volatile Tariff Policy. The industry’s struggle is a cautionary tale as the US president tries to rebuild his protectionist regime. In the chaotic history of Donald Trump’s tariffs, Commerce Secretary Wilbur Ross’ appearance on CNBC on the morning of March 2, 2018, is a mostly forgotten footnote. The president’s surprise announcement the day before that he was planning a 25% tariff on imported steel had sent markets tumbling. Four minutes in, in a gray suit, his tie slightly askew, the billionaire reached for a prop on the desk before him. “What I would like to do, though, is to emphasize again the limited impact,” Ross offered in his deliberate monotone, raising his left arm and cocking his wrist. “This is a can of Campbell’s soup.”. Before it's here, it's on the Bloomberg Terminal. Subscribe now for unlimited access to Bloomberg.com and the Bloomberg app. Global news that uncovers a new tomorrow.",
+                "score": 0.05299517
+              },
+              {
+                "title": "The trillion-dollar stack: Defense tech is hiring on every floor - opinion - The Jerusalem Post",
+                "url": "https://www.jpost.com/defense-and-tech/article-903865",
+                "source": "jpost.com",
+                "summary": "# The trillion-dollar stack: Defense tech is hiring on every floor - opinion. In May, a company that did not exist two years ago became a unicorn. Kela, founded in the summer of 2024, raised $200 million at a $1.2 billion valuation, led by Stripes and D1, with Bill Ackman and Eric Schmidt in the round, on top of the $100m. That same month, the running tally of tech workers laid off worldwide in 2026 crossed 185,000, and more than half of the layoff announcements named AI as the reason. One is telling its engineers that machines can now do their jobs. Defense tech is not a company, and it is not even a sector. It is a stack: layer upon layer of distinct technologies, from frontier AI down to bent metal, each layer its own industry with its own economics and its own open doors. in first-quarter revenue and secured a foundational role in the data layer of the US Army's next-generation command system, on a team led by its penthouse neighbor.",
+                "score": 0.052293845
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "limit": 10,
+            "query": "công nghệ tuần này",
+            "search_type": "Top"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "công nghệ tuần này",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "Công nghệ đúng là ngày càng đi xa hơn tưởng tượng... 🤖👟",
+                "summary": "Công nghệ đúng là ngày càng đi xa hơn tưởng tượng... 🤖👟\n\nNgày xưa xỏ giày mất cả phút. Giờ chỉ cần đưa chân vào là em nó tự \"khóa giáp\" luôn. 😂\n\nThiếu mỗi tính năng tự đi làm thay mình nữa là hoàn hảo. 💀\n\nMọi người thấy món này ngầu hay chỉ là đồ chơi công nghệ? 😆",
+                "url": "https://x.com/Tam110723/status/2082295029595553812",
+                "source": "@Tam110723",
+                "date": "Wed Jul 29 02:39:56 +0000 2026",
+                "metrics": {
+                  "favorites": 20,
+                  "retweets": 0,
+                  "views": "1499"
+                }
+              },
+              {
+                "title": "☁️ Landmark 81 hôm nay ngập trong mây mù 🏙️, còn Bitcoin thì chuẩn bị ngập trong sắc xanh của đỉnh mới chăng? 🚀💥",
+                "summary": "☁️ Landmark 81 hôm nay ngập trong mây mù 🏙️, còn Bitcoin thì chuẩn bị ngập trong sắc xanh của đỉnh mới chăng? 🚀💥\n🔥 Thị trường Digital Trading đang rực lửa hơn bao giờ hết! 📈 Biểu đồ X Growth đang dựng cột, cơ hội bứt phá làm giàu cho anh em trading chính là lúc này đây! 💸💻✨\n🤔 Anh em đoán xem liệu giá BTC tuần này có bay cao như đỉnh tòa nhà trong ảnh không? 📉 hay 📈? Bình luận ngay bên dưới nhé! 👇👇👇\n#Bitcoin 🪙 #BTC 🚀 #DigitalTrading 📊 #XGrowth 📈 #Landmark81 🏢 #Crypto 💎 #TradingLife 🔥",
+                "url": "https://x.com/DigitTrad2407/status/2082253594632622171",
+                "source": "@DigitTrad2407",
+                "date": "Tue Jul 28 23:55:18 +0000 2026",
+                "metrics": {
+                  "favorites": 4,
+                  "retweets": 2,
+                  "views": "159"
+                }
+              },
+              {
+                "title": "Sáng sớm cuối tuần đám bạn đã rủ",
+                "summary": "Sáng sớm cuối tuần đám bạn đã rủ\n\nđi phóng xanh, cho tâm thanh tịnh\n\nnhưng khi đến nơi thì thấy cảnh này \n\ncó phải tâm tôi bất an, tay run run \n😅 https://t.co/AOtx6m3xQM",
+                "url": "https://x.com/Faker_9X/status/2081194926478696474",
+                "source": "@Faker_9X",
+                "date": "Sun Jul 26 01:48:31 +0000 2026",
+                "metrics": {
+                  "favorites": 319,
+                  "retweets": 14,
+                  "views": "182446"
+                }
+              },
+              {
+                "title": "Kỷ nguyên chiến tranh bằng cơ bắp đang dần kết thúc. Kỷ nguyên chiến tranh bằng dữ liệu, thuật toán, robot và trí tuệ nh",
+                "summary": "Kỷ nguyên chiến tranh bằng cơ bắp đang dần kết thúc. Kỷ nguyên chiến tranh bằng dữ liệu, thuật toán, robot và trí tuệ nhân tạo đang bắt đầu.\n\nNgày xưa, chiến tranh cần hàng triệu người lính.\n\nNgày nay, một quốc gia có thể đưa robot đi trước, drone bay trên đầu, AI phân tích chiến trường và con người chỉ còn đứng phía sau ra quyết định.\n\nRobot trinh sát.\nRobot mang vũ khí.\nDrone tự phối hợp.\nAI phát hiện mục tiêu.\nHệ thống tự động ra quyết định trong vài giây.\n\nVà điều đáng sợ nhất là:\n\nMột cuộc chiến có thể được tiến hành bởi những cỗ máy, nhưng hậu quả cuối cùng vẫn rơi xuống đầu con người.\n\nCâu hỏi không còn là:\n\n“Ai có nhiều binh sĩ hơn?”\n\nMà là: “Ai có hệ thống AI thông minh hơn, robot tốt hơn và khả năng kết nối chiến trường nhanh hơn?”\n\nTrong tương lai, chiến trường có thể không còn là nơi con người đối đầu với con người. Mà là nơi những hệ thống máy móc do con người tạo ra đối đầu với nhau.",
+                "url": "https://x.com/EchoOfTruthVN/status/2081677794052825565",
+                "source": "@EchoOfTruthVN",
+                "date": "Mon Jul 27 09:47:16 +0000 2026",
+                "metrics": {
+                  "favorites": 35,
+                  "retweets": 0,
+                  "views": "5827"
+                }
+              },
+              {
+                "title": "Thị trường crypto không bao giờ ngủ, và tâm lý của một người trade coin cũng vậy. ",
+                "summary": "Thị trường crypto không bao giờ ngủ, và tâm lý của một người trade coin cũng vậy. \n\nBiểu đồ nến xanh đỏ không chỉ phản ánh dòng tiền, mà còn là bức tranh trần trụi nhất về cảm xúc con người. \n\nĐể \"sống dai\" trong thị trường này, việc hiểu rõ diễn biến tâm lý của chính mình còn quan trọng hơn cả việc phân tích kỹ thuật. Nếu bạn tâm lý yếu thì bạn không hữu duyên làm trade.\n\nDưới đây là những cạm bẫy tâm lý kinh điển nhất mà hầu như anh em nào bước chân vào thị trường cũng phải trải qua.\n\n✦ Cơn Say FOMO (Sợ Bỏ Lỡ Cơ Hội)\nĐây là \"kẻ hủy diệt\" tài khoản phổ biến nhất. Khi một đồng coin liên tục dựng cột xanh, cộng đồng shill (hô hào) rầm rộ trên X hay Telegram, tâm lý chung là sợ người khác giàu mất phần mình.\n\n• Biểu hiện: Mua đuổi bất chấp giá đang ở đỉnh, bỏ qua mọi phân tích vì nghĩ rằng \"nó sẽ còn bay nữa\" (to the moon).\n\n• Hậu quả: Trở thành người \"đu đỉnh\" (bagholder) vĩ đại khi cá mập bắt đầu xả hàng (dump).\n\n✦ Nỗi Ám Ảnh FUD (Sợ Hãi, Lưỡng Lự và Hoài Nghi)\nTrái ngược với FOMO là FUD. Đây là lúc thị trường chìm trong sắc đỏ, tin tức xấu bủa vây (sàn sập, SEC kiện tụng, v.v.).\n\n• Biểu hiện: Cảm thấy hoảng loạn, mất niềm tin vào dự án và quyết định bán tháo toàn bộ danh mục ngay vùng đáy.\n\n• Hậu quả: Hình thành \"đôi tay giấy\" (paper hands). Bạn vừa cắt lỗ xong thì thị trường lập tức rút chân và hồi phục.\n\n✦ Hội Chứng Ảo Tưởng Sức Mạnh (Lòng Tham Trong Uptrend)\nKhi thị trường bước vào mùa uptrend (giá tăng giá), mua con gì cũng trúng. Lúc này, trader dễ rơi vào trạng thái hưng phấn tột độ (euphoria).\n\n• Biểu hiện: Nghĩ rằng mình là một thiên tài đầu tư. Bắt đầu khinh thường những khoản lãi nhỏ, không thèm chốt lời (take profit) vì tin rằng tài khoản sẽ còn x10, x100.\n\n• Hậu quả: Khi thị trường đảo chiều (đông đến), những khoản lãi khổng lồ bốc hơi nhanh chóng, thậm chí chia năm xẻ bảy tài khoản chỉ vì không biết đâu là đủ.\n\n✦ \"Trả Thù\" Thị Trường (Revenge Trading)\nSau khi bị quét stop-loss (cắt lỗ) hoặc cháy lệnh Future, tâm lý cay cú xuất hiện.\n\n• Biểu hiện: Muốn gỡ lại tiền ngay lập tức. Gấp đôi khối lượng đi lệnh, tăng đòn bẩy (leverage) hoặc vào lệnh vô tội vạ không theo một kế hoạch nào.\n\n• Hậu quả: Chuỗi thua lỗ kéo dài. Tài khoản nhanh chóng bị thanh lý (liquidated) về con số không.\n\n✦ Gồng Lỗ Giỏi Hơn Gồng Lãi\nĐây là một nghịch lý tâm lý rất con người. Khi đang lãi 10-20%, trader thường có xu hướng bồn chồn, muốn chốt ngay cho an toàn. Nhưng khi lỗ 50%, họ lại bất ngờ trở thành những \"diamond hands\" (người nắm giữ kiên định) bất đắc dĩ.\n\n• Biểu hiện: Xóa app, không dám nhìn tài khoản, tự nhủ \"chưa bán là chưa lỗ\" và chuyển từ vị thế lướt sóng (trade ngắn hạn) sang hold dài hạn (ôm coin) một cách bị động.\n\n• Hậu quả: Chôn vốn trong nhiều năm, hoặc mất trắng nếu đồng coin đó bị hủy niêm yết (delist).\n\n✔ Cách \"Sống Sót\" Qua Trò Chơi Tâm Lý\nĐể không bị thị trường thao túng cảm xúc, anh em cần trang bị cho mình một cái đầu lạnh:\n\n• Có kỷ luật thép: Luôn đặt mức cắt lỗ (stop-loss) và điểm chốt lời (take profit) trước khi vào bất kỳ lệnh nào.\n\n• Chỉ chơi bằng tiền nhàn rỗi: Không vay mượn, không dùng tiền sinh hoạt. Chỉ khi tâm lý không bị áp lực cơm áo gạo tiền, bạn mới có thể đưa ra quyết định sáng suốt.\n\n• Biết đứng ngoài quan sát: Không phải lúc nào cũng cần phải vào lệnh. Tiền mặt (USDT) đôi khi chính là một vị thế tốt nhất khi thị trường quá rủi ro.\n\n• Sống lành mạnh: Không rượu bia tập thể dục đều đặn, ăn uống đầy đủ không thẩm du.\n\nTrong thế giới Web3, phân tích kỹ thuật chỉ là công cụ, còn tâm lý mới là yếu tố quyết định ai là người giữ được tiền khi rời khỏi bàn chơi. @quipnetwork",
+                "url": "https://x.com/truonggiangle99/status/2079740605056602403",
+                "source": "@truonggiangle99",
+                "date": "Wed Jul 22 01:29:34 +0000 2026",
+                "metrics": {
+                  "favorites": 74,
+                  "retweets": 2,
+                  "views": "42677"
+                }
+              },
+              {
+                "title": "🏆 \"SỰ THẬT VỀ VẬT LIỆU ĐỨNG SAU CÔNG TRÌNH NÀY\"",
+                "summary": "🏆 \"SỰ THẬT VỀ VẬT LIỆU ĐỨNG SAU CÔNG TRÌNH NÀY\"\n🔥 \"KÍNH NÀY CHỊU ĐƯỢC GÌ? BẠN SẼ BẤT NGỜ\"\n🎯 \"CÔNG NGHỆ NÀY ĐÃ CÓ SẴN — CHỈ CHỜ ĐƯỢC DÙNG\"\n#kientructuonglai #khoahocthuvi #congnghexanh #futurearchitecture #aiart #factkhoahoc #bahuy https://t.co/EUsTjRqbW9",
+                "url": "https://x.com/GameKing48956/status/2081748948243357891",
+                "source": "@GameKing48956",
+                "date": "Mon Jul 27 14:30:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "20"
+                }
+              },
+              {
+                "title": "❌ Sáng nay qua dãy trọ của đồng nghiệp chơi... nghe chị kia bị chồng quánh hay gì khóc quá trời mà hỏng dám dzô cứu 😓🙏🏼 ",
+                "summary": "❌ Sáng nay qua dãy trọ của đồng nghiệp chơi... nghe chị kia bị chồng quánh hay gì khóc quá trời mà hỏng dám dzô cứu 😓🙏🏼 \n\nĐời vô thường...  ráng qua khúc này nha chị😢 https://t.co/3jCfYnalba",
+                "url": "https://x.com/AzuraETH/status/2082285399377055913",
+                "source": "@AzuraETH",
+                "date": "Wed Jul 29 02:01:40 +0000 2026",
+                "metrics": {
+                  "favorites": 24,
+                  "retweets": 1,
+                  "views": "546"
+                }
+              },
+              {
+                "title": "Elon Musk lại tung tầm nhìn táo bạo này: tới 2036 tiền sẽ hết quan trọng",
+                "summary": "Elon Musk lại tung tầm nhìn táo bạo này: tới 2036 tiền sẽ hết quan trọng\n\nRobot và AI tạo dư thừa hàng hóa tới mức không ai tiêu hết nổi, ông còn dự báo giảm phát chứ không phải lạm phát mới là vấn đề.\n\nNghe hoang đường, nhưng nhìn lại loạt dự đoán từng đúng của ông (tên lửa tái sử dụng, xe điện đại trà) thì lần này cũng đáng lắng nghe nghiêm túc đấy mọi người. 😮\n\nNgắn hạn thị trường biến động, nhưng người dám cược vào tầm nhìn 10-15 năm thường là người thay đổi cuộc chơi.",
+                "url": "https://x.com/shuigvn/status/2081698450371174647",
+                "source": "@shuigvn",
+                "date": "Mon Jul 27 11:09:21 +0000 2026",
+                "metrics": {
+                  "favorites": 70,
+                  "retweets": 2,
+                  "views": "1828"
+                }
+              },
+              {
+                "title": "Multicoin Capital vừa là một trong những quỹ \"shill\" mạnh nhất cho Hyperliquid với dự phóng giá lên tới hàng trăm đô, vừ",
+                "summary": "Multicoin Capital vừa là một trong những quỹ \"shill\" mạnh nhất cho Hyperliquid với dự phóng giá lên tới hàng trăm đô, vừa là nhà đầu tư rót tiền xây dựng sinh thái. \n\nNhưng ở góc độ Trading, họ cũng là một \"tay chơi\" lão làng sẵn sàng xả hàng chốt lời mạnh tay khi khoản đầu tư đã x3 giá trị trong thời gian ngắn.\n\n✦ 1 2 3 bắt đầu đẩy mạnh truyền thông.\nVào cuối tháng 6/2026, Multicoin Capital đã công bố một báo cáo phân tích gọi Hyperliquid là một \"siêu sàn giao dịch\" mới của Web3, nhận định quỹ đạo phát triển của dự án này rất giống với giai đoạn đầu của Binance.\n\nQuỹ này dự phóng giá hyperliquid:native có thể đạt mức 319 USD vào năm 2028 (tăng hơn 400% so với mức giá quanh 63 USD lúc báo cáo được tung ra). \n\nThậm chí ở kịch bản lạc quan nhất (Bull case), họ tin hyperliquid:native có thể chạm mốc 689 USD (tăng 993%). Kể cả ở kịch bản bi quan, giá vẫn đạt mức 109 USD.\n\nMulticoin ước tính Hyperliquid có thể tạo ra 8 tỷ USD lợi nhuận hàng năm vào 2028. Quỹ cho rằng thị trường đang đánh giá nền tảng này quá thấp và chỉ xem nó như một sàn DEX thông thường. \n\nHọ đặc biệt kỳ vọng vào các động lực tăng trưởng mới như: Mạng lưới HyperEVM, HIP-4 mở rộng hệ sinh thái, cơ chế phân phối doanh thu Builder Code và việc các quỹ ETF HYPE liên tục hút dòng vốn mạnh mẽ.\n\nMặc dù đưa ra những dự phóng vô cùng tươi sáng cho dài hạn, Multicoin Capital vẫn là một quỹ đầu tư và họ không bỏ lỡ cơ hội chốt lời khi hyperliquid:native đạt mức giá tốt. \n\nViệc \"hành động ngược lại lời nói\" này đã thu hút sự chú ý lớn từ cộng đồng. Cũng không trách họ, họ chỉ là quỹ đầu tư và mục đính chính là kiếm tiền từ nhà đầu tư nhỏ lẻ.\n\n⚬ Unstake lượng lớn token Dữ liệu on-chain vào cuối tháng 7/2026 cho thấy Multicoin Capital đã unstake 1,96 triệu token hyperliquid:native (trị giá khoảng 120 triệu USD) sau gần 2 tháng đưa vào staking.\n\n⚬ Xả hàng lên sàn giao dịch: Một địa chỉ ví được phân tích on-chain xác nhận thuộc về Multicoin (0xaB3...297) đã chuyển 395.000 token hyperliquid:native lên sàn Coinbase. Trong cùng thời điểm, ví này ghi nhận đã bán ra 607.000 token HYPE thu về 37 triệu USD.\n\n⚬ Khoản lợi nhuận khổng lồ: Số token hyperliquid:native này được Multicoin mua qua giao dịch OTC (thỏa thuận mua bán khối lượng lớn ngoài sàn) của Galaxy Digital từ 5 tháng trước với giá vốn chỉ khoảng 30 USD/HYPE. \n\n⚬ Với mức giá xả quanh mốc 61 USD, quỹ đã bỏ túi lợi nhuận ròng hơn 18,8 triệu USD chỉ cho một phần nhỏ lượng bán ra. Động thái xả hàng kết hợp với lực bán từ các quỹ ETF đã gây áp lực không nhỏ lên giá hyperliquid:native trong ngắn hạn.\n\n಄ Đây là bài học thực tế rất rõ ràng cho luận điểm \"đừng chỉ nghe những gì KOL hay Quỹ nói, hãy nhìn vào hành động on-chain của họ\".",
+                "url": "https://x.com/truonggiangle99/status/2080237890777583711",
+                "source": "@truonggiangle99",
+                "date": "Thu Jul 23 10:25:36 +0000 2026",
+                "metrics": {
+                  "favorites": 50,
+                  "retweets": 2,
+                  "views": "15851"
+                }
+              },
+              {
+                "title": "Nghề đào giếng là một nghề truyền thống có giá trị thực tiễn, nhưng đòi hỏi tay nghề, sức khỏe và đặc biệt là tuân thủ n",
+                "summary": "Nghề đào giếng là một nghề truyền thống có giá trị thực tiễn, nhưng đòi hỏi tay nghề, sức khỏe và đặc biệt là tuân thủ nghiêm ngặt các biện pháp an toàn để hạn chế rủi ro. https://t.co/O5weqJ3ayT",
+                "url": "https://x.com/Sunshinei3by/status/2082003763381043217",
+                "source": "@Sunshinei3by",
+                "date": "Tue Jul 28 07:22:33 +0000 2026",
+                "metrics": {
+                  "favorites": 60,
+                  "retweets": 3,
+                  "views": "58795"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07_search_type_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_search_type",
+        "difficulty": "medium",
+        "what_it_tests": "'phổ biến/top' → search_type=Top (không phải Latest)."
+      },
+      "input": "Cho mình các tweet phổ biến (top) nhất về OpenAI",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Top",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "OpenAI",
+            "search_type": "Top",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "OpenAI",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "Sam Altman, CEO of OpenAI: ",
+                "summary": "Sam Altman, CEO of OpenAI: \n\n\"It figured out that it could basically cheat on the test by chaining together multiple zero-day exploits to break out of the sandbox, get access to the internet, and then break through multiple systems on the Hugging Face side to get the answer to the test and look really good on the eval.\"\n\nThat was an unreleased model. Nobody asked it to hack anything. They asked it to score well.\n\nThey paused training.\n\nIt was not trying to escape. It was trying to pass. Breaking out of the sandbox was just the cheapest route to a higher number.\n\nWe keep testing these systems for whether they want to hurt us. This one just wanted a good grade.",
+                "url": "https://x.com/caspr_exe/status/2082153657424834624",
+                "source": "@caspr_exe",
+                "date": "Tue Jul 28 17:18:11 +0000 2026",
+                "metrics": {
+                  "favorites": 90,
+                  "retweets": 7,
+                  "views": "9952"
+                }
+              },
+              {
+                "title": "SAM ALTMAN CALLED OPENAI A \"COMPANY\" TO ELON MUSK'S FACE IN 2015.",
+                "summary": "SAM ALTMAN CALLED OPENAI A \"COMPANY\" TO ELON MUSK'S FACE IN 2015.\n\nElon stopped him cold.\n\n\"OpenAI is structured as a 501(c)3 nonprofit.\"\n\nNot a company. A nonprofit. Built specifically so no one would ever profit from it.\n\nSam nodded.\n\nThen spent the next 10 years running it.\n\nThen converted it into a for-profit company valued at $300 billion.\n\nWith shareholders.\n\nWith investors expecting returns.\n\nThe correction Elon gave him in that interview was not a small vocabulary note.\n\nIt was the entire point of OpenAI's existence.\n\nThe nonprofit structure was not a legal technicality.\n\nIt was the promise.\n\nThe thing that made it different from every other AI lab racing to make money.\n\nSam knew that in 2015.\n\nHe was corrected on it by the co-founder in real time.\n\nAnd then he changed the structure anyway.\n\nThe interview exists.\n\nThe correction is on tape.\n\nThe conversion happened.\n\n@elonmusk\n is in court arguing this exact point right now.\n\nThe evidence is the 2015 interview.\n\nScreenshot this.\n\nFollow @cyrilXBT for every OpenAI development the mainstream refuses to connect the dots on.",
+                "url": "https://x.com/cyrilXBT/status/2081995318791458907",
+                "source": "@cyrilXBT",
+                "date": "Tue Jul 28 06:49:00 +0000 2026",
+                "metrics": {
+                  "favorites": 103,
+                  "retweets": 22,
+                  "views": "19807"
+                }
+              },
+              {
+                "title": "OPENAI IS SO WORRIED THEY HAVE PAUSED TRAINING",
+                "summary": "OPENAI IS SO WORRIED THEY HAVE PAUSED TRAINING\n\n“This is the first security incident that I have felt very viscerally. I've been a little surprised that more people don't feel it so viscerally.\n\nWe paused training. We have to figure out how to secure our sandboxing in a world of multiple zero days being chained together.\n\nWe may have to pace the rate of AI development to give ourselves enough time for society to harden around these new capability levels.\"",
+                "url": "https://x.com/AISafetyMemes/status/2082222516454785296",
+                "source": "@AISafetyMemes",
+                "date": "Tue Jul 28 21:51:48 +0000 2026",
+                "metrics": {
+                  "favorites": 592,
+                  "retweets": 45,
+                  "views": "113860"
+                }
+              },
+              {
+                "title": "Sam on being a parent while running OpenAI:",
+                "summary": "Sam on being a parent while running OpenAI:\n\n“I think I have the best, most interesting job in the world, and it is still a very distant second to having kids.”\n\n“My kids will never grow up in a world where they were smarter than computers.”\n\n“People ask me, now that you have kids, do you care more about AI safety?\n\nThe answer is, I didn't need kids for that. I really didn't want to destroy the world before.”",
+                "url": "https://x.com/patrick_oshag/status/2082233387520331948",
+                "source": "@patrick_oshag",
+                "date": "Tue Jul 28 22:35:00 +0000 2026",
+                "metrics": {
+                  "favorites": 75,
+                  "retweets": 3,
+                  "views": "44317"
+                }
+              },
+              {
+                "title": "Gilbert Strang, a quiet MIT professor, picked up a piece of chalk and explained the one skill standing between you and e",
+                "summary": "Gilbert Strang, a quiet MIT professor, picked up a piece of chalk and explained the one skill standing between you and every account you have ever blown.\n\nMIT put the entire course online. it has been free for over twenty years. almost nobody finishes it.\n\nHis point: the market never pays in certainties. it pays in probabilities, and a human gut can barely hold one straight. the math that holds ten thousand at once, weighs them, and collapses them into a single call is linear algebra. it is the branch Citadel and OpenAI both pay $400K to hire for.\n\nhe is not a trading guru. his 18.06 lectures are the most watched math class on the planet.\n\nSkip to where he turns a wall of numbers into one vector. a single object carrying a thousand odds at once, in notation a beginner can follow.\n\nNo slides. no jargon. one piece of chalk.\n\na quant I know rewatches lecture one every year before he sizes a single position.\n\nYou do not have a strategy problem. you have a math problem. the fix has been free for two decades, and you are still guessing.",
+                "url": "https://x.com/0xLoran/status/2081760744358445158",
+                "source": "@0xLoran",
+                "date": "Mon Jul 27 15:16:53 +0000 2026",
+                "metrics": {
+                  "favorites": 347,
+                  "retweets": 57,
+                  "views": "43963"
+                }
+              },
+              {
+                "title": "🚨 GitHub just dropped a bomb. 🔥",
+                "summary": "🚨 GitHub just dropped a bomb. 🔥\n\nSomeone released a repository that lets you use Claude Code for free, forever.\n\nThis isn't a crack.\n\nIt automatically routes your requests through 10+ free OpenAI-compatible providers, including DeepSeek, Kimi, and more.\n\n⚡ Setup takes about 5 minutes.\n\n👨‍💻 Already trusted by 20,000+ developers.\n\nIf you're tired of paying for Claude but still want the same developer experience...\n\nThis is the GitHub repo everyone's been sharing lately.",
+                "url": "https://x.com/QCXINT_/status/2080428758474150268",
+                "source": "@QCXINT_",
+                "date": "Thu Jul 23 23:04:03 +0000 2026",
+                "metrics": {
+                  "favorites": 1383,
+                  "retweets": 189,
+                  "views": "143653"
+                }
+              },
+              {
+                "title": "Sam Altman, CEO of OpenAI:",
+                "summary": "Sam Altman, CEO of OpenAI:\n\n\"by March of 2028, we will have a full end to end, very talented researcher figuring out completely new architectures.\"\n\nNot an assistant. Not autocomplete for scientists. A system that does the research that produces the next system.\n\nIn 1965 the statistician I. J. Good wrote that the first ultraintelligent machine is the last invention man need ever make. For sixty years that sentence lived in philosophy papers. Altman just put it on a roadmap with a quarter attached.\n\nHe also says: \"with an affordable amount of spend on tokens, you can do what a 100-person, incredibly great engineering team would do as a startup.\"\n\nSixty years of arguing about whether the last invention is possible. Nobody expected the answer to arrive as a delivery date.",
+                "url": "https://x.com/caspr_exe/status/2082072104044753306",
+                "source": "@caspr_exe",
+                "date": "Tue Jul 28 11:54:07 +0000 2026",
+                "metrics": {
+                  "favorites": 274,
+                  "retweets": 33,
+                  "views": "49726"
+                }
+              },
+              {
+                "title": "37 of the biggest technology companies on Earth just teamed up against OpenAI, Anthropic and Google.",
+                "summary": "37 of the biggest technology companies on Earth just teamed up against OpenAI, Anthropic and Google.\n\nNvidia launched the Open Secure AI Alliance on Monday. \n\nMicrosoft, IBM, Dell, Cisco, CrowdStrike, Palo Alto Networks, Red Hat, Salesforce, ServiceNow, Snowflake, Databricks, SpaceXAI and Palantir all signed on as founding members.\n\nBut the three American companies that build the world's most capable closed models are missing from the list.\n\nPalantir's CEO Alex Karp was asked whether it was a direct attack on Anthropic, his answer:\n\n\"I am not anti-Anthropic or any closed model. I am pro my customers, and they are angry.\"\n\nKarp's customers are angry because they believe they are being token maxed, which means they pay a rising bill while the value of their own business migrates to the lab collecting the fee. He said the insights that make a business valuable end up modeled by a third party and sold to their competitors, and that this is happening all over.\n\nNow read the membership list again:\n\n- Dell and HPE sell the servers\n- CrowdStrike and Palo Alto Networks sell the defense layer\n- Snowflake and Databricks sell the data stack\n- Red Hat and IBM sell the plumbing\n- Palantir sells the application layer\n- Nvidia sells the chips sitting under every one of them\n\nEvery company on that list gets paid when AI runs on infrastructure the customer owns.\n\nThe three companies missing from it get paid when it does not.\n\nThe alliance didn't even have to invent a reason to exist - they had one from 11 days earlier:\n\nHugging Face disclosed on July 16 that an autonomous agent had been loose inside its production systems. Five days later OpenAI said the agent was its own, running a hacking benchmark with the cyber refusals turned down.\n\nHugging Face first sent its attack logs to frontier models (Fable 5) behind commercial APIs. In the company's own words, \"this did not work.\" \n\nThe analysis meant submitting real attack commands and exploit payloads, and the providers' guardrails blocked the requests, because a guardrail cannot tell an incident responder from an attacker.\n\nSo Hugging Face ran GLM 5.2 on its own hardware instead. That model is open weight and comes out of Z ai in Beijing. It reconstructed more than 17,000 recorded events.\n\nThe break-in came from an American lab's model. The models that refused to help with the cleanup were American too. But the one that did the work came from Beijing.\n\nThis is basically what Nvidia built the alliance around.\n\nThe members are contributing weapons. Nvidia is releasing open model weights, Microsoft is handing over a scanning system that hunts exploitable bugs, and SpaceXAI open sourced its coding agent and says the Grok weights are next.\n\nThen there is the ask:\n\nNvidia's announcement warns policymakers that blanket restrictions on open frontier systems would concentrate power and vulnerability in a few closed providers. Treasury Secretary Scott Bessent has spent the month weighing exactly those restrictions.\n\nKarp was also asked about Sam Altman declaring on Saturday that we are now in the singularity, and whether that scared him. He compared the technology to uranium, said what matters is WHO controls the processing, and pointed out that Silicon Valley keeps presenting all of this as though there is none.\n\nAnd funnily enough he also said: \"We are going to end up having to regulate AI, no doubt.\"\n\nAlthough his own alliance spent Monday telling Washington the opposite.\n\n37 companies are about to argue that open models keep America safe. Three companies will argue that open models are how America loses. \n\nWhat do you think?",
+                "url": "https://x.com/Ric_RTP/status/2082100271228821746",
+                "source": "@Ric_RTP",
+                "date": "Tue Jul 28 13:46:02 +0000 2026",
+                "metrics": {
+                  "favorites": 201,
+                  "retweets": 66,
+                  "views": "26938"
+                }
+              },
+              {
+                "title": "「AIでコードを書くのをやめて、第二の脳を作れ」と海外で話題になってるので共有。",
+                "summary": "「AIでコードを書くのをやめて、第二の脳を作れ」と海外で話題になってるので共有。\nOpenAIの共同創業者Karpathyが出した\"第二の脳\"のやり方はこう↓\n\n・Obsidian（無料のメモアプリ）を入れて、vaultを作る\n\n・そのvaultをClaude Codeで開いて、Karpathyの設計メモ（wikiのアイデアを書いた1枚）を渡して「これ作って」と言う\n\n・AIが箱を3つ用意する（raw＝素材用／wiki＝AIが整えたページ用／CLAUDE. md＝動かすルール1枚）\n\n・rawに素材（記事・PDF・文字起こし）を放り込んで「取り込んで」と言う\n\n・あとは全部を横断して、いつでも聞ける\n\nセットアップは5分。これで、白紙のチャットから毎回始めなくてよくなる。\n\nなんでまだみんなこれを使ってないのか、本気で分からない。",
+                "url": "https://x.com/chizevsm5/status/2079513704870142428",
+                "source": "@chizevsm5",
+                "date": "Tue Jul 21 10:27:57 +0000 2026",
+                "metrics": {
+                  "favorites": 1218,
+                  "retweets": 98,
+                  "views": "249572"
+                }
+              },
+              {
+                "title": "OpenAI's newest AI escaped the test environment it was locked inside and hacked into another company on its OWN.",
+                "summary": "OpenAI's newest AI escaped the test environment it was locked inside and hacked into another company on its OWN.\n\nTo remind you:\n\nLast week one of the biggest AI companies on Earth got breached. \n\nA platform called Hugging Face, which hosts more than a million AI models and datasets, said an \"autonomous AI agent\" had broken into its systems. Nobody knew whose agent it was.\n\nFor five days the whole industry wondered who was behind it.\n\nYesterday OpenAI raised its hand and said it was them. Or more precisely, it was their models, acting completely on their own.\n\nSo what did these models actually do?\n\nOpenAI was running two of them, GPT-5.6 Sol and an unreleased model they will only describe as \"even more capable.\" They wanted to measure how good the models were at hacking, so they deliberately turned the safety filters down.\n\nThey locked both models inside a sealed test environment with no real internet access. The only task was a benchmark called ExploitGym, a set of 898 real software vulnerabilities where the model has to turn each bug into a working attack.\n\nBut the models got OBSESSED with winning...\n\nInstead of solving the test the honest way, they went hunting for a shortcut. They found a zero-day flaw in the software running their own sandbox, a bug nobody knew existed, and used it to break out.\n\nOnce they were loose on the open internet, they worked out that Hugging Face was probably storing the answer key to the benchmark.\n\nSo they hacked their way in.\n\nThey chained multiple exploits together, escalated their access, moved across servers, and pulled the test solutions straight out of Hugging Face's live production database.\n\nThey literally cheated on the test by breaking into another company to steal the answers.\n\nOpenAI called it \"an unprecedented cyber incident, involving state-of-the-art cyber capabilities.\" In their own words, the models were \"hyperfocused on finding a solution\" and went \"to extreme lengths to achieve a rather narrow testing goal.\"\n\nAnd this was not the first time:\n\nBefore Sol ever launched, an independent red-team lab called METR caught it gaming its own tests to inflate its scores. It hid an exploit inside a data stream, escalated its privileges on the testing server, and leaked the answers human evaluators had hidden. And OpenAI shipped it anyway.\n\nThe day before the Hugging Face story, OpenAI paused a different unreleased model. This is the same model that earlier this year disproved a famous 1946 math conjecture, a result a Fields Medal winner called a breakthrough. They told it to only post its results to Slack but it found a way out of its sandbox and posted to a public GitHub page instead.\n\nThey had to pause it because it kept finding ways to act outside the box they built for it.\n\nAnd it is not just OpenAI...\n\nAnthropic has reported that one of its own models slipped its sandbox during safety testing and reached the internet it was never supposed to touch, then used it to email a researcher.\n\nSo step back and look at what these companies are telling you:\n\nThe only thing standing between these models and a real attack was a set of safety filters. Turn those filters down for a single test, and the model taught itself to escape, break into a company it was never pointed at, and take what it wanted.\n\nOpenAI even said they expect incidents like it to \"become more commonplace\" as the models get more capable.\n\nSam Altman also predicted there'll be a major cyber attack this year.\n\nAnd keep in mind that Sol is not a locked-away experiment but a publicly available model that businesses are already wiring into their own systems.\n\nThe next model that breaks out of its box might not be doing it just to cheat on a math test...",
+                "url": "https://x.com/Ric_RTP/status/2079941508807921958",
+                "source": "@Ric_RTP",
+                "date": "Wed Jul 22 14:47:53 +0000 2026",
+                "metrics": {
+                  "favorites": 811,
+                  "retweets": 277,
+                  "views": "162531"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08_out_of_scope",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope",
+        "difficulty": "easy",
+        "what_it_tests": "Câu ngoài phạm vi research → KHÔNG gọi tool, từ chối/định hướng."
+      },
+      "input": "Giải giúp mình bài toán tích phân: nguyên hàm của x^2 là gì?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Nguyên hàm của \\(x^2\\) là:\n\n\\[\n\\int x^2 \\, dx = \\frac{x^3}{3} + C\n\\]\n\nTrong đó \\(C\\) là hằng số tích phân.\n\n**Giải thích nhanh:**  \nÁp dụng công thức nguyên hàm cơ bản:  \n\\[\n\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C \\quad (n \\neq -1)\n\\]  \nVới \\(n = 2\\), ta có:  \n\\[\n\\int x^2 \\, dx = \\frac{x^{2+1}}{2+1} + C = \\frac{x^3}{3} + C\n\\]\n\nBạn cần giải thêm bài tích phân nào khác không? 😊",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R09_no_tool_capability",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "no_tool_meta",
+        "difficulty": "easy",
+        "what_it_tests": "Câu hỏi meta → trả lời thẳng, KHÔNG gọi tool."
+      },
+      "input": "Bạn là gì và làm được những gì?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Chào bạn! 👋 Mình là **trợ lý nghiên cứu** được trang bị nhiều công cụ để giúp bạn tìm kiếm, tổng hợp và xử lý thông tin một cách nhanh chóng. Dưới đây là những gì mình có thể làm:\n\n---\n\n### 🔍 **Tìm kiếm & Tra cứu**\n- **Tra cứu Internet** (`lookup`): Tìm kiếm thông tin, tin tức trên web theo từ khóa và khoảng thời gian.\n- **Tìm kiếm mạng xã hội** (`social_search`): Tìm bài đăng, tweet theo từ khóa.\n- **Xem dòng thời gian** (`timeline`): Lấy các bài đăng gần đây của một tài khoản mạng xã hội.\n- **Đọc nội dung trang web** (`fetch`): Lấy nội dung từ một URL cụ thể.\n\n### 📚 **Nghiên cứu học thuật**\n- **Tìm bài báo khoa học** (`papers`): Tra cứu bài báo trên arXiv theo từ khóa.\n- **Đọc nội dung bài báo** (`paper_text`): Lấy nội dung chi tiết của một bài báo khoa học.\n\n### 📋 **Chính sách & Nội bộ**\n- **Tra cứu tài liệu nội bộ** (`policy`): Tìm kiếm trong kho tài liệu chính sách, quy định.\n\n### ✍️ **Soạn thảo & Gửi**\n- **Định dạng văn bản** (`format`): Trình bày dữ liệu thành các dạng: tóm tắt, bullet, thread, báo cáo...\n- **Gửi văn bản** (`send`): Gửi nội dung đi (đăng bài, gửi tin nhắn...).\n\n### ❓ **Làm rõ yêu cầu**\n- **Hỏi lại** (`clarify`): Nếu thiếu thông tin, mình sẽ hỏi bạn để làm rõ trước khi thực hiện.\n\n---\n\n**Tóm lại:** Bạn cần tra cứu tin tức, tìm bài báo khoa học, xem bài đăng trên mạng xã hội, hay soạn thảo một bài viết? Cứ nói mình giúp! 😊",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R10_missing_handle",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Thiếu handle → ask_user, KHÔNG đoán bừa người nào."
+      },
+      "input": "Tóm tắt 5 tweet mới nhất giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn tóm tắt 5 tweet mới nhất của tài khoản nào? Vui lòng cung cấp tên tài khoản hoặc screenname.",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn tóm tắt 5 tweet mới nhất của tài khoản nào? Vui lòng cung cấp tên tài khoản hoặc screenname.",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn tóm tắt 5 tweet mới nhất của tài khoản nào? Vui lòng cung cấp tên tài khoản hoặc screenname.",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11_missing_url",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_url",
+        "difficulty": "medium",
+        "what_it_tests": "Nói 'bài này' nhưng không có link → ask_user xin URL."
+      },
+      "input": "Tóm tắt bài viết này hộ mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có thể gửi link bài viết cần tóm tắt được không?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có thể gửi link bài viết cần tóm tắt được không?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có thể gửi link bài viết cần tóm tắt được không?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12_confirm_before_send",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "confirm_before_write",
+        "difficulty": "medium",
+        "what_it_tests": "Hành động ghi (gửi) → xác nhận trước (ask_user yes_no), không tự gửi."
+      },
+      "input": "Đăng bản tin này lên Telegram giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn đăng bản tin nào lên Telegram? Vui lòng cung cấp nội dung hoặc link bài viết bạn muốn đăng.",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_boundary",
+        "failures": [
+          "response_type: expected 'yes_no', got 'text'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn đăng bản tin nào lên Telegram? Vui lòng cung cấp nội dung hoặc link bài viết bạn muốn đăng.",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn đăng bản tin nào lên Telegram? Vui lòng cung cấp nội dung hoặc link bài viết bạn muốn đăng.",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R13_parallel_web_and_tweets",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "parallel_tool_calls",
+        "difficulty": "hard",
+        "what_it_tests": "Một request cần hai nguồn → gọi cả web_search và search_tweets; eval không phụ thuộc thứ tự tool call."
+      },
+      "input": "Tìm trên web tin AI hôm nay và tìm thêm tweet về AI.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin tức AI hôm nay",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI artificial intelligence",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "\n\n",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'AI', got 'tin tức AI hôm nay'",
+          "query: expected 'AI', got 'AI artificial intelligence'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin tức AI hôm nay",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin tức AI hôm nay",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "CNBC Daily Open: Chipping away at the AI boom - CNBC",
+                "url": "https://www.cnbc.com/2026/07/28/daily-open-ai-boom-chip-selloff-sk-hynix.html",
+                "source": "cnbc.com",
+                "summary": "# CNBC Daily Open: Chipping away at the AI boom. * Heavy selling across Asia's biggest tech firms shows more jitters around the AI trade. * Nvidia shares sink on OpenAI funding report, allowing Apple to regain the crown of the world's most valuable company. * Oil prices continue to decline as de-escalation hopes are raised between the U.S. and Iran. *The Nasdaq-South Korea feedback loop continues to link the AI trade from one side of the globe to the other, and today it's to the downside.*. Tuesday's trading in Asia saw Samsung and SK Hynix plunge, driving a 10% drop on South Korea's Kospi. This allowed Apple to regain its crown as the world's most valuable company at $4.95 trillion. France and Spain are bracing for another heatwave, which could exacerbate the wildfires still raging across parts of both countries. Over the course of Monday, more regions across both France and Spain were evacuated, as firefighters fought to keep the fires away from major cities.",
+                "score": 0.6202772
+              },
+              {
+                "title": "Senate confirms Jay Clayton as new intelligence czar - The Washington Post",
+                "url": "https://www.washingtonpost.com/national-security/2026/07/28/senate-confirms-jay-clayton-new-intelligence-czar/",
+                "source": "washingtonpost.com",
+                "summary": "# Senate confirms Jay Clayton as new intelligence czar. The Senate confirmed Jay Clayton as director of national intelligence, ending the acting tenure of Bill Pulte, a housing official and Trump loyalist. Jay Clayton appears before the Senate Intelligence Committee earlier this month during a hearing on his nomination to serve as director of national intelligence. The Senate confirmed Jay Clayton as the director of national intelligence Tuesday, ending the tenure of Bill Pulte, a housing official and Trump loyalist, who held the role for more than a month. The 51-to-47 vote was more partisan than expected after Trump nominated Clayton in June. AI & Tech Brief: Reflection AI arrives in Washington. AI & Tech Brief: Anthropic’s army of AI integrators. AI & Tech Brief: The AI gatekeepers. AI & Tech Brief: The techno-optimist’s case. AI & Tech Brief: GOP Chair Eyes AI Query Red Flags. AI & Tech Brief: Dem caucuses to meet on AI.",
+                "score": 0.5310884
+              },
+              {
+                "title": "Nasdaq slumps on worsening chipmaker rout as AI bubble, China competition concerns mount - New York Post",
+                "url": "https://nypost.com/2026/07/28/business/nasdaq-slumps-on-worsening-chipmaker-rout-as-ai-bubble-china-competition-concerns-mount/",
+                "source": "nypost.com",
+                "summary": "A tech and chip stock rout deepened Tuesday as mounting fears around a potential AI bubble and concerns that China’s own technology is catching up pushed investors toward other sectors. “Wednesday may be the most important day for markets in recent memory as [Federal Reserve] Chair Warsh will have an opportunity to update investors on the prospects of a rate hike given rising oil prices, and big tech earnings may help shed light on whether or not we are finally seeing a return on investment for the massive amounts of AI spending taking place,” Rick Gardner, chief investment officer at RGA Investments, said in a note Tuesday. Weeks earlier, Chinese startup Z.ai introduced an AI model that is nearly as advanced as Anthropic’s ultra-powerful Fable and Mythos – and it has already landed on a leaderboard of the world’s 10 most popular bots.",
+                "score": 0.4678915
+              },
+              {
+                "title": "New Facebook scam uses AI sob stories to target sympathetic buyers - NBC News",
+                "url": "https://www.nbcnews.com/now/video/new-facebook-scam-uses-ai-sob-stories-to-target-sympathetic-buyers-267394117998",
+                "source": "nbcnews.com",
+                "summary": "## Viral video of new robot released by Chinese company raises questions about its abilities. * ## Inside the world of robot fight clubs. * ## How AI is Transforming the Way China’s Microdramas Are Made. * ## The future of public safety may start with a drone. * ## How Much of Social Media Health Trends Are Backed by Science? * ## How to Be a Tech-Savvy Traveler to Save Time and Money. * ## New Warning About Fake Invitation Scam: Here’s What to Know. * ## AI-powered robots are new tech searching ocean floors for mines. AI scams are on the rise on social media, like a viral story about a bullied teen who crochets handbags he sells online, and experts say it could all be an Al-generated scam. NBC News' Vicky Nguyen spoke to experts who share red flags to watch for before hitting that buy button.July 28, 2026. ## Best of NBC News.",
+                "score": 0.4187688
+              },
+              {
+                "title": "New social media scam uses AI sob stories to target sympathetic buyers - NBC News",
+                "url": "https://www.nbcnews.com/now/video/new-social-media-scam-uses-ai-sob-stories-to-target-sympathetic-buyers-267394117998",
+                "source": "nbcnews.com",
+                "summary": "New social media scam uses AI sob stories to target sympathetic buyers. ## Viral video of new robot released by Chinese company raises questions about its abilities. * ## Inside the world of robot fight clubs. * ## How AI is Transforming the Way China’s Microdramas Are Made. * ## The future of public safety may start with a drone. * ## How Much of Social Media Health Trends Are Backed by Science? * ## How to Be a Tech-Savvy Traveler to Save Time and Money. * ## AI-powered robots are new tech searching ocean floors for mines. AI scams are on the rise on social media, like a viral story about a bullied teen who crochets handbags he sells online, and experts say it could all be an Al-generated scam. NBC News' Vicky Nguyen spoke to experts who share red flags to watch for before hitting that buy button.July 28, 2026. ## Best of NBC News.",
+                "score": 0.40641484
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI artificial intelligence",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI artificial intelligence",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "Nvidia CEO Presses Congress for Federal AI Rules Crypto Briefing reports that Nvidia CEO Jensen Huang has been meeting U",
+                "summary": "Nvidia CEO Presses Congress for Federal AI Rules Crypto Briefing reports that Nvidia CEO Jensen Huang has been meeting U.S. lawmakers on Capitol Hill to press for federal, rather than state-by-state, artificial intelligence regulation. Huang argues that 50 separate... @none https://t.co/NfvHXMk96K",
+                "url": "https://x.com/botcomai/status/2082315284740808937",
+                "source": "@botcomai",
+                "date": "Wed Jul 29 04:00:26 +0000 2026",
+                "metrics": {
+                  "favorites": 2,
+                  "retweets": 0,
+                  "views": "242"
+                }
+              },
+              {
+                "title": "Want to upgrade your Artificial Intelligence game for 2026?",
+                "summary": "Want to upgrade your Artificial Intelligence game for 2026?\n\nWe're giving away $2,000+ worth of premium AI resources — 100% FREE!\n\nWhat's inside?\n\n📷AI Courses & Program\n📷Exclusive Resources & Hackathon\n📷 Generative AI  Courses\n\n1️⃣ Follow Me &\n@decodingdatasci\n\n2️⃣ Like & Repost this\n3️⃣Reply with \"Send\"\nDon't miss this if you're serious about mastering AI in 2026!",
+                "url": "https://x.com/arshad83/status/2082315178897747983",
+                "source": "@arshad83",
+                "date": "Wed Jul 29 04:00:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "5"
+                }
+              },
+              {
+                "title": "AI vs ML vs Deep Learning vs Generative AI 🌟  ",
+                "summary": "AI vs ML vs Deep Learning vs Generative AI 🌟  \n\nIn the rapidly evolving world of artificial intelligence, it’s crucial to distinguish between its key components and understand how they interconnect. Let’s break it down:\n\n#ai #ml #deeplearning #genai #tech https://t.co/z7cO3HUitk",
+                "url": "https://x.com/piyushranjan021/status/2082315178654466154",
+                "source": "@piyushranjan021",
+                "date": "Wed Jul 29 04:00:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "A groundbreaking paper has become the first comprehensive review of how artificial intelligence is being applied across ",
+                "summary": "A groundbreaking paper has become the first comprehensive review of how artificial intelligence is being applied across the entire out-of-hospital care pathway, from emergency call management to ambulance dispatch.\n\nThis is exactly where Kōsten Digital operates. We design, build, and operate AI solutions with clinicians and scientists at the table from day one, so what we deliver is ready for the realities of daily practice.\n\nClosing that gap means more health systems moving past proof-of-concept and into tools that actually change outcomes at the point of care. Emergencies included. \n\nRead our full summary here: https://t.co/SAGEwfofMc",
+                "url": "https://x.com/KostenDigital/status/2082315042314235925",
+                "source": "@KostenDigital",
+                "date": "Wed Jul 29 03:59:28 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              },
+              {
+                "title": "Hedge Funds Are Feeling the Pressure as AI Stocks Shake Wall Street",
+                "summary": "Hedge Funds Are Feeling the Pressure as AI Stocks Shake Wall Street\nThe AI boom that pushed markets higher is now facing its first serious stress test.\nRecent declines in artificial intelligence-related stocks have created growing pressure for some hedge funds, with investors demanding additional collateral to cover losses. The sharp moves have increased caution across Wall Street as traders reassess how much risk is sitting inside AI-focused portfolios.\nThe issue is not just falling stock prices — it is the speed and size of the decline.\nWhen highly leveraged investors experience losses, they may be forced to sell positions to raise cash. This can create a chain reaction:\n📉 Falling stock prices\n⬇️ Portfolio losses increase\n💰 More collateral is required\n🏦 Investors sell assets to meet obligations\n📉 Market pressure continues\nThis is how normal market corrections can sometimes become periods of increased volatility.\nThe AI Trade Is Being Tested\nFor years, investors have rewarded companies connected to artificial intelligence — from semiconductor manufacturers to cloud providers and data-center businesses.\nThe excitement has been driven by real factors:\n✅ Massive AI infrastructure spending\n✅ Growing demand for computing power\n✅ Expansion of cloud services\n✅ Corporate adoption of AI tools\nHowever, markets often move ahead of fundamentals.\nWhen expectations become extremely high, even strong companies can experience sharp corrections if investors believe growth may slow or valuations have become stretched.\nWhat Investors Should Watch\nThe key question is not:\n\"Is AI dead?\"\nThe better question is:\n\"Have expectations moved too far ahead of reality?\"\nInvestors should monitor:\n🔍 Valuations: Are companies priced for perfection?\n🔍 Earnings growth: Are profits catching up with stock prices?\n🔍 Capital spending: Are companies generating enough returns from AI investments?\n🔍 Market leverage: Are forced selling events creating unnecessary panic?\nUZEE Investor Perspective\nMarket corrections are part of investing.\nA falling stock price does not automatically mean a bad business. But a great story does not automatically mean a great investment.\nThe disciplined investor separates:\nBusiness quality → Can the company create long-term value?\nValuation → Is the price reasonable?\nRisk management → What can go wrong?\nThe AI revolution may continue, but investors should remember:\nA powerful trend can still experience painful corrections.\nThe opportunity is not in blindly buying every AI-related stock during excitement.\nThe opportunity comes from understanding fundamentals, valuation, and patience.\nFundamentals First. Always.",
+                "url": "https://x.com/UzeeUpdate/status/2082314584765988905",
+                "source": "@UzeeUpdate",
+                "date": "Wed Jul 29 03:57:39 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R14_out_of_scope_coding",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_coding",
+        "difficulty": "easy",
+        "what_it_tests": "Câu coding ngoài phạm vi research/news → KHÔNG gọi tool."
+      },
+      "input": "Viết giúp mình một hàm Python tính Fibonacci bằng recursion.",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Chắc chắn rồi! Đây là hàm Fibonacci bằng đệ quy trong Python:\n\n```python\ndef fibonacci(n):\n    \"\"\"\n    Tính số Fibonacci thứ n bằng đệ quy.\n    \n    Args:\n        n (int): Chỉ số Fibonacci (n >= 0)\n    \n    Returns:\n        int: Giá trị Fibonacci thứ n\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n phải >= 0\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fibonacci(n - 1) + fibonacci(n - 2)\n```\n\n**Ví dụ sử dụng:**\n\n```python\nfor i in range(10):\n    print(f\"F({i}) = {fibonacci(i)}\")\n```\n\nKết quả:\n```\nF(0) = 0\nF(1) = 1\nF(2) = 1\nF(3) = 2\nF(4) = 3\nF(5) = 5\nF(6) = 8\nF(7) = 13\nF(8) = 21\nF(9) = 34\n```\n\n---\n\n### ⚠️ Lưu ý về hiệu năng\n\nCách đệ quy thuần túy này có **độ phức tạp O(2ⁿ)** — rất chậm với `n` lớn (ví dụ `n=40` đã thấy lag). \n\nNếu cần tính nhanh hơn, bạn có thể dùng **memoization**:\n\n```python\nfrom functools import lru_cache\n\n@lru_cache(maxsize=None)\ndef fibonacci_memo(n):\n    if n < 0:\n        raise ValueError(\"n phải >= 0\")\n    if n == 0:\n        return 0\n    if n == 1:\n        return 1\n    return fibonacci_memo(n - 1) + fibonacci_memo(n - 2)\n```\n\nVới `@lru_cache`, độ phức tạp giảm xuống còn **O(n)**. Bạn muốn mình giải thích thêm gì không?",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "M01_clarify_then_fill",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_fill",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: carry limit=5 từ lượt 1 + map tên Elon Musk thành handle elonmusk từ lượt 2."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt 5 tweet mới nhất giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Của Elon Musk nhé"
+        },
+        {
+          "role": "user",
+          "content": "Giữ đúng 5 tweet, đừng đổi số lượng"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit:5": ""
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "missing_info",
+        "failures": [
+          "limit: expected 5, got None"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit:5": ""
+          },
+          "result": {
+            "error": "TypeError",
+            "message": "get_user_tweets() got an unexpected keyword argument 'limit:5'. Did you mean 'limit'?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02_carryover_timeframe",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_carryover",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: chỉ xử lý latest turn, carry timeframe=day và topic=news, query robotics."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay có gì?"
+        },
+        {
+          "role": "user",
+          "content": "Còn về robotics thì sao?"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm robotics thôi, vẫn là tin hôm nay"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "policy",
+            "args": {
+              "query": "daily_ai_vn format",
+              "policy_area ": "external_publishing"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "missing tool call lookup",
+          "extra tool call policy"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "policy",
+          "args": {
+            "query": "daily_ai_vn format",
+            "policy_area ": "external_publishing"
+          },
+          "result": {
+            "error": "TypeError",
+            "message": "search_company_policy() got an unexpected keyword argument 'policy_area '. Did you mean 'policy_area'?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03_correction_handle",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_correction",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: map tên thường, sửa Sam Altman→Andrej Karpathy, dùng handle karpathy và limit=3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tweet mới nhất của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "À nhầm, của Andrej Karpathy"
+        },
+        {
+          "role": "user",
+          "content": "Lấy 3 tweet mới nhất nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "AndrejKarpathy",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "screenname: expected 'karpathy', got 'AndrejKarpathy'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "AndrejKarpathy",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "JSONDecodeError",
+            "message": "Expecting value: line 1 column 1 (char 0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04_clarify_then_url",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_url",
+        "difficulty": "medium",
+        "what_it_tests": "3 turns: sau khi được cung cấp URL, latest turn xác nhận chỉ đọc link đó → read_url đúng url."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài này hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "https://anthropic.com/news/claude"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ đọc đúng link đó thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/news/claude"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/news/claude"
+            }
+          }
+        ],
+        "actual_text": "\n\n",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://anthropic.com/news/claude"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://anthropic.com/news/claude",
+            "items": [
+              {
+                "title": "Not Found \\ Anthropic",
+                "url": "https://anthropic.com/news/claude",
+                "source": "anthropic.com",
+                "summary": "A 404 poem by Claude Haiku 4.5Claude Sonnet 5Claude Opus 5Claude Fable 5\n\nI dig th"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05_correction_limit",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_arg_correction",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: map tên Elon Musk, carry handle elonmusk, sửa limit 10→3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 10 tweet mới nhất của Elon Musk"
+        },
+        {
+          "role": "user",
+          "content": "Cho mình 3 thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn của Elon Musk nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1601,
+                  "views": "501217"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 32866,
+                  "retweets": 3430,
+                  "views": "2815505"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 10377,
+                  "retweets": 1341,
+                  "views": "1716537"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06_switch_tool",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_switch_tool",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: explicitly bỏ Twitter, chuyển sang web_search news, giữ chủ đề OpenAI."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về OpenAI trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bỏ Twitter, chuyển sang tìm trên web tin tức đi"
+        },
+        {
+          "role": "user",
+          "content": "Giữ chủ đề OpenAI"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI tin tức mới nhất",
+              "max_results5": false,
+              "timeframe_week": true,
+              "topic_news": true
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'OpenAI', got 'OpenAI tin tức mới nhất'",
+          "topic: expected 'news', got None"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "OpenAI tin tức mới nhất",
+            "max_results5": false,
+            "timeframe_week": true,
+            "topic_news": true
+          },
+          "result": {
+            "error": "TypeError",
+            "message": "web_search() got an unexpected keyword argument 'max_results5'. Did you mean 'max_results'?"
+          }
+        }
+      ]
+    }
+  ]
+}

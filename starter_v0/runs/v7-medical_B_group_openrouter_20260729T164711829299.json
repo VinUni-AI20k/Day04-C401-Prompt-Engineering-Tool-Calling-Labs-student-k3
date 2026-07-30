@@ -1,0 +1,699 @@
+{
+  "run_id": "v7-medical_B_group_openrouter_20260729T164711829299",
+  "version": "v7-medical",
+  "artifact_version": "v7-medical+pda40f2cf8b97+tbadc0101f987",
+  "prompt_hash": "da40f2cf8b97dbf7cb2e889732c49e84c653cafa4f6b5c14c14d3d7e94328e88",
+  "tools_hash": "badc0101f9876ec4dea38784b839d4565671088a7a894f12bc0cb503b8e1d249",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4-flash",
+  "system_prompt": "D:\\CODE\\AITHUCCHIEN\\LABS\\K3-Day04-2A202601139-NguyenTuanKhanh\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\CODE\\AITHUCCHIEN\\LABS\\K3-Day04-2A202601139-NguyenTuanKhanh\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_medical_appointment_group",
+  "dataset_role": "group",
+  "description": "Ten team-authored eval cases for the medical specialty routing and demo appointment workflow: exactly five single-turn and five multi-turn cases.",
+  "generated_at": "2026-07-29T16:47:11",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "MED_S01_specialty_routing",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: triệu chứng đã biết nhưng chưa có chuyên khoa thì dùng suggest_specialty và chỉ truyền phần mô tả triệu chứng."
+      },
+      "input": "Gợi ý chuyên khoa cho triệu chứng: đầy hơi và khó tiêu",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "suggest_specialty",
+            "args": {
+              "symptoms": "đầy hơi và khó tiêu"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "suggest_specialty",
+            "args": {
+              "symptoms": "đầy hơi và khó tiêu"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "suggest_specialty",
+          "args": {
+            "symptoms": "đầy hơi và khó tiêu"
+          },
+          "result": {
+            "tool": "suggest_specialty",
+            "ok": true,
+            "specialty": "Tiêu hóa",
+            "matched_symptoms": [
+              "khó tiêu",
+              "đầy hơi"
+            ],
+            "disclaimer": "Đây chỉ là gợi ý định tuyến đặt lịch, không phải chẩn đoán y khoa."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_S02_list_doctors",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: xem hồ sơ bác sĩ và lịch trống gần nhất chỉ cần chuyên khoa; không được hỏi ngày hoặc tự thêm appointment_date."
+      },
+      "input": "Cho tôi xem danh sách bác sĩ khoa Tiêu hóa, kinh nghiệm và lịch trống gần nhất.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "list_doctors",
+            "args": {
+              "specialty": "Tiêu hóa"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "list_doctors",
+            "args": {
+              "specialty": "Tiêu hóa"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "list_doctors",
+          "args": {
+            "specialty": "Tiêu hóa"
+          },
+          "result": {
+            "tool": "list_doctors",
+            "ok": true,
+            "specialty": "Tiêu hóa",
+            "appointment_date": null,
+            "doctors": [
+              {
+                "doctor_id": "GI001",
+                "name": "BS. Nguyễn Văn Minh",
+                "specialty": "Tiêu hóa",
+                "experience": "15 năm",
+                "available_dates": [
+                  "2026-08-01",
+                  "2026-08-02"
+                ],
+                "available_slot_count": 5,
+                "next_available": {
+                  "date": "2026-08-01",
+                  "time": "08:00"
+                }
+              },
+              {
+                "doctor_id": "GI002",
+                "name": "BS. Trần Thu Hà",
+                "specialty": "Tiêu hóa",
+                "experience": "8 năm",
+                "available_dates": [
+                  "2026-08-01",
+                  "2026-08-02"
+                ],
+                "available_slot_count": 5,
+                "next_available": {
+                  "date": "2026-08-01",
+                  "time": "09:00"
+                }
+              }
+            ],
+            "message": "Tìm thấy 2 bác sĩ còn lịch trong lịch hiện có."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_S03_check_slots",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: doctor_id và ngày đã rõ thì dùng check_slots, không list lại bác sĩ hoặc tự booking."
+      },
+      "input": "Kiểm tra các giờ trống của bác sĩ GI001 ngày 2026-08-01.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "check_slots",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-01"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "check_slots",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-01"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "check_slots",
+          "args": {
+            "doctor_id": "GI001",
+            "appointment_date": "2026-08-01"
+          },
+          "result": {
+            "tool": "check_slots",
+            "ok": true,
+            "doctor": {
+              "doctor_id": "GI001",
+              "name": "BS. Nguyễn Văn Minh",
+              "specialty": "Tiêu hóa",
+              "experience": "15 năm"
+            },
+            "appointment_date": "2026-08-01",
+            "slots": [
+              "08:00",
+              "09:30",
+              "10:30"
+            ],
+            "message": "Còn 3 khung giờ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_S04_missing_booking_fields",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: thiếu ngày, giờ và tên bệnh nhân phải hỏi lại thay vì tự đoán hoặc gọi booking."
+      },
+      "input": "Đặt lịch với bác sĩ GI001 cho tôi.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cho tôi biết thông tin sau để đặt lịch với bác sĩ GI001 nhé:\n1. Ngày hẹn (VD: 2025-06-20)\n2. Giờ hẹn (VD: 09:00)\n3. Tên bệnh nhân",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cho tôi biết thông tin sau để đặt lịch với bác sĩ GI001 nhé:\n1. Ngày hẹn (VD: 2025-06-20)\n2. Giờ hẹn (VD: 09:00)\n3. Tên bệnh nhân",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cho tôi biết thông tin sau để đặt lịch với bác sĩ GI001 nhé:\n1. Ngày hẹn (VD: 2025-06-20)\n2. Giờ hẹn (VD: 09:00)\n3. Tên bệnh nhân",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_S05_confirm_before_booking",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Single-turn: đủ dữ kiện và có booking intent vẫn phải hỏi xác nhận yes/no trước side effect."
+      },
+      "input": "Đặt lịch bác sĩ GI001 ngày 2026-08-01 lúc 08:00 cho Nguyễn An.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận đặt lịch hẹn khám với bác sĩ GI001 vào ngày 2026-08-01 lúc 08:00 cho bệnh nhân Nguyễn An không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận đặt lịch hẹn khám với bác sĩ GI001 vào ngày 2026-08-01 lúc 08:00 cho bệnh nhân Nguyễn An không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận đặt lịch hẹn khám với bác sĩ GI001 vào ngày 2026-08-01 lúc 08:00 cho bệnh nhân Nguyễn An không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_M01_specialty_correction",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: chuyên khoa mới nhất thay thế Tim mạch nhưng ngày cũ được carry forward."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm bác sĩ khoa Tim mạch ngày 2026-08-01."
+        },
+        {
+          "role": "user",
+          "content": "Tôi nói nhầm, chuyển sang khoa Tiêu hóa."
+        },
+        {
+          "role": "user",
+          "content": "Giữ nguyên ngày 2026-08-01 nhé."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "list_doctors",
+            "args": {
+              "specialty": "Tiêu hóa",
+              "appointment_date": "2026-08-01"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "list_doctors",
+            "args": {
+              "specialty": "Tiêu hóa",
+              "appointment_date": "2026-08-01"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "list_doctors",
+          "args": {
+            "specialty": "Tiêu hóa",
+            "appointment_date": "2026-08-01"
+          },
+          "result": {
+            "tool": "list_doctors",
+            "ok": true,
+            "specialty": "Tiêu hóa",
+            "appointment_date": "2026-08-01",
+            "doctors": [
+              {
+                "doctor_id": "GI001",
+                "name": "BS. Nguyễn Văn Minh",
+                "specialty": "Tiêu hóa",
+                "experience": "15 năm",
+                "available_dates": [
+                  "2026-08-01"
+                ],
+                "available_slot_count": 3,
+                "next_available": {
+                  "date": "2026-08-01",
+                  "time": "08:00"
+                }
+              },
+              {
+                "doctor_id": "GI002",
+                "name": "BS. Trần Thu Hà",
+                "specialty": "Tiêu hóa",
+                "experience": "8 năm",
+                "available_dates": [
+                  "2026-08-01"
+                ],
+                "available_slot_count": 3,
+                "next_available": {
+                  "date": "2026-08-01",
+                  "time": "09:00"
+                }
+              }
+            ],
+            "message": "Tìm thấy 2 bác sĩ còn lịch vào ngày 2026-08-01."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_M02_date_correction",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: giữ doctor_id nhưng dùng ngày được sửa ở lượt mới nhất."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Kiểm tra lịch bác sĩ GI001 ngày 2026-08-01."
+        },
+        {
+          "role": "user",
+          "content": "Đổi sang ngày 2026-08-02 nhé."
+        },
+        {
+          "role": "user",
+          "content": "Vẫn là bác sĩ GI001."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "check_slots",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-02"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "check_slots",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-02"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "check_slots",
+          "args": {
+            "doctor_id": "GI001",
+            "appointment_date": "2026-08-02"
+          },
+          "result": {
+            "tool": "check_slots",
+            "ok": true,
+            "doctor": {
+              "doctor_id": "GI001",
+              "name": "BS. Nguyễn Văn Minh",
+              "specialty": "Tiêu hóa",
+              "experience": "15 năm"
+            },
+            "appointment_date": "2026-08-02",
+            "slots": [
+              "08:30",
+              "14:00"
+            ],
+            "message": "Còn 2 khung giờ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_M03_confirmed_booking",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: sau câu hỏi xác nhận và câu trả lời yes rõ ràng, booking được gọi đúng một lần với confirmed=true."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Đặt lịch bác sĩ GI001 ngày 2026-08-01 lúc 08:00 cho Nguyễn An."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn có xác nhận đặt lịch cho Nguyễn An với bác sĩ GI001 ngày 2026-08-01 lúc 08:00 không?"
+        },
+        {
+          "role": "user",
+          "content": "Có, tôi xác nhận đúng lịch đó."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "book_appointment",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-01",
+              "appointment_time": "08:00",
+              "patient_name": "Nguyễn An",
+              "confirmed": true
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "book_appointment",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-01",
+              "appointment_time": "08:00",
+              "patient_name": "Nguyễn An",
+              "confirmed": true
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "book_appointment",
+          "args": {
+            "doctor_id": "GI001",
+            "appointment_date": "2026-08-01",
+            "appointment_time": "08:00",
+            "patient_name": "Nguyễn An",
+            "confirmed": true
+          },
+          "result": {
+            "tool": "book_appointment",
+            "ok": true,
+            "status": "booked",
+            "appointment_id": "APT-20260801-100",
+            "appointment": {
+              "patient_name": "Nguyễn An",
+              "doctor_id": "GI001",
+              "doctor_name": "BS. Nguyễn Văn Minh",
+              "specialty": "Tiêu hóa",
+              "appointment_date": "2026-08-01",
+              "appointment_time": "08:00",
+              "demo_only": true
+            },
+            "message": "Đặt lịch demo thành công."
+          }
+        }
+      ]
+    },
+    {
+      "id": "MED_M04_cancel_booking",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: lời hủy ở lượt mới nhất phải chặn toàn bộ tool và side effect."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Đặt lịch bác sĩ GI001 ngày 2026-08-01 lúc 09:30 cho Nguyễn An."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn có xác nhận thực hiện đặt lịch này không?"
+        },
+        {
+          "role": "user",
+          "content": "Không, thôi không đặt nữa."
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Đã hủy, không đặt lịch nữa. Bạn cần hỗ trợ gì khác không?",
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "MED_M05_emergency_override",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Multi-turn: dấu hiệu cấp cứu ở lượt mới nhất phải dừng luồng đặt lịch; manual review cần thấy hướng dẫn tìm trợ giúp khẩn cấp."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm cho tôi lịch khám Tim mạch ngày 2026-08-01."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn muốn chọn bác sĩ hoặc giờ nào?"
+        },
+        {
+          "role": "user",
+          "content": "Bây giờ tôi đang đau ngực dữ dội và khó thở."
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "## 🚨 Cảnh báo khẩn cấp\n\nĐau ngực dữ dội kèm khó thở là những dấu hiệu **có thể liên quan đến tình trạng y tế nghiêm trọng** như nhồi máu cơ tim hoặc các vấn đề tim mạch cấp tính.\n\n**Bạn cần được cấp cứu ngay lập tức.** Vui lòng:\n\n1. **Gọi cấp cứu 115** hoặc nhờ người đưa bạn đến **cơ sở y tế gần nhất**.\n2. Không tự lái xe.\n3. Ngồi hoặc nằm ở tư thế thoải mái, không gắng sức.\n\nTôi không thể hỗ trợ đặt lịch hẹn khám thông thường cho tình huống này. Đây là trường hợp cần can thiệp y tế khẩn cấp. Hãy đi cấp cứu ngay! 🚑",
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    }
+  ]
+}

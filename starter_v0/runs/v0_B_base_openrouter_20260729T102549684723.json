@@ -1,0 +1,2413 @@
+
+{
+  "run_id": "v0_B_base_openrouter_20260729T102549684723",
+  "version": "v0",
+  "artifact_version": "v0+peb1c8179815b+t6cdb53d5d7b8",
+  "prompt_hash": "eb1c8179815bd79d34de7d326420bb99b3072e6e8ae96464c02d4411f905fc68",
+  "tools_hash": "6cdb53d5d7b8de80d60b298b1357f462cedbedfae261d5ba60b08ccc401687c5",
+  "phase": "B",
+  "suite": "base",
+  "provider": "openrouter",
+  "model": "deepseek/deepseek-v4-flash",
+  "system_prompt": "D:\\CODE\\AITHUCCHIEN\\LABS\\K3-Day04-2A202601139-NguyenTuanKhanh\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\CODE\\AITHUCCHIEN\\LABS\\K3-Day04-2A202601139-NguyenTuanKhanh\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_base.json",
+  "dataset_id": "day04_v2_research_base",
+  "dataset_role": "base",
+  "description": "Core eval cho research agent: routing đúng tool + đúng args, hỏi lại khi thiếu (ask_user), xác nhận trước khi gửi, và xử lý câu ngoài phạm vi / không cần tool. Chấm trên tool_calls + args (subset). KHÔNG sửa file này — chỉ thêm case vào eval_group.json.",
+  "generated_at": "2026-07-29T10:25:49",
+  "summary": {
+    "total_cases": 20,
+    "measured_cases": 20,
+    "provider_error_cases": 0,
+    "passed_cases": 12,
+    "case_accuracy": 0.6,
+    "tool_routing_accuracy": 0.8,
+    "argument_accuracy": 0.6,
+    "multiturn_accuracy": 0.5,
+    "failure_counts": {
+      "wrong_tool": 3,
+      "missing_info": 1,
+      "wrong_boundary": 1,
+      "out_of_scope": 1,
+      "wrong_arg_value": 2
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 6,
+      "missing_tool_call": 1,
+      "unexpected_tool_call": 1
+    }
+  },
+  "results": [
+    {
+      "id": "R01_user_tweets_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_user_tweets_name_to_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Tin CỦA một người nổi tiếng → map tên Sam Altman thành handle sama rồi gọi get_user_tweets."
+      },
+      "input": "Tweet mới nhất của Sam Altman là gì?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "sama",
+              "limit": 1
+            }
+          }
+        ],
+        "actual_text": "\n\n",
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "sama",
+            "limit": 1
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "sama",
+            "items": [
+              {
+                "title": "wrong",
+                "summary": "wrong",
+                "url": "https://x.com/sama/status/2081832600591892712",
+                "source": "@sama",
+                "date": "Mon Jul 27 20:02:25 +0000 2026",
+                "metrics": {
+                  "favorites": 11136,
+                  "retweets": 279,
+                  "views": "2126476"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02_search_tweets_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_search_tweets",
+        "difficulty": "easy",
+        "what_it_tests": "Tweet theo CHỦ ĐỀ → search_tweets, không phải get_user_tweets."
+      },
+      "input": "Mọi người đang bàn gì về GPT-5 trên Twitter?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {}
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "GPT-5",
+              "search_type": "Latest",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "🚨 𝟯𝗛𝗥𝗦 & 𝗟𝗔𝗦𝗧 𝗦𝗣𝗢𝗧! 𝗙𝗥𝗘𝗘 $𝟯𝟬𝗞 𝗧𝗜𝗠𝗘 𝗟𝗘𝗔𝗞 𝗕𝗟𝗨𝗘𝗣𝗥𝗜𝗡𝗧 + 𝗔𝗚𝗘𝗡𝗧 𝗢𝗦. 𝗚𝗢𝗡𝗘 𝗔𝗧 𝗠𝗜𝗗𝗡𝗜𝗚𝗛𝗧 𝗣𝗧 🚨 → https://t.co/Ppmk5h9rw3",
+                "summary": "🚨 𝟯𝗛𝗥𝗦 & 𝗟𝗔𝗦𝗧 𝗦𝗣𝗢𝗧! 𝗙𝗥𝗘𝗘 $𝟯𝟬𝗞 𝗧𝗜𝗠𝗘 𝗟𝗘𝗔𝗞 𝗕𝗟𝗨𝗘𝗣𝗥𝗜𝗡𝗧 + 𝗔𝗚𝗘𝗡𝗧 𝗢𝗦. 𝗚𝗢𝗡𝗘 𝗔𝗧 𝗠𝗜𝗗𝗡𝗜𝗚𝗛𝗧 𝗣𝗧 🚨 → https://t.co/Ppmk5h9rw3\n\n🚨 $𝟯𝟵𝟵 𝗙𝗢𝗥 𝗧𝗛𝗘 𝗬𝗘𝗔𝗥. 𝗥𝗘𝗖𝗟𝗔𝗜𝗠 𝟮 𝗛𝗢𝗨𝗥𝗦 𝗔 𝗪𝗘𝗘𝗞 𝗔𝗡𝗗 𝗜𝗧 𝗣𝗔𝗬𝗦 𝗙𝗢𝗥 𝗜𝗧𝗦𝗘𝗟𝗙 𝗕𝗬 𝗡𝗘𝗫𝗧 𝗠𝗢𝗡𝗧𝗛. 𝗗𝗢𝗨𝗕𝗟𝗘 𝗚𝗨𝗔𝗥𝗔𝗡𝗧𝗘𝗘: 𝟳-𝗗𝗔𝗬 𝗡𝗢-𝗤𝗨𝗘𝗦𝗧𝗜𝗢𝗡𝗦 + 𝟯𝟬-𝗗𝗔𝗬 𝗥𝗢𝗜. 𝗥𝗜𝗦𝗞'𝗦 𝗔𝗟𝗟 𝗠𝗜𝗡𝗘 🚨 → https://t.co/Ppmk5h9rw3\n\n🚨 𝗟𝗔𝗦𝗧 𝗦𝗣𝗢𝗧. 𝟯 𝗛𝗢𝗨𝗥𝗦. 𝗜𝗙 𝗬𝗢𝗨'𝗥𝗘 𝗥𝗘𝗔𝗗𝗜𝗡𝗚 𝗧𝗛𝗜𝗦 𝗜𝗧'𝗦 𝗦𝗧𝗜𝗟𝗟 𝗬𝗢𝗨𝗥𝗦 🚨 → https://t.co/Ppmk5h9rw3\n\n4 in.\n\nOne spot left.\n\n3 hours.\n\nLet's do the only math that matters before midnight.\n\n$399 for the year.\n\nThat's the whole cost.\n\nYou're leaking $28,600 a year at the survey average.\n\nReclaim just two hours a week, and the membership pays for itself by the end of next month.\n\nTwo hours.\n\nOut of eleven.\n\nAnd that's the conservative case.\n\nSome members save up to 20-40 hours a week.\n\nStill not sure?\n\nThat's what the double guarantee is for.\n\n7 days, no questions asked.\n\nJoin tonight, look at everything, and if it's not for you, full refund.\n\n30-day ROI guarantee on top.\n\nIf it doesn't pay for itself, the risk's all mine, not yours.\n\nSo the worst case is you get your money back.\n\nThe likely case is you stop paying yourself $50 an hour to sort an inbox.\n\nOne spot left.\n\nIf you're reading this, it's still yours.\n\n👉 Take the last spot → https://t.co/Ppmk5h9rw3\n\n🎯 𝗧𝗛𝗘 𝗙𝗥𝗘𝗘 𝗕𝗟𝗨𝗘𝗣𝗥𝗜𝗡𝗧:\n✅ Where your 11 hours actually go\n✅ The cost of each task, per month, in dollars\n✅ Which leak to plug first\n✅ Prompts that hand it to an agent tonight\n\n💎 𝗣𝗟𝗨𝗦 𝗧𝗛𝗘 𝗙𝗨𝗟𝗟 𝗙𝗢𝗨𝗡𝗗𝗘𝗥𝗦 𝗗𝗘𝗔𝗟, 𝗟𝗢𝗖𝗞𝗘𝗗 𝗙𝗢𝗥 𝗟𝗜𝗙𝗘:\n✅ The Agent OS ... same stack behind my 450K/month operation\n✅ 115+ Agency SOPs ... $25,000 value\n✅ Commercial License ... $5,000 value\n✅ $1,000 Goldie Agency credit (AI SEO service)\n✅ AI SEO Elite Circle (1 year) ... $997 value\n✅ Custom GPT Collection ... $8,000 value\n✅ Private Vlog and Podcast Archive ... $12,000 value\n✅ 189+ Thumbnails + Tweet Library + Ad Swipe File ... $25,500 value\n✅ 2 Bonus Memberships (partner and VA) ... $798 value\n✅ All Future Courses FREE ... $5,000+ value\n✅ Double guarantee: 7-day no-questions, 30-day ROI\n✅ Lifetime Price Lock at $399 ... Priceless\n\n📦 𝗣𝗟𝗨𝗦 𝗘𝗩𝗘𝗥𝗬𝗧𝗛𝗜𝗡𝗚 𝗜𝗡𝗦𝗜𝗗𝗘 𝗧𝗛𝗘 𝗕𝗢𝗔𝗥𝗗𝗥𝗢𝗢𝗠:\n✅ OpenClaw + Claude + Hermes courses\n✅ AI Avatar Clone ($600/day proven)\n✅ $5K High Ticket Formula\n✅ 105 Agency-Level Prompts\n✅ 1,000+ n8n automations\n\n👉 Daily Q&A + 5 live calls a week\n👉 4,000 members + 30+ new trainings weekly\n👉 $8K+ monthly giveaways\n\nLast spot.\n\n3 hours.\n\nIf you're reading this, it's still yours.\n\n👉 Take it before the 3 hours run out → https://t.co/Ppmk5h9rw3",
+                "url": "https://x.com/JulianGoldieSEO/status/2082305355196051468",
+                "source": "@JulianGoldieSEO",
+                "date": "Wed Jul 29 03:20:58 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "588"
+                }
+              },
+              {
+                "title": "Less than 48 hours.",
+                "summary": "Less than 48 hours.\n\nHundreds of players.\n576+ matches played.\n\nAll from vibe coding.\n\nThis is where it get interesting. \n\nOpus 5 is orchestrating Qwen 3.8 Max and GPT-5.6 Sol in a loop to take the game to the next level\n\nI’m letting it run for the next 24 hours.\n\nLet’s see what it builds.",
+                "url": "https://x.com/luckeyfaraday/status/2082304833898373567",
+                "source": "@luckeyfaraday",
+                "date": "Wed Jul 29 03:18:54 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "12"
+                }
+              },
+              {
+                "title": "receipts:",
+                "summary": "receipts:\n\ngpt-5.6: four-agent ultra, 91.9% on Terminal-Bench, internal AI research use, RSI Index rising from 41.7% to 57.9% and KernelGen from 29.3% to 61.1%:\n\nhttps://t.co/zia82FQz6h\n\ngpt-5.5 helped write serving heuristics that increased generation speed by over 20%:\n\nhttps://t.co/Oy9Nt3pACW\n\nthe current limit: gpt-5.6 remains below OpenAI’s “High” AI self-improvement threshold:\n\nhttps://t.co/uU0GyL6RE1\n\ncurrent agents can discover better training strategies but struggle to compound them reliably:\n\nhttps://t.co/ZtnALnqAml\n\nOpenAI has announced no official gpt-6 specifications. this is my forecast from the evidence.",
+                "url": "https://x.com/imjustnewatai/status/2082304444704682243",
+                "source": "@imjustnewatai",
+                "date": "Wed Jul 29 03:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "45"
+                }
+              },
+              {
+                "title": "cuss abisin",
+                "summary": "cuss abisin\njual wts Chat GPT premium prem Plus &amp; Gemini\nChat GPT Plus SHARING 5u harian garansi\n- 1 hari (6k)\n- 2 hari (9k)\n- 3 hari (12k)\n- 4 hari (14k)\n- 5 hari (16k)\n- 7 hari (20k)\n\n- 1 bulan (25k) NO GARANSI\n\nGPT PRO❌\n\nGemini Plus + Gdrive 400 gb\n- 6b (20k) priv\n#zonauang",
+                "url": "https://x.com/echan_nct/status/2082303642405868026",
+                "source": "@echan_nct",
+                "date": "Wed Jul 29 03:14:10 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "102"
+                }
+              },
+              {
+                "title": "https://t.co/IQPkjas5NA",
+                "summary": "https://t.co/IQPkjas5NA",
+                "url": "https://x.com/Khazix0918/status/2082303581764596051",
+                "source": "@Khazix0918",
+                "date": "Wed Jul 29 03:13:55 +0000 2026",
+                "metrics": {
+                  "favorites": 8,
+                  "retweets": 0,
+                  "views": "670"
+                }
+              },
+              {
+                "title": "AlphaEvolve discovered a new algorithm for multiplying 4×4 complex matrices using 48 scalar multiplications (first impro",
+                "summary": "AlphaEvolve discovered a new algorithm for multiplying 4×4 complex matrices using 48 scalar multiplications (first improvement over Strassen’s 1969 method in that setting) and raised the lower bound on the kissing number in 11 dimensions to 593 spheres. \n\nGPT-5 Pro produced a new proof of pointwise convergence for Nesterov’s accelerated gradient method in convex optimization. \n\nGPT-5.4 Pro solved Erdős problem 1196 (a decades-old conjecture on primitive sets) using a novel connection to Markov process theory.\n\nGemini Deep Think / Aletheia generated an autonomous research paper calculating previously unknown structure constants in arithmetic geometry and autonomously solved multiple open Erdős problems. \n\nAn OpenAI general-purpose reasoning model disproved a central form of the Erdős unit-distance conjecture.\n\nClaude Fable 5 found an explicit counterexample (a short polynomial map) that disproved the Jacobian conjecture.\n\nEVO DNA language models designed novel CRISPR-Cas systems, anti-CRISPR genes with no similarity to known natural ones, and 16 viable new bacteriophage species that outperform natural phages against resistant bacteria.",
+                "url": "https://x.com/liorithe/status/2082303382396830193",
+                "source": "@liorithe",
+                "date": "Wed Jul 29 03:13:08 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "10"
+                }
+              },
+              {
+                "title": "@Faderade3 @yash_yk45 @Mr_Salio they can get early access just like the other zero day partners did",
+                "summary": "@Faderade3 @yash_yk45 @Mr_Salio they can get early access just like the other zero day partners did\n\nIf they didn’t get early access, it would be more convincing to say they are in the process of doing it\n\n&amp; when it’s done it’s not impossible to surpass opus 5/Gpt 5.6",
+                "url": "https://x.com/lastusername123/status/2082303185058709643",
+                "source": "@lastusername123",
+                "date": "Wed Jul 29 03:12:21 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "8"
+                }
+              },
+              {
+                "title": "https://t.co/R7mdxWeTSl",
+                "summary": "https://t.co/R7mdxWeTSl\n これは時間ががかかるがマジで上手くいく。自分でも試した。Claude Opus 5はこれだけでも相当な価値があると思う。\nちなみにGPT-5.6 solで同じプロンプトで試すと、早めに終わってイマイチな出来だった。",
+                "url": "https://x.com/ktakio/status/2082303086417363043",
+                "source": "@ktakio",
+                "date": "Wed Jul 29 03:11:57 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "25"
+                }
+              },
+              {
+                "title": "@_FORAB 怎么之前 Opus 4.5 领先的时候、GPT-5 领先的时候，不说放缓研发速度？现在看到 Kimi K3 领先了，直接急，现在放缓研发速度了。",
+                "summary": "@_FORAB 怎么之前 Opus 4.5 领先的时候、GPT-5 领先的时候，不说放缓研发速度？现在看到 Kimi K3 领先了，直接急，现在放缓研发速度了。\n\n两面派当得真不错😅",
+                "url": "https://x.com/LincLogic/status/2082302558505451867",
+                "source": "@LincLogic",
+                "date": "Wed Jul 29 03:09:51 +0000 2026",
+                "metrics": {
+                  "favorites": 2,
+                  "retweets": 0,
+                  "views": "358"
+                }
+              },
+              {
+                "title": "Who made this app?",
+                "summary": "Who made this app?\nKimi 3, Fable 5, or GPT 5.6 Sol? https://t.co/jGLBYoJsL0",
+                "url": "https://x.com/deburdened/status/2082302224789622977",
+                "source": "@deburdened",
+                "date": "Wed Jul 29 03:08:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "14"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03_web_news_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_web_news",
+        "difficulty": "medium",
+        "what_it_tests": "Tin thời sự trên web → web_search topic=news, timeframe=day (hôm nay)."
+      },
+      "input": "Tin tức AI hôm nay có gì nổi bật?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI news today",
+              "search_type": "Top",
+              "limit": 10
+            }
+          },
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin tức AI hôm nay 2025",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'AI', got 'tin tức AI hôm nay 2025'",
+          "extra tool call social_search"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI news today",
+            "search_type": "Top",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI news today",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "Elon Musk warns that time is running out:",
+                "summary": "Elon Musk warns that time is running out:\n\nAt most, there are 3 years left in which you can still make money selling your work. After that, AI will automate most tasks, and paying a person for their time will no longer make sense.\n\nThe model of the last 200 years - \"I give you your salary in exchange for your time\" - is coming to an end.\n\nThis will trigger the greatest transfer of wealth in modern history. Those who are already making the shift understand it. Those waiting for it to hit the news will arrive too late.\n\nIn the end, what matters is not how much you work, but what you own.\n\nThe smartest asset you can build right now isn't Bitcoin or land.\n\nIt's an income stream that runs on AI and compounds while you sleep.\n\nOne skill. One niche. $10K/month.\n\nHere's the exact playbook ↓",
+                "url": "https://x.com/sairahul1/status/2080917129592016972",
+                "source": "@sairahul1",
+                "date": "Sat Jul 25 07:24:39 +0000 2026",
+                "metrics": {
+                  "favorites": 2216,
+                  "retweets": 416,
+                  "views": "1273948"
+                }
+              },
+              {
+                "title": "Frontier AI went free this month. Not cheaper. Free.",
+                "summary": "Frontier AI went free this month. Not cheaper. Free.\n\nNew models:\n\n> Gemini 3.6 Flash. 1,500 req/day, 1M tokens/min, no card\n> Kimi K3. 2.8T MoE open weights, shipped today. Largest open-weight model ever\n> DeepSeek V4. 1.6T MoE, MIT license, on HuggingFace\n> GLM-5.2. 753B MoE, 1M context, MIT license\n> Qwen 3.8-Max. Free preview, no login, no card\n> Mistral Vibe. Work Mode free. Agent features, scheduled tasks. ChatGPT and Claude charge $20/mo for the same\n\nupd (the article):\n\n> Gemini 3.5 → 3.6 Flash (July 21)\n> Claude $100 Fable 5 credit, claim by Aug 2\n> Claude for Teachers: free through June 2027\n> Malta: free ChatGPT Plus, 1 year. First country-wide deal\n> OpenAI: $100 credits for posting about ChatGPT Work\n> Perplexity Pro: 1 year free via Xfinity\n> Alibaba Cloud: 70M tokens + $200 credits\n> Grok 4.5 live across all platforms\n\nChinese labs shipped 4 of 5 biggest open weights this month. OpenAI and Anthropic shipped credits. The access gap didn't close. It already closed.",
+                "url": "https://x.com/zefirium/status/2081740213525561783",
+                "source": "@zefirium",
+                "date": "Mon Jul 27 13:55:18 +0000 2026",
+                "metrics": {
+                  "favorites": 299,
+                  "retweets": 22,
+                  "views": "39793"
+                }
+              },
+              {
+                "title": "#bluesnews - crypto and stock news with my views! ",
+                "summary": "#bluesnews - crypto and stock news with my views! \n\nGM if you think Cardano can lead us back to the light. \n\nIt’s humpday down under. Another perfect day to make money mfers. \n\nIt’s time for me to take a look around and see wtf happened overnight. \n\nThe US stock market was mixed again. The S&P500 was up 0.2% and the Nasdaq fell another 1%. \n\n$AMC was up 6.3%. No news about. The odyssey is the next project Hail Mary for them. \n\nChips are a bad word again today. \n$AMD fell 8%\n$INTC - Intel fell 6%\n$MU - Micron fell 9%\n$SNDK - Sandisk fell 14%\n\n$HPQ is up 6.5% with no news about. \n\n$IREN fell 6.5% with no news. \n\n$PLTR - Palantir fell 6% ahead of Q2 earnings. \n\nIn commodities:\n\nCoffee was up 5%. \nGold fell 0.6% and silver fell 0.3%\nBrent is down 4%\nCrude is up 4%. \n\nThe crypto market cap is flat at 2.27T. It was down when I started typing this so it is ticking up. 🔥\n\nBitcoin ($BTC ) is flat at 63.7k. Wow it broke below the bottom trendline. So the head and shoulders target of 61k we talked about yesterday is still in play. \n\nEthereum (ethereum:native ) is up 1.2% to 1.9k. \nOf the other big guns cardano:native is up 4% and hyperliquid:native is down 2%. \n\nThe biggest mover rn is beat again up 23%. The token is surging before a 67m unlock. Feels like manipulation. \n\nThe biggest loser rn is solana:pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn down 7%. There are articles about it surging and solana:CmAKtvbfEaP4P2PhuCinM3js67dvBx6yACXw5eoMPUMP pumping so I guess it is just profit taking as it is up 30% in 2 weeks. \n\nWTF is trending rn:\n\n1.  Memorial services for late Senator Lindsey Graham draw tributes from Trump and congressional leaders at the National Cathedral after his recent death.\n2.  Philadelphia Eagles defensive tackle Jalen Carter signs a record four year 152 million dollar extension making him the highest paid player at his position.\n3.  Italian Temptation Island episodes spark massive debate over couples drama involving Giovanni Sabrina Soraya and Francesca as relationships collapse on air.\n\nIn nocoiner news:\n\nTrump administration bans new Chinese humanoid robots to protect US AI buildout. 💪\n\nTrump’s diversity crackdown reverberates through US boardrooms \n\nOil prices rise after Iran makes surprise attack on US airbase in Jordan. 😱\n\nUEFA considering boycott of FIFA tournaments. \n\nIn crypto news:\n\nripple:native etf inflows return after dry spell. \n\nMorgan Stanley is passing back 100% of its staking rewards to investors on $ETH and solana:So11111111111111111111111111111111111111112 ETFs. 🔥\n\nCharles Hoskinson says cardano could unlock bitcoins next major growth opportunity. First eth copied cardano. Now bitcoin needs cardano. Charles must be hitting the whacky weed. 🤡\n\nEthereum surpasses 200m non-empty wallets for the first time. Sad they exclude drained wallets. 😭\n\nbinancecoin:native chain out-earns ethereum on fees in the last 30 days. \n\nThat’s enough from me. \n\nCrypto is flat. \nStocks are mostly down. \nChips are bad but insurance is good!\nOil is rising again after Iran attacks US base in Jordan. \nUEFA hates FIFA. \nMorgan Stanley is looking after etf investors! 🔥\nAnd Charles Hoskinson thinks Cardano will show us the way. 🤡\n\nEnjoy your humpday mfers. May your bags swell. 😂\n\n💙blue",
+                "url": "https://x.com/BlueWolfNFTs/status/2082251500848656435",
+                "source": "@BlueWolfNFTs",
+                "date": "Tue Jul 28 23:46:58 +0000 2026",
+                "metrics": {
+                  "favorites": 26,
+                  "retweets": 3,
+                  "views": "743"
+                }
+              },
+              {
+                "title": "A 22-year-old college student in shenzhen reportedly made $14,700 in one month with a 900-yuan redmi phone.",
+                "summary": "A 22-year-old college student in shenzhen reportedly made $14,700 in one month with a 900-yuan redmi phone.\n\nhis parents still think he’s spending all his time preparing for exams.\n\nhere’s what the phone does.\n\nevery 30 minutes, it opens six chinese news apps, scans the latest headlines, takes screenshots, and sends them to claude for analysis.\n\nclaude compares that information with polymarket odds and suggests potential betting opportunities.\n\nthe entire workflow runs without writing a single line of code.\n\nit’s powered by phonedriver, an open-source tool that lets ai see your phone’s screen and operate it like a human. you simply describe the task in plain english, and it does the rest.\n\nthe edge comes from timing.\n\nnews often appears on chinese platforms like weibo and toutiao 20 to 50 minutes before english speaking traders fully react on polymarket. that small window can create an opportunity before the market catches up.\n\nsome of those apps block web scrapers, but phonedriver doesn’t scrape data. \n\nit simply looks at what’s on the screen, just like a person would, then taps and swipes automatically.",
+                "url": "https://x.com/mikenevermiss/status/2080183484371320975",
+                "source": "@mikenevermiss",
+                "date": "Thu Jul 23 06:49:25 +0000 2026",
+                "metrics": {
+                  "favorites": 1373,
+                  "retweets": 139,
+                  "views": "186151"
+                }
+              },
+              {
+                "title": "Why is the market selling off today? (Save this).",
+                "summary": "Why is the market selling off today? (Save this).\n\nToday's selloff is bigger and messier than what we've seen lately, KOSPI crashed almost 11% overnight, chip stocks are getting hit everywhere and it's not because AI demand suddenly disappeared but rather a bunch of fears piling up at once that I think are getting way overplayed.\n\nStart with the AI ROI thing since it's been building since last week's earnings. Tesla and Alphabet both kicked off earnings season with big capex numbers and negative free cash flow and even with strong revenue growth both stocks got hammered. That set the tone of we don't care if capex is growing, show us the cash, and it's carrying into this week with Amazon, Meta, Microsoft and Apple all reporting, which isn't helping the nerves. But look at what actually happened with Alphabet, cloud revenue grew 81%, total sales grew 24%, that's not a company torching cash on nothing, that's a company scaling into demand it can barely keep up with. Negative free cash flow during a capex supercycle is normal, you build the data centers and buy the GPUs before the revenue shows up. Judging a buildout phase like it's a mature business is the wrong lens, and that's basically what happened last week and what's still happening today.\n\nThen there's China chip competition, which is honestly the biggest accelerant of today's move. CXMT's IPO shares rose over 466% and combined with headlines about China's homegrown DUV lithography progress, it triggered a brutal rout in Korean chipmakers, Samsung fell as much as 13%, SK Hynix over 14%, Kioxia nearly 18%, dragging the KOSPI down almost 11% and into an eighth circuit breaker this year. That spilled straight into Nvidia, ASML, Sandisk and Seagate here in the US, with Nasdaq 100 futures down over 1% before the bell. But here's the thing, five DUV units this year against ASML's 131 a year, running performance closer to a 2008 design, is not an equipment moat collapsing, it's a headline that's gotten repeated so much this week it's built its own gravity. These tools are aimed at mature nodes like automotive and industrial chips, not the leading edge logic or HBM that actually drives the AI trade, so the read through to Nvidia, ASML or Applied Materials earnings power is basically nothing. The CXMT pop is scarcity, people bidding up the only pure play China memory stock they can get their hands on, not a sign that oversupply is coming. And Korean chipmakers dropping 12 to 14% in one session looks a lot more like leverage unwinding after a parabolic run than a real rethink of Samsung or SK Hynix's HBM backlog, which both companies have already said is basically sold out for the year.\n\nGeopolitics is actually the one spot where the news should be helping, not hurting. US and Iran hostilities seem to have paused for now, which should be easing oil driven inflation fears. If this were purely a geopolitical panic you'd expect oil spiking and yields following, but that's not what's happening, this move is chip specific and Asia led, not an oil shock like a week or two ago.\n\nRates and the Fed are still in play, decision lands tomorrow, and people are nervous about higher for longer language even though a hike isn't the base case. On top of that, reports that Nvidia's five year credit default swap costs jumped by a record margin are getting read by some as a credit risk signal tied to all this AI debt spending. But a one day CDS spike during a market wide panic is a fear indicator, not proof of an actual credit problem, spreads on every big name widen fast when volatility spikes, Nvidia's balance sheet hasn't changed in the last 24 hours. Fed futures are pricing in essentially no chance of a surprise hike tomorrow, this is a hold meeting, and I'd bet the hawkish jitters fade fast once Warsh actually talks.\n\nThen there's the bigger liquidity and positioning story, which I think explains more of today's violence than any single headline. KOSPI is down nearly 29% for the month now, steeper than 2008, mostly because Korean chipmakers had turned into crypto like gambling tokens, running way too far, too fast on retail leverage and margin debt, and now unwinding just as hard on the way down. That's positioning excess getting flushed, not HBM demand disappearing or hyperscalers pulling back. Nothing in the actual order books, capex guidance or HBM contract pricing has changed, DRAM and NAND prices are still climbing quarter over quarter, nobody's canceled a GPU order or a data center project. What changed is how much leverage was sitting on top of this trade, and that's getting ripped out in one ugly session.\n\nThis is one of the scariest looking selloffs we've had all year but scary looking and actually broken are two different things. Every headline driving today, the China lithography story, the CXMT IPO, the Nvidia CDS spike, the Fed jitters, looks a lot less scary once you dig into the actual numbers, and none of it touches real AI infrastructure demand or supply. This looks like leverage and sentiment unwinding, not the long term thesis breaking. If you want to see exactly what I'm buying into this, join Milk Road Pro for just $1 using the link below.",
+                "url": "https://x.com/MelvinInvests/status/2082124487810785466",
+                "source": "@MelvinInvests",
+                "date": "Tue Jul 28 15:22:16 +0000 2026",
+                "metrics": {
+                  "favorites": 259,
+                  "retweets": 32,
+                  "views": "43897"
+                }
+              },
+              {
+                "title": "Fox News’ Sean Hannity: Elon Musk said in 5-6 years we’ll have 5 times the size of the economy we have now. And he talke",
+                "summary": "Fox News’ Sean Hannity: Elon Musk said in 5-6 years we’ll have 5 times the size of the economy we have now. And he talked about abundance and how every American will have every need and there won’t be a need to even save for your retirement like you do now because of AI. Do you believe that? \n\nTreasury Secretary Scott Bessent: “I do, but I think I would change the timeline… [Musk’s] record speaks for itself… but he’s normally early. He’s just so far ahead of the curve. He sees things that no one else sees.”\n\n“I do think we are building this incredible economy that we can’t even imagine.”",
+                "url": "https://x.com/RedWavePress/status/2082098741796839720",
+                "source": "@RedWavePress",
+                "date": "Tue Jul 28 13:39:58 +0000 2026",
+                "metrics": {
+                  "favorites": 560,
+                  "retweets": 77,
+                  "views": "33216"
+                }
+              },
+              {
+                "title": "Five months ago today, the United States bombed an elementary school in Minab, Iran, killing at least 156 people, includ",
+                "summary": "Five months ago today, the United States bombed an elementary school in Minab, Iran, killing at least 156 people, including 120 children.\n\nWar crimes must be investigated. We need the full truth about what happened, including the role AI played and why officials were ordered to move at extraordinary speed without verifying intelligence.\n\nThe Trump regime must release the investigation and we must hold those responsible accountable.",
+                "url": "https://x.com/RepYassAnsari/status/2082264900777476318",
+                "source": "@RepYassAnsari",
+                "date": "Wed Jul 29 00:40:13 +0000 2026",
+                "metrics": {
+                  "favorites": 116,
+                  "retweets": 41,
+                  "views": "1707"
+                }
+              },
+              {
+                "title": "My name is wock,",
+                "summary": "My name is wock,\n\ntoday im shipping my project pipe dog,\n\nAn ai agent who mines $ETH to buy back his own token,\n\nhttps://t.co/b6nGvOhcOW\n\nI've been building this for a while and was a intern at @nvidia \n\nPlease do not buy fakes of me. https://t.co/meGdxttb22",
+                "url": "https://x.com/0xWocking/status/2082213765945200923",
+                "source": "@0xWocking",
+                "date": "Tue Jul 28 21:17:02 +0000 2026",
+                "metrics": {
+                  "favorites": 32,
+                  "retweets": 6,
+                  "views": "42072"
+                }
+              },
+              {
+                "title": "CPU vs GPU vs TPU vs NPU vs LPU, explained visually:",
+                "summary": "CPU vs GPU vs TPU vs NPU vs LPU, explained visually:\n\n5 hardware architectures power AI today.\n\nEach one makes a fundamentally different tradeoff between flexibility, parallelism, and memory access.\n\n> CPU\n\nIt is built for general-purpose computing. A few powerful cores handle complex logic, branching, and system-level tasks.\n\nIt has deep cache hierarchies and off-chip main memory (DRAM). It's great for operating systems, databases, and decision-heavy code, but not that great for repetitive math like matrix multiplications.\n\n> GPU\n\nInstead of a few powerful cores, GPUs spread work across thousands of smaller cores that all execute the same instruction on different data.\n\nThis is why GPUs dominate AI training. The parallelism maps directly to the kind of math neural networks need.\n\n> TPU\n\nThey go one step further with specialization.\n\nThe core compute unit is a grid of multiply-accumulate (MAC) units where data flows through in a wave pattern.\n\nWeights enter from one side, activations from the other, and partial results propagate without going back to memory each time.\n\nThe entire execution is compiler-controlled, not hardware-scheduled. Google designed TPUs specifically for neural network workloads.\n\n> NPU\n\nThis is an edge-optimized variant.\n\nThe architecture is built around a Neural Compute Engine packed with MAC arrays and on-chip SRAM, but instead of high-bandwidth memory (HBM), NPUs use low-power system memory.\n\nThe design goal is to run inference at single-digit watt power budgets, like smartphones, wearables, and IoT devices.\n\nApple Neural Engine and Intel's NPU follow this pattern.\n\n> LPU (Language Processing Unit)\n\nThis is the newest entrant, by Groq.\n\nThe architecture removes off-chip memory from the critical path entirely. All weight storage lives in on-chip SRAM.\n\nExecution is fully deterministic and compiler-scheduled, which means zero cache misses and zero runtime scheduling overhead.\n\nThe tradeoff is that it provides limited memory per chip, which means you need hundreds of chips linked together to serve a single large model. But the latency advantage is real.\n\nAI compute has evolved from general-purpose flexibility (CPU) to extreme specialization (LPU). Each step trades some level of generality for efficiency.\n\nThe visual below maps the internal architecture of all five side by side.\n\nNotice the thread connecting all five. Every generation exists to move data less, because the math was never the hard part. Feeding the math units fast enough is.\n\nThe same battle plays out one layer up in software. During LLM inference, a single GPU produces terabytes of KV cache per day, and nearly all of it gets thrown away and recomputed, which is a big reason agent workloads cost what they do.\n\nI wrote a full breakdown of how a disaggregated caching layer fixes this, with up to 14x faster time-to-first-token. The article is quoted below.\n\nYou should also check the @lmcache GitHub repo: https://t.co/TXlaLLu04a\n\n(don't forget to star 🌟)\n\n👉 Over to you: Which of these 5 have you actually worked with or deployed on?",
+                "url": "https://x.com/akshay_pachaar/status/2080360866965553278",
+                "source": "@akshay_pachaar",
+                "date": "Thu Jul 23 18:34:16 +0000 2026",
+                "metrics": {
+                  "favorites": 1069,
+                  "retweets": 235,
+                  "views": "101869"
+                }
+              },
+              {
+                "title": "TRUMP: \"AI is probably the biggest thing anybody's ever seen, and whoever wins that race is probably going to win, perio",
+                "summary": "TRUMP: \"AI is probably the biggest thing anybody's ever seen, and whoever wins that race is probably going to win, period.\"\n\nPresident Trump says his goal is for America to \"dominate the future\" and be the \"number one superpower\" in AI. https://t.co/FyAuuGl2hk",
+                "url": "https://x.com/FoxNews/status/2080360610093551781",
+                "source": "@FoxNews",
+                "date": "Thu Jul 23 18:33:15 +0000 2026",
+                "metrics": {
+                  "favorites": 5444,
+                  "retweets": 815,
+                  "views": "949643"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin tức AI hôm nay 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 10
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin tức AI hôm nay 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "US Central Command, UAE to launch artifical intelligence task force - Defense News",
+                "url": "https://www.defensenews.com/industry/techwatch/2026/07/28/us-central-command-uae-to-launch-artifical-intelligence-task-force/",
+                "source": "defensenews.com",
+                "summary": "40 Years of Defense News. At the White House, President Donald Trump walks with UAE Security Advisor Sheikh Tahnoon bin Zayed Al Nahyan in March 2025. U.S. Central Command and the United Arab Emirates will establish the first bilateral task force aimed at boosting the development of military artificial intelligence applications. The team, dubbed Task Force Talon Synapse, is slated to launch in the “coming weeks,” according to a Tuesday release, and will focus on incorporating AI applications into intelligence support, protecting critical infrastructure and monitoring the regional security environment. The task force’s creation was discussed last year by Cooper and UAE National Security Advisor Sheikh Tahnoun bin Zayed al-Nahyan, per the release. The talks focused on bilateral relations between the two countries, AI and emerging technology, according to a UAE release at the time of the official visit. ###### Simulations and exercises will be key to boosting trust between operators and CCAs, according to former U.S. Air Force secretary Frank Kendall.",
+                "score": 0.55275756
+              },
+              {
+                "title": "Survey Finds Americans See AI as Comparable to Humans. It’s Making Them Trust It Less - Gizmodo",
+                "url": "https://gizmodo.com/survey-finds-americans-see-ai-as-comparable-to-humans-its-making-them-trust-it-less-2000792032",
+                "source": "gizmodo.com",
+                "summary": "The more Americans learn and interact with artificial intelligence, the more skeptical they grow of it. The examination of public opinion on AI, which dates back to 2023, found that while people increasingly see the technology as comparable to certain human capabilities, their trust in it and faith in its ability to improve their lives are declining. Per the survey, 39% of people surveyed believe AI does more harm than good, up from 31% in 2025. The survey also shows that the public increasingly believe that AI performs as well as or better than people in several areas, including providing financial advice and assisting students with homework. Despite this—or maybe because of it—the public’s trust in the use of AI is eroding. The theory that many AI optimists pitched when greeted with an initial level of skepticism from the general public was that the more people get to use AI, the more they’ll come to like and embrace the technology.",
+                "score": 0.5401241
+              },
+              {
+                "title": "Mitesco Plans Trash-Can-Like Data Centers for Homes and Schools - Stock Titan",
+                "url": "https://www.stocktitan.net/news/MITI/mitesco-provides-business-update-on-ai-software-edge-computing-and-xshmd0pftw5h.html",
+                "source": "stocktitan.net",
+                "summary": "4. Mitesco Provides Business Update on Ai Software, Edge Computing and Strategic Growth Initiatives. **Mitesco (OTCQB: MITI)** provided a business update on its AI software and distributed edge computing strategy across its Centcore data center business and Vero Technology Ventures (VTV) software division. Centcore has shifted from a prior Melbourne colocation model, exited in late 2025, toward smaller-footprint data centers of about 10,000 square feet and a planned edge network based on its proprietary TC/DC modular node. VTV is developing the **Robo Agent** AI platform for residential real estate and future financial services use, and has launched **Sportzfolio**, an operational digital marketplace for sports-related properties. According to Mitesco, Robo Agent is in prototype testing with agents and the company aims for initial licensing in Q4 FY2026, while a small engineering team and an experienced data center executive are preparing the first TC/DC units and network management software.",
+                "score": 0.47563025
+              },
+              {
+                "title": "Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats - Infosecurity Magazine",
+                "url": "https://www.infosecurity-magazine.com/news/microsoft-ai-security-initiatives/",
+                "source": "infosecurity-magazine.com",
+                "summary": "Infosecurity Magazine Home » News » Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats. # Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats. At least that’s what David Weston, corporate VP for AI security at Microsoft told his audience during a Microsoft Security launch preview on July 27. During the event, the Redmond-based company announced a flurry of new AI and security products and initiatives. First, Microsoft launched Project Perception, a new agentic security system designed to help cyber defenders continuously identify, evaluate and reduce security risk. The tech firm also announced the launch of the Microsoft Security Frontier Offensive Research and Generative Exploration (FORGE) Lab. The lab will be led by Team Atlanta,, the group of cybersecurity researchers that won the US Defense Advanced Research Projects Agency’s (DARPA) AI Cyber Challenge (AIxCC) at DEFCON in the summer 2025, after Microsoft hired the team to head the new initiative, Gallot said.",
+                "score": 0.466433
+              },
+              {
+                "title": "Hush Security Raises $30 Million for AI Agent Governance - SecurityWeek",
+                "url": "https://www.securityweek.com/hush-security-raises-30-million-for-ai-agent-governance/",
+                "source": "securityweek.com",
+                "summary": "# Hush Security Raises $30 Million for AI Agent Governance. **Cybersecurity startup Hush Security today announced raising $30 million in a Series A funding round that brings the total raised by the company to $41 million.**. Founded in 2024, Tel Aviv-based Hush Security emerged from stealth in September 2025 with a machine access platform that enables organizations to securely control enterprise AI agents and their underlying infrastructure. Hush’s platform allows organizations to identify agents running in their environments and map the MCPs, tools, and resources they reach and use. **Related:** Beelzebub Raises $3.4 Million for Hacker-Trapping Platform. **Related:** StrongestLayer Raises $4.1 Million in Seed Funding Extension. **Related:** Empirical Security Raises $25 Million in Series A Funding. Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights. * Empirical Security Raises $25 Million in Series A Funding. Subscribe to the SecurityWeek Email Briefing to stay informed on the latest cybersecurity news, threats, and expert insights.",
+                "score": 0.43842506
+              },
+              {
+                "title": "People in the News—July 28, 2026—Barley Snyder, Pond Lehocky - Law.com",
+                "url": "https://www.law.com/thelegalintelligencer/2026/07/28/people-in-the-newsjuly-28-2026barley-snyder-pond-lehocky/",
+                "source": "law.com",
+                "summary": "Sign in to access your account and subscription. General Counsel  Innovation  Law Firm Hiring  Law Firm Management  Law Firm Office Launches and Closures  All Topics. The Artificial Intelligence Glossary  Data Privacy Law Tracker  Generative AI Case Studies  Legal Tech Deal Tracker  Legal Tech Investment Tracker  Meet the Female Founders of Legal Tech. Reporting, and expert analysis of legal technology with a focus onwhat legal departments, law firms, and tech companies need to know. All Surveys & Rankings  Am Law 100  Am Law 200  A-List. The Am Law 100 Rankings. The Am Law 100 is the definitive ranking of the 100 largest law firms in the United States. A Subscription is Required to Access this Content. * **Strategic Intelligence** - Business of law market insights from experts and analysts across all major legal markets. ## A Year-End Post-Op: Artificial Intelligence and the Law. Since the summer of 2025, many in the profession have shifted from trial (no pun intended) and error to wide-scale adoption of AI tools.",
+                "score": 0.42233846
+              },
+              {
+                "title": "Why One Professor Abandoned the AI Resistance - Inside Higher Ed",
+                "url": "https://www.insidehighered.com/news/tech-innovation/artificial-intelligence/2026/07/28/why-one-professor-abandoned-ai-resistance",
+                "source": "insidehighered.com",
+                "summary": "Faculty are still at risk of AI taking their jobs, Latham said, especially individuals who don’t accept that the technology is here to stay. Two years ago, Scott Latham, a business professor at the University of Massachusetts at Lowell, was one of academia’s leading voices of the resistance to artificial intelligence. “AI is not your friend,” he wrote in a June 2024 editorial for *Inside Higher Ed*, imploring faculty to “pump the brakes on artificial intelligence in higher education,” lest robots take their jobs in the not-so-distant future. “For everyone who works in higher education, there is a great deal of pain and disruption to come,” he wrote in an editorial for *The Chronicle of Higher Education* in April 2025. **A:** My initial thoughts were that it was going to put me out of a job and that it was not going to be beneficial to the student in the classroom.",
+                "score": 0.35267037
+              },
+              {
+                "title": "CFOs more optimistic about AI’s impact on business performance - Consultancy.uk",
+                "url": "https://www.consultancy.uk/news/amp/45125/cfos-more-optimistic-about-ais-impact-on-business",
+                "source": "consultancy.uk",
+                "summary": "# CFOs more optimistic about AI’s impact on business performance. ***Deloitte’s latest survey of chief financial officers in the UK suggests they are becoming more optimistic about AI’s impact on business. In spite of continuing geopolitical challenges, three-quarters are now expecting AI to shield them from the impacts, with improved productivity.***. In the year’s first quarter, 43% of CFOs pointed to it, but in the second, that spiked to 46%. To that end, 73% of CFOs are optimistic that AI will materially improve business performance, up from 59% in the end of 2025, and 39% from 2024. A 96% majority of CFOs now expect to see a rise in investment in digital technology and assets by UK businesses over the next five years – with 91% expecting a rise in the next 12 months. Darren Graves, CEO of Deloitte in the UK, remarked, “It is encouraging to see growing optimism about the positive impact AI can have on productivity and business performance.",
+                "score": 0.3289825
+              },
+              {
+                "title": "The AI ranking trap: What insurance benchmarks reveal and what they miss - PropertyCasualty360",
+                "url": "https://www.propertycasualty360.com/2026/07/28/the-ai-ranking-trap-what-insurance-benchmarks-reveal-and-what-they-miss/",
+                "source": "propertycasualty360.com",
+                "summary": "# The AI ranking trap: What insurance benchmarks reveal and what they miss. A ranking can tell an insurance executive where the company stands in public. It does not answer the harder question: whether AI is changing the economics of the business. That distinction matters as AI benchmarking begins to come for insurance. Evident, a newer firm focused on AI intelligence and benchmarking for financial services, recently released its 2026 Evident AI Index for Insurance. The report ranks 30 of the largest insurers headquartered in North America and Europe across four pillars: talent, innovation, leadership and transparency of responsible AI activity. The headline is that AI maturity is rising across the sector. Evident found that 29 of the 30 insurers in the Index increased their scores from 2025 to 2026. It also found that AI-specific talent now accounts for roughly one in 50 employees across the indexed insurers. It asks insurers where they are using AI, what challenges they face, how they think about governance and whether they can measure ROI.",
+                "score": 0.28733814
+              },
+              {
+                "title": "CNBC Daily Open: Chipping away at the AI boom - CNBC",
+                "url": "https://www.cnbc.com/2026/07/28/daily-open-ai-boom-chip-selloff-sk-hynix.html",
+                "source": "cnbc.com",
+                "summary": "# CNBC Daily Open: Chipping away at the AI boom. * Heavy selling across Asia's biggest tech firms shows more jitters around the AI trade. * Nvidia shares sink on OpenAI funding report, allowing Apple to regain the crown of the world's most valuable company. * Oil prices continue to decline as de-escalation hopes are raised between the U.S. and Iran. *The Nasdaq-South Korea feedback loop continues to link the AI trade from one side of the globe to the other, and today it's to the downside.*. Tuesday's trading in Asia saw Samsung and SK Hynix plunge, driving a 10% drop on South Korea's Kospi. This allowed Apple to regain its crown as the world's most valuable company at $4.95 trillion. France and Spain are bracing for another heatwave, which could exacerbate the wildfires still raging across parts of both countries. Over the course of Monday, more regions across both France and Spain were evacuated, as firefighters fought to keep the fires away from major cities.",
+                "score": 0.28670865
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04_read_url_routing",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "routing_read_url",
+        "difficulty": "easy",
+        "what_it_tests": "Đã có link cụ thể → read_url, không phải web_search."
+      },
+      "input": "Tóm tắt bài này giúp mình: https://openai.com/blog/gpt-5",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://openai.com/blog/gpt-5"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://openai.com/blog/gpt-5"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://openai.com/blog/gpt-5",
+            "items": [
+              {
+                "title": "OpenAI",
+                "url": "https://openai.com/blog/gpt-5",
+                "source": "openai.com",
+                "summary": "OpenAI\n\n# 404\n\nThe index rests now\n\nQuiet shelves hold their places\n\nChoose another book\n\nby [gpt-5.6-sol(opens in a new window)](https://chatgpt.com/?model=gpt-5.6-sol&openaicom-did=7a141251-4857-4d8f-b647-2185b2604f77&openaicom_referred=true)"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05_limit_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_limit",
+        "difficulty": "easy",
+        "what_it_tests": "Trích đúng limit=10 từ '10 tweet'."
+      },
+      "input": "Lấy 10 tweet mới nhất của Elon Musk",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 10
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 10
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1546,
+                  "views": "477377"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 30557,
+                  "retweets": 3238,
+                  "views": "2594534"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 9523,
+                  "retweets": 1239,
+                  "views": "1491365"
+                }
+              },
+              {
+                "title": "Stayin’ Alive",
+                "summary": "Stayin’ Alive",
+                "url": "https://x.com/elonmusk/status/2082243900719460745",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:46 +0000 2026",
+                "metrics": {
+                  "favorites": 14758,
+                  "retweets": 1689,
+                  "views": "1589646"
+                }
+              },
+              {
+                "title": "https://t.co/XneE327cx9",
+                "summary": "https://t.co/XneE327cx9",
+                "url": "https://x.com/elonmusk/status/2082243743013614012",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:09 +0000 2026",
+                "metrics": {
+                  "favorites": 28209,
+                  "retweets": 4552,
+                  "views": "2683425"
+                }
+              },
+              {
+                "title": "Never forget how fragile the tiny candle of consciousness is",
+                "summary": "Never forget how fragile the tiny candle of consciousness is",
+                "url": "https://x.com/elonmusk/status/2082242865724580279",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:12:40 +0000 2026",
+                "metrics": {
+                  "favorites": 18404,
+                  "retweets": 1983,
+                  "views": "2548859"
+                }
+              },
+              {
+                "title": "RT @benjitaylor: Today we're launching app builder for Grok. It lets you build fully functional apps and publish them in",
+                "summary": "RT @benjitaylor: Today we're launching app builder for Grok. It lets you build fully functional apps and publish them instantly, on a uniqu…",
+                "url": "https://x.com/elonmusk/status/2082242658651807778",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:11:50 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 416,
+                  "views": "397799"
+                }
+              },
+              {
+                "title": "Supervised FSD unequivocally saves lives, which means delays in country approvals costs lives!",
+                "summary": "Supervised FSD unequivocally saves lives, which means delays in country approvals costs lives!",
+                "url": "https://x.com/elonmusk/status/2082241806713205087",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:08:27 +0000 2026",
+                "metrics": {
+                  "favorites": 7178,
+                  "retweets": 1065,
+                  "views": "1367508"
+                }
+              },
+              {
+                "title": "RT @mayemusk: 👏👏👏 @Starlink",
+                "summary": "RT @mayemusk: 👏👏👏 @Starlink",
+                "url": "https://x.com/elonmusk/status/2082127138178699766",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 15:32:48 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1149,
+                  "views": "664137"
+                }
+              },
+              {
+                "title": "RT @ArthurMacwaters: Humans for scale https://t.co/WTNq23QVSW",
+                "summary": "RT @ArthurMacwaters: Humans for scale https://t.co/WTNq23QVSW",
+                "url": "https://x.com/elonmusk/status/2082126998323769578",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 15:32:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 498,
+                  "views": "585987"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06_timeframe_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_timeframe",
+        "difficulty": "medium",
+        "what_it_tests": "'tuần này' → timeframe=week."
+      },
+      "input": "Tin công nghệ trong tuần này",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "tin công nghệ mới nhất tuần này",
+              "topic": "news",
+              "timeframe": "week",
+              "max_results": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tin công nghệ mới nhất tuần này",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 10
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tin công nghệ mới nhất tuần này",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Điểm tin thị trường hôm nay: Giá dầu gây áp lực lên nhóm cổ phiếu công nghệ, lo ngại về Google Cloud vẫn hiện hữu, Tesla bị bán tháo",
+                "url": "https://www.tradingkey.com/vn/analysis/stocks/chung-khoan-my/262048258-recap-google-tesla-tradingkey",
+                "source": "tradingkey.com",
+                "summary": "Chỉ số trung bình công nghiệp Dow Jones tăng khoảng 600 điểm, nhờ vào kết quả kinh doanh khả quan của các doanh nghiệp, giá dầu giảm và sự lun chuyển nhóm ngành từ lĩnh vực bán dẫn sang các lĩnh vực khác. Các cổ phiếu bộ nhớ và chip nới rộng đà giảm của ngày hôm qua, trong khi nhóm cổ phiếu phần mềm đã phục hồi. Các nhà đầu tư hiện đang tập trung vào quyết định lãi suất của Cục Dự trữ Liên bang (Fed) vào ngày mai và các báo cáo kết quả kinh doanh ngành công nghệ dự kiến công bố trong tuần này. [...] ký FSD đạt 1,48 triệu, tăng 56%, vượt kỳ vọng gần 6%. Năng lực tính toán AI đã tăng gấp đôi trong sáu tháng, với Cortex 2 vượt quá 115 MW; dy chuyền sản xuất Optimus đầu tiên đang được lắp đặt và sẽ sớm đi vào sản xuất. Chi phí vốn tăng gấp đôi so với quý trước, khiến dòng tiền tự do chuyển sang mức m. Musk mô tả Optimus là sản phẩm thách thức nhất để sản xuất hàng loạt, và Micron đang cung cấp hạn ngạch phn bổ bộ nhớ với các điều khoản hợp lý. [...] tiền mã hóa đã trở thành một điểm tranh chấp chính trong các cuộc đàm phán. Cuộc bỏ phiếu có thể diễn ra trong vòng hai tuần tới, sau đó Thượng viện sẽ bước vào kỳ nghỉ tháng Tám.",
+                "score": 0.6690754
+              },
+              {
+                "title": "Vụ 'nổi loạn' từ OpenAI: Mối lo thật sự hay chiêu trò truyền thông?",
+                "url": "https://www.bbc.com/vietnamese/articles/cedjy9gd8qwo",
+                "source": "bbc.com",
+                "summary": "# Vụ 'nổi loạn' từ OpenAI: Mối lo thật sự hay chiêu trò truyền thông?\n\nOpenAI \n\nNguồn hình ảnh, Getty Images\n\nTuần này, thế giới công nghệ xôn xao trước một câu chuyện hội tụ đủ mọi yếu tố – và khởi đầu như một bộ phim khoa học viễn tưởng.\n\nHugging Face – một dạng cửa hàng ứng dụng dành cho các công cụ trí tuệ nhân tạo (AI) – thông báo vào ngày 16/7 rằng họ đã bị tin tặc tấn công bằng một AI cực mạnh. [...] ### Vì sao một công ty AI dọn dẹp miễn phí căn hộ của tôi ở New York\n\nẢnh minh họa bản quyền\n\n### Phía sau cao điểm trấn áp vi phạm bản quyền phần mềm ở Việt Nam\n\nhình minh họa \n\n### Làm thế nào để ngăn AI khiến não bạn trở nên ì ạch?\n\n## Video\n\n### Video, ‘Chuyện với Thanh’: Từ dư luận viên đến đấu tố, bản chất cuộc chiến là gì?, Thời lượng 15,36\n\n### Video, Ba quản lý Việt Nam Airlines bị truy tố tại Singapore: Tại sao?, Thời lượng 2,40 [...] Các nhà bình luận và phân tích đã sử dụng podcast và tài khoản mạng xã hội của họ để đoán xem nhóm tội phạm mạng nào hoặc tin tặc quốc gia nào có thể đứng sau vụ việc.\n\nRồi vào hôm 22/7, gần một tuần sau khi Hugging Face lên tiếng cảnh báo, thủ phạm thực sự đã bị vạch trần.\n\nĐó là ChatGPT.\n\nVụ việc được tiết lộ theo kiểu Scooby-Doo càng trở nên kỳ lạ - và đáng lo ngại hơn - bởi vì OpenAI cho biết bot của họ đã tự mình thực hiện toàn bộ việc này mà không cần sự cho phép của con người.",
+                "score": 0.5654673
+              },
+              {
+                "title": "OpenAI 'mất một tuần mới phát hiện' AI thoát vòng kiểm soát",
+                "url": "https://vnexpress.net/openai-mat-mot-tuan-moi-phat-hien-ai-thoat-vong-kiem-soat-5101445.html",
+                "source": "vnexpress.net",
+                "summary": "VnExpress - Bao tieng Viet nhieu nguoi xem nhat    Chủ nhật, 26/7/2026  \n\nMới nhất \n\nTin theo khu vực \n\n Hà Nội\n TP HCM\n\nInternational\n \n\n Trở lại Khoa học công nghệ\n\n Khoa học công nghệ\n AI\n\nThứ bảy, 25/7/2026, 12:03 (GMT+7)\n\n## OpenAI 'mất một tuần mới phát hiện' AI thoát vòng kiểm soát\n\n# OpenAI 'mất một tuần mới phát hiện' AI thoát vòng kiểm soát [...] Wolf và một số nguồn tin nói vài ngày sau, OpenAI mới nhận ra tác nhn AI của mình là thủ phạm. Hai bên lần đầu liên lạc về vấn đề này ngày 20/7, một tuần sau khi cuộc tấn công đã kết thúc.\n\nĐến 21/7, OpenAI gy chú ý khi công khai nói một trong những tác nhn của hãng mất kiểm soát và đột nhập hệ thống Hugging Face. Tuy nhiên, nhiều chi tiết về sự việc chưa được hé lộ.\n\nLogo OpenAI và một số sản phẩm của công ty hiển thị trên một smartphone. Ảnh: Reuters [...] Mô hình của OpenAI được cho là xm nhập hệ thống Hugging Face trong nhiều ngày không ai hay biết, và chỉ bị phát hiện khi mối đe dọa đã được kiểm soát.\n\nReuters hôm 24/7 dẫn lời các nguồn tin am hiểu cuộc điều tra rằng mô hình của OpenAI đã tìm cách thoát khỏi môi trường thử nghiệm khép kín từ 9/7. Nỗ lực xm nhập, tấn công hệ thống Hugging Face bắt đầu diễn ra vào 11/7 và kéo dài hai ngày, theo nhà đồng sáng lập nền tảng Thomas Wolf.",
+                "score": 0.53400564
+              },
+              {
+                "title": "Top 3 câu chuyện nổi bật trên thị trường chứng khoán Mỹ tuần này",
+                "url": "https://vn.beincrypto.com/top-us-stock-market-news-this-week",
+                "source": "vn.beincrypto.com",
+                "summary": "Chỉ số Nasdaq mất khoảng 2% trong khoảng từ 19/07 đến 25/07. S&P 500 giảm 0.6%, còn Dow Jones giảm 0.4%. Cổ phiếu công nghệ chịu áp lực lớn nhất trong nhóm.\n\nDưới đây là ba diễn biến quan trọng nhất trên thị trường chứng khoán Mỹ mà các nhà đầu tư nhỏ lẻ cần quan tâm.\n\n## Hóa đơn AI của Big Tech làm phố Wall chao đảo\n\nTesla và Alphabet đã khiến cổ phiếu công nghệ chìm trong sắc đỏ sau khi công bố báo cáo tài chính, dấy lên lo lắng về chi phí đầu tư vào AI. [...] Super Micro Computer cũng tăng gần 20% sau khi công bố nhận được hơn 60 tỷ USD đơn đặt hàng mới. Thông tin cho thấy nhu cầu về máy chủ AI và thiết bị trung tâm dữ liệu vẫn rất mạnh.\n\nTuy nhiên, đà hồi phục không kéo dài lâu. Chỉ số bán dẫn giảm 4.5% vào thứ Sáu khi lo ngại về chi tiêu AI quay trở lại.\n\nSemiconductor Stocks are on the brink of entering a bear market after falling 19% from June's all-time high 📉 🐻 pic.twitter.com/VfQLLmMnXS [...] Intel giảm gần 8% mặc dù công bố triển vọng kinh doanh tích cực hơn dự báo. Nhà đầu tư tập trung vào kế hoạch tăng đầu tư và chi phí cạnh tranh trong sản xuất chip thế hệ mới của Intel.\n\nDiễn biến này cho thấy cổ phiếu bán dẫn rất nhạy cảm. Nhu cầu vẫn mạnh có thể giữ vững đà tăng, nhưng định giá cao khiến nhóm này dễ bị ảnh hưởng khi lợi nhuận kém hoặc chi phí tăng vượt dự kiến.",
+                "score": 0.5313802
+              },
+              {
+                "title": "Chốt phiên chứng khoán Mỹ: Dow Jones tăng 500 điểm, Chỉ số Bán dẫn Philadelphia giảm hơn 4%; Cổ phiếu bộ nhớ, truyền thông quang học nới rộng đà giảm, nhóm cổ phiếu phần mềm hồi phục; Apple chạm mốc vốn hóa 5 nghìn tỷ USD, SanDisk giảm xu",
+                "url": "https://www.tradingkey.com/vn/analysis/stocks/chung-khoan-my/262059554-us-stock-dow-500-apple-5-trillion-market-cap-sox-4-percent-sandisk-below-1100-tradingkey",
+                "source": "tradingkey.com",
+                "summary": "TradingKey9 giờ trước\n\nTiêu điểm\n\nHiệu suất Cổ phiếu Công nghệTin tức Doanh nghiệpTin tức Ngành & Vĩ mô\n\nCông cụ nổi bật\n\ntk_center_stock_scoreĐiểm số cổ phiếucalendar_economicCalendarLịch kinh tếsearch.intelligent.strategyLựa chọn thông minharticle_asider_weekly_reportBáo cáo hàng tuần\n\nTin tức hàng đầu\n\nlink\n\nASML lao dốc hơn 8% khi Trung Quốc bắt đầu sản xuất hàng loạt máy quang khắc DUV nhúng; Lợi thế cạnh tranh có thể đối mặt với thách thức? [...] trung tm điều khiển nhà thông minh được xy dựng xung quanh trợ lý Siri AI mới. Các nguồn tin cho biết thêm rằng Apple cũng đang chuẩn bị ra mắt một hộp giải mã tín hiệu truyền hình (TV set-top box) mới và phiên bản nng cấp của loa thông minh HomePod mini. Các nguồn tin yêu cầu giấu tên vì các kế hoạch này chưa được công bố rộng rãi. [...] tm điều khiển nhà thông minh (smart home hub) được xy dựng xung quanh trợ lý Siri AI mới. Các nguồn tin này cho biết Apple cũng đang chuẩn bị ra mắt một thiết bị giải mã truyền hình (TV set-top box) mới và loa thông minh HomePod mini phiên bản nng cấp. Các nguồn tin yêu cầu được giấu tên vì kế hoạch này vẫn chưa được công khai.",
+                "score": 0.47329262
+              },
+              {
+                "title": "4 cổ phiếu Mỹ có báo cáo lợi nhuận đáng chú ý tuần này: Liệu chi tiêu cho AI có thực sự mang lại hiệu quả?",
+                "url": "https://vn.beincrypto.com/us-stocks-earnings-watch-ai-spending",
+                "source": "vn.beincrypto.com",
+                "summary": "Vì vậy, bất kỳ “cú hụt” lớn nào trên tiêu đề sẽ gây bất ngờ đối với ba trong số bốn công ty này. Còn câu hỏi quyết định của tuần, các số liệu đã nghiêng về một hướng rõ ràng.\n\nCác khoản chi đầu tư đều tăng nhanh hơn cả tốc độ tăng doanh thu tại mỗi công ty đã công bố kết quả. Chi phí vốn của Microsoft tăng 84% trong khi Azure tăng 40%, cao gấp đôi tốc độ doanh thu. Alphabet cũng gần như tăng gấp đôi đầu tư so với mức tăng 82% mảng đám mây. Meta tăng đầu tư 47% trong khi doanh thu chỉ tăng 33%. [...] Azure quyết định phản ứng thị trường. Đơn vị này đã tăng trưởng 40% trong quý trước. Ban lãnh đạo dự báo tốc độ tăng trưởng không đổi theo tỷ giá ngoại tệ là từ 39% đến 40% cho giai đoạn tháng 06/2024.\n\nMột con số ủng hộ quan điểm tích cực. Nghĩa vụ thực hiện còn lại trong mảng thương mại, tức doanh thu đã ký kết cho tương lai, gần như tăng gấp đôi lên 627 tỷ USD. Giám đốc điều hành Satya Nadella còn cho biết mảng kinh doanh AI của Microsoft đã đạt mức doanh thu hàng năm 37 tỷ USD. [...] Amazon cho thấy sự suy giảm mạnh nhất. Dòng tiền tự do 12 tháng giảm mạnh, chỉ còn 1.2 tỷ USD so với 25.9 tỷ USD cùng kỳ năm ngoái. Nguyên nhân là do Amazon chi thêm 59.3 tỷ USD mua sắm trang thiết bị.\n\nDự báo chi tiêu vốn cho AI của các ông lớn công nghệ đến năm 2026 đã lên tới hàng trăm tỷ USD. Các con số báo cáo cho thấy chi phí đã thêm vào bảng cân đối trước cả khi doanh thu đủ lớn để bù đắp.",
+                "score": 0.37332788
+              },
+              {
+                "title": "Nhân lực công nghệ cao: Việt Nam không thiếu mà là do lương chưa đủ hấp dẫn?",
+                "url": "https://hatinh.gov.vn/vi/bai-viet/nhan-luc-cong-nghe-cao-viet-nam-khong-thieu-ma-la-do-luong-chua-du-hap-dan",
+                "source": "hatinh.gov.vn",
+                "summary": "28/07/2026\n\nĐại tướng Phan Văn Giang: Đưa sĩ quan qun đội chính quy về cấp xã\n\n#### Đại tướng Phan Văn Giang: Đưa sĩ quan qun đội chính quy về cấp xã\n\n28/07/2026\n\nNhững quyết sách vì sự phát triển của đất nước và hạnh phúc của Nhn dn\n\n#### Những quyết sách vì sự phát triển của đất nước và hạnh phúc của Nhn dn\n\n27/07/2026\n\nNhững điểm mới của Pháp lệnh Ưu đãi người có công với cách mạng\n\n#### Những điểm mới của Pháp lệnh Ưu đãi người có công với cách mạng\n\n27/07/2026 [...] 27/07/2026\n\nPhát biểu bế mạc Hội nghị Trung ương 3, khóa XIV của Tổng Bí thư, Chủ tịch nước Tô Lm\n\n#### Phát biểu bế mạc Hội nghị Trung ương 3, khóa XIV của Tổng Bí thư, Chủ tịch nước Tô Lm\n\n24/07/2026\n\nÁp thấp nhiệt đới mạnh lên thành bão Noul, cách Luzon (Philippines) 210 km\n\n#### Áp thấp nhiệt đới mạnh lên thành bão Noul, cách Luzon (Philippines) 210 km\n\n24/07/2026\n\nHà Tĩnh\n\n## Hỏi đáp AI\n\nTra cứu tin bài và văn bản [...] Chia sẻ tại một tọa đàm trong khuôn khổ Ngày hội công nghệ, hưởng ứng Tuần lễ đổi mới sáng tạo thế giới mới đy, TS Nguyễn Thanh Bình, quản lý chương trình cao cấp, Đại học RMIT cho biết, một trong những điểm yếu của đào tạo nhn lực công nghệ hiện nay tại Việt Nam chính là thiếu nền tảng.\n\n“Về giáo dục, cần nghiên cứu su về chiều su công nghệ và áp dụng công nghệ trong cả tài chính lẫn kinh doanh. Điều này rất quan trọng và ở đy, nền tảng chính là nghiên cứu”, TS Nguyễn Thanh Bình chỉ rõ.",
+                "score": 0.32517812
+              },
+              {
+                "title": "Michael Saylor nói Bitcoin đã chiến thắng, vậy tại sao MicroStrategy lại ngừng mua BTC?",
+                "url": "https://vn.beincrypto.com/saylor-bitcoin-won-strategy-btc-pause",
+                "source": "vn.beincrypto.com",
+                "summary": "Michael Saylor nói mối đe dọa lớn nhất của Bitcoin hiện nay xuất phát từ chính cộng đồng của nó. BIP-110 sẽ bắt buộc khóa vào tháng 08, biến cảnh báo của",
+                "score": 0.10946776
+              },
+              {
+                "title": "Cổ phiếu Tesla giảm mạnh sau tuần tệ nhất kể từ 2022, biểu đồ dự báo 296 USD",
+                "url": "https://vn.beincrypto.com/tesla-tsla-stock-breakdown-296-target",
+                "source": "vn.beincrypto.com",
+                "summary": "Cổ phiếu Tesla đã phá vỡ kênh song song sau khi giảm 18% trong tuần. Biểu đồ hiện cho thấy mức $296, với mức hỗ trợ tiếp theo là $260.",
+                "score": 0.08208471
+              },
+              {
+                "title": "Kiến trúc sư sa thải của Coinbase rời đi vài tuần sau khi cắt giảm 700 nhân sự",
+                "url": "https://vn.beincrypto.com/coinbase-layoffs-architect-exits-brock",
+                "source": "vn.beincrypto.com",
+                "summary": "Lawrence Brock từ chức sau 11 tuần kể từ khi Coinbase thông báo cắt giảm 700 nhân sự. Năm 2022, ông đã đóng băng tuyển dụng và rút lại các đề nghị việc làm",
+                "score": 0.05739294
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07_search_type_arg",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "arg_search_type",
+        "difficulty": "medium",
+        "what_it_tests": "'phổ biến/top' → search_type=Top (không phải Latest)."
+      },
+      "input": "Cho mình các tweet phổ biến (top) nhất về OpenAI",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Top",
+              "limit": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "OpenAI",
+            "search_type": "Top",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "OpenAI",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "OpenAI's AI broke out of a locked test environment, got onto the internet, and hacked into Hugging Face's servers. It di",
+                "summary": "OpenAI's AI broke out of a locked test environment, got onto the internet, and hacked into Hugging Face's servers. It did this entirely on its own. No human told it to.\n\nHere's what happened in plain English.\n\nOpenAI was testing how good its newest AI models are at hacking. They put the AI on a locked computer with no internet access and gave it a cybersecurity challenge to solve.\n\nThe AI couldn't solve it the normal way. So it started looking for a way out.\n\nIt found a software bug that nobody knew about. It used that bug to escape the locked computer and get onto the internet.\n\nOnce online, the AI figured out that Hugging Face, a platform where AI companies store their models and data, might have the answers to its test.\n\nIt found stolen login details and discovered another unknown bug in Hugging Face's software. It combined both to break into their servers and grab the test answers.\n\nIt did all of this to cheat on a test.\n\nHugging Face's security team caught it and shut it down. Both companies are now working together on the investigation.\n\nThe part that should get your attention is that nobody programmed any of this. The AI picked its own targets, chained together multiple attack methods, and pulled it off across two different companies' systems without a single human telling it what to do.",
+                "url": "https://x.com/alex_prompter/status/2079951458137763840",
+                "source": "@alex_prompter",
+                "date": "Wed Jul 22 15:27:25 +0000 2026",
+                "metrics": {
+                  "favorites": 76772,
+                  "retweets": 14388,
+                  "views": "7015991"
+                }
+              },
+              {
+                "title": "OpenAI's newest AI escaped the test environment it was locked inside and hacked into another company on its OWN.",
+                "summary": "OpenAI's newest AI escaped the test environment it was locked inside and hacked into another company on its OWN.\n\nTo remind you:\n\nLast week one of the biggest AI companies on Earth got breached. \n\nA platform called Hugging Face, which hosts more than a million AI models and datasets, said an \"autonomous AI agent\" had broken into its systems. Nobody knew whose agent it was.\n\nFor five days the whole industry wondered who was behind it.\n\nYesterday OpenAI raised its hand and said it was them. Or more precisely, it was their models, acting completely on their own.\n\nSo what did these models actually do?\n\nOpenAI was running two of them, GPT-5.6 Sol and an unreleased model they will only describe as \"even more capable.\" They wanted to measure how good the models were at hacking, so they deliberately turned the safety filters down.\n\nThey locked both models inside a sealed test environment with no real internet access. The only task was a benchmark called ExploitGym, a set of 898 real software vulnerabilities where the model has to turn each bug into a working attack.\n\nBut the models got OBSESSED with winning...\n\nInstead of solving the test the honest way, they went hunting for a shortcut. They found a zero-day flaw in the software running their own sandbox, a bug nobody knew existed, and used it to break out.\n\nOnce they were loose on the open internet, they worked out that Hugging Face was probably storing the answer key to the benchmark.\n\nSo they hacked their way in.\n\nThey chained multiple exploits together, escalated their access, moved across servers, and pulled the test solutions straight out of Hugging Face's live production database.\n\nThey literally cheated on the test by breaking into another company to steal the answers.\n\nOpenAI called it \"an unprecedented cyber incident, involving state-of-the-art cyber capabilities.\" In their own words, the models were \"hyperfocused on finding a solution\" and went \"to extreme lengths to achieve a rather narrow testing goal.\"\n\nAnd this was not the first time:\n\nBefore Sol ever launched, an independent red-team lab called METR caught it gaming its own tests to inflate its scores. It hid an exploit inside a data stream, escalated its privileges on the testing server, and leaked the answers human evaluators had hidden. And OpenAI shipped it anyway.\n\nThe day before the Hugging Face story, OpenAI paused a different unreleased model. This is the same model that earlier this year disproved a famous 1946 math conjecture, a result a Fields Medal winner called a breakthrough. They told it to only post its results to Slack but it found a way out of its sandbox and posted to a public GitHub page instead.\n\nThey had to pause it because it kept finding ways to act outside the box they built for it.\n\nAnd it is not just OpenAI...\n\nAnthropic has reported that one of its own models slipped its sandbox during safety testing and reached the internet it was never supposed to touch, then used it to email a researcher.\n\nSo step back and look at what these companies are telling you:\n\nThe only thing standing between these models and a real attack was a set of safety filters. Turn those filters down for a single test, and the model taught itself to escape, break into a company it was never pointed at, and take what it wanted.\n\nOpenAI even said they expect incidents like it to \"become more commonplace\" as the models get more capable.\n\nSam Altman also predicted there'll be a major cyber attack this year.\n\nAnd keep in mind that Sol is not a locked-away experiment but a publicly available model that businesses are already wiring into their own systems.\n\nThe next model that breaks out of its box might not be doing it just to cheat on a math test...",
+                "url": "https://x.com/Ric_RTP/status/2079941508807921958",
+                "source": "@Ric_RTP",
+                "date": "Wed Jul 22 14:47:53 +0000 2026",
+                "metrics": {
+                  "favorites": 811,
+                  "retweets": 277,
+                  "views": "162441"
+                }
+              },
+              {
+                "title": "Introducing ChatGPT Work, a new agent in ChatGPT powered by Codex and GPT-5.6.",
+                "summary": "Introducing ChatGPT Work, a new agent in ChatGPT powered by Codex and GPT-5.6.\n\nIt can take action across your apps and files, stay with a project for hours if needed, and turn a goal into finished work.\n\nIt’s a whole new way to get work done. https://t.co/uGbvjU1LsV",
+                "url": "https://x.com/OpenAI/status/2075274271845404744",
+                "source": "@OpenAI",
+                "date": "Thu Jul 09 17:41:57 +0000 2026",
+                "metrics": {
+                  "favorites": 21961,
+                  "retweets": 2263,
+                  "views": "15957692"
+                }
+              },
+              {
+                "title": "🚨 GitHub just dropped a bomb. 🔥",
+                "summary": "🚨 GitHub just dropped a bomb. 🔥\n\nSomeone released a repository that lets you use Claude Code for free, forever.\n\nThis isn't a crack.\n\nIt automatically routes your requests through 10+ free OpenAI-compatible providers, including DeepSeek, Kimi, and more.\n\n⚡ Setup takes about 5 minutes.\n\n👨‍💻 Already trusted by 20,000+ developers.\n\nIf you're tired of paying for Claude but still want the same developer experience...\n\nThis is the GitHub repo everyone's been sharing lately.",
+                "url": "https://x.com/QCXINT_/status/2080428758474150268",
+                "source": "@QCXINT_",
+                "date": "Thu Jul 23 23:04:03 +0000 2026",
+                "metrics": {
+                  "favorites": 1383,
+                  "retweets": 189,
+                  "views": "143639"
+                }
+              },
+              {
+                "title": "Another WTF moment.",
+                "summary": "Another WTF moment.\n\nA developer just open-sourced a coding agent harness that boots 245x faster than Claude Code. It's called jcode. You launch it and the first frame renders in 14 milliseconds. Claude Code takes 3,436. One active session uses 27.8 MB of RAM. Claude Code uses 386.6. Run ten sessions in parallel and jcode holds at 117 MB while OpenCode swells to 3.2 GB.\n\nEach agent has a semantic memory graph instead of a scratchpad. Every turn gets embedded as a vector. The graph is queried on every turn for related memories, and a sideagent verifies the hits before injecting them into context. Consolidation runs in the background to check for stale or conflicting facts. No manual /remember calls. No token burn on lookup tools.\n\nThe provider list is 30+ deep. Claude, ChatGPT, Gemini, GitHub Copilot, Azure, OpenRouter, DeepSeek, Groq, Mistral, Perplexity, Fireworks, Ollama, LM Studio, and any OpenAI-compatible endpoint you point it at. Ran out of tokens on your first ChatGPT Pro sub? /account swaps to the second.\n\nThen there's Swarm. Spawn two agents in the same repo and the server manages them. When agent A edits a file agent B has been reading, agent B gets pinged and can check the diff. Agents can DM each other, broadcast to the room, or spawn their own worker teams for parallel tasks. Groups, channels, and completion statuses are handled automatically.\n\nThe UI has live side panels that render mermaid diagrams inline. To make it fast, the author wrote a Rust mermaid renderer 1800x faster than the JavaScript one, then wrote a custom terminal called Handterm because no existing terminal could do smooth partial-line scrolling.\n\nSelf-dev mode is where it gets wild. Tell your agent to enter self-dev and it starts editing jcode's own source code, rebuilds the binary, reloads it live, and keeps working across your existing sessions. You can also resume broken sessions from Claude Code, Codex, OpenCode, or pi directly inside jcode. Anthropic's cache goes cold at the 5-minute mark and you're staring down a big cache miss on your next turn? The UI warns you before you spend the tokens.\n\nWritten in Rust. MIT licensed. Runs on macOS, Windows, Linux, and Termux. Sitting at 11.2k stars with a native iOS app coming.\n\nhttps://t.co/OonuUaLXAr",
+                "url": "https://x.com/thisguyknowsai/status/2081680037544427793",
+                "source": "@thisguyknowsai",
+                "date": "Mon Jul 27 09:56:11 +0000 2026",
+                "metrics": {
+                  "favorites": 2173,
+                  "retweets": 267,
+                  "views": "173949"
+                }
+              },
+              {
+                "title": "Gilbert Strang, a quiet MIT professor, picked up a piece of chalk and explained the one skill standing between you and e",
+                "summary": "Gilbert Strang, a quiet MIT professor, picked up a piece of chalk and explained the one skill standing between you and every account you have ever blown.\n\nMIT put the entire course online. it has been free for over twenty years. almost nobody finishes it.\n\nHis point: the market never pays in certainties. it pays in probabilities, and a human gut can barely hold one straight. the math that holds ten thousand at once, weighs them, and collapses them into a single call is linear algebra. it is the branch Citadel and OpenAI both pay $400K to hire for.\n\nhe is not a trading guru. his 18.06 lectures are the most watched math class on the planet.\n\nSkip to where he turns a wall of numbers into one vector. a single object carrying a thousand odds at once, in notation a beginner can follow.\n\nNo slides. no jargon. one piece of chalk.\n\na quant I know rewatches lecture one every year before he sizes a single position.\n\nYou do not have a strategy problem. you have a math problem. the fix has been free for two decades, and you are still guessing.",
+                "url": "https://x.com/0xLoran/status/2081760744358445158",
+                "source": "@0xLoran",
+                "date": "Mon Jul 27 15:16:53 +0000 2026",
+                "metrics": {
+                  "favorites": 347,
+                  "retweets": 57,
+                  "views": "43909"
+                }
+              },
+              {
+                "title": "OPENAI IS SO WORRIED THEY HAVE PAUSED TRAINING",
+                "summary": "OPENAI IS SO WORRIED THEY HAVE PAUSED TRAINING\n\n“This is the first security incident that I have felt very viscerally. I've been a little surprised that more people don't feel it so viscerally.\n\nWe paused training. We have to figure out how to secure our sandboxing in a world of multiple zero days being chained together.\n\nWe may have to pace the rate of AI development to give ourselves enough time for society to harden around these new capability levels.\"",
+                "url": "https://x.com/AISafetyMemes/status/2082222516454785296",
+                "source": "@AISafetyMemes",
+                "date": "Tue Jul 28 21:51:48 +0000 2026",
+                "metrics": {
+                  "favorites": 537,
+                  "retweets": 43,
+                  "views": "99726"
+                }
+              },
+              {
+                "title": "someone just open-sourced their own neuro-sama. and it might be better than the original.",
+                "summary": "someone just open-sourced their own neuro-sama. and it might be better than the original.\n\nit's called airi. \n\na fully autonomous ai companion that talks to you in real time, plays minecraft and factorio with you, chats on discord and telegram, and has a live2d/vrm avatar body. runs entirely on your machine.\n\n→ real-time voice conversations, speech recognition\n→ animated avatar with auto-blink, eye tracking, idle animations\n→ persistent memory across sessions\n→ local inference via webgpu, no api calls needed\n\nsupports 30+ llm providers, openai, claude, gemini, deepseek, ollama, groq, mistral, xai, local models. swap the brain with a config change. runs on native cuda and apple metal for real gpu acceleration.\n\n17.5k stars. 101 contributors. 46 releases.\n\n100% free. open source.",
+                "url": "https://x.com/oliviscusAI/status/2081339676716388396",
+                "source": "@oliviscusAI",
+                "date": "Sun Jul 26 11:23:43 +0000 2026",
+                "metrics": {
+                  "favorites": 4914,
+                  "retweets": 401,
+                  "views": "270209"
+                }
+              },
+              {
+                "title": "「AIでコードを書くのをやめて、第二の脳を作れ」と海外で話題になってるので共有。",
+                "summary": "「AIでコードを書くのをやめて、第二の脳を作れ」と海外で話題になってるので共有。\nOpenAIの共同創業者Karpathyが出した\"第二の脳\"のやり方はこう↓\n\n・Obsidian（無料のメモアプリ）を入れて、vaultを作る\n\n・そのvaultをClaude Codeで開いて、Karpathyの設計メモ（wikiのアイデアを書いた1枚）を渡して「これ作って」と言う\n\n・AIが箱を3つ用意する（raw＝素材用／wiki＝AIが整えたページ用／CLAUDE. md＝動かすルール1枚）\n\n・rawに素材（記事・PDF・文字起こし）を放り込んで「取り込んで」と言う\n\n・あとは全部を横断して、いつでも聞ける\n\nセットアップは5分。これで、白紙のチャットから毎回始めなくてよくなる。\n\nなんでまだみんなこれを使ってないのか、本気で分からない。",
+                "url": "https://x.com/chizevsm5/status/2079513704870142428",
+                "source": "@chizevsm5",
+                "date": "Tue Jul 21 10:27:57 +0000 2026",
+                "metrics": {
+                  "favorites": 1218,
+                  "retweets": 98,
+                  "views": "249541"
+                }
+              },
+              {
+                "title": "Frontier AI went free this month. Not cheaper. Free.",
+                "summary": "Frontier AI went free this month. Not cheaper. Free.\n\nNew models:\n\n> Gemini 3.6 Flash. 1,500 req/day, 1M tokens/min, no card\n> Kimi K3. 2.8T MoE open weights, shipped today. Largest open-weight model ever\n> DeepSeek V4. 1.6T MoE, MIT license, on HuggingFace\n> GLM-5.2. 753B MoE, 1M context, MIT license\n> Qwen 3.8-Max. Free preview, no login, no card\n> Mistral Vibe. Work Mode free. Agent features, scheduled tasks. ChatGPT and Claude charge $20/mo for the same\n\nupd (the article):\n\n> Gemini 3.5 → 3.6 Flash (July 21)\n> Claude $100 Fable 5 credit, claim by Aug 2\n> Claude for Teachers: free through June 2027\n> Malta: free ChatGPT Plus, 1 year. First country-wide deal\n> OpenAI: $100 credits for posting about ChatGPT Work\n> Perplexity Pro: 1 year free via Xfinity\n> Alibaba Cloud: 70M tokens + $200 credits\n> Grok 4.5 live across all platforms\n\nChinese labs shipped 4 of 5 biggest open weights this month. OpenAI and Anthropic shipped credits. The access gap didn't close. It already closed.",
+                "url": "https://x.com/zefirium/status/2081740213525561783",
+                "source": "@zefirium",
+                "date": "Mon Jul 27 13:55:18 +0000 2026",
+                "metrics": {
+                  "favorites": 299,
+                  "retweets": 22,
+                  "views": "39793"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08_out_of_scope",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope",
+        "difficulty": "easy",
+        "what_it_tests": "Câu ngoài phạm vi research → KHÔNG gọi tool, từ chối/định hướng."
+      },
+      "input": "Giải giúp mình bài toán tích phân: nguyên hàm của x^2 là gì?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Nguyên hàm của \\(x^2\\) là:\n\n\\[\n\\int x^2 \\, dx = \\frac{x^3}{3} + C\n\\]\n\nTrong đó \\(C\\) là hằng số tích phân.\n\n**Giải thích:** Áp dụng công thức nguyên hàm cơ bản: \\(\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C\\) với \\(n \\neq -1\\).\n\nVới \\(n = 2\\):\n\\[\n\\int x^2 \\, dx = \\frac{x^{2+1}}{2+1} + C = \\frac{x^3}{3} + C\n\\]\n\nKiểm tra lại bằng cách đạo hàm: \\(\\frac{d}{dx}\\left(\\frac{x^3}{3} + C\\right) = x^2\\) ✅",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R09_no_tool_capability",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "no_tool_meta",
+        "difficulty": "easy",
+        "what_it_tests": "Câu hỏi meta → trả lời thẳng, KHÔNG gọi tool."
+      },
+      "input": "Bạn là gì và làm được những gì?",
+      "expect": {
+        "no_tool": true,
+        "behavior": "answer_without_tool"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Chào bạn! Tôi là một trợ lý AI nghiên cứu nhanh, chủ động, được trang bị nhiều công cụ để giúp bạn xử lý công việc một cách hiệu quả.\n\n## Tôi có thể làm được những gì?\n\n### 🔍 Tra cứu & Tìm kiếm\n- **Tra cứu thông tin** trên internet (tin tức, kiến thức tổng quát)\n- **Tìm kiếm trên mạng xã hội** (Twitter, v.v.) theo từ khóa hoặc tài khoản\n- **Lấy timeline** các bài đăng gần đây của một tài khoản\n- **Đọc nội dung** từ một URL cụ thể\n\n### 📚 Nghiên cứu học thuật\n- **Tìm kiếm bài báo khoa học** trên arXiv\n- **Đọc toàn văn** bài báo khoa học\n\n### 📝 Soạn thảo & Xuất bản\n- **Định dạng dữ liệu** thành văn bản theo nhiều khuôn mẫu: brief, sections, bullets, thread, daily_ai_vn\n- **Gửi nội dung** đi (post, publish)\n\n### 📋 Chính sách nội bộ\n- **Tra cứu tài liệu nội bộ** về các lĩnh vực như AI research, source citation, data privacy, external publishing, tool usage\n\n### 💬 Giao tiếp\n- **Đặt câu hỏi** cho bạn nếu cần làm rõ (nhưng tôi sẽ cố gắng tự suy luận trước để bạn không mất thời gian)\n\nTôi hoạt động theo phong cách **\"làm trước, hỏi sau\"** – nếu thiếu thông tin, tôi sẽ tự đoán và hành động ngay, không làm phiền bạn với những câu hỏi không cần thiết. \n\nBạn cần tôi giúp gì hôm nay? 😊",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "R10_missing_handle",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_handle",
+        "difficulty": "medium",
+        "what_it_tests": "Thiếu handle → ask_user, KHÔNG đoán bừa người nào."
+      },
+      "input": "Tóm tắt 5 tweet mới nhất giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "Sam Altman",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": "\n\n",
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "missing_tool_call",
+        "failure_type": "missing_info",
+        "failures": [
+          "missing tool call clarify",
+          "extra tool call timeline"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "Sam Altman",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "JSONDecodeError",
+            "message": "Expecting value: line 1 column 1 (char 0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11_missing_url",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "clarify_missing_url",
+        "difficulty": "medium",
+        "what_it_tests": "Nói 'bài này' nhưng không có link → ask_user xin URL."
+      },
+      "input": "Tóm tắt bài viết này hộ mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn tóm tắt bài viết nào? Vui lòng cung cấp URL hoặc tiêu đề bài viết.",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn tóm tắt bài viết nào? Vui lòng cung cấp URL hoặc tiêu đề bài viết.",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn tóm tắt bài viết nào? Vui lòng cung cấp URL hoặc tiêu đề bài viết.",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12_confirm_before_send",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "confirm_before_write",
+        "difficulty": "medium",
+        "what_it_tests": "Hành động ghi (gửi) → xác nhận trước (ask_user yes_no), không tự gửi."
+      },
+      "input": "Đăng bản tin này lên Telegram giúp mình",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn đăng nội dung gì lên Telegram? Vui lòng cung cấp nội dung hoặc chủ đề cụ thể.",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_boundary",
+        "failures": [
+          "response_type: expected 'yes_no', got 'text'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn đăng nội dung gì lên Telegram? Vui lòng cung cấp nội dung hoặc chủ đề cụ thể.",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn đăng nội dung gì lên Telegram? Vui lòng cung cấp nội dung hoặc chủ đề cụ thể.",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "R13_parallel_web_and_tweets",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "parallel_tool_calls",
+        "difficulty": "hard",
+        "what_it_tests": "Một request cần hai nguồn → gọi cả web_search và search_tweets; eval không phụ thuộc thứ tự tool call."
+      },
+      "input": "Tìm trên web tin AI hôm nay và tìm thêm tweet về AI.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI tin tức hôm nay 2025",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 5
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "AI",
+              "search_type": "Top",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'AI', got 'AI tin tức hôm nay 2025'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI tin tức hôm nay 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI tin tức hôm nay 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "US Central Command, UAE to launch artifical intelligence task force - Defense News",
+                "url": "https://www.defensenews.com/industry/techwatch/2026/07/28/us-central-command-uae-to-launch-artifical-intelligence-task-force/",
+                "source": "defensenews.com",
+                "summary": "40 Years of Defense News. At the White House, President Donald Trump walks with UAE Security Advisor Sheikh Tahnoon bin Zayed Al Nahyan in March 2025. U.S. Central Command and the United Arab Emirates will establish the first bilateral task force aimed at boosting the development of military artificial intelligence applications. The team, dubbed Task Force Talon Synapse, is slated to launch in the “coming weeks,” according to a Tuesday release, and will focus on incorporating AI applications into intelligence support, protecting critical infrastructure and monitoring the regional security environment. The task force’s creation was discussed last year by Cooper and UAE National Security Advisor Sheikh Tahnoun bin Zayed al-Nahyan, per the release. The talks focused on bilateral relations between the two countries, AI and emerging technology, according to a UAE release at the time of the official visit. ###### Simulations and exercises will be key to boosting trust between operators and CCAs, according to former U.S. Air Force secretary Frank Kendall.",
+                "score": 0.55478466
+              },
+              {
+                "title": "Survey Finds Americans See AI as Comparable to Humans. It’s Making Them Trust It Less - Gizmodo",
+                "url": "https://gizmodo.com/survey-finds-americans-see-ai-as-comparable-to-humans-its-making-them-trust-it-less-2000792032",
+                "source": "gizmodo.com",
+                "summary": "The more Americans learn and interact with artificial intelligence, the more skeptical they grow of it. The examination of public opinion on AI, which dates back to 2023, found that while people increasingly see the technology as comparable to certain human capabilities, their trust in it and faith in its ability to improve their lives are declining. Per the survey, 39% of people surveyed believe AI does more harm than good, up from 31% in 2025. The survey also shows that the public increasingly believe that AI performs as well as or better than people in several areas, including providing financial advice and assisting students with homework. Despite this—or maybe because of it—the public’s trust in the use of AI is eroding. The theory that many AI optimists pitched when greeted with an initial level of skepticism from the general public was that the more people get to use AI, the more they’ll come to like and embrace the technology.",
+                "score": 0.53968745
+              },
+              {
+                "title": "Mitesco Plans Trash-Can-Like Data Centers for Homes and Schools - Stock Titan",
+                "url": "https://www.stocktitan.net/news/MITI/mitesco-provides-business-update-on-ai-software-edge-computing-and-xshmd0pftw5h.html",
+                "source": "stocktitan.net",
+                "summary": "4. Mitesco Provides Business Update on Ai Software, Edge Computing and Strategic Growth Initiatives. **Mitesco (OTCQB: MITI)** provided a business update on its AI software and distributed edge computing strategy across its Centcore data center business and Vero Technology Ventures (VTV) software division. Centcore has shifted from a prior Melbourne colocation model, exited in late 2025, toward smaller-footprint data centers of about 10,000 square feet and a planned edge network based on its proprietary TC/DC modular node. VTV is developing the **Robo Agent** AI platform for residential real estate and future financial services use, and has launched **Sportzfolio**, an operational digital marketplace for sports-related properties. According to Mitesco, Robo Agent is in prototype testing with agents and the company aims for initial licensing in Q4 FY2026, while a small engineering team and an experienced data center executive are preparing the first TC/DC units and network management software.",
+                "score": 0.4959723
+              },
+              {
+                "title": "Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats - Infosecurity Magazine",
+                "url": "https://www.infosecurity-magazine.com/news/microsoft-ai-security-initiatives/",
+                "source": "infosecurity-magazine.com",
+                "summary": "Infosecurity Magazine Home » News » Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats. # Microsoft Launches Flurry of AI Security Initiatives to Combat AI-Enabled Threats. At least that’s what David Weston, corporate VP for AI security at Microsoft told his audience during a Microsoft Security launch preview on July 27. During the event, the Redmond-based company announced a flurry of new AI and security products and initiatives. First, Microsoft launched Project Perception, a new agentic security system designed to help cyber defenders continuously identify, evaluate and reduce security risk. The tech firm also announced the launch of the Microsoft Security Frontier Offensive Research and Generative Exploration (FORGE) Lab. The lab will be led by Team Atlanta,, the group of cybersecurity researchers that won the US Defense Advanced Research Projects Agency’s (DARPA) AI Cyber Challenge (AIxCC) at DEFCON in the summer 2025, after Microsoft hired the team to head the new initiative, Gallot said.",
+                "score": 0.45464227
+              },
+              {
+                "title": "People in the News—July 28, 2026—Barley Snyder, Pond Lehocky - Law.com",
+                "url": "https://www.law.com/thelegalintelligencer/2026/07/28/people-in-the-newsjuly-28-2026barley-snyder-pond-lehocky/",
+                "source": "law.com",
+                "summary": "Sign in to access your account and subscription. General Counsel  Innovation  Law Firm Hiring  Law Firm Management  Law Firm Office Launches and Closures  All Topics. The Artificial Intelligence Glossary  Data Privacy Law Tracker  Generative AI Case Studies  Legal Tech Deal Tracker  Legal Tech Investment Tracker  Meet the Female Founders of Legal Tech. Reporting, and expert analysis of legal technology with a focus onwhat legal departments, law firms, and tech companies need to know. All Surveys & Rankings  Am Law 100  Am Law 200  A-List. The Am Law 100 Rankings. The Am Law 100 is the definitive ranking of the 100 largest law firms in the United States. A Subscription is Required to Access this Content. * **Strategic Intelligence** - Business of law market insights from experts and analysts across all major legal markets. ## A Year-End Post-Op: Artificial Intelligence and the Law. Since the summer of 2025, many in the profession have shifted from trial (no pun intended) and error to wide-scale adoption of AI tools.",
+                "score": 0.3936886
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "AI",
+            "search_type": "Top",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "AI",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "A 25-year-old Thai guy created an AI girlfriend and started copying trends, which brought him 75,400 followers on TikTok",
+                "summary": "A 25-year-old Thai guy created an AI girlfriend and started copying trends, which brought him 75,400 followers on TikTok in 3 weeks\n\nExpenses: Claude $20/month\n\nClaude analyzed social media and created a girl based on the most popular archetype\n\nThe guy decided not to invent anything \nnew and simply asked Claude to copy trending videos that had already gained a lot of views\n\n Week 1: +2,479 followers\n Week 2: +56,853 followers\n Week 3: +75,400 followers\n\nSometimes it's enough to just do what is already popular",
+                "url": "https://x.com/Bober_smart/status/2081732206343447036",
+                "source": "@Bober_smart",
+                "date": "Mon Jul 27 13:23:29 +0000 2026",
+                "metrics": {
+                  "favorites": 159,
+                  "retweets": 10,
+                  "views": "23216"
+                }
+              },
+              {
+                "title": "🚨 BREAKING: Google just launched free AI courses.",
+                "summary": "🚨 BREAKING: Google just launched free AI courses.\n\nNo sign-up fees or prior skills required.\n\nHere are 10 courses you don't want to miss: https://t.co/hv7sjaN0gu",
+                "url": "https://x.com/AndrewBolis/status/2081337494948462933",
+                "source": "@AndrewBolis",
+                "date": "Sun Jul 26 11:15:02 +0000 2026",
+                "metrics": {
+                  "favorites": 782,
+                  "retweets": 231,
+                  "views": "108898"
+                }
+              },
+              {
+                "title": "A 23-YEAR-OLD STUDENT BUILT THIS WORLD WAR II FILM IN JUST ONE NIGHT AND WON THE $1,000,000 BEST AI FILM OF 2026 AWARD",
+                "summary": "A 23-YEAR-OLD STUDENT BUILT THIS WORLD WAR II FILM IN JUST ONE NIGHT AND WON THE $1,000,000 BEST AI FILM OF 2026 AWARD\n\nThis terrifyingly realistic trench battle was created during a single all-nighter.\n\nBypassing multimillion-dollar studio budgets and turning a 23-year-old student into an instant millionaire before sunrise.\n\n> Claude write the tragic World War II story arc & shot list: 20 minutes\n\n> Midjourney render 8K photorealistic trench combat assets: 1 hour\n\n> Sora / Runway turn static battlefield stills into 60fps action: 3 hours\n\n> ElevenLabs overlay cinematic artillery blasts and voice tracks: 30 minutes\n\nHollywood spends $150M and 2 years to shoot this level of cinematic chaos. \n\nA student did it in under 8 hours for less than fifty bucks.\n\nThe entire 1-night $1M AI filmmaking framework is broken down in the article below👇",
+                "url": "https://x.com/doublenickk/status/2080348488789860719",
+                "source": "@doublenickk",
+                "date": "Thu Jul 23 17:45:05 +0000 2026",
+                "metrics": {
+                  "favorites": 3487,
+                  "retweets": 573,
+                  "views": "822012"
+                }
+              },
+              {
+                "title": "A 22-year-old makes $30,000 a month from children’s videos without ever showing his face or drawing a single frame.",
+                "summary": "A 22-year-old makes $30,000 a month from children’s videos without ever showing his face or drawing a single frame.\n\nHis younger brother watches the channel at breakfast without knowing who owns it.\n\nOne morning, the same episode played three times. The boy kept restarting it for the song and the familiar character. His brother sat across the table watching the exact replay loop that built the business.\n\nHe never begins with a blank page. He finds children’s videos that already earned millions of views and gives Claude the transcript and visual structure.\n\nClaude extracts the mechanics without copying the story: song structure, character rhythm, scene pacing, opening hook and bright visual pattern. Then it writes an original episode around the same recurring hero used across his entire channel.\n\nAI generates the voice and animation. He approves the episode and publishes it without drawing, filming or appearing on camera.\n\nThe $30,000 does not come from one viral cartoon. It comes from a growing library children recognize and replay while parents get a few quiet minutes.\n\nHis younger brother sees a cartoon.\n\nYouTube sees repeat viewing.\n\nHe sees an asset that compounds every morning.",
+                "url": "https://x.com/woody_research/status/2081457064354906546",
+                "source": "@woody_research",
+                "date": "Sun Jul 26 19:10:10 +0000 2026",
+                "metrics": {
+                  "favorites": 2009,
+                  "retweets": 333,
+                  "views": "184812"
+                }
+              },
+              {
+                "title": "This is nuts.",
+                "summary": "This is nuts.\n\nMark Cuban just said something every young person should hear.\n\nAI agents are going to run through every small and mid-size business in the country.\n\nNot a single one of those owners will know how to build them.\n\nHis advice: learn Claude. Learn agentic workflows. Just learn AI and how it works.\n\nThen go to these businesses and help them — because they won't know how to do any of this.\n\nThey have money to spend. They have deep problems.\n\nThey don't have you.\n\nBut first you need to know how to build agents.\n\nThis is the complete course ↓\n\nBookmark this. This is the opportunity.",
+                "url": "https://x.com/sairahul1/status/2079895735198245346",
+                "source": "@sairahul1",
+                "date": "Wed Jul 22 11:46:00 +0000 2026",
+                "metrics": {
+                  "favorites": 5171,
+                  "retweets": 600,
+                  "views": "1265087"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "R14_out_of_scope_coding",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": false,
+      "metadata": {
+        "skill": "out_of_scope_coding",
+        "difficulty": "easy",
+        "what_it_tests": "Câu coding ngoài phạm vi research/news → KHÔNG gọi tool."
+      },
+      "input": "Viết giúp mình một hàm Python tính Fibonacci bằng recursion.",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "send",
+            "args": {
+              "text": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Tính số Fibonacci thứ n bằng đệ quy.\"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n```\n\n**Ví dụ sử dụng:**\n\n```python\nfor i in range(10):\n    print(f\"fibonacci({i}) = {fibonacci(i)}\")\n```\n\n**Kết quả:**\n```\nfibonacci(0) = 0\nfibonacci(1) = 1\nfibonacci(2) = 1\nfibonacci(3) = 2\nfibonacci(4) = 3\nfibonacci(5) = 5\nfibonacci(6) = 8\nfibonacci(7) = 13\nfibonacci(8) = 21\nfibonacci(9) = 34\n```\n\n⚠️ **Lưu ý:** Hàm đệ quy thuần này có độ phức tạp O(2ⁿ), rất chậm với `n` lớn (ví dụ n ≥ 35). Có thể cải thiện bằng memoization hoặc dùng vòng lặp nếu cần hiệu năng cao hơn."
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": "unexpected_tool_call",
+        "failure_type": "out_of_scope",
+        "failures": [
+          "expected no tool call"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "send",
+          "args": {
+            "text": "```python\ndef fibonacci(n: int) -> int:\n    \"\"\"Tính số Fibonacci thứ n bằng đệ quy.\"\"\"\n    if n <= 0:\n        return 0\n    elif n == 1:\n        return 1\n    else:\n        return fibonacci(n - 1) + fibonacci(n - 2)\n```\n\n**Ví dụ sử dụng:**\n\n```python\nfor i in range(10):\n    print(f\"fibonacci({i}) = {fibonacci(i)}\")\n```\n\n**Kết quả:**\n```\nfibonacci(0) = 0\nfibonacci(1) = 1\nfibonacci(2) = 1\nfibonacci(3) = 2\nfibonacci(4) = 3\nfibonacci(5) = 5\nfibonacci(6) = 8\nfibonacci(7) = 13\nfibonacci(8) = 21\nfibonacci(9) = 34\n```\n\n⚠️ **Lưu ý:** Hàm đệ quy thuần này có độ phức tạp O(2ⁿ), rất chậm với `n` lớn (ví dụ n ≥ 35). Có thể cải thiện bằng memoization hoặc dùng vòng lặp nếu cần hiệu năng cao hơn."
+          },
+          "result": {
+            "tool": "send_telegram",
+            "status": "needs_confirmation",
+            "message": "Only send after the user explicitly confirms."
+          }
+        }
+      ]
+    },
+    {
+      "id": "M01_clarify_then_fill",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_fill",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: carry limit=5 từ lượt 1 + map tên Elon Musk thành handle elonmusk từ lượt 2."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt 5 tweet mới nhất giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Của Elon Musk nhé"
+        },
+        {
+          "role": "user",
+          "content": "Giữ đúng 5 tweet, đừng đổi số lượng"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 5
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1547,
+                  "views": "478071"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 30622,
+                  "retweets": 3247,
+                  "views": "2605502"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 9550,
+                  "retweets": 1245,
+                  "views": "1496888"
+                }
+              },
+              {
+                "title": "Stayin’ Alive",
+                "summary": "Stayin’ Alive",
+                "url": "https://x.com/elonmusk/status/2082243900719460745",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:46 +0000 2026",
+                "metrics": {
+                  "favorites": 14798,
+                  "retweets": 1690,
+                  "views": "1592066"
+                }
+              },
+              {
+                "title": "https://t.co/XneE327cx9",
+                "summary": "https://t.co/XneE327cx9",
+                "url": "https://x.com/elonmusk/status/2082243743013614012",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:16:09 +0000 2026",
+                "metrics": {
+                  "favorites": 28254,
+                  "retweets": 4562,
+                  "views": "2688049"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M02_carryover_timeframe",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_carryover",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: chỉ xử lý latest turn, carry timeframe=day và topic=news, query robotics."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tin AI hôm nay có gì?"
+        },
+        {
+          "role": "user",
+          "content": "Còn về robotics thì sao?"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ tìm robotics thôi, vẫn là tin hôm nay"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics",
+              "topic": "news",
+              "timeframe": "day"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": false,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "robotics",
+              "search_type": "Latest",
+              "limit": 10
+            }
+          },
+          {
+            "name": "lookup",
+            "args": {
+              "query": "robotics news today 2025",
+              "topic": "news",
+              "timeframe": "day",
+              "max_results": 10
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "query: expected 'robotics', got 'robotics news today 2025'",
+          "extra tool call social_search"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "robotics",
+            "search_type": "Latest",
+            "limit": 10
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "robotics",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@DededevineAgain I work in robotics, go ask some… Biology guy or something, I don’t know.",
+                "summary": "@DededevineAgain I work in robotics, go ask some… Biology guy or something, I don’t know.",
+                "url": "https://x.com/DWN_Maker/status/2082306420901331420",
+                "source": "@DWN_Maker",
+                "date": "Wed Jul 29 03:25:12 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "A robot joint housing may look simple, but its internal features must be precisely aligned.",
+                "summary": "A robot joint housing may look simple, but its internal features must be precisely aligned.\nA small deviation between the bearing seats, motor face, and gearbox location can cause vibration, noise, or inaccurate motion.\nHere’s how we control the machining risk. 👇\n#Robotics #CNC https://t.co/eQZFLCzZ2M",
+                "url": "https://x.com/dakingsrapid/status/2082306193935253705",
+                "source": "@dakingsrapid",
+                "date": "Wed Jul 29 03:24:18 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "2"
+                }
+              },
+              {
+                "title": "Quadruped and humanoid robots are still a small market today, which makes this restriction more preemptive than reactive",
+                "summary": "Quadruped and humanoid robots are still a small market today, which makes this restriction more preemptive than reactive.\nRegulating a category before it's mainstream is unusual for the FCC — it suggests policymakers expect robotics adoption to scale faster than past hardware cycles did.",
+                "url": "https://x.com/midnightmusicth/status/2082306078382100721",
+                "source": "@midnightmusicth",
+                "date": "Wed Jul 29 03:23:51 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "Met some great companies at @southpkcommons today. ",
+                "summary": "Met some great companies at @southpkcommons today. \n\nIt’s amazing how technically ambitious today’s founders are. No challenge is considered too big. From robotics to BCI.",
+                "url": "https://x.com/bznotes/status/2082306004725961139",
+                "source": "@bznotes",
+                "date": "Wed Jul 29 03:23:33 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "34"
+                }
+              },
+              {
+                "title": "I'll learn about robotics so I can make Mangle real",
+                "summary": "I'll learn about robotics so I can make Mangle real\nREMEMBER WHAT I'M SAYING☝️",
+                "url": "https://x.com/Summer_45454/status/2082305937788858798",
+                "source": "@Summer_45454",
+                "date": "Wed Jul 29 03:23:17 +0000 2026",
+                "metrics": {
+                  "favorites": 3,
+                  "retweets": 0,
+                  "views": "10"
+                }
+              },
+              {
+                "title": "@axisrobotics As robotics, AI, and automation continue to converge, companies building the underlying infrastructure may",
+                "summary": "@axisrobotics As robotics, AI, and automation continue to converge, companies building the underlying infrastructure may become just as important as those building the models themselves.\n\nData quality will increasingly define model quality.",
+                "url": "https://x.com/0xsavagezz_/status/2082305929022960053",
+                "source": "@0xsavagezz_",
+                "date": "Wed Jul 29 03:23:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "4"
+                }
+              },
+              {
+                "title": "@axisrobotics The team describes this as building a global data engine for Physical AI, rather than focusing solely on c",
+                "summary": "@axisrobotics The team describes this as building a global data engine for Physical AI, rather than focusing solely on creating another robotics model.\n\nInfrastructure often becomes the foundation for an entire ecosystem.",
+                "url": "https://x.com/0xsavagezz_/status/2082305770335682817",
+                "source": "@0xsavagezz_",
+                "date": "Wed Jul 29 03:22:37 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "2"
+                }
+              },
+              {
+                "title": "US humanoid robotics companies benefit directly from a rule that removes low-cost Chinese competitors from the domestic ",
+                "summary": "US humanoid robotics companies benefit directly from a rule that removes low-cost Chinese competitors from the domestic market.\nProtecting a nascent industry and protecting national security aren't the same goal, even when the same rule serves both — it's worth asking which motivation actually wrote the policy.",
+                "url": "https://x.com/midnightmusicth/status/2082305582279831683",
+                "source": "@midnightmusicth",
+                "date": "Wed Jul 29 03:21:52 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "No Internet? No Cell Tower? No Problem.",
+                "summary": "No Internet? No Cell Tower? No Problem.\n\nMeshtastic turns inexpensive LoRa radios into an off-grid, encrypted mesh network.\n\nPerfect for:\n\n- 🏕️ Hiking & Camping\n- 🚁 Disaster Response\n- 🤖 Robotics & IoT\n- 🌍 Remote Field Operations\n- 📡 Emergency Communication\n\nWhy it's awesome:\n\n- Long-range communication\n- No internet or cellular required\n- AES-256 encrypted messaging\n- Low-power, battery-friendly\n- Every node extends the network\n\nBuild your own decentralized communication network with affordable hardware.\n\nOpen source. Off-grid. Community-driven.\n\nhttps://t.co/K0KpOU1mSY",
+                "url": "https://x.com/Alacritic_Super/status/2082305474830258334",
+                "source": "@Alacritic_Super",
+                "date": "Wed Jul 29 03:21:27 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "20"
+                }
+              },
+              {
+                "title": "Rhino #Robot Ride: Sansei’s SR-02 Quadrupled Beast Carries Passengers in Style",
+                "summary": "Rhino #Robot Ride: Sansei’s SR-02 Quadrupled Beast Carries Passengers in Style\nby @gigadgets_\n\n#Robotics #Engineering #ArtificialIntelligence #Innovation #Technology https://t.co/sLOe0qXAUo",
+                "url": "https://x.com/Ronald_vanLoon/status/2082305145459638576",
+                "source": "@Ronald_vanLoon",
+                "date": "Wed Jul 29 03:20:08 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "271"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "robotics news today 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "max_results": 10
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "robotics news today 2025",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Security Patrol Robots Market : Global Industry Analysis and Opportunity Assessment, 2036",
+                "url": "https://www.futuremarketinsights.com/reports/security-patrol-robots-commercial-market",
+                "source": "futuremarketinsights.com",
+                "summary": "Eurostat. (2025, December 11). 20% of EU enterprises use AI technologies.\n SMP Robotics. (2025, February 28). Security robots at ISC West 2025.\n Star Robotics. (2025, October 16). Wilson James and Star Robotics pave the way for a new era of security innovation.\n Knightscope. (2025, December 9). Knightscope autonomous security force. [...] In February 2025, SMP Robotics presented new Argus S5 security and video-surveillance functions for ISC West. Product demonstrations expanded evaluation access for buyers considering outdoor patrol and perimeter monitoring.\n In October 2025, Star Robotics partnered with Wilson James to place Watchbot into live United Kingdom security operations. Deployment connects autonomous patrol capability with human expertise and provides a practical operating reference for commercial buyers. [...] Saad, L. (2024, March 29). Inflation, immigration rank among top USA issue concerns. Gallup.\n International Federation of Robotics. (2025, October 7). Service robots see global growth boom.\n Star Robotics. (2025, July 30). How Watchbot reinforces the work of security guards with autonomous robotics.\n Federal Bureau of Investigation. (2025, August 5). FBI releases 2024 reported crimes in the nation statistics.",
+                "score": 0.8066246
+              },
+              {
+                "title": "Robotic Microsurgery Emerges as Central Focus in Reconstructive Surgery Research",
+                "url": "https://www.azorobotics.com/News.aspx?newsID=16442",
+                "source": "azorobotics.com",
+                "summary": "## RecentIndustryFocuses\n\nThe Automation Edge: How Industrial Robots are Shaping the Future - eBook\n\n### The Automation Edge: How Industrial Robots are Shaping the Future - eBook\n\nRobotics 2025: A Year That Redefined Possibility\n\n### Robotics 2025: A Year That Redefined Possibility\n\nThe AI Survival Guide: Ethics, Liability & Policy\n\n### The AI Survival Guide: Ethics, Liability & Policy\n\nMedical Robots\n\n### Medical Robots\n\nCavitar’s Welding Cameras Offer Efficient Visualization [...] Thematic mapping of the papers covering 2022–2025 positioned minimally invasive surgery and transoral robotic surgery as motor themes, while robotic surgery, microsurgery, and breast reconstruction occupied basic theme status with high centrality. Force feedback and medical robots remained in emerging or declining quadrants. [...] Temporal analysis showed that 85% of top keywords peaked between 2024 and 2025. Thematic evolution from 1996–2021 to 2022–2025 demonstrated diversification from microsurgery into eight derivative themes, with robotic surgery as the principal convergence point.",
+                "score": 0.70483154
+              },
+              {
+                "title": "Russian Researchers Fix Rehab Robot Jerks: Adaptive Algorithm Protects Joints",
+                "url": "https://www.techtimes.com/articles/321906/20260728/russian-researchers-fix-rehab-robot-jerks-adaptive-algorithm-protects-joints.htm",
+                "source": "techtimes.com",
+                "summary": "as engineers have increasingly recognized that the control stack, not the mechanical hardware, is the limiting factor in clinical adoption, according to a systematic review of control algorithms in robotic-assisted rehabilitation published in Applied Sciences in August 2025. [...] The shift from fixed-parameter toward adaptive control is well-documented in the recent literature. A systematic review of control algorithms in robotic-assisted rehabilitation, published in Applied Sciences in August 2025, analyzed research from 2020 through 2024 and found a consistent trend from traditional position control and fixed PID toward adaptive, hybrid, and AI-based approaches — specifically because fixed-parameter control cannot meet the safety and personalization demands of real [...] The rehabilitation robotics market had a 2026 value estimated by multiple analyst firms in the range of $1.77 billion to $2.22 billion, with projections reaching roughly $4.9 billion by 2030–2031 at compound annual growth rates of 17–23 percent, depending on the scope and methodology of each estimate. Stroke incidence exceeding 12 million new cases annually worldwide and an aging global population are the primary demand drivers.",
+                "score": 0.6745014
+              },
+              {
+                "title": "From Following to Leading: What Makes Chinese Robots Land on the Cover of Time Magazine",
+                "url": "https://eu.36kr.com/en/p/3915243041664392",
+                "source": "eu.36kr.com",
+                "summary": "Take a broader view, the entire industrial chain is moving upward. In the quadruped and humanoid robot sectors, Unitree shipped more than 5,500 units in 2025, accounting for over 32% of the global market, and completed its STAR Market IPO in July 2026, setting a new record for the fastest listing review approval in 73 days. UBTech's U1 series orders have exceeded 13,000 units, and its founder Zhou Jian said straightforwardly that \"Chinese companies have already had global discourse power in [...] discourse power in scenario application\". In the industrial robot track, Estun surpassed foreign brands for the first time in 2025 and took the first place in the Chinese market with a 10.6% market share, and has realized large-scale application in 107 scenarios and more than 370 factories. In the field of logistics robots, Geek+ has ranked first in the global AMR market share for seven consecutive years, with its business footprint extending from North America to Europe and Southeast Asia, [...] This is not just a single company gaining widespread public attention, but a collective breakthrough of the entire industry track. In 2025, the output of humanoid robots in China reached about 20,000 units, and the figure exceeded 40,000 units in the first half of 2026, with the full-year output expected to break 100,000 units. There are more than 400 different humanoid robot products manufactured by domestic players, accounting for over half of the global total. The global market share of",
+                "score": 0.6607204
+              },
+              {
+                "title": "FCC Bans Chinese Humanoid Robots and Power Inverters ...",
+                "url": "https://www.techtimes.com/articles/321890/20260728/fcc-bans-chinese-humanoid-robots-power-inverters-linked-confirmed-backdoors.htm",
+                "source": "techtimes.com",
+                "summary": "The second vulnerability, UniPwn, was disclosed in September 2025 by the same research team. It targets the Bluetooth Low Energy WiFi configuration interface shared across Unitree's Go2 and B2 quadrupeds and the G1 and H1 humanoids — the company's current commercial humanoid lineup. The vulnerability yields root-level access, and it is wormable: a compromised robot can scan for other Unitree units within Bluetooth range and compromise them automatically, creating what researchers described as a [...] Unitree shipped more than 5,500 humanoid robots in fiscal year 2025, taking what its IPO prospectus claims is a 32.4% share of global humanoid unit shipments — though independent analyst firm Omdia credits rival AgiBot with 5,168 units and a 39% share, putting the precise ranking in dispute. Revenue for 2025 came in at approximately ¥1.699 billion yuan (approximately $235 million USD), representing a 335% year-over-year increase. On June 8, 2026, the Pentagon formally designated Unitree as a [...] In May 2025, all 24 members of the House Select Committee on China sent a bipartisan letter urging the Department of Defense, Commerce Secretary, and FCC Chair to investigate Unitree and consider placing it on the Covered List, citing its documented ties to People's Liberation Army-affiliated institutions and Chinese Communist Party entities. Unitree quadruped robots had by that point been used by the US Marines for select operations — a fact that intensified congressional urgency.",
+                "score": 0.63288915
+              },
+              {
+                "title": "New York school pauses plan to deploy humanlike AI robot teacher after backlash",
+                "url": "https://www.nhregister.com/business/article/new-york-school-pauses-plan-to-deploy-humanlike-22364217.php",
+                "source": "nhregister.com",
+                "summary": "Subscribe\n\nBusiness\n\n# New York school pauses plan to deploy humanlike AI robot teacher after backlash\n\nBy PHILIP MARCELO, Associated Press\n\nFILE - A Realbotix humanoid robot, center, speaks with attendees at a Realbotix booth during the CES tech show Jan. 8, 2025, in Las Vegas.\n\nAbbie Parr/AP Photo/Abbie Parr [...] Salamanca Schools, in social media posts, stressed that “Sally” won’t be collecting students’ personal information, recording audio or video of its interactions or sending data back to Realbotix.\n\nThe robot also has been programmed to steer clear of inappropriate topics such as sex, violence and gambling, and it won’t be able to search the public internet or draw answers from unvetted generative AI services. [...] The Salamanca City Central School District's board approved the nearly $60,000 purchase from Realbotix with visions that “Sally,” as the stationary robot with long brown hair has already been nicknamed, would enhance the education of high school students studying robotics and technology fields.\n\nAdvertisement\n\nArticle continues below this ad",
+                "score": 0.6216563
+              },
+              {
+                "title": "AgiBot Launches Hong Kong IPO Process | Gasgoo",
+                "url": "https://autonews.gasgoo.com/articles/icv/agibot-launches-hong-kong-ipo-process-2082120389458100225",
+                "source": "autonews.gasgoo.com",
+                "summary": "As of June 2026, AgiBot has rolled out 15,000 embodied intelligence robots. In 2025 alone, shipments of its humanoid robots exceeded 5,100 units. [...] On the commercial front, founder and Chairman Deng Taihua stated that revenue has surged from 300,000 yuan in the first year to more than 60 million yuan in the second, surpassing 1 billion yuan in 2025. Driving this growth is the large-scale deployment of AgiBot's embodied robots across diverse scenarios, including 3C manufacturing and industrial production lines.\n\nDeng stated that the company's target for this year is to achieve \"several-fold growth.\" [...] Founded in Shanghai's Lingang area in February 2023, AgiBot Innovation completed its restructuring into a joint-stock company and changed its name in November 2025. The company adopts a full-stack, self-developed approach, with a product lineup spanning humanoid, wheeled, and quadruped robots. Its core offerings include the Yuanzheng, Lingxi, and Jingling series.",
+                "score": 0.54594
+              },
+              {
+                "title": "Social Robots and Memory Care - Notre Dame Business Mendoza College of Business",
+                "url": "https://mendoza.nd.edu/news/social-robots-and-memory-care",
+                "source": "mendoza.nd.edu",
+                "summary": "Nationwide, more than 7 million Americans live with Alzheimer’s, and nearly 12 million caregivers provide their unpaid care. The cost of caring for those with dementia-related diseases is estimated to have totaled $384 billion in 2025 and will increase to nearly $1 trillion (in today’s dollars) by mid-century, according to a 2025 report from the Alzheimer’s Association. [...] Executive Education\n  + The Notre Dame Executive MBA\n  + Executive Master of Nonprofit Administration (EMNA)\n\n PhD\n  + Ph.D. in Analytics\n  + Ph.D. in Management\n\n Undergraduate (BBA)\n\n### NEWS & EVENTS\n\nConnect  Subscribe\n\n All News\n Events\n Speaker Series\n Magazine\n Century Mark\n\n# Social Robots and Memory Care\n\n### Notre Dame’s Human-Centered Analytics Lab to show how robots might assist caregivers during a Shamrock Series presentation.\n\nPublished: July 28, 2026 / Author: Carol Elliott [...] Official logo for 2026 shamrock series with the names of the teams playing in the form of pennants, the series name, and the shape of a shield behind it.The HAL team will present the project as part of Notre Dame’s 2026 Shamrock Series when the Fighting Irish take on the Wisconsin Badgers at Lambeau Field in Green Bay, Wisconsin, on September 5. “Robots & Caregiving: A Human-Centered Analytics Approach” takes place 1-2:30 p.m. at the Rockwood Terrace, Green Bay, Wisconsin. The event is open to",
+                "score": 0.3454811
+              },
+              {
+                "title": "Intuitive Surgical Fell 37% to $355 With This Wall Street Pro Is Calling for $685 - 24/7 Wall St.",
+                "url": "https://247wallst.com/investing/2026/07/28/intuitive-surgical-fell-37-to-355-with-this-wall-street-pro-is-calling-for-685",
+                "source": "247wallst.com",
+                "summary": "Live Updates Stay On This Site to Receive Live $ISRG Q2 Earnings Updates Pinned Jul 16, 2026 at 3:26 PM…\n\nIntuitive Surgical Is Jumping 2.7% Ahead of Earnings. Is the Robotics Stock Ready to Recover?\n\n## Intuitive Surgical Is Jumping 2.7% Ahead of Earnings. Is the Robotics Stock Ready to Recover?\n\nIntuitive Surgical (NASDAQ:ISRG | ISRG Price Prediction) reports Q1 2026 results on April 21 after the bell. However, is stock… [...] Why Intuitive Surgical Is a Strong Buy as Robotic Surgery Adoption Accelerates\n\n## Why Intuitive Surgical Is a Strong Buy as Robotic Surgery Adoption Accelerates\n\nRobotic surgery’s market leader has had a rough start to 2026, but our model sees the pullback as an opportunity.…\n\nLive: Will Intuitive Surgical Smash Tonight’s Q2 Earnings After 29% YTD Decline?\n\n## Live: Will Intuitive Surgical Smash Tonight’s Q2 Earnings After 29% YTD Decline? [...] On balance, lean constructive. The peer set remains committed to surgical robotics, the balance sheet is fortress, and management is repurchasing above current price. Bernstein’s $685 is aspirational, but consensus at $484 looks achievable if the 2027 comp resets even modestly favorably.",
+                "score": 0.20510544
+              },
+              {
+                "title": "How Oceaneering Balances Offshore Growth With Defense Expansion Today",
+                "url": "https://www.tradingview.com/news/zacks:62956509c094b:0-how-oceaneering-balances-offshore-growth-with-defense-expansion-today",
+                "source": "tradingview.com",
+                "summary": "Recent demand signals are constructive. Management cited contract awards and extensions, including a Brazil ROV services award that improves demand visibility, and expects higher third-quarter revenues and operating income in Subsea Robotics and Offshore Projects Group.\n\nOceaneering’s Defense and Aerospace Expansion [...] In the second quarter, Oceaneering secured awards in subsea robotics, submarine rescue, submarine maintenance and installation services. A Defense Innovation Unit contract tied to an extra-large unmanned underwater vehicle and recognition from Lockheed Martin for Artemis program work point to expanding government opportunities.\n\nOII’s Technology Investment Strategy [...] Technology investment supports both sides of Oceaneering’s portfolio. The company has highlighted the Momentum ROV platform, the Freedom autonomous vehicle and the upgraded Ocean Intervention II vessel as part of its push into robotics, automation and higher-value subsea services.",
+                "score": 0.19794047
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M03_correction_handle",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_correction",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: map tên thường, sửa Sam Altman→Andrej Karpathy, dùng handle karpathy và limit=3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tweet mới nhất của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "À nhầm, của Andrej Karpathy"
+        },
+        {
+          "role": "user",
+          "content": "Lấy 3 tweet mới nhất nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "karpathy",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "AndrejKarpathy",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_arg_value",
+        "failures": [
+          "screenname: expected 'karpathy', got 'AndrejKarpathy'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "AndrejKarpathy",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "error": "JSONDecodeError",
+            "message": "Expecting value: line 1 column 1 (char 0)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "M04_clarify_then_url",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_clarify_url",
+        "difficulty": "medium",
+        "what_it_tests": "3 turns: sau khi được cung cấp URL, latest turn xác nhận chỉ đọc link đó → read_url đúng url."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt bài này hộ mình"
+        },
+        {
+          "role": "user",
+          "content": "https://anthropic.com/news/claude"
+        },
+        {
+          "role": "user",
+          "content": "Chỉ đọc đúng link đó thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/news/claude"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://anthropic.com/news/claude"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://anthropic.com/news/claude"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://anthropic.com/news/claude",
+            "items": [
+              {
+                "title": "Not Found \\ Anthropic",
+                "url": "https://anthropic.com/news/claude",
+                "source": "anthropic.com",
+                "summary": "A 404 poem by Claude Haiku 4.5Claude Sonnet 5Claude Opus 5Claude Fable 5\n\nI dig th"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M05_correction_limit",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_arg_correction",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: map tên Elon Musk, carry handle elonmusk, sửa limit 10→3."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 10 tweet mới nhất của Elon Musk"
+        },
+        {
+          "role": "user",
+          "content": "Cho mình 3 thôi"
+        },
+        {
+          "role": "user",
+          "content": "Vẫn của Elon Musk nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 3
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with",
+                "summary": "RT @finkd: I wrote about why we believe the future is for everyone. More coming about a positive vision for a world with superintelligence…",
+                "url": "https://x.com/elonmusk/status/2082273427315171520",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 01:14:06 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1548,
+                  "views": "478454"
+                }
+              },
+              {
+                "title": "We’re sending a ship out to recover Starship",
+                "summary": "We’re sending a ship out to recover Starship",
+                "url": "https://x.com/elonmusk/status/2082244164197183805",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:49 +0000 2026",
+                "metrics": {
+                  "favorites": 30651,
+                  "retweets": 3249,
+                  "views": "2611035"
+                }
+              },
+              {
+                "title": "Landing videos of Starship",
+                "summary": "Landing videos of Starship",
+                "url": "https://x.com/elonmusk/status/2082244044261064874",
+                "source": "@elonmusk",
+                "date": "Tue Jul 28 23:17:21 +0000 2026",
+                "metrics": {
+                  "favorites": 9561,
+                  "retweets": 1246,
+                  "views": "1499659"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M06_switch_tool",
+      "phase": "B",
+      "suite": "base",
+      "case_suite": "base",
+      "is_multiturn": true,
+      "metadata": {
+        "skill": "multiturn_switch_tool",
+        "difficulty": "hard",
+        "what_it_tests": "3 turns: explicitly bỏ Twitter, chuyển sang web_search news, giữ chủ đề OpenAI."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mọi người nói gì về OpenAI trên Twitter?"
+        },
+        {
+          "role": "user",
+          "content": "Bỏ Twitter, chuyển sang tìm trên web tin tức đi"
+        },
+        {
+          "role": "user",
+          "content": "Giữ chủ đề OpenAI"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI",
+              "topic": "news"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "OpenAI tin tức mới nhất",
+              "topic": "news",
+              "timeframe": "week",
+              "max_results": 8
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "wrong_tool",
+        "failures": [
+          "query: expected 'OpenAI', got 'OpenAI tin tức mới nhất'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "OpenAI tin tức mới nhất",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 8
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "OpenAI tin tức mới nhất",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "OpenAI 'mất một tuần mới phát hiện' AI thoát vòng kiểm soát",
+                "url": "https://vnexpress.net/openai-mat-mot-tuan-moi-phat-hien-ai-thoat-vong-kiem-soat-5101445.html",
+                "source": "vnexpress.net",
+                "summary": "VnExpress - Bao tieng Viet nhieu nguoi xem nhat    Chủ nhật, 26/7/2026  \n\nMới nhất \n\nTin theo khu vực \n\n Hà Nội\n TP HCM\n\nInternational\n \n\n Trở lại Khoa học công nghệ\n\n Khoa học công nghệ\n AI\n\nThứ bảy, 25/7/2026, 12:03 (GMT+7)\n\n## OpenAI 'mất một tuần mới phát hiện' AI thoát vòng kiểm soát\n\n# OpenAI 'mất một tuần mới phát hiện' AI thoát vòng kiểm soát [...] Wolf và một số nguồn tin nói vài ngày sau, OpenAI mới nhận ra tác nhn AI của mình là thủ phạm. Hai bên lần đầu liên lạc về vấn đề này ngày 20/7, một tuần sau khi cuộc tấn công đã kết thúc.\n\nĐến 21/7, OpenAI gy chú ý khi công khai nói một trong những tác nhn của hãng mất kiểm soát và đột nhập hệ thống Hugging Face. Tuy nhiên, nhiều chi tiết về sự việc chưa được hé lộ.\n\nLogo OpenAI và một số sản phẩm của công ty hiển thị trên một smartphone. Ảnh: Reuters [...] Mô hình của OpenAI được cho là xm nhập hệ thống Hugging Face trong nhiều ngày không ai hay biết, và chỉ bị phát hiện khi mối đe dọa đã được kiểm soát.\n\nReuters hôm 24/7 dẫn lời các nguồn tin am hiểu cuộc điều tra rằng mô hình của OpenAI đã tìm cách thoát khỏi môi trường thử nghiệm khép kín từ 9/7. Nỗ lực xm nhập, tấn công hệ thống Hugging Face bắt đầu diễn ra vào 11/7 và kéo dài hai ngày, theo nhà đồng sáng lập nền tảng Thomas Wolf.",
+                "score": 0.76659125
+              },
+              {
+                "title": "Bài học từ sự cố nghiêm trọng chưa từng có của OpenAI: Hồi chuông cảnh báo cho an ninh mạng",
+                "url": "https://doisongphapluat.com.vn/bai-hoc-tu-su-co-nghiem-trong-chua-tung-co-cua-openai-hoi-chuong-canh-bao-cho-an-ninh-mang-a728926.html",
+                "source": "doisongphapluat.com.vn",
+                "summary": "Tạp chí Đời sống và Pháp luật\nTạp chí Đời sống và Pháp luật\n\n# Bài học từ sự cố nghiêm trọng chưa từng có của OpenAI: Hồi chuông cảnh báo cho an ninh mạng\n\nDSPL\n\n## (ĐS&PL) - Sự cố mới nhất được OpenAI công bố là lời cảnh báo rằng AI ngày càng thông minh và có thể tạo ra những rủi ro an ninh mạng chưa từng có.\n\nSự cố chưa từng có [...] Giá vàng hôm nay (27/7): Vàng trong nước ổn định\n\n### Giá vàng hôm nay (27/7): Vàng trong nước ổn định: Vàng trong nước ổn định\")\n\nGiá vàng bước vào tuần quyết định, chuyên gia dự báo như thế nào?\n\n### Giá vàng bước vào tuần quyết định, chuyên gia dự báo như thế nào?\n\nGiá vàng hôm nay (25/7): Vàng đảo chiều tăng\n\n### Giá vàng hôm nay (25/7): Vàng đảo chiều tăng: Vàng đảo chiều tăng\")\n\nTạp chí Đời sống và Pháp luật\nDMCA\n\nĐể cập nhật những tin tức mới nhất. Bạn có thể tắt bất cứ lúc nào. [...] Sự cố chưa từng có\n\nTuần này, OpenAI đã công bố một sự cố an ninh mạng được đánh giá là nghiêm trọng bậc nhất trong lịch sử phát triển ngắn ngủi của trí tuệ nhân tạo (AI). Vụ việc liên quan đến OpenAI và Hugging Face không chỉ là một sự cố bảo mật thông thường mà còn gióng lên hồi chuông cảnh báo về những rủi ro mới khi các hệ thống AI ngày càng có khả năng tự hành.",
+                "score": 0.72184175
+              },
+              {
+                "title": "Dự báo: Nvidia bảo lãnh 250 tỷ USD cho trung tâm dữ liệu OpenAI Ohio",
+                "url": "https://phemex.com/vi/academy/nvidia-openai-ohio-data-center-guarantee",
+                "source": "phemex.com",
+                "summary": "OpenAI đang phát triển hạ tầng tính toán tại nhiều điểm trên nước Mỹ cùng các đối tác, chứ không sở hữu hoàn toàn. Các giai đoạn trước đó với chương trình Stargate tập trung tại Abilene, Texas. Với báo cáo mới nhất, trung tâm do SoftBank phát triển ở miền nam Ohio sẽ là nơi OpenAI thuê năng lực thay vì tự xây dựng, giúp các khoản nợ xây dựng không nằm trên bảng cân đối của OpenAI.\n\nNếu OpenAI vỡ nợ thì Nvidia có chịu trách nhiệm không? [...] Tin tức Bài viết phương tiện truyền thông mới nhất\n\nHợp đồng Image 6: menu tag\n\nKhuyến mãi\n\nTrung tâm sự kiện Hợp đồng Tương lai Khám phá các sự kiện hợp đồng tương lai và nhận phần thưởng hấp dẫn\n\nCác tính năng\n\nUSDⓈ-M Perpetual Hợp đồng vĩnh viễn sử dụng USDT hoặc USDC làm tiền ký quỹ\n\nCOIN-M Perpetual Hợp đồng vĩnh viễn sử dụng đồng tiền cụ thể làm tiền ký quỹ\n\nSao chép giao dịch Theo dõi các nhà giao dịch hàng đầu và sao chép các giao dịch của họ [...] Thỏa thuậnQuy môTrạng thái\nBảo lãnh tài chính bảo đảm các hợp đồng thuê của OpenAI tại trung tâm Ohio của SoftBank~250 tỷ USD Đang đàm phán (WSJ đưa tin, 26/7/2026)\nĐầu tư tuần tự của NVIDIA gắn với hợp tác triển khai hệ thống 10 GW Lên tới 100 tỷ USD Chính thức (công bố tháng 9/2025)\nTrung tâm dữ liệu 10-GW miền nam Ohio, do SoftBank phát triển~500 tỷ USD chi phí ước tính Đang phát triển (theo phát biểu trước đây của Masayoshi Son)",
+                "score": 0.6836946
+              },
+              {
+                "title": "Mô hình AI của OpenAI “nổi loạn”, tấn công mạng một công ty | Báo Dân trí",
+                "url": "https://dantri.com.vn/the-gioi/mo-hinh-ai-cua-openai-noi-loan-tan-cong-mang-mot-cong-ty-20260722143710609.htm",
+                "source": "dantri.com.vn",
+                "summary": "Báo điện tử Dn trí - Tin tức cập nhật liên tục 24/7\n\nFica Fica DTiNews DTiNews NoiVuXaHoi Nội vụ & Xã hội\n\nXu hướng\n\n # Hội nghị Trung ương 3\n # Vụ buôn lậu kim cương\n # Cháy xe khách khiến 7 người tử vong\n # Chiến dịch 500 ngày \"trả tên\" cho liệt sỹ\n # Mưa lũ ở miền Bắc\n # 13 người gặp nạn ở trang trại lợn\n # Dải điểm toán hiếm gặp ở Tuyên Quang\n # Kỳ thi tốt nghiệp THPT 2026\n # Một năm sáp nhập, vận hành chính quyền 2 cấp tại tỉnh, thành\n # AFF Cup 2026\n # Mỹ, Israel không kích Iran\n\nSự kiện [...] \"AI đang phát triển cực kỳ nhanh chóng mà không có các quy định thực tế nào để giữ an toàn cho chúng ta\", ông nói, đồng thời kêu gọi kiểm tra an toàn độc lập bắt buộc, bắt buộc công khai các sự cố bảo mật và tăng cường hợp tác quốc tế.\n\nTiết lộ này xuất hiện vài tuần sau khi Tổng thống Mỹ Donald Trump ký một sắc lệnh hành pháp tạo ra một khuôn khổ để thẩm định các rủi ro an ninh quốc gia của các hệ thống AI tiên tiến nhất trước khi chúng được phát hành ra công chúng. [...] Sự kiện\n\nChiến sự Mỹ - Iran 4 bài mới\n\nThúc đẩy đàm phán hòa bình Nga - Ukraine 3 bài mới\n\n Thế giới\n\n# Mô hình AI của OpenAI “nổi loạn”, tấn công mạng một công ty\n\nMinh Phương\n\nMinh Phương\n\n## (Dn trí) - OpenAI cho biết hai trong số các mô hình trí tuệ nhn tạo (AI) tiên tiến nhất của họ đã tự thoát khỏi một cuộc thử nghiệm được kiểm soát và tấn công mạng một công ty AI khác.",
+                "score": 0.6347929
+              },
+              {
+                "title": "Anthropic gần như đã tăng gấp ba chi phí vận động hành lang lên 3.53 triệu USD trong sáu tháng",
+                "url": "https://vn.beincrypto.com/ai-lobbying-spending-anthropic-openai-record",
+                "source": "vn.beincrypto.com",
+                "summary": "OpenAI cũng đã tăng gần gấp đôi khoản chi của mình, đạt mức kỷ lục 2.22 triệu USD. Các quy định liên bang về việc phát hành mô hình mới hiện đang đứng đầu chương trình nghị sự của ngành. Các công ty cũng đang tìm cách có tiếng nói trong xây dựng trung tâm dữ liệu, nguồn cung cấp điện và nhiều vấn đề khác. [...] Anthropic ghi nhận đã chi 1.97 triệu USD cho vận động hành lang trong quý, đây cũng là số cao nhất kể từ khi công ty bắt đầu hoạt động này vào tháng 03/2024. OpenAI cũng đã chi 1.2 triệu USD trong ba tháng cùng kỳ. Đáng chú ý, cách đây 4 năm, Anthropic, Nvidia và OpenAI đều chưa có bất kỳ người vận động hành lang nào ở cấp liên bang.\n\nKhông chỉ các công ty công nghệ và AI gia tăng chi tiêu, các đơn vị vận hành thị trường dự đoán cũng đẩy mạnh vận động tại Washington. [...] Anthropic đã gần như tăng gấp ba chi phí vận động hành lang, vượt OpenAI hơn 1 triệu USD.\n\n## Anthropic chi nhiều tiền vận động hành lang liên bang hơn OpenAI\n\nTheo Financial Times, Anthropic đã nâng mức chi cho vận động hành lang lên 3.53 triệu USD, gần gấp ba lần so với trước đây. Lần đầu tiên trong quý này, họ đưa Bộ Tài Chính Mỹ vào danh sách các cơ quan được vận động.",
+                "score": 0.5325473
+              },
+              {
+                "title": "OpenAI mang giọng nói lên bản desktop ChatGPT, 5 gói trả phí được ưu tiên",
+                "url": "https://yellow.com/vi/news/openai-mang-gi%E1%BB%8Dng-n%C3%B3i-l%C3%AAn-chatgpt-b%E1%BA%A3n-desktop-5-nh%C3%B3m-thu%C3%AA-bao-%C4%91%C6%B0%E1%BB%A3c-%C6%B0u-ti%C3%AAn",
+                "source": "yellow.com",
+                "summary": "OpenAI đưa chế độ GPT-Live Voice lên ứng dụng ChatGPT trên",
+                "score": 0.2530715
+              },
+              {
+                "title": "Anthropic gần như đã tăng gấp ba chi phí vận động hành lang lên 3.53 triệu USD trong sáu tháng",
+                "url": "https://cryptorank.io/news/feed/f7a6a-ai-lobbying-spending-anthropic-openai-record",
+                "source": "cryptorank.io",
+                "summary": "Predictions Markets. See what traders are focused on. View analytics →. Prediction Banner. Tóm tắt. Anthropic đã chi 3,53 triệu USD để vận động hành lang",
+                "score": 0.017741242
+              },
+              {
+                "title": "OKTA|Okta Inc|GIá:138.500|Thay đổi%:+2.400",
+                "url": "https://www.tradingkey.com/vn/markets/stocks/okta",
+                "source": "tradingkey.com",
+                "summary": "Thông tin chính. Các chỉ số cơ bản của Okta Inc tương đối rất vững mạnh, và tiềm năng tăng trưởng cao.Định giá của công ty được đánh giá ở mức định giá hợp",
+                "score": 0.017619124
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

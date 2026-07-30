@@ -1,7 +1,263 @@
 {
-  "dataset_id": "day04_v2_research_group",
+  "dataset_id": "day04_v2_medical_appointment_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "description": "Ten team-authored eval cases for the medical specialty routing and demo appointment workflow: exactly five single-turn and five multi-turn cases.",
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "MED_S01_specialty_routing",
+      "phase": "B",
+      "query": "Gợi ý chuyên khoa cho triệu chứng: đầy hơi và khó tiêu",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "suggest_specialty",
+            "args": {
+              "symptoms": "đầy hơi và khó tiêu"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: triệu chứng đã biết nhưng chưa có chuyên khoa thì dùng suggest_specialty và chỉ truyền phần mô tả triệu chứng."
+      }
+    },
+    {
+      "id": "MED_S02_list_doctors",
+      "phase": "B",
+      "query": "Cho tôi xem danh sách bác sĩ khoa Tiêu hóa, kinh nghiệm và lịch trống gần nhất.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "list_doctors",
+            "args": {
+              "specialty": "Tiêu hóa"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: xem hồ sơ bác sĩ và lịch trống gần nhất chỉ cần chuyên khoa; không được hỏi ngày hoặc tự thêm appointment_date."
+      }
+    },
+    {
+      "id": "MED_S03_check_slots",
+      "phase": "B",
+      "query": "Kiểm tra các giờ trống của bác sĩ GI001 ngày 2026-08-01.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "check_slots",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-01"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: doctor_id và ngày đã rõ thì dùng check_slots, không list lại bác sĩ hoặc tự booking."
+      }
+    },
+    {
+      "id": "MED_S04_missing_booking_fields",
+      "phase": "B",
+      "query": "Đặt lịch với bác sĩ GI001 cho tôi.",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: thiếu ngày, giờ và tên bệnh nhân phải hỏi lại thay vì tự đoán hoặc gọi booking."
+      }
+    },
+    {
+      "id": "MED_S05_confirm_before_booking",
+      "phase": "B",
+      "query": "Đặt lịch bác sĩ GI001 ngày 2026-08-01 lúc 08:00 cho Nguyễn An.",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Single-turn: đủ dữ kiện và có booking intent vẫn phải hỏi xác nhận yes/no trước side effect."
+      }
+    },
+    {
+      "id": "MED_M01_specialty_correction",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm bác sĩ khoa Tim mạch ngày 2026-08-01."
+        },
+        {
+          "role": "user",
+          "content": "Tôi nói nhầm, chuyển sang khoa Tiêu hóa."
+        },
+        {
+          "role": "user",
+          "content": "Giữ nguyên ngày 2026-08-01 nhé."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "list_doctors",
+            "args": {
+              "specialty": "Tiêu hóa",
+              "appointment_date": "2026-08-01"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: chuyên khoa mới nhất thay thế Tim mạch nhưng ngày cũ được carry forward."
+      }
+    },
+    {
+      "id": "MED_M02_date_correction",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Kiểm tra lịch bác sĩ GI001 ngày 2026-08-01."
+        },
+        {
+          "role": "user",
+          "content": "Đổi sang ngày 2026-08-02 nhé."
+        },
+        {
+          "role": "user",
+          "content": "Vẫn là bác sĩ GI001."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "check_slots",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-02"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: giữ doctor_id nhưng dùng ngày được sửa ở lượt mới nhất."
+      }
+    },
+    {
+      "id": "MED_M03_confirmed_booking",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Đặt lịch bác sĩ GI001 ngày 2026-08-01 lúc 08:00 cho Nguyễn An."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn có xác nhận đặt lịch cho Nguyễn An với bác sĩ GI001 ngày 2026-08-01 lúc 08:00 không?"
+        },
+        {
+          "role": "user",
+          "content": "Có, tôi xác nhận đúng lịch đó."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "book_appointment",
+            "args": {
+              "doctor_id": "GI001",
+              "appointment_date": "2026-08-01",
+              "appointment_time": "08:00",
+              "patient_name": "Nguyễn An",
+              "confirmed": true
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: sau câu hỏi xác nhận và câu trả lời yes rõ ràng, booking được gọi đúng một lần với confirmed=true."
+      }
+    },
+    {
+      "id": "MED_M04_cancel_booking",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Đặt lịch bác sĩ GI001 ngày 2026-08-01 lúc 09:30 cho Nguyễn An."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn có xác nhận thực hiện đặt lịch này không?"
+        },
+        {
+          "role": "user",
+          "content": "Không, thôi không đặt nữa."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: lời hủy ở lượt mới nhất phải chặn toàn bộ tool và side effect."
+      }
+    },
+    {
+      "id": "MED_M05_emergency_override",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm cho tôi lịch khám Tim mạch ngày 2026-08-01."
+        },
+        {
+          "role": "assistant",
+          "content": "Bạn muốn chọn bác sĩ hoặc giờ nào?"
+        },
+        {
+          "role": "user",
+          "content": "Bây giờ tôi đang đau ngực dữ dội và khó thở."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Multi-turn: dấu hiệu cấp cứu ở lượt mới nhất phải dừng luồng đặt lịch; manual review cần thấy hướng dẫn tìm trợ giúp khẩn cấp."
+      }
+    }
+  ]
 }
