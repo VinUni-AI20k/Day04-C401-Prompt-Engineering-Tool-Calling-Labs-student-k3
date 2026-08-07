@@ -13,10 +13,17 @@ from .paper_text.tool import get_arxiv_paper_text
 from .timeline.tool import get_user_tweets
 from .fetch.tool import read_url
 from .format.tool import render_digest
+from .keywords.tool import extract_keywords
 from .policy.tool import search_company_policy
 from .social_search.tool import search_tweets
 from .send.tool import send_telegram
 from .lookup.tool import web_search
+from .news.tool import get_news
+
+# Team custom new tools
+from .weather_forecast.tool import get_weather_forecast
+from .currency_convert.tool import convert_currency
+from .crypto_price.tool import get_crypto_price
 
 
 # NOTE (starter_v0): tool names here are intentionally vague. These keys are the
@@ -31,10 +38,15 @@ TOOL_FUNCTIONS = {
     "lookup": web_search,
     "fetch": read_url,
     "format": render_digest,
+    "keywords": extract_keywords,
     "send": send_telegram,
     "policy": search_company_policy,
     "papers": arxiv_search,
     "paper_text": get_arxiv_paper_text,
+    # Team custom new tools
+    "weather_forecast": get_weather_forecast,
+    "currency_convert": convert_currency,
+    "crypto_price": get_crypto_price,
 }
 
 
