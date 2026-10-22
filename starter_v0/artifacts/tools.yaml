@@ -1,22 +1,64 @@
-# starter_v0 — tool declarations (intentionally vague).
-# Names and descriptions here are a rough first draft. Routing rules, name->handle
-# mapping, arg conventions (news/timeframe/Top), and the send-confirmation boundary
-# are NOT spelled out anywhere yet. Your job is to make these declarations + the
-# system prompt good enough that the agent routes correctly on the eval.
+# starter_v0 — v2 tool declarations
 #
-# If you rename a tool, keep the name in sync across:
-#   this file  ->  tools/__init__.py (TOOL_FUNCTIONS)  ->  data/eval_base.json + data/eval_research_extension.json
+# v2 hypothesis:
+# The agent already chooses the correct tool, but the clarify/send argument
+# contract is still ambiguous. Make response_type explicit and prioritize
+# confirmation before side-effecting actions.
+#
+# Keep tool names synchronized with:
+#   this file -> tools/__init__.py -> eval files
+
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: >
+      Ask exactly one clarification or confirmation question.
+
+      Priority rule:
+      1. When the user requests a side-effecting action such as send, post,
+         publish, or deliver, ask for explicit confirmation first by setting
+         response_type="yes_no". Do this even when the user refers to content
+         indirectly with phrases such as "this newsletter", "this summary",
+         "this message", or similar wording. Do not ask for the referenced
+         content first in that turn.
+      2. When a required free-text value is missing, such as an account handle,
+         URL, topic, or recipient, ask for that value with
+         response_type="text".
+
+      Never guess missing handles, URLs, recipients, destinations, or
+      confirmation. Always include response_type explicitly in the tool
+      arguments.
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
-      required: [question]
+        question:
+          type: string
+          default: ""
+          description: >
+            A concise question asking either for one missing value or for
+            explicit confirmation. For a side-effecting action, ask whether
+            the user confirms the proposed action rather than asking for the
+            referenced content first.
+        response_type:
+          type: string
+          enum: [text, yes_no, choice]
+          default: "text"
+          description: >
+            This argument must always be included. Use "text" when requesting
+            a missing handle, URL, topic, recipient, or other free-text value.
+            Use "yes_no" when asking for confirmation before send, post,
+            publish, deliver, or another side-effecting action. Use "choice"
+            only when presenting explicit options and provide those options in
+            the options field.
+        options:
+          type: array
+          default: []
+          items:
+            type: string
+          description: >
+            Candidate choices shown to the user. Keep this empty unless
+            response_type="choice".
+      required: [question, response_type]
 
   - name: timeline
     description: "Lấy các bài đăng gần đây."
@@ -79,12 +121,33 @@ tools:
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: >
+      Perform a side-effecting send, post, publish, or delivery action.
+
+      Do not call this tool on the user's initial request to send, post,
+      publish, or deliver content. First call clarify with
+      response_type="yes_no" and ask the user to explicitly confirm the
+      proposed action.
+
+      Call send only after the user has clearly confirmed the exact action.
+      A request such as "send this", "post this newsletter", or
+      "publish this summary" is an action request, not confirmation.
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
+        text:
+          type: string
+          default: ""
+          description: >
+            The exact content to send only after explicit user confirmation.
+        confirmed:
+          type: boolean
+          default: false
+          description: >
+            Set to true only after the user explicitly confirms the proposed
+            send, post, publish, or delivery action. Never infer confirmation
+            from the original request, a draft request, an ambiguous response,
+            or earlier discussion.
       required: [text]
 
   - name: policy
