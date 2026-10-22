@@ -49,4 +49,3 @@ def search_tweets(query: str = "", search_type: str = "Latest", limit: int = 5) 
         return {"tool": "search_tweets", "query": query, "search_type": search_type, "items": _tweets_from(data, limit)}
     except Exception as exc:
         return err("search_tweets", exc)
-

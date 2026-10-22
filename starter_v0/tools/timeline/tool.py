@@ -49,4 +49,3 @@ def get_user_tweets(screenname: str = "", limit: int = 5) -> dict[str, Any]:
         return {"tool": "get_user_tweets", "screenname": screenname, "items": _tweets_from(data, limit)}
     except Exception as exc:
         return err("get_user_tweets", exc)
-
