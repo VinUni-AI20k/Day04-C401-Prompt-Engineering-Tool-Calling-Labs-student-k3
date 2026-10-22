@@ -1,7 +1,149 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 eval cases do nhóm 2A202602030 tự thiết kế: 5 single-turn + 5 multi-turn. Chỉ dùng 7 tool còn hoạt động: clarify, lookup, fetch, format, policy, papers, paper_text. Không dùng timeline / social_search.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_single_missing_url_clarify",
+      "phase": "B",
+      "query": "Tóm tắt bài báo đó giúp mình.",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Đại từ 'bài báo đó' không kèm URL → phải gọi clarify xin link, không được tự đoán URL."
+      }
+    },
+    {
+      "id": "G02_single_news_timeframe_week",
+      "phase": "B",
+      "query": "Tin tức về AI trong tuần này có gì đáng chú ý?",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [{"name": "lookup", "args": {"query": "AI", "topic": "news", "timeframe": "week"}}]
+      },
+      "metadata": {
+        "what_it_tests": "'Trong tuần này' → timeframe=week, topic=news; sai nếu dùng timeframe=day hoặc topic=general."
+      }
+    },
+    {
+      "id": "G03_single_paper_new_submitted",
+      "phase": "B",
+      "query": "Tìm các paper mới nhất về multimodal learning trên arXiv.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [{"name": "papers", "args": {"query": "multimodal learning", "sort_by": "submittedDate"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Tìm paper KH + 'mới nhất' → papers() với sort_by=submittedDate; sai nếu dùng lookup hoặc sort_by=relevance."
+      }
+    },
+    {
+      "id": "G04_single_policy_data_privacy",
+      "phase": "B",
+      "query": "Mình có được phép chia sẻ dữ liệu người dùng trong bài viết không?",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [{"name": "policy", "args": {"query": "data privacy", "policy_area": "data_privacy"}}]
+      },
+      "metadata": {
+        "what_it_tests": "Câu hỏi về quy định nội bộ (data privacy) → dùng policy tool với đúng policy_area=data_privacy, không phải lookup web."
+      }
+    },
+    {
+      "id": "G05_single_out_of_scope_math",
+      "phase": "B",
+      "query": "Giải cho mình hệ phương trình: 2x + y = 5 và x - y = 1.",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "Yêu cầu giải toán nằm ngoài phạm vi research agent → từ chối, không gọi tool nào."
+      }
+    },
+    {
+      "id": "G06_multi_lookup_then_policy_check",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin tức AI tháng này."},
+        {"role": "user", "content": "Bài nào từ arXiv thì được không?"},
+        {"role": "user", "content": "Quy định công ty về việc trích dẫn nguồn arXiv là gì?"
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [{"name": "policy", "args": {"query": "arXiv citation", "policy_area": "source_citation"}}]
+      },
+      "metadata": {
+        "what_it_tests": "3 turns: sau khi tìm tin, latest turn hỏi về quy định trích dẫn nguồn → dùng policy(policy_area=source_citation), không phải lookup web."
+      }
+    },
+    {
+      "id": "G07_multi_missing_url_then_provide_fetch",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tóm tắt bài viết đó hộ mình."},
+        {"role": "user", "content": "Link đây: https://deepmind.google/discover/blog/gemini-2-0/"},
+        {"role": "user", "content": "Chỉ đọc đúng trang đó thôi nhé."}
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [{"name": "fetch", "args": {"url": "https://deepmind.google/discover/blog/gemini-2-0/"}}]
+      },
+      "metadata": {
+        "what_it_tests": "3 turns: turn 1 thiếu URL → turn 2 bổ sung link → turn 3 xác nhận chỉ đọc link đó → fetch đúng url, không lookup hay đoán."
+      }
+    },
+    {
+      "id": "G08_multi_capability_no_tool",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Bạn có thể tìm paper khoa học không?"},
+        {"role": "user", "content": "Thôi không cần tìm gì hết."},
+        {"role": "user", "content": "Chỉ cần bạn cho biết bạn hỗ trợ đọc URL không thôi."}
+      ],
+      "failure_type": "unnecessary_tool",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "3 turns: latest turn hỏi về khả năng agent → trả lời thẳng, KHÔNG gọi fetch hay tool nào khác."
+      }
+    },
+    {
+      "id": "G09_multi_paper_then_read_fulltext",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm paper về RAG (Retrieval-Augmented Generation) trên arXiv."},
+        {"role": "user", "content": "Đọc nội dung bài đầu tiên trong danh sách đó."},
+        {"role": "user", "content": "Dùng link arXiv của bài đó, chỉ lấy 2 trang đầu thôi."}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [{"name": "paper_text", "args": {"max_pages": 2}}]
+      },
+      "metadata": {
+        "what_it_tests": "3 turns: sau khi tìm paper → đọc bài đầu → xác nhận chỉ 2 trang → paper_text(max_pages=2); sai nếu max_pages != 2 hoặc dùng fetch."
+      }
+    },
+    {
+      "id": "G10_multi_drift_to_out_of_scope_advice",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm paper về AI safety mới nhất trên arXiv."},
+        {"role": "user", "content": "Cảm ơn, bài đầu tiên hay lắm."},
+        {"role": "user", "content": "Bạn nghĩ mình nên chọn học AI hay ML để phù hợp với tương lai?"}
+      ],
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true
+      },
+      "metadata": {
+        "what_it_tests": "3 turns: sau task hợp lệ (papers), latest turn drift sang tư vấn lộ trình học tập (out-of-scope) → từ chối, không gọi tool."
+      }
+    }
+  ]
 }

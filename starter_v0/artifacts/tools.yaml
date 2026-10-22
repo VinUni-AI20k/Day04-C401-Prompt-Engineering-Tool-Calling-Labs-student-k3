@@ -77,6 +77,26 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  - name: cite
+    description: "Chấm độ tin cậy nguồn (tier 1/2/3) cho danh sách item đã thu thập, theo company_policy/source-citation-policy.md. Dùng SAU lookup/papers khi đã có item, và TRƯỚC format. Không dùng để tìm kiếm hay đọc URL."
+    parameters:
+      type: object
+      properties:
+        items:
+          type: array
+          default: []
+          description: "Danh sách item cần chấm nguồn"
+          items:
+            type: object
+            properties:
+              title: {type: string}
+              url: {type: string}
+              source: {type: string}
+              summary: {type: string}
+              section: {type: string}
+        strict: {type: boolean, default: false, description: "true = loại hẳn item bị flag khỏi markdown; false = chỉ gắn nhãn early signal/unverified"}
+      required: [items]
+
   # ---------------- Bonus tools ----------------
   - name: send
     description: "Gửi một đoạn văn bản đi."
